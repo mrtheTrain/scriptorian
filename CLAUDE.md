@@ -22,11 +22,27 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (scripture word → headword: "sleepeth" → "sleep"). The generated files are committed. The OCR is
   imperfect; `scripts/build-webster1828.mjs` recovers damaged headwords (alphabetical-order check,
   neighbor-based first-letter repair, OCR confusion tables checked against the scripture vocabulary)
-  and fixes common misreadings ("tlie" → "the"). It prints coverage stats; keep coverage from dropping
-  when changing it (currently ~95% of scripture word uses). `SHOW_RENAMES=1` lists headword renames.
+  and repairs misread words in definitions (`scripts/lib/ocr-repair.mjs`: a table of classic
+  misreadings like "tlie" → "the", plus one look-alike-letter slips for one-off words; recurring
+  words and recurring capitalized words such as Webster's authorities are never changed). It prints
+  coverage and the share of unrecognized words in definitions (~95% of scripture word uses covered,
+  ~3.7% unrecognized); keep both from getting worse. Check accuracy with `SHOW_FIXES=1` (random
+  sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
   Irregular forms (spake → speak) are in `scripts/lib/words.mjs`. Don't use the other 1828 datasets on
   GitHub: they are unlicensed or share-alike.
-- In the reader, tapping a word opens `WordPanel` (Webster 1828). Webster's scripture citations
+- **Analytics** (`npm run stats:build` → `scripts/build-stats.mjs`, run after `data:build`; output in
+  `public/stats/`, committed): word clouds per scope (`scope/all|<vol>|<vol>/<book>.json`, frequent +
+  distinctive words by log-likelihood vs. the rest of the scriptures), `corpus.json` (chapter clouds
+  are computed in the browser from it), a word index (`words/<xx>.json`: uses by book, collocates by
+  logDice over shared verses, verse ids) and related verses (`related/<vol>/<book>.json`: idf-weighted
+  cosine over rare words and two-word phrases). A verse id is its position in `layout.json`
+  (`VerseIndex` in `src/lib/stats.ts`). Tokenizing and the common-word list live in
+  `src/lib/textstats.ts`, imported by both the build script and the browser, so counts always agree;
+  keep it free of browser APIs and TS-only syntax (Node strips the types). Routes: `/explore[/:volume
+  [/:book[/:chapter]]]`, `/word/:word?in=<vol[/book]>`. Volume colors are `--vol-*` in `index.css`
+  (dataviz categorical slots 1-5, validated); always pair them with volume names.
+- In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number opens
+  `VersePanel` (related verses). Webster's scripture citations
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.

@@ -18,6 +18,7 @@
     "data:build": "node scripts/build-scriptures.mjs",
     "dict:fetch": "node scripts/fetch-webster1828.mjs",
     "dict:build": "node scripts/build-webster1828.mjs",
+    "stats:build": "node scripts/build-stats.mjs",
     "emulators": "firebase emulators:start --only auth,firestore",
     "deploy": "npm run build && firebase deploy --only hosting,firestore:rules,firestore:indexes"
   },

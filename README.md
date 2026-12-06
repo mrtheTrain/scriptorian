@@ -14,6 +14,7 @@ npm run data:fetch     # download the public-domain scripture text into data/raw
 npm run data:build     # write the app's static files to public/scriptures/
 npm run dict:fetch     # download the OCR text of Webster's 1828 dictionary (public domain scan)
 npm run dict:build     # parse it into public/dictionary/
+npm run stats:build    # word clouds, word index, related verses into public/stats/
 npm run dev
 ```
 
@@ -39,14 +40,16 @@ For local development against emulators: `npm run emulators` and set
 
 ### 2. Search & cross-references
 - [ ] Full-text search across all volumes (prebuilt client-side index; phrase, word, and book/volume filters)
-- [ ] Cross-references between verses, built by Scriptorian (see "Content & copyright")
-- [ ] Shared-phrase finder: where else does this exact wording appear? (e.g. Isaiah in 2 Nephi, Sermon on the Mount in 3 Nephi)
+- [x] Related verses for every verse, computed from shared distinctive words and phrases (finds Isaiah in 2 Nephi, the Sermon on the Mount in 3 Nephi)
+- [ ] Shared-phrase finder: list every exact phrase two passages share, and long quotations across books
 
 ### 3. Word & theme study
 - [x] Webster's 1828 dictionary: tap any word in the reader; Webster's own scripture citations link back to the text
 - [ ] Improve the 1828 text: the remaining OCR errors, and entries lost in the scan (e.g. *truth*, *woman*, *thing*)
-- [ ] Word frequency and distribution by book/volume
-- [ ] Concordance view: every use of a word in context
+- [x] Word clouds for all the scriptures, each volume, book and chapter (most frequent or most distinctive)
+- [x] Word pages: distribution by book, words found together, every verse (concordance)
+- [ ] Compare two scopes side by side (e.g. Alma vs. Helaman, Paul vs. Moroni)
+- [ ] Word use over the course of a book (chapter by chapter), names and places network
 - [ ] Theme trails: follow a topic through the Standard Works
 - [ ] Hebrew/Greek roots for Bible words (Strong's numbers, public domain)
 

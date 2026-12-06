@@ -43,7 +43,7 @@ const IRREGULAR = {
  * dictionary has. Covers KJV/Book of Mormon inflections: -eth, -est, -edst, -ed, -ing, -s, -es,
  * -ies, -ied, -er, -ly, -ness, possessives, and doubled consonants (runneth -> run).
  */
-export function lemmaCandidates(word) {
+export function lemmaCandidates(word, { strict = false } = {}) {
   const w = word.toLowerCase();
   const out = [w];
   const add = (s) => s.length >= 2 && !out.includes(s) && out.push(s);
@@ -61,11 +61,15 @@ export function lemmaCandidates(word) {
     if (stem.endsWith("i")) add(stem.slice(0, -1) + "y");
   };
 
-  for (const suffix of ["edst", "eth", "est", "ing", "ed", "ieth", "iest", "ies", "ied", "es", "s", "er", "ly", "ness", "st", "th"]) {
+  // `strict` (for telling real words from OCR damage) leaves out the loose "-st"/"-th" endings
+  // and very short stems, which make almost any garbled word look like an inflection ("tirst" = "tire" + "st").
+  const suffixes = ["edst", "eth", "est", "ing", "ed", "ieth", "iest", "ies", "ied", "es", "s", "er", "ly", "ness", ...(strict ? [] : ["st", "th"])];
+  for (const suffix of suffixes) {
     if (w.length > suffix.length + 1 && w.endsWith(suffix)) {
       const stem = w.slice(0, -suffix.length);
-      if (!VOWEL.test(stem)) continue;
+      if (!VOWEL.test(stem) || (strict && stem.length < 3)) continue;
       if (suffix.startsWith("ie")) add(stem + "y");
+      if (suffix === "ly") add(stem + "le"); // simply -> simple
       stems(stem);
     }
   }

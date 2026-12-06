@@ -6,6 +6,22 @@
 
 :root {
   color-scheme: light dark;
+  /* One color per volume (categorical slots 1-5, validated for colorblind separation in both modes).
+     Never the only cue: volume names always label the marks. */
+  --vol-ot: #2a78d6;
+  --vol-nt: #eb6834;
+  --vol-bofm: #1baf7a;
+  --vol-dc: #eda100;
+  --vol-pgp: #e87ba4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vol-ot: #3987e5;
+    --vol-nt: #d95926;
+    --vol-bofm: #199e70;
+    --vol-dc: #c98500;
+    --vol-pgp: #d55181;
+  }
 }
 
 body {

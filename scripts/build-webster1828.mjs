@@ -8,6 +8,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { OUT_DIR as SCRIPTURE_DIR, RAW_DIR } from "./volumes.mjs";
 import { lemmaCandidates, words } from "./lib/words.mjs";
+import { makeRepairer } from "./lib/ocr-repair.mjs";
 
 const SRC = join(RAW_DIR, "webster1828");
 const OUT = "public/dictionary";
@@ -230,51 +231,7 @@ function tidy(s) {
     .trim();
 }
 
-// ---------------------------------------------------------------------------------------------
-// 3. OCR word repair
-//
-// A word not found in the vocabulary is replaced when one of the usual OCR confusions turns it
-// into a word that is. Brackets (etymologies, full of foreign words) and capitalized words
-// (authors, names) are left alone.
-
-const CONFUSIONS = [
-  ["li", "h"], ["il", "h"], ["tl", "th"], ["U", "li"], ["fl", "ff"], ["fl", "ffi"], ["fi", "ffi"], ["rn", "m"], ["m", "rn"], ["im", "u"], ["iu", "in"],
-  ["ii", "u"], ["ii", "n"], ["c", "e"], ["e", "c"], ["o", "c"], ["c", "o"], ["1", "l"], ["l", "i"], ["i", "l"], ["f", "t"],
-  ["t", "f"], ["h", "b"], ["b", "h"], ["n", "u"], ["u", "n"], ["^", "s"], ["«", "s"], ["0", "o"], ["v", "y"], ["y", "v"],
-  ["cl", "d"], ["d", "cl"], ["ri", "n"], ["in", "m"], ["ni", "m"], ["vv", "w"], ["£", "f"],
-];
-
-function repairer(vocab) {
-  const cache = new Map();
-  const fix = (w) => {
-    if (cache.has(w)) return cache.get(w);
-    let best = null;
-    const lower = w.toLowerCase();
-    if (!vocab.has(lower)) {
-      for (const [from, to] of CONFUSIONS) {
-        for (let i = w.indexOf(from); i >= 0 && !best; i = w.indexOf(from, i + 1)) {
-          const cand = w.slice(0, i) + to + w.slice(i + from.length);
-          if (vocab.has(cand.toLowerCase())) best = cand;
-        }
-        if (best) break;
-      }
-    }
-    cache.set(w, best);
-    return best;
-  };
-  let fixes = 0;
-  const repair = (text) =>
-    text.replace(/\[[^\]]*\]|[A-Za-z£^«01]*[a-z£^«][A-Za-z£^«01]*/g, (tok) => {
-      if (tok.startsWith("[") || tok.length < 3) return tok;
-      // "Ufe" is "life", not a name: a capital U often stands for "li".
-      if (/^U[a-z]+$/.test(tok) && vocab.has("li" + tok.slice(1))) return fixes++, "li" + tok.slice(1);
-      if (/^[A-Z][a-z]/.test(tok)) return tok;
-      const f = fix(tok);
-      if (f) fixes++;
-      return f ?? tok;
-    });
-  return { repair, fixes: () => fixes };
-}
+// 3. OCR word repair: see scripts/lib/ocr-repair.mjs
 
 // ---------------------------------------------------------------------------------------------
 // 4. Scripture words, coverage and output
@@ -301,15 +258,14 @@ async function scriptureWords() {
 const raw = await rawEntries();
 const { counts: scripture, names } = await scriptureWords();
 
-// Vocabulary for OCR repair: every headword, every scripture word, and any word the OCR text
-// itself uses often enough to be real.
+// How often each word occurs in the OCR text: used to tell real words from misreadings.
 const freq = new Map();
-for (const e of raw) for (const l of e.lines) for (const w of l.toLowerCase().match(/[a-z]+/g) ?? []) freq.set(w, (freq.get(w) ?? 0) + 1);
-const vocab = new Set([...raw.map((e) => e.key), ...scripture.keys()]);
-// A frequent word is real unless it is itself a common misreading ("tlie", "witli" appear thousands of times).
-const core = repairer(vocab);
-for (const [w, n] of freq) if (n >= 8 && core.repair(w) === w) vocab.add(w);
-const { repair, fixes } = repairer(vocab);
+const capFreq = new Map();
+for (const e of raw)
+  for (const l of e.lines) {
+    for (const w of l.toLowerCase().match(/[a-z]+/g) ?? []) freq.set(w, (freq.get(w) ?? 0) + 1);
+    for (const w of l.match(/\b[A-Z][a-z]+\b/g) ?? []) capFreq.set(w, (capFreq.get(w) ?? 0) + 1);
+  }
 
 // A headword the OCR damaged ("brethhen" from "BRETH'iiEN") is renamed when one OCR confusion
 // turns it into a scripture word that would otherwise have no entry.
@@ -341,6 +297,15 @@ for (const e of raw) {
     }
   }
 }
+
+const { repair, fixes, stats, sample } = makeRepairer({
+  headwords: new Set(raw.map((e) => e.key)),
+  scripture,
+  names,
+  ocrFreq: freq,
+  capFreq,
+  lemmas: lemmaCandidates,
+});
 
 const byKey = new Map();
 for (const e of raw) {
@@ -391,7 +356,10 @@ await writeFile(join(OUT, "forms.json"), JSON.stringify(forms));
 
 const pct = (a, b) => ((100 * a) / b).toFixed(1) + "%";
 console.log(`${raw.length.toLocaleString()} entries, ${byKey.size.toLocaleString()} headwords, ${shards.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
+const st = stats();
+if (process.env.SHOW_FIXES) console.log(`Sample of repairs:\n  ${sample().join(" | ")}`);
 console.log(`OCR words repaired: ${fixes().toLocaleString()}, damaged headwords renamed: ${renamed}`);
+console.log(`Unrecognized words in definitions: ${pct(st.unknownBefore, st.tokens)} before repair, ${pct(st.unknownAfter, st.tokens)} after (${st.tokens.toLocaleString()} words)`);
 const common = scripture.size - names.size;
 console.log(`Scripture words with a definition: ${covered.toLocaleString()} of ${common.toLocaleString()} (${pct(covered, common)}), ${pct(coveredUses, totalUses)} of all word uses; ${names.size.toLocaleString()} proper names skipped (${nameHits} defined)`);
 missing.sort((a, b) => b[1] - a[1]);
