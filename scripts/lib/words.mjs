@@ -1,0 +1,73 @@
+// Word helpers shared by the dictionary build: tokenizing scripture text and finding the
+// dictionary headword for an inflected or archaic form ("sleepeth" -> "sleep").
+
+/** Lowercase word tokens in a verse. Keeps inner apostrophes and hyphens ("lord's", "well-pleasing"). */
+export function words(text) {
+  return (text.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g) ?? []).map((w) => w.replace(/’/g, "'"));
+}
+
+const VOWEL = /[aeiouy]/;
+
+// Irregular and archaic forms the suffix rules can't reach. Each lists headwords to try in order.
+const IRREGULAR = {
+  am: ["be"], art: ["be"], is: ["be"], are: ["be"], was: ["be"], wast: ["be"], were: ["be"], wert: ["be"], been: ["be"], being: ["be"],
+  did: ["do"], didst: ["do"], doth: ["do"], dost: ["do"], done: ["do"],
+  hath: ["have"], hast: ["have"], had: ["have"], hadst: ["have"],
+  spake: ["speak"], spoke: ["speak"], spoken: ["speak"], spakest: ["speak"],
+  began: ["begin"], begun: ["begin"], came: ["come"], camest: ["come"], went: ["go"], gone: ["go"], wentest: ["go"],
+  saw: ["see"], seen: ["see"], sawest: ["see"], said: ["say"], saith: ["say"], saidst: ["say"],
+  gave: ["give"], given: ["give"], gavest: ["give"], took: ["take"], taken: ["take"], tookest: ["take"],
+  brought: ["bring"], thought: ["think"], knew: ["know"], known: ["know"], knewest: ["know"], sent: ["send"], made: ["make"],
+  madest: ["make"], found: ["find"], told: ["tell"], heard: ["hear"], heardest: ["hear"], slew: ["slay"], slain: ["slay"],
+  smote: ["smite"], smitten: ["smite"], arose: ["arise"], arisen: ["arise"], wrought: ["work"], sware: ["swear"], sworn: ["swear"],
+  bare: ["bear"], born: ["bear"], borne: ["bear"], ate: ["eat"], eaten: ["eat"], fell: ["fall"], fallen: ["fall"], stood: ["stand"],
+  sat: ["sit"], led: ["lead"], fled: ["flee"], fought: ["fight"], left: ["leave"], kept: ["keep"], held: ["hold"], laid: ["lay"],
+  lain: ["lie"], men: ["man"], women: ["woman"], children: ["child"], feet: ["foot"], teeth: ["tooth"], oxen: ["ox"],
+  brethren: ["brother"], kine: ["cow"], should: ["shall"], shouldest: ["shall"], shalt: ["shall"], would: ["will"],
+  wouldest: ["will"], wilt: ["will"], could: ["can"], couldest: ["can"], canst: ["can"], might: ["may"], mightest: ["may"],
+  mayest: ["may"], durst: ["dare"], wist: ["wit"], wot: ["wit"], wotteth: ["wit"], those: ["that"], these: ["this"],
+  them: ["they"], their: ["they"], theirs: ["they"], him: ["he"], his: ["he"], me: ["i"], my: ["i", "mine"], us: ["we"],
+  our: ["we", "ours"], thee: ["thou"], thy: ["thou", "thine"], your: ["you", "ye"], yours: ["you", "ye"], you: ["ye"],
+  things: ["thing"], abode: ["abide"], begat: ["beget"], begotten: ["beget"], forsook: ["forsake"], forsaken: ["forsake"],
+  rose: ["rise"], risen: ["rise"], shone: ["shine"], spat: ["spit"], strove: ["strive"], drave: ["drive"], driven: ["drive"],
+  wrote: ["write"], written: ["write"], chose: ["choose"], chosen: ["choose"], drew: ["draw"], drawn: ["draw"], grew: ["grow"],
+  threw: ["throw"], clave: ["cleave"], cloven: ["cleave"], digged: ["dig"], gat: ["get"], gotten: ["get"], hid: ["hide"],
+  hidden: ["hide"], lent: ["lend"], lost: ["lose"], meant: ["mean"], met: ["meet"], paid: ["pay"], sold: ["sell"], shod: ["shoe"],
+  slept: ["sleep"], spent: ["spend"], stole: ["steal"], stolen: ["steal"], taught: ["teach"], tare: ["tear"], torn: ["tear"],
+  trode: ["tread"], trodden: ["tread"], wept: ["weep"], won: ["win"], wore: ["wear"], worn: ["wear"], sought: ["seek"],
+  bought: ["buy"], caught: ["catch"], fed: ["feed"], felt: ["feel"], fet: ["fetch"], bound: ["bind"], ground: ["grind"],
+};
+
+/**
+ * Candidate headwords for a word, most likely first. The caller keeps the first one the
+ * dictionary has. Covers KJV/Book of Mormon inflections: -eth, -est, -edst, -ed, -ing, -s, -es,
+ * -ies, -ied, -er, -ly, -ness, possessives, and doubled consonants (runneth -> run).
+ */
+export function lemmaCandidates(word) {
+  const w = word.toLowerCase();
+  const out = [w];
+  const add = (s) => s.length >= 2 && !out.includes(s) && out.push(s);
+  for (const base of IRREGULAR[w] ?? []) if (!out.includes(base)) out.push(base);
+
+  if (w.endsWith("'s")) return [w, ...lemmaCandidates(w.slice(0, -2)).filter((c) => c !== w)];
+  if (w.endsWith("s'")) add(w.slice(0, -1)), add(w.slice(0, -2));
+  if (w.includes("-")) w.split("-").forEach((part) => add(part)); // compounds fall back to their parts last
+
+  // Strip a suffix, then try the stem as is, with a silent e, with a doubled consonant undone, and y for i.
+  const stems = (stem) => {
+    add(stem);
+    add(stem + "e");
+    if (/([b-df-hj-np-tv-z])\1$/.test(stem)) add(stem.slice(0, -1));
+    if (stem.endsWith("i")) add(stem.slice(0, -1) + "y");
+  };
+
+  for (const suffix of ["edst", "eth", "est", "ing", "ed", "ieth", "iest", "ies", "ied", "es", "s", "er", "ly", "ness", "st", "th"]) {
+    if (w.length > suffix.length + 1 && w.endsWith(suffix)) {
+      const stem = w.slice(0, -suffix.length);
+      if (!VOWEL.test(stem)) continue;
+      if (suffix.startsWith("ie")) add(stem + "y");
+      stems(stem);
+    }
+  }
+  return out;
+}

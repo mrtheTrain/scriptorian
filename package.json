@@ -4,6 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Tools for deeper study of the scriptures of The Church of Jesus Christ of Latter-day Saints.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrtheTrain/scriptorian.git"
+  },
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
@@ -11,6 +16,8 @@
     "preview": "vite preview --host",
     "data:fetch": "node scripts/fetch-scriptures.mjs",
     "data:build": "node scripts/build-scriptures.mjs",
+    "dict:fetch": "node scripts/fetch-webster1828.mjs",
+    "dict:build": "node scripts/build-webster1828.mjs",
     "emulators": "firebase emulators:start --only auth,firestore",
     "deploy": "npm run build && firebase deploy --only hosting,firestore:rules,firestore:indexes"
   },
