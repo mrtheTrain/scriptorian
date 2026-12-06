@@ -13,7 +13,21 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   deploy never needs the download. Shapes must match `src/lib/scriptures.ts`.
 - Volume ids: `ot`, `nt`, `bofm`, `dc`, `pgp`. Book ids are the Church's URL slugs from the
   source (`1-ne`, `alma`, `gen`…); D&C is one book `dc` whose chapters are sections.
-- Routes: `/` library, `/:volume/:book` chapter list, `/:volume/:book/:chapter#v<verse>`.
+- Routes: `/` library, `/:volume/:book` chapter list, `/:volume/:book/:chapter#v<verse>`,
+  `/dictionary/:word`.
+- **Webster's 1828 dictionary** is built by us from the OCR text of the University of California's
+  scan of the original (Internet Archive `americandictiona01websrich` / `02`, public domain):
+  `npm run dict:fetch` → `data/raw/webster1828/`, `npm run dict:build` →
+  `public/dictionary/<first two letters>.json` (`{ key: [{ h, pos, p[] }] }`) and `forms.json`
+  (scripture word → headword: "sleepeth" → "sleep"). The generated files are committed. The OCR is
+  imperfect; `scripts/build-webster1828.mjs` recovers damaged headwords (alphabetical-order check,
+  neighbor-based first-letter repair, OCR confusion tables checked against the scripture vocabulary)
+  and fixes common misreadings ("tlie" → "the"). It prints coverage stats; keep coverage from dropping
+  when changing it (currently ~95% of scripture word uses). `SHOW_RENAMES=1` lists headword renames.
+  Irregular forms (spake → speak) are in `scripts/lib/words.mjs`. Don't use the other 1828 datasets on
+  GitHub: they are unlicensed or share-alike.
+- In the reader, tapping a word opens `WordPanel` (Webster 1828). Webster's scripture citations
+  ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
 - **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`).

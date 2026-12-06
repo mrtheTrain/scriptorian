@@ -12,6 +12,8 @@ React 19 + TypeScript + Vite + Tailwind v4, on Firebase (Hosting, Auth, Firestor
 npm install
 npm run data:fetch     # download the public-domain scripture text into data/raw/
 npm run data:build     # write the app's static files to public/scriptures/
+npm run dict:fetch     # download the OCR text of Webster's 1828 dictionary (public domain scan)
+npm run dict:build     # parse it into public/dictionary/
 npm run dev
 ```
 
@@ -41,6 +43,8 @@ For local development against emulators: `npm run emulators` and set
 - [ ] Shared-phrase finder: where else does this exact wording appear? (e.g. Isaiah in 2 Nephi, Sermon on the Mount in 3 Nephi)
 
 ### 3. Word & theme study
+- [x] Webster's 1828 dictionary: tap any word in the reader; Webster's own scripture citations link back to the text
+- [ ] Improve the 1828 text: the remaining OCR errors, and entries lost in the scan (e.g. *truth*, *woman*, *thing*)
 - [ ] Word frequency and distribution by book/volume
 - [ ] Concordance view: every use of a word in context
 - [ ] Theme trails: follow a topic through the Standard Works
@@ -62,3 +66,8 @@ The verse text comes from [bcbooks/scriptures-json](https://github.com/bcbooks/s
 Guide, Bible Dictionary, Guide to the Scriptures) are copyrighted by Intellectual
 Reserve, Inc., so Scriptorian does not copy them. Cross-references and study aids are
 built independently.
+
+Webster's *An American Dictionary of the English Language* (1828) is public domain. Scriptorian's
+copy is parsed from the OCR text of the
+[University of California's scan](https://archive.org/details/americandictiona01websrich) of the
+original two volumes, so some recognition errors remain.

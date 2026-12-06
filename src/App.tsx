@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import BookPage from "./pages/BookPage";
 import ChapterPage from "./pages/ChapterPage";
 import NotFound from "./pages/NotFound";
+import DictionaryPage from "./pages/DictionaryPage";
 
 export default function App() {
   return (
@@ -15,12 +16,19 @@ export default function App() {
             <img src="/favicon.svg" alt="" className="size-7" />
             {APP_NAME}
           </Link>
-          <AccountButton />
+          <nav className="flex items-center gap-1">
+            <Link to="/dictionary" className="rounded-md px-3 py-1.5 text-sm font-medium hover:bg-stone-200 dark:hover:bg-stone-800">
+              1828 Dictionary
+            </Link>
+            <AccountButton />
+          </nav>
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-6">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/dictionary" element={<DictionaryPage />} />
+          <Route path="/dictionary/:word" element={<DictionaryPage />} />
           <Route path="/:volume/:book" element={<BookPage />} />
           <Route path="/:volume/:book/:chapter" element={<ChapterPage />} />
           <Route path="*" element={<NotFound />} />

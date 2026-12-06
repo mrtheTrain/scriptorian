@@ -127,7 +127,16 @@ async function rawEntries() {
     const to = lines.findIndex((l, i) => i > from && vol.end.test(l));
     if (from < 0 || to < 0) throw new Error(`${vol.file}: couldn't find the dictionary's start or end`);
 
-    const body = lines.slice(from, to).map((l) => l.replace(/\s+$/, "")).filter((l) => !isPageFurniture(l.trim()));
+    // Where two columns ran together, an entry can start mid-line ("…mentioned. HAIL, 71. [Sax…"):
+    // break the line there so the headword is seen.
+    const body = lines
+      .slice(from, to)
+      .map((l) => l.replace(/\s+$/, ""))
+      .filter((l) => !isPageFurniture(l.trim()))
+      .flatMap((l) => {
+        const m = l.match(/^(.*?[.;\]]\s+)([A-Z][A-Z'\-]{2,},\s+(?:n|a|v|adv|71|7i|ppr|pp)\.\s+.*)$/);
+        return m ? [m[1], m[2]] : [l];
+      });
     const found = body.map(headword);
     const candidates = found.flatMap((h, i) => (h ? [i] : []));
     const keep = longestOrderedRun(candidates.map((i) => order(found[i].key)));
@@ -140,7 +149,9 @@ async function rawEntries() {
     body.forEach((line, i) => {
       while (s < sorted.length && sorted[s] < i) s++;
       if (starts.has(i) || s === 0 || s >= sorted.length) return;
-      const h = headless(line);
+      // Either junk replaced the first letter, or a wrong capital did ("HAIL" for SAIL).
+      const full = found[i];
+      const h = headless(line) ?? (full ? { tail: full.word.slice(1), pos: full.pos, rest: full.rest } : null);
       if (!h) return;
       const prev = found[sorted[s - 1]].key, next = found[sorted[s]].key;
       for (const letter of new Set([prev[0], next[0]])) {
@@ -193,7 +204,21 @@ function paragraphs(lines) {
     else cur += " " + t;
   }
   flush();
-  return paras.map(tidy).filter((p) => p.length > 1);
+  // An etymology in brackets often spans several OCR fragments; keep it in one paragraph.
+  const merged = [];
+  for (const p of paras) {
+    const last = merged[merged.length - 1];
+    if (last && last.startsWith("[") && !last.includes("]")) merged[merged.length - 1] = last + " " + p;
+    else merged.push(p);
+  }
+  // The first definition often runs on after the etymology's closing bracket ("…No. 16.]. Belief;").
+  const split = merged.flatMap((p, i) => {
+    const close = p.indexOf("]");
+    if (i > 1 || !p.startsWith("[") || close < 0 || close >= p.length - 2) return [p];
+    const after = p.slice(close + 1).replace(/^[\s.,;:]+/, "");
+    return after.length > 1 ? [p.slice(0, close + 1), /^\d/.test(after) ? after : `1. ${after}`] : [p.slice(0, close + 1)];
+  });
+  return split.map(tidy).filter((p) => p.length > 1);
 }
 
 function tidy(s) {
@@ -213,7 +238,7 @@ function tidy(s) {
 // (authors, names) are left alone.
 
 const CONFUSIONS = [
-  ["li", "h"], ["tl", "th"], ["U", "li"], ["fl", "ffi"], ["fi", "ffi"], ["rn", "m"], ["m", "rn"], ["im", "u"], ["iu", "in"],
+  ["li", "h"], ["il", "h"], ["tl", "th"], ["U", "li"], ["fl", "ff"], ["fl", "ffi"], ["fi", "ffi"], ["rn", "m"], ["m", "rn"], ["im", "u"], ["iu", "in"],
   ["ii", "u"], ["ii", "n"], ["c", "e"], ["e", "c"], ["o", "c"], ["c", "o"], ["1", "l"], ["l", "i"], ["i", "l"], ["f", "t"],
   ["t", "f"], ["h", "b"], ["b", "h"], ["n", "u"], ["u", "n"], ["^", "s"], ["«", "s"], ["0", "o"], ["v", "y"], ["y", "v"],
   ["cl", "d"], ["d", "cl"], ["ri", "n"], ["in", "m"], ["ni", "m"], ["vv", "w"], ["£", "f"],
@@ -240,7 +265,10 @@ function repairer(vocab) {
   let fixes = 0;
   const repair = (text) =>
     text.replace(/\[[^\]]*\]|[A-Za-z£^«01]*[a-z£^«][A-Za-z£^«01]*/g, (tok) => {
-      if (tok.startsWith("[") || /^[A-Z][a-z]/.test(tok) || tok.length < 3) return tok;
+      if (tok.startsWith("[") || tok.length < 3) return tok;
+      // "Ufe" is "life", not a name: a capital U often stands for "li".
+      if (/^U[a-z]+$/.test(tok) && vocab.has("li" + tok.slice(1))) return fixes++, "li" + tok.slice(1);
+      if (/^[A-Z][a-z]/.test(tok)) return tok;
       const f = fix(tok);
       if (f) fixes++;
       return f ?? tok;
@@ -278,7 +306,9 @@ const { counts: scripture, names } = await scriptureWords();
 const freq = new Map();
 for (const e of raw) for (const l of e.lines) for (const w of l.toLowerCase().match(/[a-z]+/g) ?? []) freq.set(w, (freq.get(w) ?? 0) + 1);
 const vocab = new Set([...raw.map((e) => e.key), ...scripture.keys()]);
-for (const [w, n] of freq) if (n >= 8) vocab.add(w);
+// A frequent word is real unless it is itself a common misreading ("tlie", "witli" appear thousands of times).
+const core = repairer(vocab);
+for (const [w, n] of freq) if (n >= 8 && core.repair(w) === w) vocab.add(w);
 const { repair, fixes } = repairer(vocab);
 
 // A headword the OCR damaged ("brethhen" from "BRETH'iiEN") is renamed when one OCR confusion
