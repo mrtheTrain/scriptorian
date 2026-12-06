@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --font-scripture: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100;
+}
+
+/* Briefly mark the verse a link pointed to (#v7). */
+.verse:target {
+  @apply rounded bg-amber-100 dark:bg-amber-900/40;
+}

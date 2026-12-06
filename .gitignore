@@ -1,0 +1,11 @@
+node_modules
+dist
+*.tsbuildinfo
+.firebase
+.firebaserc
+.env*
+!.env.example
+*-debug.log
+
+# Raw downloaded source data (rebuild with npm run data:fetch)
+data/raw

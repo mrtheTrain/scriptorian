@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// The scripture text is static (served by Hosting), so Firestore only holds each
+// reader's own study data under users/{uid}. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function shortString(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    // A verse reference id, e.g. "bofm.1-ne.3.7" (volume.book.chapter.verse).
+    function isVerseRef(value) {
+      return value is string && value.matches('^[a-z0-9-]{1,12}\\.[a-z0-9-]{1,20}\\.[0-9]{1,3}\\.[0-9]{1,3}$');
+    }
+
+    match /users/{userId} {
+
+      // A note on one verse (or the first verse of a passage).
+      match /notes/{noteId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && noteId.matches('^[A-Za-z0-9_-]{1,64}$')
+          && request.resource.data.keys().hasOnly(['ref', 'endRef', 'text', 'tags', 'createdAt', 'updatedAt'])
+          && isVerseRef(request.resource.data.ref)
+          && (!('endRef' in request.resource.data) || isVerseRef(request.resource.data.endRef))
+          && shortString(request.resource.data.text, 20000)
+          && request.resource.data.tags is list
+          && request.resource.data.tags.size() <= 20
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      // A highlighted verse. The id is the verse ref, so a verse has at most one highlight.
+      match /highlights/{ref} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && isVerseRef(ref)
+          && request.resource.data.keys().hasOnly(['color', 'updatedAt'])
+          && request.resource.data.color in ['yellow', 'green', 'blue', 'pink', 'purple']
+          && request.resource.data.updatedAt == request.time;
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+# Scriptorian
+
+A web app for diving deeper into the scriptures of The Church of Jesus Christ of
+Latter-day Saints: the Old and New Testaments, Book of Mormon, Doctrine and Covenants,
+and Pearl of Great Price.
+
+React 19 + TypeScript + Vite + Tailwind v4, on Firebase (Hosting, Auth, Firestore).
+
+## Getting started
+
+```sh
+npm install
+npm run data:fetch     # download the public-domain scripture text into data/raw/
+npm run data:build     # write the app's static files to public/scriptures/
+npm run dev
+```
+
+The app runs without Firebase configured: reading (and later search) work, sign-in and
+personal study data are hidden. To turn those on:
+
+1. Create a Firebase project (or reuse one), add a web app, enable **Google** sign-in
+   and **Cloud Firestore**.
+2. `cp .env.example .env.local` and fill in the web app's config.
+3. `cp .firebaserc.example .firebaserc` and set the project id. Create a Hosting site
+   named `scriptorian` (or change `hosting.site` in `firebase.json`).
+4. `npm run deploy`
+
+For local development against emulators: `npm run emulators` and set
+`VITE_USE_EMULATORS=true` in `.env.local`.
+
+## Roadmap
+
+### 1. Read (in place)
+- [x] Library → book → chapter reader, verse links (`/bofm/alma/32#v21`)
+- [ ] Remember last position, chapter keyboard navigation
+- [ ] Offline reading (service worker), installable PWA
+
+### 2. Search & cross-references
+- [ ] Full-text search across all volumes (prebuilt client-side index; phrase, word, and book/volume filters)
+- [ ] Cross-references between verses, built by Scriptorian (see "Content & copyright")
+- [ ] Shared-phrase finder: where else does this exact wording appear? (e.g. Isaiah in 2 Nephi, Sermon on the Mount in 3 Nephi)
+
+### 3. Word & theme study
+- [ ] Word frequency and distribution by book/volume
+- [ ] Concordance view: every use of a word in context
+- [ ] Theme trails: follow a topic through the Standard Works
+- [ ] Hebrew/Greek roots for Bible words (Strong's numbers, public domain)
+
+### 4. Notes & study journal (Firestore, per user)
+- [ ] Highlights (colors) and notes on verses or passages, with tags
+- [ ] Study journal and study plans
+- [ ] Export your data
+
+### 5. AI study companion
+- [ ] Ask questions about a passage; answers grounded in and citing the scripture text
+- [ ] "Find related passages" by meaning, not just words (embeddings)
+- [ ] Runs in a Cloud Function calling the Claude API; API key in Secret Manager, never in the client
+
+## Content & copyright
+The verse text comes from [bcbooks/scriptures-json](https://github.com/bcbooks/scriptures-json)
+(public domain). The Church's own study helps (footnotes, chapter summaries, Topical
+Guide, Bible Dictionary, Guide to the Scriptures) are copyrighted by Intellectual
+Reserve, Inc., so Scriptorian does not copy them. Cross-references and study aids are
+built independently.
