@@ -1,7 +1,40 @@
 @import "tailwindcss";
 
+/*
+ * Scriptorian's look: warm, inviting, unhurried, like opening a well-loved book.
+ * The app is written with Tailwind's `stone` (neutrals) and `amber` (accent) scales; they are
+ * redefined here as parchment-and-ink and honey-gold, so the whole app takes on the warmth
+ * without each component knowing. Light mode is paper by daylight, dark mode is candlelight.
+ */
 @theme {
-  --font-scripture: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-scripture: "Literata Variable", "Iowan Old Style", Georgia, serif;
+  --font-hand: "Caveat Variable", cursive;
+
+  --color-stone-50: #fbf7f0;
+  --color-stone-100: #f5ede1;
+  --color-stone-200: #eadfcf;
+  --color-stone-300: #d9c8b2;
+  --color-stone-400: #b29b84;
+  --color-stone-500: #866f5d;
+  --color-stone-600: #6b5747;
+  --color-stone-700: #523f33;
+  --color-stone-800: #3b2e26;
+  --color-stone-900: #2a211b;
+  --color-stone-950: #1c1612;
+
+  --color-amber-50: #fdf6e7;
+  --color-amber-100: #faeac6;
+  --color-amber-200: #f4d692;
+  --color-amber-300: #ebbd5e;
+  --color-amber-400: #dca33a;
+  --color-amber-500: #c58a23;
+  --color-amber-600: #a8711a;
+  --color-amber-700: #8a5a16;
+  --color-amber-800: #6d4614;
+  --color-amber-900: #573812;
+  --color-amber-950: #2f1d08;
 }
 
 :root {
@@ -25,10 +58,32 @@
 }
 
 body {
-  @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100;
+  @apply bg-stone-50 font-sans text-stone-900 dark:bg-stone-950 dark:text-stone-100;
+  /* A faint warm glow at the top of the page, like light on paper. */
+  background-image: radial-gradient(ellipse 120% 60% at 50% -10%, rgb(244 214 146 / 0.22), transparent 70%);
+  background-attachment: fixed;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image: radial-gradient(ellipse 120% 60% at 50% -10%, rgb(220 163 58 / 0.1), transparent 70%);
+  }
+}
+
+@layer base {
+  /* In the base layer so a utility class (font-sans on a small label) can still override it. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+}
+
+::selection {
+  @apply bg-amber-200 text-stone-900;
 }
 
 /* Briefly mark the verse a link pointed to (#v7). */
 .verse:target {
-  @apply rounded bg-amber-100 dark:bg-amber-900/40;
+  @apply rounded-lg bg-amber-100/70 dark:bg-amber-900/30;
 }

@@ -53,6 +53,23 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `.env.local` the app still reads; sign-in and personal features hide themselves.
 - Emulators: `npm run emulators` (auth 9099, firestore 8085) + `VITE_USE_EMULATORS=true`.
 
+## Look and feel
+- **Warm, inviting, compassionate, friendly**: opening the app should feel like opening the
+  scriptures. Paper by daylight (parchment, ink browns, honey gold), candlelight in dark mode.
+- The palette lives in `src/index.css`: Tailwind's `stone` and `amber` scales are *redefined* as
+  warm neutrals and honey gold, so write components with `stone-*` / `amber-*` as usual.
+- Type (bundled with `@fontsource-variable/*`, since the CSP allows only self-hosted fonts):
+  Fraunces for headings (`h1`/`h2` by default, or `font-display`), Literata for scripture text
+  (`font-scripture`), Nunito Sans for the interface (`font-sans`). Caveat is loaded only for the
+  word cloud's handwritten option.
+- Copy is warm and plain ("Take a quiet moment…"); never preachy, never invent or paraphrase
+  scripture. Today's verse (`src/lib/daily.ts`) is a list of references; text always comes from
+  the data. Check new references resolve before adding them.
+- Word clouds (`src/lib/cloud.ts`): themes, shapes (rectangle/circle/heart), lettering, word count,
+  sideways words; one layout drawn as SVG and exported as PNG (2x) or SVG with a caption. Every theme
+  ink keeps ≥4.5:1 contrast with its background; recheck when adding a theme.
+- The header's Explore link opens the scope you're in (chapter, book, or a word page's `?in=`).
+
 ## Ground rules
 - **Copyright**: verse text is public domain. Do not copy the Church's footnotes, chapter
   headings/summaries, Topical Guide, Bible Dictionary or Guide to the Scriptures. Build

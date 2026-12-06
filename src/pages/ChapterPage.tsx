@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { loadBook, loadLibrary } from "../lib/scriptures";
+import { setLastRead } from "../lib/daily";
 import { useAsync } from "../lib/useAsync";
 import { Breadcrumbs, Loading, Problem } from "../ui";
 import WordPanel from "../components/WordPanel";
@@ -46,6 +47,11 @@ export default function ChapterPage() {
 
   useEffect(close, [volume, book, chapter, close]);
 
+  // Remember this chapter for "Continue reading" on the home page.
+  useEffect(() => {
+    if (data && ch) setLastRead({ volume, book, chapter: n, title: data.chapters.length === 1 ? data.title : `${data.title} ${n}` });
+  }, [data, ch, volume, book, n]);
+
   const onTextClick = (e: MouseEvent) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-word]");
     if (el && !window.getSelection()?.toString()) {
@@ -85,7 +91,7 @@ export default function ChapterPage() {
         ]}
       />
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-scripture text-3xl font-semibold">{heading}</h1>
+        <h1 className="font-display text-3xl font-semibold">{heading}</h1>
         <Link to={`/explore/${volume}/${book}/${n}`} className="text-sm font-medium text-amber-700 hover:underline dark:text-amber-400">
           Word cloud
         </Link>

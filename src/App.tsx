@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import { APP_NAME } from "./lib/brand";
 import { useAuth } from "./lib/auth";
 import Home from "./pages/Home";
@@ -9,22 +9,45 @@ import DictionaryPage from "./pages/DictionaryPage";
 import ExplorePage from "./pages/ExplorePage";
 import WordPage from "./pages/WordPage";
 
+const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
+
+/**
+ * Where "Explore" should take you from here: the chapter, book or volume you are reading
+ * (or the scope a word page is filtered to), so exploring starts from where you are.
+ */
+function exploreTarget(pathname: string, search: string): string {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts[0] === "explore") return pathname; // already exploring: stay
+  if (VOLUMES.has(parts[0])) return `/explore/${parts.slice(0, 3).join("/")}`;
+  if (parts[0] === "word") {
+    const scope = new URLSearchParams(search).get("in");
+    if (scope && /^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(scope)) return `/explore/${scope}`;
+  }
+  return "/explore";
+}
+
+const navLink = ({ isActive }: { isActive: boolean }) =>
+  `rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3.5 ${
+    isActive ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100" : "text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800"
+  }`;
+
 export default function App() {
+  const { pathname, search } = useLocation();
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <img src="/favicon.svg" alt="" className="size-7" />
-            <span className="max-sm:sr-only">{APP_NAME}</span>
+      <header className="sticky top-0 z-10 border-b border-stone-200/80 bg-stone-50/85 backdrop-blur-md dark:border-stone-800 dark:bg-stone-950/85">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
+          <Link to="/" className="flex items-center gap-2.5">
+            <img src="/favicon.svg" alt="" className="size-8" />
+            <span className="font-display text-xl font-semibold tracking-tight max-sm:sr-only">{APP_NAME}</span>
           </Link>
-          <nav className="flex items-center gap-1">
-            <Link to="/explore" className="rounded-md px-2 py-1.5 text-sm font-medium hover:bg-stone-200 sm:px-3 dark:hover:bg-stone-800">
+          <nav className="flex items-center gap-0.5 sm:gap-1">
+            <NavLink to={exploreTarget(pathname, search)} className={() => navLink({ isActive: pathname.startsWith("/explore") || pathname.startsWith("/word") })}>
               Explore
-            </Link>
-            <Link to="/dictionary" className="rounded-md px-2 py-1.5 text-sm font-medium whitespace-nowrap hover:bg-stone-200 sm:px-3 dark:hover:bg-stone-800">
+            </NavLink>
+            <NavLink to="/dictionary" className={navLink}>
               <span className="max-sm:hidden">1828 </span>Dictionary
-            </Link>
+            </NavLink>
             <AccountButton />
           </nav>
         </div>
@@ -51,7 +74,7 @@ export default function App() {
 function AccountButton() {
   const { available, ready, user, signIn, signOut } = useAuth();
   if (!available || !ready) return null;
-  const button = "rounded-md px-2 py-1.5 text-sm font-medium whitespace-nowrap hover:bg-stone-200 sm:px-3 dark:hover:bg-stone-800";
+  const button = "rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap text-stone-700 hover:bg-stone-200/70 sm:px-3.5 dark:text-stone-300 dark:hover:bg-stone-800";
   return user ? (
     <button className={button} onClick={signOut} title={user.email ?? undefined}>
       Sign out

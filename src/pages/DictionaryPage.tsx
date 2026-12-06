@@ -19,7 +19,7 @@ export default function DictionaryPage() {
 
   return (
     <>
-      <h1 className="mb-1 font-scripture text-3xl font-semibold">Webster's 1828 Dictionary</h1>
+      <h1 className="mb-1 font-display text-3xl font-semibold">Webster's 1828 Dictionary</h1>
       <p className="mb-5 text-sm text-stone-500">
         {SOURCE.author}, <cite>{SOURCE.title}</cite> ({SOURCE.year}). The English of Joseph Smith's day.
       </p>

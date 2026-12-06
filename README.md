@@ -47,6 +47,7 @@ For local development against emulators: `npm run emulators` and set
 - [x] Webster's 1828 dictionary: tap any word in the reader; Webster's own scripture citations link back to the text
 - [ ] Improve the 1828 text: the remaining OCR errors, and entries lost in the scan (e.g. *truth*, *woman*, *thing*)
 - [x] Word clouds for all the scriptures, each volume, book and chapter (most frequent or most distinctive)
+- [x] Word cloud designer: themes, heart/circle shapes, lettering; download as PNG or SVG
 - [x] Word pages: distribution by book, words found together, every verse (concordance)
 - [ ] Compare two scopes side by side (e.g. Alma vs. Helaman, Paul vs. Moroni)
 - [ ] Word use over the course of a book (chapter by chapter), names and places network

@@ -1,11 +1,13 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { loadBook, loadLibrary } from "../lib/scriptures";
 import { loadCorpus, loadScope, type ScopeStats } from "../lib/stats";
 import { countWords, distinctiveWords, topWords } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
+import { fontReady, layoutCloud, loadDesign, saveDesign, type CloudDesign, type CloudWord } from "../lib/cloud";
 import { Breadcrumbs, Loading, Problem, type Crumb } from "../ui";
-import WordCloud, { type CloudWord } from "../components/WordCloud";
+import WordCloud from "../components/WordCloud";
+import CloudDesigner from "../components/CloudDesigner";
 
 /** A chapter's cloud data, computed here from its text and the corpus counts. */
 async function chapterScope(volume: string, book: string, chapter: number): Promise<ScopeStats> {
@@ -61,17 +63,38 @@ export default function ExplorePage() {
     if (!s) return [];
     const per1000 = (c: number) => ((1000 * c) / s.words).toFixed(1);
     return view === "distinctive"
-      ? s.distinctive.slice(0, 90).map(([word, count, score]) => ({ word, value: score, detail: `${fmt(count)} uses · ${per1000(count)} per 1,000 words · keyness ${fmt(score)}` }))
-      : s.top.slice(0, 90).map(([word, count]) => ({ word, value: count, detail: `${fmt(count)} uses · ${per1000(count)} per 1,000 words` }));
+      ? s.distinctive.map(([word, count, score]) => ({ word, value: score, detail: `${fmt(count)} uses · ${per1000(count)} per 1,000 words · keyness ${fmt(score)}` }))
+      : s.top.map(([word, count]) => ({ word, value: count, detail: `${fmt(count)} uses · ${per1000(count)} per 1,000 words` }));
   }, [s, view]);
   const rows = view === "distinctive" ? (s?.distinctive ?? []) : (s?.top ?? []);
+
+  // The cloud's look: remembered in this browser, laid out once its font has loaded.
+  const [design, setDesign] = useState<CloudDesign>(loadDesign);
+  const [designing, setDesigning] = useState(false);
+  const [fontTick, setFontTick] = useState(0);
+  useEffect(() => {
+    let live = true;
+    fontReady(design.font).then(() => live && setFontTick((t) => t + 1));
+    return () => {
+      live = false;
+    };
+  }, [design.font]);
+  const layout = useMemo(() => (fontTick && words.length ? layoutCloud(words, design) : null), [words, design, fontTick]);
+  const changeDesign = (d: CloudDesign) => {
+    setDesign(d);
+    saveDesign(d);
+  };
+  const caption = {
+    title,
+    subtitle: `${view === "distinctive" ? "Most distinctive words" : "Most frequent words"}${volume && (book || n) ? ` · ${vol?.title ?? ""}` : ""}`,
+  };
 
   return (
     <>
       <Breadcrumbs items={crumbs} />
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-scripture text-3xl font-semibold">{title}</h1>
+          <h1 className="font-display text-3xl font-semibold">{title}</h1>
           <p className="text-sm text-stone-500">Word cloud and word statistics</p>
         </div>
         {canDistinguish && (
@@ -107,13 +130,27 @@ export default function ExplorePage() {
               : "Sized by number of uses. Common words (the, and, unto, thee, behold…) are left out."}{" "}
             Select a word to see where else it appears.
           </p>
-          <div className="mb-10 rounded-xl border border-stone-200 bg-white p-2 dark:border-stone-800 dark:bg-stone-900">
-            {words.length ? (
-              <WordCloud words={words} label={`Word cloud for ${title}`} onSelect={(w) => navigate(`/word/${encodeURIComponent(w)}${scopeParam}`)} />
+          <div className="mb-3">
+            {!words.length ? (
+              <p className="rounded-2xl border border-stone-200 p-8 text-center text-stone-500 dark:border-stone-800">Too few words here for distinctive words. Try “Most frequent”.</p>
+            ) : layout ? (
+              <WordCloud layout={layout} design={design} label={`Word cloud for ${title}`} onSelect={(w) => navigate(`/word/${encodeURIComponent(w)}${scopeParam}`)} />
             ) : (
-              <p className="p-8 text-center text-stone-500">Too few words here for distinctive words. Try “Most frequent”.</p>
+              <div className="aspect-[1200/760] animate-pulse rounded-2xl bg-amber-100/40 dark:bg-stone-900" />
             )}
           </div>
+          {words.length > 0 && (
+            <div className="mb-10">
+              <button
+                onClick={() => setDesigning(!designing)}
+                aria-expanded={designing}
+                className="mb-3 inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold hover:border-amber-400 hover:bg-amber-50 dark:border-stone-700 dark:hover:bg-stone-800"
+              >
+                <span aria-hidden>🎨</span> {designing ? "Hide design options" : "Design & download"}
+              </button>
+              {designing && <CloudDesigner design={design} onChange={changeDesign} layout={layout} caption={caption} available={words.length} />}
+            </div>
+          )}
 
           <details className="mb-8">
             <summary className="cursor-pointer text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">
@@ -152,7 +189,7 @@ export default function ExplorePage() {
       {/* Go down a level */}
       {lib.data && !n && (
         <section>
-          <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-stone-500">
+          <h2 className="mb-2 font-sans text-sm font-bold uppercase tracking-wide text-stone-500">
             {!volume ? "Volumes" : !book ? "Books" : `${vol?.chapterLabel ?? "Chapter"}s`}
           </h2>
           <ul className={`grid gap-2 ${book ? "grid-cols-6 sm:grid-cols-10" : "grid-cols-2 sm:grid-cols-3"}`}>
