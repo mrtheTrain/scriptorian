@@ -60,7 +60,7 @@ export default function ThemesPage() {
             <svg width="22" height="10" aria-hidden>
               <line x1="1" y1="5" x2="21" y2="5" stroke={SERIES[slot].color} strokeWidth="3" strokeDasharray={SERIES[slot].dash} strokeLinecap="round" />
             </svg>
-            <select value={picked[slot] ?? ""} onChange={(e) => setBook(slot, e.target.value)} aria-label={`Book ${slot + 1}`} className="bg-transparent py-0.5">
+            <select value={picked[slot] ?? ""} onChange={(e) => setBook(slot, e.target.value)} aria-label={`Book ${slot + 1}`} className="rounded bg-white py-0.5 text-stone-900 dark:bg-stone-900 dark:text-stone-100">
               <option value="">{slot === 0 ? "Choose a book" : "None"}</option>
               {groups.map(([v, rows]) => (
                 <optgroup key={v} label={VOLUME_NAMES[v]}>

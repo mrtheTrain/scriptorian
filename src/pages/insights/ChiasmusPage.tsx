@@ -57,24 +57,27 @@ function SmallList({ index }: { index: VerseIndex }) {
   const data = useAsync(loadChiasmus, []);
   const [count, setCount] = useState(20);
   const shown = data.data?.small.slice(0, count) ?? [];
+  // Texts keyed by verse id, so a render between the list arriving and its texts loading never
+  // pairs a verse with a missing text.
   const texts = useAsync(async () => {
-    return Promise.all(
+    const entries = await Promise.all(
       shown.map(async ([id, span]) => {
         const r = index.ref(id);
         const b = await loadBook(r.volume, r.book);
-        return Array.from({ length: span }, (_, k) => b.chapters[r.chapter - 1].verses[r.verse - 1 + k]).join(" ");
+        return [id, Array.from({ length: span }, (_, k) => b.chapters[r.chapter - 1]?.verses[r.verse - 1 + k] ?? "").join(" ")] as const;
       }),
     );
+    return new Map<number, string>(entries);
   }, [shown.length, data.data]);
-  if (!data.data || !texts.data) return <Loading />;
+  if (!data.data || !texts.data || shown.some(([id]) => !texts.data!.has(id))) return <Loading />;
   return (
     <>
       <ol className="space-y-3">
-        {shown.map(([id, span, words], k) => {
+        {shown.map(([id, span, words]) => {
           const r = index.ref(id);
           return (
             <li key={id} className="rounded-xl border border-stone-200 bg-white px-4 py-3 dark:border-stone-800 dark:bg-stone-900">
-              <MarkedVerse text={texts.data![k]} words={words} />
+              <MarkedVerse text={texts.data!.get(id)!} words={words} />
               <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <Link to={refPath(r)} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
                   {formatRef(r)}

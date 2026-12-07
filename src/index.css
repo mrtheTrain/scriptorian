@@ -102,3 +102,9 @@ body {
 .verse:target {
   @apply rounded-lg bg-amber-100/70 dark:bg-amber-900/30;
 }
+
+/* Drop-down lists always get readable colors, even when their select is styled transparent. */
+option,
+optgroup {
+  @apply bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100;
+}
