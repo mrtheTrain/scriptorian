@@ -174,7 +174,8 @@ export default function PeoplePage() {
                 const next = new Set(kinds);
                 if (e.target.checked) next.add(k.id);
                 else next.delete(k.id);
-                if (next.size) set({ kinds: [...next].join(",") });
+                const selKind = selected !== null ? data.data?.[0].nodes[Number(selected)]?.[1] : undefined;
+                if (next.size) set({ kinds: [...next].join(","), n: selKind && !next.has(selKind) ? null : selected });
               }}
               className="accent-amber-600"
             />

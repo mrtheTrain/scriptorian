@@ -73,10 +73,11 @@ export default function ForceGraph({
     // Never zoom in past life size, so a small web keeps readable labels.
     const vw = Math.max(maxX - minX, 720), vh = Math.max(maxY - minY, 480);
     const vx = (minX + maxX) / 2 - vw / 2, vy = (minY + maxY) / 2 - vh / 2;
-    return { sim, simLinks, maxW, viewBox: `${vx} ${vy} ${vw} ${vh}`, neighbors, labeled };
+    return { sim, simLinks, maxW, viewBox: `${vx} ${vy} ${vw} ${vh}`, neighbors, labeled, ids: new Set(sim.map((n) => n.id)) };
   }, [nodes, links, labelCount]);
 
-  const focus = hover ?? selected ?? null;
+  // A selection that isn't drawn (filtered out) must not dim everything else.
+  const focus = hover ?? (selected && layout.ids.has(selected) ? selected : null);
   const near = focus ? layout.neighbors.get(focus) : null;
   const dim = (id: string) => focus !== null && id !== focus && !near?.has(id);
 
