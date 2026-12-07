@@ -41,12 +41,20 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   keep it free of browser APIs and TS-only syntax (Node strips the types). Routes: `/explore[/:volume
   [/:book[/:chapter]]]`, `/word/:word?in=<vol[/book]>`. Volume colors are `--vol-*` in `index.css`
   (dataviz categorical slots 1-5, validated); always pair them with volume names.
+- **Study companion** ("Ask", signed-in readers): `src/lib/ask.ts` gathers passages from our data
+  (the open chapter, the verse's related verses, verses for the question's rarest words), asks
+  Gemini (model `VITE_GEMINI_MODEL`, default Flash-Lite for its larger free quota) to answer only
+  from them citing `[verse refs]`, then drops citations that don't resolve and marks quotations
+  that aren't word for word in the text. App Check and the AI SDK load lazily on first question.
+  Per-user settings and a daily courtesy limit (`DAILY_LIMIT`, mirrored in `firestore.rules`)
+  are in `src/lib/askAccount.ts`; the hard limit is the AI Logic API's per-user quota in the
+  Cloud console. Free-tier questions may be used by Google, so never send notes or highlights.
 - In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number opens
   `VersePanel` (related verses). Webster's scripture citations
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask`, `usage/{date}`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no
@@ -76,7 +84,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   cross-references and study aids independently.
 - Tone: reverent and accurate. AI features must ground answers in the scripture text, cite
   verse refs, and never invent quotations.
-- AI calls go through a Cloud Function (API key in Secret Manager), never from the browser.
+- AI calls never carry an API key in the browser. The study companion uses Firebase AI Logic
+  (Gemini Developer API, free tier) protected by App Check (reCAPTCHA Enterprise,
+  `VITE_RECAPTCHA_SITE_KEY`); a Cloud Function with the key in Secret Manager is the route for
+  anything AI Logic can't do.
 - Keep the Content-Security-Policy in `firebase.json` tight; add a host only when a feature
   needs it. No analytics or third-party trackers.
 - `npm run build` (tsc + vite) must pass before committing.

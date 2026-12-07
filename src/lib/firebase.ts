@@ -24,3 +24,9 @@ if (import.meta.env.DEV && env.VITE_USE_EMULATORS === "true" && auth && db) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
   connectFirestoreEmulator(db, "127.0.0.1", 8085);
 }
+
+/**
+ * The study companion (Gemini through Firebase AI Logic) needs Firebase plus an App Check
+ * site key (reCAPTCHA Enterprise), so nobody else can spend the project's free quota.
+ */
+export const isAskConfigured = Boolean(app && env.VITE_RECAPTCHA_SITE_KEY);

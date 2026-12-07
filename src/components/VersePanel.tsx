@@ -17,6 +17,7 @@ export default function VersePanel({
   text,
   title,
   onClose,
+  onAsk,
 }: {
   volume: string;
   book: string;
@@ -25,6 +26,8 @@ export default function VersePanel({
   text: string;
   title: string;
   onClose: () => void;
+  /** Opens the study companion for this verse (absent when the companion is off). */
+  onAsk?: () => void;
 }) {
   const data = useAsync(async () => {
     const [related, index] = await Promise.all([loadRelated(volume, book), loadVerseIndex()]);
@@ -71,9 +74,16 @@ export default function VersePanel({
       </div>
       <footer className="flex items-center justify-between gap-3 border-t border-stone-200 px-4 py-2 text-xs text-stone-500 dark:border-stone-800">
         <span>Matched on shared distinctive words and phrases.</span>
-        <Link to={`/explore/${volume}/${book}/${chapter}`} className="shrink-0 font-medium text-amber-700 hover:underline dark:text-amber-400">
-          Chapter word cloud
-        </Link>
+        <span className="flex shrink-0 gap-3">
+          {onAsk && (
+            <button onClick={onAsk} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+              Ask about this verse
+            </button>
+          )}
+          <Link to={`/explore/${volume}/${book}/${chapter}`} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+            Chapter word cloud
+          </Link>
+        </span>
       </footer>
     </aside>
   );

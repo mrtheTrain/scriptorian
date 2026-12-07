@@ -43,6 +43,33 @@ service cloud.firestore {
           && request.resource.data.color in ['yellow', 'green', 'blue', 'pink', 'purple']
           && request.resource.data.updatedAt == request.time;
       }
+
+      // Study companion settings (src/lib/askAccount.ts). One doc, "ask".
+      match /settings/{docId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && docId == 'ask'
+          && request.resource.data.keys().hasOnly(['enabled', 'acknowledged', 'updatedAt'])
+          && request.resource.data.enabled is bool
+          && request.resource.data.acknowledged is bool
+          && request.resource.data.updatedAt == request.time;
+      }
+
+      // Questions asked of the companion per day (local date). A courtesy limit: counts only
+      // go up by one, to DAILY_LIMIT (20) in src/lib/askAccount.ts. Never deleted.
+      match /usage/{day} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+          && request.resource.data.count == 1
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+          && request.resource.data.count == resource.data.count + 1
+          && request.resource.data.count <= 20
+          && request.resource.data.updatedAt == request.time;
+      }
     }
   }
 }

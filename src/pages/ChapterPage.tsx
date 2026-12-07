@@ -6,6 +6,10 @@ import { useAsync } from "../lib/useAsync";
 import { Breadcrumbs, Loading, Problem } from "../ui";
 import WordPanel from "../components/WordPanel";
 import VersePanel from "../components/VersePanel";
+import AskPanel from "../components/AskPanel";
+import { useAuth } from "../lib/auth";
+import { useAskAccount } from "../lib/askAccount";
+import { isAskConfigured } from "../lib/firebase";
 
 /** A verse split into words (tappable) and the spaces and punctuation between them. */
 function VerseText({ text, verse, selected }: { text: string; verse: number; selected?: number }) {
@@ -40,9 +44,15 @@ export default function ChapterPage() {
   const ch = data?.chapters.find((c) => c.n === n);
   const [picked, setPicked] = useState<{ word: string; at: string } | null>(null);
   const [relatedTo, setRelatedTo] = useState<number | null>(null);
+  /** The Ask panel: about the chapter (0) or one verse. */
+  const [askAbout, setAskAbout] = useState<number | null>(null);
+  const { user } = useAuth();
+  const { settings } = useAskAccount(user?.uid);
+  const canAsk = isAskConfigured && (!user || settings?.enabled === true);
   const close = useCallback(() => {
     setPicked(null);
     setRelatedTo(null);
+    setAskAbout(null);
   }, []);
 
   useEffect(close, [volume, book, chapter, close]);
@@ -56,11 +66,18 @@ export default function ChapterPage() {
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-word]");
     if (el && !window.getSelection()?.toString()) {
       setRelatedTo(null);
+      setAskAbout(null);
       setPicked({ word: el.dataset.word!, at: el.dataset.at! });
     }
   };
+  const openAsk = (verse: number) => {
+    setPicked(null);
+    setRelatedTo(null);
+    setAskAbout(verse);
+  };
   const openRelated = (verse: number) => {
     setPicked(null);
+    setAskAbout(null);
     setRelatedTo(verse);
     history.replaceState(null, "", `#v${verse}`);
   };
@@ -92,9 +109,16 @@ export default function ChapterPage() {
       />
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="font-display text-3xl font-semibold">{heading}</h1>
-        <Link to={`/explore/${volume}/${book}/${n}`} className="text-sm font-medium text-amber-700 hover:underline dark:text-amber-400">
-          Word cloud
-        </Link>
+        <div className="flex items-baseline gap-4 text-sm font-medium">
+          {canAsk && (
+            <button onClick={() => openAsk(0)} className="text-amber-700 hover:underline dark:text-amber-400">
+              Ask about this {label.toLowerCase()}
+            </button>
+          )}
+          <Link to={`/explore/${volume}/${book}/${n}`} className="text-amber-700 hover:underline dark:text-amber-400">
+            Word cloud
+          </Link>
+        </div>
       </div>
       <p className="mb-6 text-sm text-stone-500">Tap a word for its 1828 meaning, or a verse number for related verses.</p>
       <ol className="space-y-3 font-scripture text-lg leading-relaxed" onClick={onTextClick}>
@@ -116,7 +140,10 @@ export default function ChapterPage() {
       </ol>
       {picked && <WordPanel word={picked.word} onClose={close} />}
       {relatedTo && (
-        <VersePanel volume={volume} book={book} chapter={n} verse={relatedTo} text={ch.verses[relatedTo - 1]} title={data.chapters.length === 1 ? `${data.title} 1` : heading} onClose={close} />
+        <VersePanel volume={volume} book={book} chapter={n} verse={relatedTo} text={ch.verses[relatedTo - 1]} title={data.chapters.length === 1 ? `${data.title} 1` : heading} onClose={close} onAsk={canAsk ? () => openAsk(relatedTo) : undefined} />
+      )}
+      {askAbout !== null && (
+        <AskPanel scope={{ volume, book, chapter: n, verse: askAbout || undefined, heading: data.chapters.length === 1 ? `${data.title} 1` : heading }} onClose={close} />
       )}
       <nav className="mt-10 flex justify-between border-t border-stone-200 pt-4 text-sm dark:border-stone-800">
         {prev ? <Link to={`/${volume}/${book}/${prev.n}`} className="hover:underline">← {label} {prev.n}</Link> : <span />}

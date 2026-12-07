@@ -60,9 +60,10 @@ For local development against emulators: `npm run emulators` and set
 - [ ] Export your data
 
 ### 5. AI study companion
-- [ ] Ask questions about a passage; answers grounded in and citing the scripture text
+- [x] Ask questions about a chapter or verse; answers grounded in and citing the scripture text, quotations checked against it
 - [ ] "Find related passages" by meaning, not just words (embeddings)
-- [ ] Runs in a Cloud Function calling the Claude API; API key in Secret Manager, never in the client
+- [x] Gemini through Firebase AI Logic (free tier) with App Check; no API key in the client
+- [ ] Optional "use your own Gemini key" setting for heavy use
 
 ## Content & copyright
 The verse text comes from [bcbooks/scriptures-json](https://github.com/bcbooks/scriptures-json)

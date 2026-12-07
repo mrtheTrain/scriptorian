@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import DictionaryPage from "./pages/DictionaryPage";
 import ExplorePage from "./pages/ExplorePage";
 import WordPage from "./pages/WordPage";
+import SettingsPage from "./pages/SettingsPage";
 
 const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
 
@@ -62,6 +63,7 @@ export default function App() {
           <Route path="/word/:word" element={<WordPage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/dictionary/:word" element={<DictionaryPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/:volume/:book" element={<BookPage />} />
           <Route path="/:volume/:book/:chapter" element={<ChapterPage />} />
           <Route path="*" element={<NotFound />} />
@@ -72,13 +74,13 @@ export default function App() {
 }
 
 function AccountButton() {
-  const { available, ready, user, signIn, signOut } = useAuth();
+  const { available, ready, user, signIn } = useAuth();
   if (!available || !ready) return null;
   const button = "rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap text-stone-700 hover:bg-stone-200/70 sm:px-3.5 dark:text-stone-300 dark:hover:bg-stone-800";
   return user ? (
-    <button className={button} onClick={signOut} title={user.email ?? undefined}>
-      Sign out
-    </button>
+    <NavLink to="/settings" className={navLink} title={user.email ?? undefined}>
+      Settings
+    </NavLink>
   ) : (
     <button className={button} onClick={signIn}>
       Sign in
