@@ -109,8 +109,14 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  useEffect(() => setHistory([]), [scope.volume, scope.book, scope.chapter, scope.verse]);
-  useEffect(() => endRef.current?.scrollIntoView({ block: "end" }), [history.length]);
+  // Block bodies: an effect must return nothing or a cleanup function (scrollIntoView returns a
+  // Promise in current browsers, which React would try to call as the cleanup).
+  useEffect(() => {
+    setHistory([]);
+  }, [scope.volume, scope.book, scope.chapter, scope.verse]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end" });
+  }, [history.length]);
 
   const update = (i: number, patch: Partial<Exchange>) => setHistory((h) => h.map((ex, k) => (k === i ? { ...ex, ...patch } : ex)));
 
@@ -126,6 +132,7 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
       const answer = await askQuestion(scope, q, passages, (text) => update(i, { answer: text }));
       update(i, { answer, done: true, quotes: await verifyQuotes(answer, passages, index.data) });
     } catch (e) {
+      console.error("Study companion:", e);
       update(i, {
         done: true,
         error: e instanceof DailyLimitReached ? `You've asked ${DAILY_LIMIT} questions today, the daily limit. The companion will be ready again tomorrow.` : askErrorMessage(e),

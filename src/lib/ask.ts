@@ -14,7 +14,7 @@ import { formatRef, loadRelated, loadVerseIndex, loadWord, type VerseIndex } fro
 import { isContentWord, tokenize } from "./textstats";
 
 export const MAX_QUESTION = 500;
-const MODEL = import.meta.env.VITE_GEMINI_MODEL || "gemini-2.5-flash-lite";
+const MODEL = import.meta.env.VITE_GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 const SYSTEM = `You are the study companion in Scriptorian, an app for studying the scriptures of The Church of Jesus Christ of Latter-day Saints: the Bible (King James Version), the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price.
 
@@ -51,7 +51,7 @@ function getModel(): Promise<GenerativeModel> {
     return getGenerativeModel(ai, {
       model: MODEL,
       systemInstruction: SYSTEM,
-      generationConfig: { temperature: 0.3, maxOutputTokens: 1200 },
+      generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
     });
   })().catch((e) => {
     modelPromise = null;
@@ -129,9 +129,11 @@ export async function askQuestion(scope: AskScope, question: string, passages: P
 /** A friendly message for a failed request. */
 export function askErrorMessage(e: unknown): string {
   const msg = String((e as Error)?.message ?? e);
+  if (/\b404\b|NOT_FOUND|not found for API version|is not supported/i.test(msg)) return "The companion's model isn't available right now. Please try again later.";
   if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) return "The companion has used up its free allowance for now. Please try again later or tomorrow.";
   if (/app.?check|recaptcha|attestation/i.test(msg)) return "The companion couldn't confirm this app's identity. Reloading the page may help.";
-  if (/network|fetch|offline/i.test(msg)) return "The companion couldn't be reached. Check your connection and try again.";
+  if (/\b40[13]\b|PERMISSION_DENIED|API_KEY|not been used|disabled/i.test(msg)) return "The companion isn't fully set up yet. Please try again later.";
+  if (e instanceof TypeError || /network|failed to fetch|offline/i.test(msg)) return "The companion couldn't be reached. Check your connection and try again.";
   return "Something went wrong asking the companion. Please try again.";
 }
 
@@ -142,13 +144,23 @@ export type Cite = { volume: string; book: string; chapter: number; verse: numbe
 export type Segment = { text: string } | { cites: Cite[] } | { quote: string };
 
 const REF = String.raw`[a-z0-9-]+\.[a-z0-9-]+\.\d+\.\d+(?:-\d+)?`;
-const TOKEN = new RegExp(String.raw`\[(${REF}(?:\s*[;,]\s*${REF})*)\]|[“"]([^”"\n]{3,})[”"]`, "g");
+/** A bracket of refs; after a full ref the model may continue with bare verses: [bofm.alma.32.28, 30, 41-43]. */
+const TOKEN = new RegExp(String.raw`\[(${REF}(?:\s*[;,]\s*(?:${REF}|\d+(?:-\d+)?))*)\]|[“"]([^”"\n]{3,})[”"]`, "g");
 
-function parseCite(s: string): Cite | null {
-  const m = s.trim().match(/^([a-z0-9-]+)\.([a-z0-9-]+)\.(\d+)\.(\d+)(?:-(\d+))?$/);
-  if (!m) return null;
-  const end = m[5] ? Number(m[5]) : undefined;
-  return { volume: m[1], book: m[2], chapter: Number(m[3]), verse: Number(m[4]), end: end && end > Number(m[4]) ? end : undefined };
+/** Parses a bracket's refs; a bare verse (or run) belongs to the chapter of the ref before it. */
+function parseCites(list: string): Cite[] {
+  const out: Cite[] = [];
+  let prev: Cite | null = null;
+  for (const part of list.split(/[;,]/)) {
+    const m = part.trim().match(/^(?:([a-z0-9-]+)\.([a-z0-9-]+)\.(\d+)\.)?(\d+)(?:-(\d+))?$/);
+    if (!m || (!m[1] && !prev)) continue;
+    const verse = Number(m[4]);
+    const end = m[5] && Number(m[5]) > verse ? Number(m[5]) : undefined;
+    const cite: Cite = m[1] ? { volume: m[1], book: m[2], chapter: Number(m[3]), verse, end } : { ...prev!, verse, end };
+    out.push(cite);
+    prev = cite;
+  }
+  return out;
 }
 
 /** Whether a citation names a verse that exists. */
@@ -164,7 +176,7 @@ export function segments(paragraph: string): Segment[] {
   let at = 0;
   for (const m of paragraph.matchAll(TOKEN)) {
     out.push({ text: paragraph.slice(at, m.index) });
-    if (m[1]) out.push({ cites: m[1].split(/[;,]/).map(parseCite).filter((c) => c !== null) });
+    if (m[1]) out.push({ cites: parseCites(m[1]) });
     else out.push({ quote: m[2] });
     at = m.index! + m[0].length;
   }

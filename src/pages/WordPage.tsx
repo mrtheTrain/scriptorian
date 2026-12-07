@@ -17,7 +17,9 @@ export default function WordPage() {
   const scope = params.get("in") ?? ""; // "", "bofm" or "bofm/alma"
   const [page, setPage] = useState(0);
   const [measure, setMeasure] = useState<"rate" | "count">("rate");
-  useEffect(() => setPage(0), [w]);
+  useEffect(() => {
+    setPage(0);
+  }, [w]);
 
   const info = useAsync(() => loadWord(w), [w]);
   const index = useAsync(loadVerseIndex, []);
