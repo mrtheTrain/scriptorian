@@ -10,6 +10,7 @@ import AskPanel from "../components/AskPanel";
 import { useAuth } from "../lib/auth";
 import { useAskAccount } from "../lib/askAccount";
 import { isAskConfigured } from "../lib/firebase";
+import { recordChapter, useStudySettings } from "../lib/study";
 
 /** A verse split into words (tappable) and the spaces and punctuation between them. */
 function VerseText({ text, verse, selected }: { text: string; verse: number; selected?: number }) {
@@ -49,6 +50,7 @@ export default function ChapterPage() {
   const { user } = useAuth();
   const { settings } = useAskAccount(user?.uid);
   const canAsk = isAskConfigured && (!user || settings?.enabled === true);
+  const study = useStudySettings(user?.uid);
   const close = useCallback(() => {
     setPicked(null);
     setRelatedTo(null);
@@ -56,6 +58,11 @@ export default function ChapterPage() {
   }, []);
 
   useEffect(close, [volume, book, chapter, close]);
+
+  // Add this chapter to the reader's study map (signed in, map not paused).
+  useEffect(() => {
+    if (user && study?.track && data && ch) void recordChapter(user.uid, volume, book, n);
+  }, [user, study?.track, data, ch, volume, book, n]);
 
   // Remember this chapter for "Continue reading" on the home page.
   useEffect(() => {

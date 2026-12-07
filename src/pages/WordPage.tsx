@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { loadLibrary } from "../lib/scriptures";
-import { loadVerseIndex, loadWord } from "../lib/stats";
+import { loadVerseIndex, loadWord, type VerseIndex } from "../lib/stats";
 import { INDEX_SKIP } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
 import { Loading, Problem } from "../ui";
@@ -158,10 +158,18 @@ export default function WordPage() {
             <p className="mt-2 text-xs text-stone-500">Numbers are uses · uses per 10,000 words. Books where it never appears are left out.</p>
           </section>
 
+          {/* Across the chosen book, chapter by chapter */}
+          {scope.includes("/") && <ChapterTrail word={w} scope={scope} ids={verseIds} index={index.data!} />}
+
           {/* Words that keep it company */}
           {info.data.c.length > 0 && (
             <section className="mb-10">
-              <h2 className="text-lg font-semibold">Found together with</h2>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-lg font-semibold">Found together with</h2>
+                <Link to={`/insights/web?w=${encodeURIComponent(w)}`} className="text-sm font-medium text-amber-700 hover:underline dark:text-amber-400">
+                  See it as a word web →
+                </Link>
+              </div>
               <p className="mb-3 text-sm text-stone-500">Words that share verses with “{w}” more often than chance would predict, strongest first.</p>
               <ul className="flex flex-wrap gap-2">
                 {info.data.c.map(([other, shared]) => (
@@ -226,5 +234,49 @@ export default function WordPage() {
         </>
       )}
     </>
+  );
+}
+
+/** Verses with the word in each chapter of one book: where it rises and falls. */
+function ChapterTrail({ word, scope, ids, index }: { word: string; scope: string; ids: number[]; index: VerseIndex }) {
+  const [v, b] = scope.split("/");
+  const book = index.layout.books[index.bookIndex(v, b)];
+  const [hover, setHover] = useState<number | null>(null);
+  if (!book) return null;
+  const counts = book.c.map(() => 0);
+  for (const id of ids) counts[index.ref(id).chapter - 1]++;
+  const max = Math.max(1, ...counts);
+  const label = v === "dc" ? "Section" : "Chapter";
+  const H = 90, w = Math.max(4, Math.min(22, 640 / counts.length));
+  return (
+    <section className="mb-10">
+      <h2 className="text-lg font-semibold">
+        Across {book.t}, {label.toLowerCase()} by {label.toLowerCase()}
+      </h2>
+      <p className="mb-2 text-sm text-stone-500" aria-live="polite">
+        {hover !== null
+          ? `${label} ${hover + 1}: ${counts[hover]} of ${book.c[hover]} verses have “${word}”`
+          : `Verses with “${word}” in each ${label.toLowerCase()}. Select a bar to read that ${label.toLowerCase()}.`}
+      </p>
+      <div className="overflow-x-auto">
+        <svg width={counts.length * (w + 2)} height={H + 18} role="img" aria-label={`Verses with ${word} in each ${label.toLowerCase()} of ${book.t}`}>
+          <line x1={0} y1={H} x2={counts.length * (w + 2)} y2={H} stroke="var(--color-stone-300)" />
+          {counts.map((n, i) => {
+            const h = n ? Math.max(3, (H - 4) * (n / max)) : 0;
+            return (
+              <Link key={i} to={`/${v}/${b}/${i + 1}`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} aria-label={`${label} ${i + 1}: ${n} verses`}>
+                <rect x={i * (w + 2)} y={0} width={w + 2} height={H} fill="transparent" />
+                {h > 0 && <rect x={i * (w + 2) + 1} y={H - h} width={w} height={h} rx={Math.min(3, w / 2)} fill={`var(--vol-${v})`} opacity={hover === null || hover === i ? 1 : 0.45} />}
+                {(i === 0 || (i + 1) % (counts.length > 60 ? 20 : counts.length > 20 ? 10 : 5) === 0) && (
+                  <text x={i * (w + 2) + w / 2 + 1} y={H + 13} textAnchor="middle" className="fill-stone-500 text-[10px]">
+                    {i + 1}
+                  </text>
+                )}
+              </Link>
+            );
+          })}
+        </svg>
+      </div>
+    </section>
   );
 }

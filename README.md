@@ -41,7 +41,7 @@ For local development against emulators: `npm run emulators` and set
 ### 2. Search & cross-references
 - [ ] Full-text search across all volumes (prebuilt client-side index; phrase, word, and book/volume filters)
 - [x] Related verses for every verse, computed from shared distinctive words and phrases (finds Isaiah in 2 Nephi, the Sermon on the Mount in 3 Nephi)
-- [ ] Shared-phrase finder: list every exact phrase two passages share, and long quotations across books
+- [x] Shared passages: long word-for-word quotations between books, as an arc diagram and side-by-side texts
 
 ### 3. Word & theme study
 - [x] Webster's 1828 dictionary: tap any word in the reader; Webster's own scripture citations link back to the text
@@ -50,12 +50,17 @@ For local development against emulators: `npm run emulators` and set
 - [x] Word cloud designer: themes, heart/circle shapes, lettering; download as PNG or SVG
 - [x] Word pages: distribution by book, words found together, every verse (concordance)
 - [ ] Compare two scopes side by side (e.g. Alma vs. Helaman, Paul vs. Moroni)
-- [ ] Word use over the course of a book (chapter by chapter), names and places network
+- [x] Word use over the course of a book (chapter by chapter); word web of companion words
+- [x] People, places and peoples network, with family lines from the text
+- [x] Book of Mormon timeline from the text's own dates
+- [x] Names for Deity by book, every question asked, words found in only one book, theme profiles
+- [x] Chiasmus candidates and a mirror map for any chapter
 - [ ] Theme trails: follow a topic through the Standard Works
 - [ ] Hebrew/Greek roots for Bible words (Strong's numbers, public domain)
 
 ### 4. Notes & study journal (Firestore, per user)
 - [ ] Highlights (colors) and notes on verses or passages, with tags
+- [x] Study map: chapters read and words looked up (private, can be paused or cleared)
 - [ ] Study journal and study plans
 - [ ] Export your data
 

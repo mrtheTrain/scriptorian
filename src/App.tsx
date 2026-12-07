@@ -9,6 +9,21 @@ import DictionaryPage from "./pages/DictionaryPage";
 import ExplorePage from "./pages/ExplorePage";
 import WordPage from "./pages/WordPage";
 import SettingsPage from "./pages/SettingsPage";
+import { lazy, Suspense } from "react";
+import { Loading } from "./ui";
+
+// Insights pages load on demand, so the reader stays light.
+const InsightsHub = lazy(() => import("./pages/insights/InsightsHub"));
+const WordWebPage = lazy(() => import("./pages/insights/WordWebPage"));
+const PeoplePage = lazy(() => import("./pages/insights/PeoplePage"));
+const QuotationsPage = lazy(() => import("./pages/insights/QuotationsPage"));
+const TimelinePage = lazy(() => import("./pages/insights/TimelinePage"));
+const DeityPage = lazy(() => import("./pages/insights/DeityPage"));
+const QuestionsPage = lazy(() => import("./pages/insights/QuestionsPage"));
+const ChiasmusPage = lazy(() => import("./pages/insights/ChiasmusPage"));
+const ThemesPage = lazy(() => import("./pages/insights/ThemesPage"));
+const UniquePage = lazy(() => import("./pages/insights/UniquePage"));
+const StudyMapPage = lazy(() => import("./pages/insights/StudyMapPage"));
 
 const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
 
@@ -46,6 +61,9 @@ export default function App() {
             <NavLink to={exploreTarget(pathname, search)} className={() => navLink({ isActive: pathname.startsWith("/explore") || pathname.startsWith("/word") })}>
               Explore
             </NavLink>
+            <NavLink to="/insights" className={navLink}>
+              Insights
+            </NavLink>
             <NavLink to="/dictionary" className={navLink}>
               <span className="max-sm:hidden">1828 </span>Dictionary
             </NavLink>
@@ -54,6 +72,7 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-6">
+        <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<ExplorePage />} />
@@ -64,10 +83,22 @@ export default function App() {
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/dictionary/:word" element={<DictionaryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/insights" element={<InsightsHub />} />
+          <Route path="/insights/web" element={<WordWebPage />} />
+          <Route path="/insights/people" element={<PeoplePage />} />
+          <Route path="/insights/quotations" element={<QuotationsPage />} />
+          <Route path="/insights/timeline" element={<TimelinePage />} />
+          <Route path="/insights/deity" element={<DeityPage />} />
+          <Route path="/insights/questions" element={<QuestionsPage />} />
+          <Route path="/insights/chiasmus" element={<ChiasmusPage />} />
+          <Route path="/insights/themes" element={<ThemesPage />} />
+          <Route path="/insights/unique" element={<UniquePage />} />
+          <Route path="/insights/me" element={<StudyMapPage />} />
           <Route path="/:volume/:book" element={<BookPage />} />
           <Route path="/:volume/:book/:chapter" element={<ChapterPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
     </div>
   );

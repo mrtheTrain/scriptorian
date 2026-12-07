@@ -46,6 +46,17 @@
   --vol-bofm: #1baf7a;
   --vol-dc: #eda100;
   --vol-pgp: #e87ba4;
+  /* Insights networks: people, places and peoples reuse the first three validated slots, and
+     always carry a second cue (circle, square, diamond) and a legend. */
+  --kind-person: var(--vol-ot);
+  --kind-place: var(--vol-bofm);
+  --kind-people: var(--vol-nt);
+  /* The surface charts draw on (rings around marks, label halos). */
+  --chart-surface: #ffffff;
+  /* Heatmaps (one hue, light to dark): the strongest step, empty cells, and ink on strong cells. */
+  --heat-strong: var(--color-amber-700);
+  --heat-none: var(--color-stone-100);
+  --heat-ink: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -54,6 +65,10 @@
     --vol-bofm: #199e70;
     --vol-dc: #c98500;
     --vol-pgp: #d55181;
+    --chart-surface: var(--color-stone-900);
+    --heat-strong: var(--color-amber-300);
+    --heat-none: var(--color-stone-800);
+    --heat-ink: var(--color-stone-950);
   }
 }
 

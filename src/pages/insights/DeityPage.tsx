@@ -1,0 +1,125 @@
+import { Fragment, useMemo, useState } from "react";
+import { Link } from "react-router";
+import { loadDeity } from "../../lib/insights";
+import { loadLayout } from "../../lib/stats";
+import { useAsync } from "../../lib/useAsync";
+import { Loading, Problem } from "../../ui";
+import { InsightHeader, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+
+/** One hue, light to dark (sequential): the share of the darkest step. */
+const shade = (t: number) => (t <= 0 ? "transparent" : `color-mix(in oklab, var(--heat-strong) ${Math.round(12 + 88 * Math.sqrt(t))}%, var(--chart-surface))`);
+
+export default function DeityPage() {
+  const data = useAsync(() => Promise.all([loadDeity(), loadLayout()]), []);
+  const [scale, setScale] = useState<"name" | "all">("name");
+  const [numbers, setNumbers] = useState(false);
+  const [tip, setTip] = useState<string | null>(null);
+
+  const table = useMemo(() => {
+    if (!data.data) return null;
+    const [d, layout] = data.data;
+    const rows = d.books.map((b) => {
+      const book = layout.books[b.i];
+      return { i: b.i, book, rates: b.counts.map((n) => (10000 * n) / book.words), counts: b.counts };
+    });
+    const colMax = d.names.map((_, k) => Math.max(...rows.map((r) => r.rates[k])));
+    const allMax = Math.max(...colMax);
+    const totals = d.names.map((_, k) => rows.reduce((s, r) => s + r.counts[k], 0));
+    const byVol = new Map<string, typeof rows>();
+    for (const r of rows) byVol.set(r.book.v, [...(byVol.get(r.book.v) ?? []), r]);
+    return { names: d.names, byVol: [...byVol], colMax, allMax, totals };
+  }, [data.data]);
+
+  if (data.loading) return <Loading />;
+  if (data.error || !table) return <Problem>This data couldn't be loaded. Run <code>npm run insights:build</code>.</Problem>;
+
+  return (
+    <>
+      <InsightHeader title="Names for Deity">
+        <p>
+          How often each book uses each name or title, per 10,000 words. Stronger color means more. Phrases are counted whole, so “Lord God” isn't also counted as “Lord”
+          and “God”.
+        </p>
+      </InsightHeader>
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <Segmented
+          label="Shading"
+          value={scale}
+          onChange={setScale}
+          options={[
+            ["name", "Compare within each name"],
+            ["all", "Compare all names"],
+          ]}
+        />
+        <label className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
+          <input type="checkbox" checked={numbers} onChange={(e) => setNumbers(e.target.checked)} className="accent-amber-600" /> Show numbers
+        </label>
+        <span className="text-sm text-stone-500" aria-live="polite">
+          {tip ?? "Hover or tap a cell for details."}
+        </span>
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+        <table className="border-separate border-spacing-0.5 text-xs">
+          <thead>
+            <tr>
+              <th className="sticky left-0 z-10 bg-white dark:bg-stone-900" />
+              {table.names.map((n, k) => (
+                <th key={n.id} className="h-32 min-w-8 align-bottom font-medium text-stone-600 dark:text-stone-400">
+                  <span className="mx-auto block w-4 whitespace-nowrap [writing-mode:vertical-rl] rotate-180" title={`${table.totals[k].toLocaleString()} uses in all`}>
+                    {n.label}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.byVol.map(([vol, rows]) => (
+              <Fragment key={vol}>
+                <tr>
+                  <th colSpan={table.names.length + 1} className="sticky left-0 bg-white pt-3 text-left font-semibold uppercase tracking-wide text-stone-500 dark:bg-stone-900">
+                    <span className="flex items-center gap-2 px-2">
+                      <VolumeSwatch vol={vol} /> {VOLUME_NAMES[vol]}
+                    </span>
+                  </th>
+                </tr>
+                {rows.map((r) => (
+                  <tr key={r.i}>
+                    <th className="sticky left-0 z-10 max-w-36 truncate bg-white px-2 text-left font-normal dark:bg-stone-900">
+                      <Link to={`/explore/${r.book.v}/${r.book.b}`} className="hover:underline">
+                        {r.book.t}
+                      </Link>
+                    </th>
+                    {r.rates.map((rate, k) => {
+                      const t = rate / (scale === "name" ? table.colMax[k] || 1 : table.allMax);
+                      const detail = `${r.book.t} · ${table.names[k].label}: ${r.counts[k].toLocaleString()} uses, ${rate.toFixed(1)} per 10,000 words`;
+                      return (
+                        <td
+                          key={k}
+                          title={detail}
+                          onMouseEnter={() => setTip(detail)}
+                          onClick={() => setTip(detail)}
+                          className="h-6 min-w-8 rounded-[3px] text-center tabular-nums"
+                          style={{ background: r.counts[k] ? shade(t) : "var(--heat-none)", color: t > 0.45 ? "var(--heat-ink)" : undefined }}
+                        >
+                          {numbers && r.counts[k] > 0 ? (rate >= 10 ? Math.round(rate) : rate.toFixed(1)) : ""}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-3 flex items-center gap-2 text-xs text-stone-500">
+        <span>Fewer</span>
+        {[0.05, 0.2, 0.4, 0.6, 0.8, 1].map((t) => (
+          <span key={t} className="inline-block h-3 w-6 rounded-sm" style={{ background: shade(t) }} />
+        ))}
+        <span>More</span>
+        <span className="ml-3 inline-block h-3 w-6 rounded-sm" style={{ background: "var(--heat-none)" }} /> <span>None</span>
+      </div>
+    </>
+  );
+}

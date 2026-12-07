@@ -41,6 +41,23 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   keep it free of browser APIs and TS-only syntax (Node strips the types). Routes: `/explore[/:volume
   [/:book[/:chapter]]]`, `/word/:word?in=<vol[/book]>`. Volume colors are `--vol-*` in `index.css`
   (dataviz categorical slots 1-5, validated); always pair them with volume names.
+- **Insights** (`npm run insights:build` → `scripts/build-insights.mjs`, run after `data:build`; one
+  module per insight in `scripts/insights/`; output in `public/insights/`, committed; shapes in
+  `src/lib/insights.ts`): names for Deity per book, every question, words of one book, theme profiles
+  (word families in `src/lib/themes.ts`, shared with the browser), shared passages (7-word runs found
+  in two books, chained and joined), chiasmus candidates (within a verse: palindromic word sequence;
+  across verses: kept only when far beyond the same verses shuffled), the Book of Mormon timeline
+  (every dated verse on one axis, years since Lehi left Jerusalem, converted with the text's own
+  anchors 3 Ne 1:1 and 3 Ne 2:6-8), and people/places/peoples with family links ("son of", "begat";
+  namesakes split by volume and by `SPLITS` ranges in `names.mjs`). It prints spot checks; keep Alma
+  36 finding its mirror on the chiasmus mirror map, and Isaiah ↔ 2 Nephi at the top of quotations.
+  Pages live in `src/pages/insights/` (lazy-loaded) under `/insights/*`; networks use
+  `components/ForceGraph.tsx` (d3-force, laid out once). Chart colors are tokens in `index.css`
+  (`--kind-*`, `--heat-*`, `--chart-surface`); keep a second cue (shape, dash) besides color.
+  Present patterns as candidates for the reader to weigh, never as claims.
+- **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
+  and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
+  (`settings/study`).
 - **Study companion** ("Ask", signed-in readers): `src/lib/ask.ts` gathers passages from our data
   (the open chapter, the verse's related verses, verses for the question's rarest words), asks
   Gemini (model `VITE_GEMINI_MODEL`, default Flash-Lite for its larger free quota) to answer only
@@ -54,7 +71,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask`, `usage/{date}`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no

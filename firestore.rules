@@ -44,14 +44,40 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time;
       }
 
-      // Study companion settings (src/lib/askAccount.ts). One doc, "ask".
+      // Settings: the study companion ("ask", src/lib/askAccount.ts) and the study map ("study", src/lib/study.ts).
       match /settings/{docId} {
         allow read: if isOwner(userId);
         allow create, update: if isOwner(userId)
-          && docId == 'ask'
-          && request.resource.data.keys().hasOnly(['enabled', 'acknowledged', 'updatedAt'])
-          && request.resource.data.enabled is bool
-          && request.resource.data.acknowledged is bool
+          && request.resource.data.updatedAt == request.time
+          && ((docId == 'ask'
+                && request.resource.data.keys().hasOnly(['enabled', 'acknowledged', 'updatedAt'])
+                && request.resource.data.enabled is bool
+                && request.resource.data.acknowledged is bool)
+              || (docId == 'study'
+                && request.resource.data.keys().hasOnly(['track', 'updatedAt'])
+                && request.resource.data.track is bool));
+      }
+
+      // Study map: chapters opened per book ("bofm.alma"), and words looked up (src/lib/study.ts).
+      match /reading/{bookId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && bookId.matches('^[a-z]{1,12}\\.[a-z0-9-]{1,20}$')
+          && request.resource.data.keys().hasOnly(['chapters', 'updatedAt'])
+          && request.resource.data.chapters is list
+          && request.resource.data.chapters.size() <= 200
+          && request.resource.data.updatedAt == request.time;
+      }
+      match /lookups/{word} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && word.matches("^[a-z][a-z'-]{0,30}$")
+          && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+          && request.resource.data.count == 1
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
+          && request.resource.data.count == resource.data.count + 1
           && request.resource.data.updatedAt == request.time;
       }
 

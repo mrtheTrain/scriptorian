@@ -3,11 +3,20 @@ import { Link } from "react-router";
 import { lookup, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
 import DictionaryEntry from "./DictionaryEntry";
+import { useAuth } from "../lib/auth";
+import { recordLookup, useStudySettings } from "../lib/study";
 
 /** Webster 1828 definition of a word tapped in the reader: a bottom sheet on phones, a side card on wide screens. */
 export default function WordPanel({ word, onClose }: { word: string; onClose: () => void }) {
   const { data, error, loading } = useAsync(() => lookup(word), [word]);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { user } = useAuth();
+  const study = useStudySettings(user?.uid);
+
+  // Add the word to the reader's study map (signed in, map not paused).
+  useEffect(() => {
+    if (user && study?.track) void recordLookup(user.uid, word);
+  }, [user, study?.track, word]);
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
