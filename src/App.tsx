@@ -24,6 +24,16 @@ const ChiasmusPage = lazy(() => import("./pages/insights/ChiasmusPage"));
 const ThemesPage = lazy(() => import("./pages/insights/ThemesPage"));
 const UniquePage = lazy(() => import("./pages/insights/UniquePage"));
 const StudyMapPage = lazy(() => import("./pages/insights/StudyMapPage"));
+const ComparePage = lazy(() => import("./pages/insights/ComparePage"));
+const FingerprintsPage = lazy(() => import("./pages/insights/FingerprintsPage"));
+const NumbersPage = lazy(() => import("./pages/insights/NumbersPage"));
+const NaturePage = lazy(() => import("./pages/insights/NaturePage"));
+const NarratorsPage = lazy(() => import("./pages/insights/NarratorsPage"));
+const CommandmentsPage = lazy(() => import("./pages/insights/CommandmentsPage"));
+const FormulasPage = lazy(() => import("./pages/insights/FormulasPage"));
+const PhrasesPage = lazy(() => import("./pages/insights/PhrasesPage"));
+const ThemeTrailPage = lazy(() => import("./pages/insights/ThemeTrailPage"));
+const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
 
 const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
 
@@ -94,6 +104,16 @@ export default function App() {
           <Route path="/insights/themes" element={<ThemesPage />} />
           <Route path="/insights/unique" element={<UniquePage />} />
           <Route path="/insights/me" element={<StudyMapPage />} />
+          <Route path="/insights/compare" element={<ComparePage />} />
+          <Route path="/insights/fingerprints" element={<FingerprintsPage />} />
+          <Route path="/insights/numbers" element={<NumbersPage />} />
+          <Route path="/insights/nature" element={<NaturePage />} />
+          <Route path="/insights/narrators" element={<NarratorsPage />} />
+          <Route path="/insights/commandments" element={<CommandmentsPage />} />
+          <Route path="/insights/formulas" element={<FormulasPage />} />
+          <Route path="/insights/phrases" element={<PhrasesPage />} />
+          <Route path="/insights/theme-trail" element={<ThemeTrailPage />} />
+          <Route path="/insights/new-words" element={<NewWordsPage />} />
           <Route path="/:volume/:book" element={<BookPage />} />
           <Route path="/:volume/:book/:chapter" element={<ChapterPage />} />
           <Route path="*" element={<NotFound />} />

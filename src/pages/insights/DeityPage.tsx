@@ -1,6 +1,6 @@
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { loadDeity } from "../../lib/insights";
+import { loadDeity, type DeityData } from "../../lib/insights";
 import { loadLayout } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
@@ -9,8 +9,9 @@ import { InsightHeader, Segmented, VolumeSwatch, VOLUME_NAMES } from "./Insights
 /** One hue, light to dark (sequential): the share of the darkest step. */
 const shade = (t: number) => (t <= 0 ? "transparent" : `color-mix(in oklab, var(--heat-strong) ${Math.round(12 + 88 * Math.sqrt(t))}%, var(--chart-surface))`);
 
-export default function DeityPage() {
-  const data = useAsync(() => Promise.all([loadDeity(), loadLayout()]), []);
+/** A books × phrases heatmap (per 10,000 words), shared by Names for Deity and Signature phrases. */
+export function BookHeatmap({ load, title, intro, columnLabel = "name" }: { load: () => Promise<DeityData>; title: string; intro: ReactNode; columnLabel?: string }) {
+  const data = useAsync(() => Promise.all([load(), loadLayout()]), [load]);
   const [scale, setScale] = useState<"name" | "all">("name");
   const [numbers, setNumbers] = useState(false);
   const [tip, setTip] = useState<string | null>(null);
@@ -35,20 +36,15 @@ export default function DeityPage() {
 
   return (
     <>
-      <InsightHeader title="Names for Deity">
-        <p>
-          How often each book uses each name or title, per 10,000 words. Stronger color means more. Phrases are counted whole, so “Lord God” isn't also counted as “Lord”
-          and “God”.
-        </p>
-      </InsightHeader>
+      <InsightHeader title={title}>{intro}</InsightHeader>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <Segmented
           label="Shading"
           value={scale}
           onChange={setScale}
           options={[
-            ["name", "Compare within each name"],
-            ["all", "Compare all names"],
+            ["name", `Compare within each ${columnLabel}`],
+            ["all", `Compare all ${columnLabel}s`],
           ]}
         />
         <label className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
@@ -121,5 +117,20 @@ export default function DeityPage() {
         <span className="ml-3 inline-block h-3 w-6 rounded-sm" style={{ background: "var(--heat-none)" }} /> <span>None</span>
       </div>
     </>
+  );
+}
+
+export default function DeityPage() {
+  return (
+    <BookHeatmap
+      load={loadDeity}
+      title="Names for Deity"
+      intro={
+          <p>
+            How often each book uses each name or title, per 10,000 words. Stronger color means more. Phrases are counted whole, so “Lord God” isn't also counted as “Lord”
+            and “God”.
+          </p>
+      }
+    />
   );
 }

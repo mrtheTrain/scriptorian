@@ -50,3 +50,27 @@ export const loadTimeline = () => getJson<TimelineData>("/insights/timeline.json
 export const loadNames = () => getJson<NamesData>("/insights/names.json");
 
 export const VOLUME_IDS = ["ot", "nt", "bofm", "dc", "pgp"] as const;
+
+// ---- Second set ----
+export type Fingerprint = { i: number; verses: number; words: number; perVerse: number; perSentence: number; letters: number; richness: number; longest: [number, number] };
+export type NumberEntry = { value: number; n: number; byVol: Record<string, number>; verses: number[] };
+/** [word, uses by volume] */
+export type NatureData = { volWords: Record<string, number>; categories: { id: string; label: string; words: [string, Record<string, number>][] }[] };
+export type Narrator = { book: number; name: string; verses: number[] };
+/** [verse id, negative (1) or not (0), clause] */
+export type Commandment = [number, 0 | 1, string];
+export type CommandmentsData = { perBook: { i: number; pos: number; neg: number }[]; list: Commandment[] };
+/** [phrase, uses in the book, books that use it] */
+export type BookPhrases = { i: number; phrases: [string, number, number][] };
+/** [word, uses, book indexes] */
+export type NewWord = [string, number, number[]];
+export type NewWordsData = Record<"bofm" | "dc" | "pgp", { vocabulary: number; notInBible: number; words: NewWord[]; names: NewWord[] }>;
+
+export const loadFingerprints = () => getJson<Fingerprint[]>("/insights/fingerprints.json");
+export const loadNumbers = () => getJson<NumberEntry[]>("/insights/numbers.json");
+export const loadNature = () => getJson<NatureData>("/insights/nature.json");
+export const loadNarrators = () => getJson<Narrator[]>("/insights/narrators.json");
+export const loadCommandments = () => getJson<CommandmentsData>("/insights/commandments.json");
+export const loadFormulas = () => getJson<DeityData>("/insights/formulas.json");
+export const loadPhrases = () => getJson<BookPhrases[]>("/insights/phrases.json");
+export const loadNewWords = () => getJson<NewWordsData>("/insights/newwords.json");

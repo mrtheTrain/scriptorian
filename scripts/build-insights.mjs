@@ -17,6 +17,7 @@ import { timeline } from "./insights/timeline.mjs";
 import { quotations } from "./insights/quotations.mjs";
 import { chiasmus } from "./insights/chiasmus.mjs";
 import { names } from "./insights/names.mjs";
+import { commandments, fingerprints, formulas, narrators, nature, newWords, numbers, phrases } from "./insights/more.mjs";
 
 const OUT = "public/insights";
 const t0 = Date.now();
@@ -69,3 +70,28 @@ const kinds = nm.nodes.reduce((m, n) => ((m[n[1]] = (m[n[1]] ?? 0) + 1), m), {})
 console.log(`names: ${nm.nodes.length} (${Object.entries(kinds).map(([k, n]) => `${n} ${k}`).join(", ")}), ${nm.family.length} family links (${time()})`);
 for (const kind of ["person", "place", "people"])
   console.log(`  top ${kind}: ${nm.nodes.filter((n) => n[1] === kind).slice(0, 25).map((n) => `${n[0]}${n[2] !== "all" ? `/${n[2]}` : ""} ${n[3].length}`).join(", ")}`);
+
+// ---- The second set ----
+await write("fingerprints.json", fingerprints(corpus));
+const nums = numbers(corpus);
+await write("numbers.json", nums);
+console.log(`numbers: ${nums.slice(0, 12).map((x) => `${x.value}×${x.n}`).join(", ")}`);
+await write("nature.json", nature(corpus));
+const people = new Set(nm.nodes.filter((n) => n[1] === "person").map((n) => n[0].replace(/ \(.*$/, "").replace(/^(?:King|Captain) /, "")));
+const nar = narrators(corpus, people);
+await write("narrators.json", nar);
+console.log(`narrators: ${nar.filter((x) => x.verses.length >= 5).map((x) => `${books[x.book].t}: ${x.name} ${x.verses.length}`).slice(0, 25).join("; ")}`);
+const cm = commandments(corpus);
+await write("commandments.json", cm);
+console.log(`commandments: ${cm.list.length} clauses, ${cm.list.filter((c) => c[1]).length} negative; e.g. ${cm.list.filter((c) => c[1]).slice(0, 6).map((c) => c[2]).join(" | ")}`);
+await write("formulas.json", formulas(corpus));
+const ph = phrases(corpus, isContentWord);
+await write("phrases.json", ph);
+for (const b of ["alma", "isa", "ezek", "matt", "dc", "moses"]) {
+  const k = books.findIndex((x) => x.b === b);
+  console.log(`  phrases ${books[k].t}: ${ph[k].phrases.slice(0, 6).map((p) => `"${p[0]}" ${p[1]}`).join(", ")}`);
+}
+const nw = newWords(corpus, isContentWord);
+await write("newwords.json", nw);
+for (const [vol, x] of Object.entries(nw)) console.log(`  not in the Bible, ${vol}: ${x.notInBible} of ${x.vocabulary} words, words ${x.words.slice(0, 14).map((w) => w[0]).join(", ")}; names ${x.names.slice(0, 6).map((w) => w[0]).join(", ")}`);
+console.log(`second set done (${time()})`);

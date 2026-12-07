@@ -49,7 +49,14 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   across verses: kept only when far beyond the same verses shuffled), the Book of Mormon timeline
   (every dated verse on one axis, years since Lehi left Jerusalem, converted with the text's own
   anchors 3 Ne 1:1 and 3 Ne 2:6-8), and people/places/peoples with family links ("son of", "begat";
-  namesakes split by volume and by `SPLITS` ranges in `names.mjs`). It prints spot checks; keep Alma
+  namesakes split by volume and by `SPLITS` ranges in `names.mjs`). A second set in
+  `scripts/insights/more.mjs`: book fingerprints (verse/sentence/word length, moving-window
+  vocabulary range), numbers written in words (cardinals; "one" and ordinals skipped), nature word
+  families (`NATURE`), narrators ("I, Nephi" / "I Paul"), "thou shalt (not)" clauses, set phrases
+  (`FORMULAS`, drawn with the Deity heatmap's `BookHeatmap`), each book's favorite 3-5 word phrases,
+  and words the Restoration scriptures use that the Bible never does (spelling variants like
+  labor/labour and show/shew excluded; names split off). Compare two books and a theme across a book
+  are computed in the browser from the book text. It prints spot checks; keep Alma
   36 finding its mirror on the chiasmus mirror map, and Isaiah ↔ 2 Nephi at the top of quotations.
   Pages live in `src/pages/insights/` (lazy-loaded) under `/insights/*`; networks use
   `components/ForceGraph.tsx` (d3-force, laid out once). Chart colors are tokens in `index.css`

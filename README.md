@@ -49,7 +49,8 @@ For local development against emulators: `npm run emulators` and set
 - [x] Word clouds for all the scriptures, each volume, book and chapter (most frequent or most distinctive)
 - [x] Word cloud designer: themes, heart/circle shapes, lettering; download as PNG or SVG
 - [x] Word pages: distribution by book, words found together, every verse (concordance)
-- [ ] Compare two scopes side by side (e.g. Alma vs. Helaman, Paul vs. Moroni)
+- [x] Compare two books side by side (the words each uses far more than the other)
+- [x] Book fingerprints, numbers, nature words, narrators, “thou shalt”, signature and favorite phrases, words the Bible never uses, a theme across a book
 - [x] Word use over the course of a book (chapter by chapter); word web of companion words
 - [x] People, places and peoples network, with family lines from the text
 - [x] Book of Mormon timeline from the text's own dates
