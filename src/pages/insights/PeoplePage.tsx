@@ -38,7 +38,9 @@ function Swatch({ kind }: { kind: NameKind }) {
 
 export default function PeoplePage() {
   const [params, setParams] = useSearchParams();
-  const vol = params.get("vol") ?? "bofm";
+  // "all" is kept in the URL; with no vol the page opens on the Book of Mormon.
+  const volParam = params.get("vol") ?? "bofm";
+  const vol = volParam === "all" ? "" : volParam;
   const book = params.get("book") ?? "";
   const selected = params.get("n");
   const kinds = new Set((params.get("kinds") ?? "person,place,people").split(","));
@@ -48,7 +50,7 @@ export default function PeoplePage() {
 
   const set = (patch: Record<string, string | null>) => {
     const next: Record<string, string> = {};
-    for (const [k, v] of Object.entries({ vol, book, n: selected, kinds: [...kinds].join(","), ...patch })) if (v) next[k] = v;
+    for (const [k, v] of Object.entries({ vol: volParam, book, n: selected, kinds: [...kinds].join(","), ...patch })) if (v) next[k] = v;
     setVersePage(0);
     setParams(next, { replace: true });
   };
@@ -148,7 +150,7 @@ export default function PeoplePage() {
         <Segmented
           label="Volume"
           value={vol || "all"}
-          onChange={(v) => set({ vol: v === "all" ? null : v, book: null, n: null })}
+          onChange={(v) => set({ vol: v, book: null, n: null })}
           options={[["all", "All"], ...Object.keys(VOLUME_NAMES).map((v) => [v, SHORT[v]] as [string, string])]}
         />
         {vol && (
