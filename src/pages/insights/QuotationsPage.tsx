@@ -116,12 +116,20 @@ export default function QuotationsPage() {
             </optgroup>
           ))}
         </select>
-        <span className="text-stone-500" aria-live="polite">
-          {hovered
-            ? `${books[hovered[0]].t} ↔ ${books[hovered[1]].t}: ${hovered[2].toLocaleString()} shared words in ${hovered[3]} passages`
-            : `${view.q.total.toLocaleString()} shared passages between ${view.q.pairs.length} pairs of books. Hover an arc; select it to list its passages.`}
-        </span>
       </div>
+      {/* A fixed two-line height, so the chart doesn't jump as the readout changes length. */}
+      <p className="mb-2 h-10 overflow-hidden text-sm leading-5 text-stone-500" aria-live="polite">
+        {hovered ? (
+          <>
+            <span className="font-semibold text-stone-800 dark:text-stone-200">
+              {books[hovered[0]].t} ↔ {books[hovered[1]].t}
+            </span>
+            : {hovered[2].toLocaleString()} shared words in {hovered[3]} passages
+          </>
+        ) : (
+          `${view.q.total.toLocaleString()} shared passages between ${view.q.pairs.length} pairs of books. Hover an arc; select it to list its passages.`
+        )}
+      </p>
 
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
         <svg viewBox={`0 0 ${W} ${BASE + 60}`} className="min-w-[640px]" role="img" aria-label="Arc diagram of passages shared between books">
