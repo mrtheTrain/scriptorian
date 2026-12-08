@@ -261,3 +261,20 @@ describe("review fixes", () => {
     expect(textOf(load2("adjutor"))).toContain("A helper.");
   });
 });
+
+describe("recurring capitalized misreadings", () => {
+  const { repair: r } = makeRepairer({
+    headwords: new Set(["the", "this", "slight"]),
+    scripture: new Map([["the", 60000], ["this", 5000]]),
+    names: new Set(),
+    ocrFreq: new Map([["the", 90000], ["this", 8000], ["tlic", 40], ["slight", 50]]),
+    capFreq: new Map([["Tlie", 458], ["Tlic", 32], ["Sliak", 146], ["Shak", 4000], ["Locke", 300], ["Slight", 21], ["Sliuk", 25], ["Shuk", 30]]),
+    lemmas: lemmaCandidates,
+  });
+  it("fixes Tlie, Tlic and Sliak despite their frequency", () => {
+    expect(r("Tlie whiles she lordeth. Tlic net. Sliak.")).toBe("The whiles she lordeth. The net. Shak.");
+  });
+  it("leaves authorities, real words and junk targets alone", () => {
+    expect(r("Locke. Slight. Sliuk.")).toBe("Locke. Slight. Sliuk.");
+  });
+});

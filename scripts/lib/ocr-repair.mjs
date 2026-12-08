@@ -441,6 +441,26 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     });
   }
 
+  /**
+   * A capitalized misreading so frequent it looks like a name: "Tlie" (458x), "Tliis", "Tliey",
+   * "Tlic", "Sliak" for "Shak.". Only the "li" -> "h" misreading (with "c" -> "e" after it) is
+   * tried, and the result must be a very common word (The, This, They…) or an authority that
+   * far outnumbers the token ("Sliak" -> "Shak", "Sliakspeare" -> "Shakspeare"). Real words and
+   * names never change: "Slight" and "Climbing" are words, and "Locke" or "Dryden" are no
+   * misreading away from anything.
+   */
+  function recurringCapMisreading(bare, cf) {
+    if (!bare.includes("li")) return null;
+    const step1 = bare.replace(/li/g, "h");
+    for (const c of new Set([step1, step1.replace(/c/g, "e")])) {
+      if (c.length < 3) continue;
+      const lower = c.toLowerCase();
+      if (freq(lower) >= 2000 && isWord(lower)) return c;
+      if (capTargets.has(lower) && !names.has(lower) && (capFreq.get(c) ?? 0) >= Math.max(100, 3 * cf)) return c;
+    }
+    return null;
+  }
+
   function fixToken(tok) {
     if (cache.has(tok)) return cache.get(tok);
     let out = tok;
@@ -459,8 +479,11 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
         // A capitalized misreading the OCR repeats ("Tlie", "Tliou") is fixed toward a
         // common word when the candidate overwhelms its capitalized frequency.
         // Authorities recur 20+ times and stay protected by the cf bound.
-        const b = classic(bare, (c) => capTargets.has(c) || commonWord(c), cf);
+        const b = classic(bare, (c) => capTargets.has(c) || commonWord(c), cf) ?? recurringCapMisreading(bare, cf);
         if (b) out = paren + (bare.startsWith("U") && b.startsWith("li") ? b : b[0].toUpperCase() + b.slice(1));
+      } else if (cf >= 20 && !fragment && !names.has(lower) && !known(lower) && !CAP_PROTECT.has(lower)) {
+        const b = recurringCapMisreading(bare, cf);
+        if (b) out = paren + b;
       }
     } else if (!isWord(lower) && !allHeadwords.has(lower) && !(paren && isWord(lower))) {
       // A token that is a headword in its own right ("tench", "stye", "sigma") is a
