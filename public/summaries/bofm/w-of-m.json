@@ -1,0 +1,32 @@
+{
+ "volume": "bofm",
+ "book": "w-of-m",
+ "summary": {
+  "text": "Many hundred years after Christ, having witnessed nearly all the destruction of his people, Mormon prepares to pass his record to his son Moroni. While searching the records, he finds the small plates of Nephi covering the prophets from Jacob to King Benjamin and chooses to include them with his abridgment for a wise purpose of the Spirit. Mormon prays that his brethren may one day come to the redemption of Christ, then resumes his account from the large plates of Nephi, describing how King Benjamin received the plates from Amaleki, defeated invading Lamanites with the sword of Laban, punished false prophets, and established peace.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Many hundred years after Christ, Mormon prepares to pass his record to his son Moroni, finds the small plates from Jacob to King Benjamin, and chooses to join them to his abridgment.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Mormon explains he acts according to the Spirit for a wise purpose, prays for his brethren's redemption, and notes that King Benjamin kept the plates Amaleki gave him.",
+     "from": 7,
+     "to": 11
+    },
+    {
+     "text": "Mormon recounts how King Benjamin defeats invading Lamanites with the sword of Laban, punishes false Christs and prophets, and with holy prophets establishes peace in the land.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  }
+ ]
+}

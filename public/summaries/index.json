@@ -1,0 +1,24 @@
+{
+ "volumes": {
+  "bofm": {
+   "text": "The Book of Mormon begins in Jerusalem as the Lord warns Lehi to lead his family through the wilderness and across the sea to a promised land. There, his descendants divide into Nephites and Lamanites, keeping sacred records on metal plates through centuries of prophecy, righteousness, and war. Under a king named Mosiah, the Nephites unite with the people of Zarahemla; under his grandson Mosiah they establish judges, and Mosiah's sons preach to the Lamanites. After tempests and three days of darkness mark Christ's death, the resurrected Jesus Christ descends to Bountiful, teaches his gospel, and blesses the children, and about two hundred years of peace follow. Later, wars return and the Nephites fall at Cumorah, leaving Mormon and his son Moroni, who also abridges Ether's record of Jared's people, to finish the record; Moroni invites all readers to ask God whether these things are true.",
+   "books": [
+    "1-ne",
+    "2-ne",
+    "jacob",
+    "enos",
+    "jarom",
+    "omni",
+    "w-of-m",
+    "mosiah",
+    "alma",
+    "hel",
+    "3-ne",
+    "4-ne",
+    "morm",
+    "ether",
+    "moro"
+   ]
+  }
+ }
+}

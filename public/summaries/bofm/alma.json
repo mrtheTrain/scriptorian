@@ -1,0 +1,910 @@
+{
+ "volume": "bofm",
+ "book": "alma",
+ "summary": {
+  "text": "In the reign of the judges, chief judge Alma faces Nehor's priestcraft, Amlici's rebellion, and pride in the church, leading him to step down from the judgment-seat to preach in Zarahemla, Gideon, Melek, and Ammonihah, where Amulek joins him and believers are burned by fire. Meanwhile, Mosiah's sons preach among the Lamanites, converting King Lamoni and thousands who become the Anti-Nephi-Lehies and settle in Jershon. Alma later confronts Korihor, teaches the Zoramites, and counsels his sons Helaman, Shiblon, and Corianton. The final chapters chronicle prolonged wars against Amalickiah and Ammoron, as the chief captain Moroni, Helaman's young warriors, and Pahoran defend Nephite liberty before peace returns and records pass to Shiblon.",
+  "chapters": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   14,
+   17,
+   18,
+   23,
+   27,
+   30,
+   31,
+   36,
+   38,
+   39,
+   43,
+   46,
+   52,
+   53,
+   56,
+   61,
+   62,
+   63
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the first year of the judges, Nehor teaches false priestcraft, slays Gideon with a sword, and is condemned to an ignominious death by Alma.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Nehor's followers continue contending with church members, yet faithful members prosper and impart of their substance to the poor.",
+     "from": 16,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "A cunning man named Amlici fails to become king by the voice of the people, so his followers consecrate him king and battle the Nephites.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The Amlicites join a Lamanite army in Minon and attack at the river Sidon, where Alma's forces slay Amlici and drive their enemies into the wilderness.",
+     "from": 20,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The Nephites bury their dead and note that the Amlicites marked their foreheads with red, bringing the curse upon themselves.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Another Lamanite army invades and is driven out, and Alma records the end of the fifth year of the judges.",
+     "from": 20,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "After years of war, the Nephites prosper, grow proud in costly apparel, and neglect the poor, causing great sorrow among the humble.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Seeing wickedness in the church, Alma delivers the judgment-seat to Nephihah while retaining the office of high priest to preach God's word.",
+     "from": 11,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Speaking in Zarahemla, Alma reminds the people how the Lord delivered their fathers from bondage and changed their hearts.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Alma asks whether they have been spiritually born of God, experienced a mighty change of heart, and kept themselves free from pride.",
+     "from": 14,
+     "to": 32
+    },
+    {
+     "text": "Alma declares that the good shepherd calls all people to repent, bring forth good works, and have their names written in the book of life.",
+     "from": 33,
+     "to": 62
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "After speaking in Zarahemla, Alma ordains priests and elders, baptizes the repentant, and blots out the names of the unrepentant.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Having established order in the church at Zarahemla, Alma crosses the river Sidon to preach in the valley of Gideon.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "In Gideon, Alma expresses hope that the people are in the path of righteousness and prophesies that the Son of God will be born of Mary at Jerusalem.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Alma urges the people of Gideon to repent, be baptized, and live in faith, hope, and charity.",
+     "from": 14,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Alma returns to Zarahemla, then preaches in Melek before traveling to Ammonihah, where the people reject him and cast him out.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "As Alma journeys toward Aaron in sorrow, an angel commands him to return to Ammonihah, where Amulek feeds him and welcomes him into his home.",
+     "from": 14,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Alma and Amulek preach to the people of Ammonihah, who mock Alma and claim they will never be destroyed.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Alma warns that the Lord would sooner spare the Lamanites than them unless they repent, and testifies that the Son of God will soon come.",
+     "from": 14,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Amulek tells how an angel commanded him to receive Alma, and testifies that Alma's words are true.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Skilled lawyers try to trap Amulek in his words, but he perceives their thoughts and warns that their iniquities will bring destruction.",
+     "from": 13,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The record explains the judges' wages and the Nephite measures of gold and silver, and Amulek refuses Zeezrom's offer of six onties of silver to deny God.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "Questioned by Zeezrom, Amulek testifies that there is one God, that Christ will save his people from their sins, and that all will be resurrected.",
+     "from": 26,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Seeing Zeezrom tremble at his own lies, Alma exposes his deceit and teaches that those who harden their hearts receive less of God's word.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Questioned by Antionah, Alma explains the fall of Adam and Eve, the probationary state of mankind, and the plan of redemption through the Son of God.",
+     "from": 19,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Alma teaches that priests are ordained after the order of the Son of God, called and prepared from the foundation of the world because of faith and good works.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Alma cites Melchizedek, king of Salem, as an example of a high priest who brought his people to peace, and urges the people of Ammonihah to repent now.",
+     "from": 14,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Some people in Ammonihah believe, including Zeezrom, while the rulers bind Alma and Amulek and cast believers' wives and children into fire.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "After being beaten and imprisoned for many days, Alma and Amulek pray for strength, break their cords, and walk free as the prison collapses on their captors.",
+     "from": 14,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Alma and Amulek leave Ammonihah for Sidom, where they find exiled believers and Alma heals Zeezrom of a burning fever and baptizes him.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Alma establishes the church in Sidom and takes Amulek to live with him in Zarahemla, while Amulek is rejected by his former kin.",
+     "from": 13,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Lamanite armies destroy Ammonihah in one day, and Zoram, guided by Alma's prophetic counsel, rescues the Nephite captives.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Alma, Amulek, and others preach repentance and prepare the people for Christ's coming.",
+     "from": 13,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Alma meets Mosiah's sons rejoicing in the Lord after fourteen years among the Lamanites, and the record turns to their mission.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Ammon enters the land of Ishmael, becomes servant to King Lamoni, and defends the king's flocks at the waters of Sebus with his sling and sword.",
+     "from": 19,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Amazed by Ammon's faithfulness and power, King Lamoni asks who he is and agrees to hear his words.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "Ammon teaches Lamoni about God, the creation, the fall, and the coming of Christ, until the king cries for mercy and falls to the earth.",
+     "from": 24,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "After two days and two nights, the queen sends for Ammon, who declares that Lamoni will rise the next day.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Lamoni rises testifying of the Redeemer, and as the king, queen, and Ammon collapse in joy, a converted servant named Abish gathers the multitude and raises the queen.",
+     "from": 12,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "The Lord tells Ammon to go with Lamoni to Middoni to free his brothers from prison, and along the way they meet Lamoni's father, the king over all the land.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "When the old king tries to slay Lamoni, Ammon withstands him with his sword, spares his life in exchange for freeing his brothers, and wins the king's respect.",
+     "from": 14,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The record turns to Aaron, Muloki, and Ammah, who are rejected by Amalekites in Jerusalem and imprisoned in Middoni until Ammon and Lamoni free them.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Lamoni returns to Ishmael, establishes religious liberty, and builds synagogues while his people turn to the Lord.",
+     "from": 18,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Guided by the Spirit, Aaron visits Lamoni's father, teaches him the plan of redemption, and sees the old king pray and collapse with joy before his household believes.",
+     "from": 1,
+     "to": 26
+    },
+    {
+     "text": "The old king issues a proclamation granting protection to Mosiah's sons, and Mormon describes the geography of the Nephite and Lamanite lands.",
+     "from": 27,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Protected by the king's decree, Aaron and his brethren convert thousands of Lamanites, who take the name Anti-Nephi-Lehies and never fall away.",
+     "from": 1,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "When unconverted Lamanites prepare for war, the Anti-Nephi-Lehies refuse to shed blood and bury their weapons deep in the earth.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Attacked without resisting, over a thousand Anti-Nephi-Lehies die praising God, moving many of their attackers to lay down their weapons and join them.",
+     "from": 20,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Angry Lamanites cross into the borders of Zarahemla and destroy Ammonihah, then suffer defeat at Nephite hands, fulfilling Abinadi's prophecy against Noah's seed.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Many more Lamanites lay down their weapons and join the people of Anti-Nephi-Lehi while keeping the law of Moses.",
+     "from": 13,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Ammon rejoices with his brothers over the thousands of Lamanite souls brought to the knowledge of God through their fourteen-year mission.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Ammon recalls how they endured mockery, hunger, and imprisonment by trusting God's power rather than fleeing.",
+     "from": 23,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "To protect the Anti-Nephi-Lehies from further slaughter, Ammon and the Nephites welcome them into Zarahemla and give them the land of Jershon.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "Known afterward as the people of Ammon, they support the Nephite armies with their substance while the Nephites guard them.",
+     "from": 26,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "A tremendous battle leaves tens of thousands of Lamanites and Nephites slain, bringing great mourning across the land.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Mormon reflects on the sorrow of the wicked and the joy of the righteous who die in the Lord.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "Alma wishes he could speak with the trump of God to cry repentance to the world, yet submits to the Lord's will.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Alma rejoices in the success of Mosiah's sons and in what the Lord has done for his fathers.",
+     "from": 9,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "An anti-Christ named Korihor preaches in Zarahemla, Jershon, and Gideon that there will be no Christ, and is brought before chief judge Nephihah and Alma.",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "text": "Korihor denies God and demands a sign, so Alma strikes him dumb by God's power, and Korihor confesses the devil deceived him before being trodden down by Zoramites.",
+     "from": 31,
+     "to": 60
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "Hearing that the Zoramites have fallen into idolatry in Antionum, Alma leads Ammon, Aaron, Omner, Amulek, Zeezrom, and his sons Shiblon and Corianton to reclaim them.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "They watch the Zoramites offer a proud, identical prayer atop a stand called Rameumptom, and Alma prays for strength to bear their afflictions.",
+     "from": 12,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "Seeing poor Zoramites cast out of their synagogues, Alma teaches them on the hill Onidah that humility prepares the heart for faith.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "Alma likens God's word to a seed that swells and grows into a tree of everlasting life if nourished with faith and diligence.",
+     "from": 26,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Asked how to plant the seed, Alma quotes Zenos, Zenock, and Moses to show that people can pray anywhere and look to the Son of God for life.",
+     "from": 1,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "Amulek testifies that Christ's infinite and eternal sacrifice fulfills the law of Moses and brings mercy to all who repent.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Amulek urges the Zoramites to pray continually, care for the needy, and prepare for eternity now, without procrastinating repentance.",
+     "from": 18,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "Angry Zoramite rulers cast out the believers, who flee to Jershon and are welcomed by the people of Ammon, while Alma grieves over the Zoramites' hardness.",
+     "from": 1,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "Commanding his oldest son Helaman, Alma recounts how an angel struck him down while he sought to destroy the church.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Alma describes three days of torment until he remembered his father's words about Jesus Christ, cried for mercy, and felt exquisite joy.",
+     "from": 12,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "Alma entrusts the records, including the plates of brass, to Helaman, charging him to keep a record on the plates of Nephi and to keep these things sacred.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Alma tells Helaman to keep the twenty-four plates but not to reveal the secret oaths of the destroyed people they record, gives him the Liahona, and likens it to the words of Christ.",
+     "from": 21,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "Alma commends his son Shiblon for his faithfulness and endurance among the Zoramites, urging him to keep trusting God and avoid pride.",
+     "from": 1,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "Alma reproves his son Corianton for forsaking his ministry to chase the harlot Isabel in Siron, warning of the seriousness of sexual sin.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Alma urges Corianton to repent and teach the people, explaining that Christ's coming is made known beforehand to prepare souls.",
+     "from": 12,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "Addressing Corianton's questions, Alma explains that between death and the resurrection, righteous spirits enter paradise while wicked spirits enter outer darkness.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Alma clarifies the first resurrection and states that every limb and joint will be restored to its proper and perfect frame.",
+     "from": 15,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "s": [
+    {
+     "text": "Alma teaches Corianton that restoration means bringing back good for good and evil for evil, declaring that wickedness never was happiness.",
+     "from": 1,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "s": [
+    {
+     "text": "Alma explains how Adam and Eve's fall brought both physical and spiritual death, making mortal life a probationary time to repent.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Alma teaches that Christ's atonement satisfies justice so mercy can claim the penitent, and sends Corianton back to preach.",
+     "from": 15,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "s": [
+    {
+     "text": "When Zoramites and Lamanites under Zerahemnah attack, the young Nephite commander Moroni equips his army with armor and shields.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Guided by Alma's prophetic counsel, Moroni and Lehi trap Zerahemnah's army at the river Sidon and force them to yield.",
+     "from": 23,
+     "to": 54
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "s": [
+    {
+     "text": "Moroni offers to spare Zerahemnah's army if they surrender their weapons and covenant peace, and after fierce fighting, Zerahemnah and his survivors agree.",
+     "from": 1,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "s": [
+    {
+     "text": "Helaman affirms his faith in Christ, receives Alma's prophecy of the Nephites' future destruction, and later Alma departs and is never seen again.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Helaman and his brethren travel through the land to reestablish the church, though many grow proud and refuse to heed them.",
+     "from": 20,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "s": [
+    {
+     "text": "When Amalickiah plots to become king, Moroni tears his coat to make a title of liberty and rallies the people to defend their freedom and religion.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "Moroni cuts off Amalickiah's fleeing followers, executes or imprisons dissenters who refuse the covenant of liberty, and brings peace for a time.",
+     "from": 29,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "s": [
+    {
+     "text": "Fleeing to the Lamanites, Amalickiah tricks Lehonti into surrendering his army, slowly poisons Lehonti, and assumes command of the Lamanite forces.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Amalickiah has his servants stab the Lamanite king, blames the king's own servants, and marries the queen to become king himself.",
+     "from": 20,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "s": [
+    {
+     "text": "Amalickiah stirs the Lamanites to war while Moroni fortifies Nephite cities and inspires his people to defend their families and liberty.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Mormon praises Moroni, Helaman, and their brethren for their devotion to God and peace.",
+     "from": 19,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "s": [
+    {
+     "text": "Attacking Ammonihah and Noah, the Lamanites find Moroni's new ditches, walls, and towers impregnable and retreat after losing many captains.",
+     "from": 1,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "s": [
+    {
+     "text": "Moroni builds fortified cities along the borders, bringing years of prosperity until Morianton tries to seize Lehi's land and is stopped by Teancum.",
+     "from": 1,
+     "to": 36
+    },
+    {
+     "text": "Nephihah dies and his son Pahoran becomes chief judge, maintaining the laws in righteousness.",
+     "from": 37,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "s": [
+    {
+     "text": "When king-men seek to overthrow the free government, Moroni suppresses their rebellion, while Amalickiah captures several Nephite coastal cities.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "On the borders of Bountiful, Teancum sneaks into the Lamanite camp at night and slays Amalickiah with a javelin in his tent.",
+     "from": 29,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "s": [
+    {
+     "text": "Amalickiah's brother Ammoron becomes Lamanite king, while Moroni, Teancum, and Lehi use a decoy strategy to retake Mulek and kill Jacob.",
+     "from": 1,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "s": [
+    {
+     "text": "Moroni puts Lamanite prisoners to work fortifying Bountiful, while two thousand young sons of the people of Ammon covenant to fight for liberty under Helaman.",
+     "from": 1,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "s": [
+    {
+     "text": "Ammoron asks to exchange prisoners, Moroni answers with a warning of God's wrath unless the Lamanites withdraw, and Ammoron replies with an angry letter vowing vengeance.",
+     "from": 1,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "s": [
+    {
+     "text": "Moroni uses a Lamanite descendant named Laman to bring wine to the guards at Gid, freeing the Nephite prisoners without bloodshed.",
+     "from": 1,
+     "to": 24
+    },
+    {
+     "text": "Moroni prepares to attack the city Morianton, which the Lamanites have fortified into a stronghold.",
+     "from": 25,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "s": [
+    {
+     "text": "In an epistle to Moroni, Helaman reports how he and Antipus used his two thousand young warriors as a decoy to draw the Lamanites out of Antiparah.",
+     "from": 1,
+     "to": 44
+    },
+    {
+     "text": "Helaman's stripling warriors fight bravely, lose Antipus, and secure victory with every single young man surviving.",
+     "from": 45,
+     "to": 57
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "s": [
+    {
+     "text": "Helaman recounts taking Cumeni by cutting off supplies, and a desperate battle in which two hundred of his two thousand and sixty youths faint from loss of blood.",
+     "from": 1,
+     "to": 27
+    },
+    {
+     "text": "Gid reports that the prisoners rose up on hearing the Lamanite armies, and that his men returned in time to save Cumeni.",
+     "from": 28,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "s": [
+    {
+     "text": "Short on supplies and reinforcements, Helaman, Gid, and Teomner trick the Lamanites out of Manti by night and retake the city without bloodshed.",
+     "from": 1,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "s": [
+    {
+     "text": "Rejoicing in Helaman's success, Moroni writes to Pahoran for aid, then grieves when Lamanites capture Nephihah after the people fail to receive help.",
+     "from": 1,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "s": [
+    {
+     "text": "Moroni writes a sharp letter to Pahoran, blaming the government's neglect for Nephite losses and threatening to march on Zarahemla if aid is withheld.",
+     "from": 1,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "s": [
+    {
+     "text": "Pahoran replies without anger, explaining that king-men drove him from Zarahemla to Gideon and urging Moroni to unite with him.",
+     "from": 1,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "s": [
+    {
+     "text": "Moroni joins Pahoran, slays Pachus, restores free government, and retakes Nephihah while Teancum slays Ammoron before dying himself.",
+     "from": 1,
+     "to": 39
+    },
+    {
+     "text": "With the Lamanites driven out, peace returns, Helaman preaches repentance, the church prospers, and Helaman dies.",
+     "from": 40,
+     "to": 52
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "s": [
+    {
+     "text": "Shiblon takes the sacred records, Hagoth builds ships that sail northward, and Shiblon dies leaving the records to Helaman's son Helaman.",
+     "from": 1,
+     "to": 17
+    }
+   ]
+  }
+ ]
+}

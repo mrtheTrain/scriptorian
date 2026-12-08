@@ -1,0 +1,32 @@
+{
+ "volume": "bofm",
+ "book": "jarom",
+ "summary": {
+  "text": "Jarom, the son of Enos, writes briefly on the small plates, noting that two hundred years have passed since Lehi left Jerusalem. Although the Nephites are often stiffnecked, they keep the law of Moses and grow strong in the land, multiplying in riches, buildings, and tools. When the more numerous Lamanites repeatedly come to battle, faithful Nephite kings and leaders fortify their cities and drive them back. Meanwhile, prophets, priests, and teachers labor diligently to persuade the people to look forward to the Messiah. After two hundred and thirty-eight years, Jarom delivers the plates to his son Omni.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Jarom, son of Enos, writes briefly because the plates are small, noting that two hundred years have passed and the Nephites have grown strong while keeping the law of Moses.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The more numerous Lamanites, who drink the blood of beasts, repeatedly battle the Nephites, whose faithful kings and leaders fortify cities, multiply in riches and tools, and sweep them from their lands.",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "text": "Prophets, priests, and teachers exhort the Nephites to keep the law of Moses and look forward to the Messiah, and after two hundred and thirty-eight years, Jarom gives the plates to Omni.",
+     "from": 10,
+     "to": 15
+    }
+   ]
+  }
+ ]
+}

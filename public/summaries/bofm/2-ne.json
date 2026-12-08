@@ -1,0 +1,616 @@
+{
+ "volume": "bofm",
+ "book": "2-ne",
+ "summary": {
+  "text": "Before dying in the promised land, Lehi blesses his family, counsels his sons, and testifies of the Messiah and the choice seer Joseph. After Lehi's death, Nephi flees from Laman and Lemuel into the wilderness, settles in the land of Nephi, builds a temple, and consecrates his brothers Jacob and Joseph as priests. Jacob teaches of the resurrection, the atonement of Christ, and the gathering of Israel. Nephi then records many chapters from Isaiah, prophesies of the coming forth of a sealed book and the restoration of scripture in the last days, and closes with plain teachings on the doctrine of Christ and enduring to the end.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   27,
+   29,
+   31,
+   33
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Lehi speaks to his family in the land of promise, recounting their deliverance from Jerusalem and promising the land will be kept for the righteous.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Sensing his approaching death, Lehi pleads with his sons to awake, put on the armor of righteousness, and stay united so they will not be cursed.",
+     "from": 13,
+     "to": 22
+    },
+    {
+     "text": "Lehi urges his sons to obey Nephi, blesses Zoram for his faithfulness, and promises Zoram's seed will be blessed with Nephi's seed.",
+     "from": 23,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Lehi speaks to his son Jacob, testifying that the Messiah will lay down his life for all people and bring to pass the resurrection.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Lehi explains that there must be opposition in all things, recounting how Adam and Eve fell in the garden of Eden and had children.",
+     "from": 11,
+     "to": 21
+    },
+    {
+     "text": "Lehi tells Jacob that all people are free to choose liberty and eternal life through the Mediator, or captivity and death according to the devil's power.",
+     "from": 22,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Lehi blesses his youngest son, Joseph, quoting ancient Joseph in Egypt who prophesied that a righteous branch would be raised up from his seed.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Lehi continues quoting Joseph's prophecy of a choice seer named Joseph, like his father, who will bring forth the Lord's word to his descendants.",
+     "from": 14,
+     "to": 21
+    },
+    {
+     "text": "Lehi promises Joseph that his seed will not be destroyed and blesses him, assuring him that his words will be fulfilled.",
+     "from": 22,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Lehi blesses the children of Laman, Lemuel, and Ishmael's sons, blesses Sam and his seed with Nephi's, and then dies and is buried.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Soon after Lehi's death, Laman, Lemuel, and Ishmael's sons grow angry with Nephi because of the Lord's warnings, causing Nephi deep sorrow.",
+     "from": 13,
+     "to": 19
+    },
+    {
+     "text": "Nephi writes a psalm recalling God's past deliverance, praying for strength against his enemies and asking the Lord to guide him in a plain path.",
+     "from": 20,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "When Laman and Lemuel seek to kill him, the Lord warns Nephi to flee into the wilderness with Sam, Zoram, Jacob, Joseph, his sisters, and all who believe.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "After many days, they settle in a land they call Nephi, where Nephi brings the plates of brass, teaches his people to build, and constructs a temple.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "The Lord sends a sore cursing upon Laman's followers, who become an idle people, while Nephi's people live industriously, consecrate Jacob and Joseph as priests, and keep two sets of plates.",
+     "from": 20,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "At Nephi's request, Jacob speaks to the people, explaining that he will read Isaiah's words concerning the house of Israel.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Jacob reads Isaiah's prophecy of Gentiles gathering Israel, and testifies that the Jews will crucify the Holy One of Israel, be scattered, and later be restored.",
+     "from": 6,
+     "to": 11
+    },
+    {
+     "text": "Jacob declares that the Gentiles who fight against Zion will perish, while the Lord will deliver his covenant people and destroy their enemies.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Continuing from Isaiah, the Lord asks Israel why they sold themselves for their iniquities and declares his power to dry the sea and darken the heavens.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The speaker describes enduring blows and spitting without turning back, trusting the Lord to justify him, while warning those who walk by their own sparks.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The Lord tells those seeking righteousness to remember Abraham and Sarah, promising that Zion will be comforted and the redeemed will return with joy.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The Lord urges his people not to fear mortal oppressors, promising to remove the cup of fury from Jerusalem and place it in her enemies' hands.",
+     "from": 12,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Jacob explains that without an infinite atonement, flesh would remain subject to the devil, and testifies that the resurrection will restore all people's bodies and spirits.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Jacob declares that all people will stand before the Holy One of Israel to be judged, praising God's greatness and pronouncing woe on willful sinners.",
+     "from": 15,
+     "to": 27
+    },
+    {
+     "text": "Jacob warns against pride, riches, idol worship, and priestcrafts, inviting all to come to the Holy One of Israel and buy without money or price.",
+     "from": 28,
+     "to": 43
+    },
+    {
+     "text": "Jacob shakes his garments to show he is free from their blood, urges them to turn from sin, and promises to speak further on the morrow.",
+     "from": 44,
+     "to": 54
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The next day, Jacob tells the people that an angel revealed the Savior's name as Christ, who will be rejected by the Jews before they are gathered back.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Jacob prophesies that this land is consecrated to Lehi's seed, that no kings will rule the Gentiles here, and that all who fight against Zion will perish.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "Jacob tells his people not to hang down their heads, for the Lord remembers those on the isles of the sea, and urges them to reconcile themselves to God's will.",
+     "from": 20,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Nephi states that Jacob spoke many more things, and explains that he records Isaiah's words because Isaiah, like himself and Jacob, saw the Redeemer.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Nephi expresses his delight in proving the truth of Christ's coming through the words of Isaiah and the law of Moses.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Quoting Isaiah, Nephi records a vision of the Lord's house established in the tops of the mountains, where nations come to learn peace and forsake idolatry.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Isaiah warns that the day of the Lord will humble the proud and lofty, causing people to hide in caves from the Lord's terror.",
+     "from": 10,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Isaiah prophesies that the Lord will strip Jerusalem and Judah of food, water, and leaders because of their sin and oppression of the poor.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Isaiah describes how the Lord will humble the haughty daughters of Zion, replacing their fine ornaments with sorrow and desolation.",
+     "from": 16,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Isaiah writes of a day when seven women will seek one man's name, and those left in Zion will be called holy.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He describes the Lord cleansing Zion's filth and covering its assemblies with a cloud by day and a flaming fire by night.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Isaiah sings a parable of a well-tended vineyard that produced wild grapes, explaining that the vineyard is the house of Israel and Judah.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Isaiah pronounces woes upon those who hoard land, drink heavily, call evil good, and justify the wicked for a reward.",
+     "from": 8,
+     "to": 23
+    },
+    {
+     "text": "He warns that the Lord will lift up an ensign to distant nations, who will come swiftly like roaring lions against his people.",
+     "from": 24,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "In the year King Uzziah died, Isaiah sees the Lord on a high throne surrounded by seraphim, and a seraph touches his lips with a live coal.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Isaiah volunteers to go when the Lord asks whom to send, and is told to warn a people who will not understand until their land is wasted.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "When Syria and Ephraim ally against Judah, the Lord sends Isaiah and his son Shearjashub to reassure King Ahaz that the plot will fail.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "When Ahaz refuses to ask for a sign, Isaiah declares that a virgin will bear a son called Immanuel before those two kings fall.",
+     "from": 10,
+     "to": 16
+    },
+    {
+     "text": "Isaiah warns that the Lord will bring the king of Assyria upon Judah, leaving the land overgrown with briers and thorns.",
+     "from": 17,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Isaiah records the birth of his son Maher-shalal-hash-baz, foretelling that Assyria will spoil Damascus and Samaria and overflow Judah.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The Lord tells Isaiah not to fear the people's confederacies, while Isaiah seals the testimony among his disciples and warns against seeking wizards.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Isaiah promises that people walking in darkness will see a great light, and that a child will be born to rule with peace and justice forever.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Isaiah describes the Lord's anger against proud Israel, who refused to repent after repeated blows and turned against one another.",
+     "from": 8,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Isaiah pronounces woe on unjust lawmakers and warns that Assyria, the Lord's rod of anger, will plunder wicked nations while boasting of its own strength.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The prophet declares that once the Lord finishes his work on Mount Zion, he will punish Assyria's pride and leave only a remnant of Israel.",
+     "from": 12,
+     "to": 23
+    },
+    {
+     "text": "Isaiah encourages Zion not to fear Assyria, describing the invader's advance toward Jerusalem before the Lord cuts it down.",
+     "from": 24,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Isaiah prophesies of a stem from Jesse who will judge the poor with righteousness, bringing a time when animals dwell peacefully together without harm.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He foretells that the Lord will set up an ensign to gather the outcasts of Israel and Judah from the four corners of the earth.",
+     "from": 10,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Isaiah records a song of praise thanking the Lord for turning away his anger and becoming Israel's strength and salvation.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The song calls on the people to praise the Lord's name and declare his great deeds among all nations.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Isaiah utters a burden against Babylon, describing the Lord mustering armies for battle and darkening the sun, moon, and stars in his wrath.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He prophesies that the Medes will overthrow Babylon, leaving the once-proud city uninhabited and overrun by wild beasts.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Isaiah foretells that the Lord will have mercy on Jacob, settle Israel in their own land, and give them rest from Babylon's oppression.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He describes the fall of Lucifer, who sought to exalt his throne above God, and the sweeping destruction of Babylon's name and remnant.",
+     "from": 12,
+     "to": 23
+    },
+    {
+     "text": "The Lord swears to break Assyria in his land and warns Palestina not to rejoice, for Zion's poor will find refuge.",
+     "from": 24,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Nephi explains that Isaiah is plain to those filled with the spirit of prophecy, and foretells Jerusalem's destruction, the captivity in Babylon, and the Jews' return to their land.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Nephi testifies that the Jews will reject and crucify the Only Begotten, then be scattered and scourged until they believe in Christ, the only name by which they can be saved.",
+     "from": 12,
+     "to": 21
+    },
+    {
+     "text": "Nephi states that his people keep the law of Moses while looking forward to Christ, teaching their children to rejoice in him and obey his words.",
+     "from": 22,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Nephi prophesies that after Christ rises from the dead, he will show himself to Nephi's seed, who will enjoy peace before falling into wickedness and destruction.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Nephi foretells that the Gentiles will fight against Zion and build secret combinations, while the words of his people's dead prophets will speak from the dust.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "Nephi declares that the Lord works only for the benefit of the world, forbids priestcrafts, and invites all people to come unto him freely.",
+     "from": 23,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Nephi prophesies that in the last days nations will be drunken with iniquity, and a sealed book containing a revelation from God will be brought forth.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Three witnesses and others will behold the book, while a learned man refuses to read the sealed words, leading the Lord to use an unlearned man instead.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "The Lord promises to do a marvelous work and a wonder, causing the deaf to hear the book's words, the blind to see, and the meek to rejoice.",
+     "from": 23,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "Nephi warns of a future day when churches will contend, teach false and vain doctrines, deny miracles, and rob the poor while puffing themselves up in pride.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He describes how the devil will pacify some into thinking all is well in Zion, flatter others, and lead captives down to hell.",
+     "from": 15,
+     "to": 23
+    },
+    {
+     "text": "Nephi pronounces woe on those at ease in Zion or claiming they have enough of God's word, warning that God gives line upon line to the humble.",
+     "from": 24,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "The Lord rebukes Gentiles who reject additional scripture by saying a Bible is enough, reminding them that he remembers all nations.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The Lord declares that he speaks to all nations, and that the records of the Jews, the Nephites, and the other tribes will come together in one.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "Nephi tells his people that repentant Gentiles will be numbered with Israel, and that the book's words will go to Lehi's seed, who will believe in Christ.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Nephi foretells that the wicked will be destroyed by fire, Satan will have no power for many years, and the earth will be full of the knowledge of the Lord.",
+     "from": 9,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "Nephi writes plainly of the doctrine of Christ, explaining why the Son of God, though holy, was baptized by water to fulfill all righteousness.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Nephi teaches that following Christ requires repentance, baptism by water and the Holy Ghost, and enduring to the end along the strait and narrow path.",
+     "from": 10,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "Addressing his people's questions on what to do after entering the path, Nephi says angels speak by the Holy Ghost, who shows all things they should do.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Nephi urges them to feast upon the words of Christ and always pray, promising that the Lord will consecrate their performance for their souls' welfare.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Nephi acknowledges his weakness in writing, affirms his words persuade people to do good, and expresses his charity for his people.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Nephi declares his charity for the Jew and the Gentiles, bids farewell, and testifies that his words will stand at the judgment bar of God and that those who believe in Christ will believe them.",
+     "from": 8,
+     "to": 15
+    }
+   ]
+  }
+ ]
+}

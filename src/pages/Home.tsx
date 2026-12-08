@@ -3,6 +3,7 @@ import { loadBook, loadLibrary } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
 import { getLastRead, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
+import { VolumeSummary } from "../components/Summaries";
 
 function TodaysVerse() {
   const [volume, book, chapter, verse] = todaysVerse();
@@ -96,6 +97,7 @@ export default function Home() {
                   {vol.books.length > 1 ? `${vol.books.length} books` : `${vol.books[0].chapters} sections`}
                 </span>
               </h3>
+              <VolumeSummary volume={vol.id} title={vol.title} />
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {vol.books.map((b) => (
                   <li key={b.id}>

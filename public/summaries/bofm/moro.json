@@ -1,0 +1,176 @@
+{
+ "volume": "bofm",
+ "book": "moro",
+ "summary": {
+  "text": "Writing after the Nephites' destruction, Moroni records church instructions he received on conferring the Holy Ghost, ordaining priests and teachers, blessing the sacrament bread and wine, and baptizing repentant believers. He preserves a sermon by his father Mormon on faith, hope, and charity—the pure love of Christ—along with two epistles from Mormon condemning infant baptism and describing the Nephites' final depravity and cannibalism. In his closing chapter, Moroni exhorts readers to ask God in Christ's name with real intent to know the truth of the Book of Mormon by the Holy Ghost, lists spiritual gifts, and bids farewell.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Moroni writes a few more things because he has not yet been slain by the Lamanites, who kill every Nephite that will not deny Christ.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Moroni affirms he will not deny Christ, wanders wherever he can for safety, and writes for the benefit of his Lamanite brethren.",
+     "from": 3,
+     "to": 4
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Moroni records the words Christ spoke to the twelve Nephite disciples when laying his hands upon their heads.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Christ gave them power to confer the Holy Ghost upon those they baptized in his name.",
+     "from": 3,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Moroni explains how the disciples, called elders of the church, ordained priests and teachers by laying hands upon them and praying.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "They ordained them in the name of Jesus Christ by the power of the Holy Ghost to preach repentance and remission of sins.",
+     "from": 3,
+     "to": 4
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Moroni records how elders and priests administered the bread, kneeling with the church to pray unto the Father in Christ's name.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The prayer asks God to bless and sanctify the bread to the souls of those who partake in remembrance of Christ's body.",
+     "from": 3,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Moroni notes that the elders and priests took the cup and administered the wine in the same manner.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "The prayer asks God to bless and sanctify the wine to the souls of those who drink it in remembrance of Christ's blood.",
+     "from": 2,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Moroni describes how only those bringing forth fruits of repentance were baptized, nourished by God's good word, and numbered among the church.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Church members met often to fast, pray, partake of the sacrament, and conduct meetings by the power of the Holy Ghost.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Moroni preserves a sermon by his father Mormon explaining that every good thing comes from Christ and every evil thing from the devil.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Mormon teaches that angels still minister and miracles continue through faith, urging them to have hope through Christ's atonement.",
+     "from": 20,
+     "to": 42
+    },
+    {
+     "text": "Mormon teaches that charity is the pure love of Christ, without which a person is nothing, and urges them to pray to be filled with it.",
+     "from": 43,
+     "to": 48
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Moroni copies an epistle from Mormon rebuking disputes over baptizing little children, declaring that little children are whole and alive in Christ.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Mormon calls infant baptism a solemn mockery before God, warning that those who die without repenting and loving God face destruction.",
+     "from": 16,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "In a second epistle, Mormon tells Moroni of a terrible battle, lamenting that Nephites and Lamanites alike torture, murder, and eat human flesh.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Commending Moroni to God, Mormon urges him to keep laboring and praying for the people even as their destruction approaches.",
+     "from": 15,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Closing the record, Moroni exhorts readers to ask God in Christ's name with a sincere heart and real intent to know its truth by the Holy Ghost.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Moroni lists spiritual gifts given by the Spirit of Christ, affirms that faith, hope, and charity abide, and invites all to come unto Christ and be perfected before he goes to rest.",
+     "from": 8,
+     "to": 34
+    }
+   ]
+  }
+ ]
+}

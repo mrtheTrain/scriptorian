@@ -1,0 +1,150 @@
+{
+ "volume": "bofm",
+ "book": "morm",
+ "summary": {
+  "text": "At age ten, Mormon is charged by Ammaron to retrieve the plates of Nephi from the hill Shim when he turns twenty-four. Leading the Nephite armies from age sixteen through devastating wars with the Lamanites, Mormon grieves over his people's hardness, refuses to lead them in wickedness for a time, and later sees them driven to the land of Cumorah. After hiding the records in Cumorah, Mormon witnesses the final battle where all Nephites except twenty-four—including himself and his son Moroni—are slain. Moroni finishes the record alone, calling on future readers to repent and believe in Christ.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Ammaron tells ten-year-old Mormon where to find the plates of Nephi in the hill Shim when he turns twenty-four, and Mormon witnesses early wars at age eleven.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "At age fifteen, Mormon is visited of the Lord, though wickedness and Gadianton's robbers fill the land and the three disciples depart.",
+     "from": 13,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "At age sixteen, Mormon leads the Nephite armies against the Lamanites, retreating through repeated battles while the people mourn without true repentance.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Mormon retrieves the plates of Nephi from Shim, leads his people to a temporary treaty dividing the land, and fortifies the city of Shem.",
+     "from": 17,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "During ten years of peace, Mormon preaches repentance in vain, and when the Nephites swear by heaven to avenge their dead, he refuses to lead them.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Mormon writes to the twelve tribes of Israel and the Gentiles, testifying that all will stand before Christ's judgment-seat.",
+     "from": 17,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The Nephites attack the Lamanites at Desolation and Boaz, but suffer terrible defeat as the Lamanites sacrifice captured women and children to idols.",
+     "from": 1,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Resuming command without hope, Mormon sees the Nephites swept back by Lamanites, and addresses future readers.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Mormon writes that these records will come to the Gentiles and Lamanites' remnant so they may know Christ and be gathered.",
+     "from": 12,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Mormon asks the Lamanite king to gather at the hill Cumorah, hides all the records there save a few plates, and in the final battle two hundred and thirty thousand Nephites fall, leaving twenty-four survivors.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Looking over the slain bodies of his people, Mormon laments their fall and beauty.",
+     "from": 16,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Mormon addresses the Lamanite remnant, urging them to lay down weapons of war and know they belong to the house of Israel.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Mormon testifies that Jesus Christ rose from the dead and urges readers to believe, repent, and be baptized.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Alone after his father Mormon is slain, Moroni finishes his father's record as the Lamanites hunt down the last Nephites and fight among themselves.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Moroni warns future readers not to condemn his record's imperfections, prophesying of a wicked day when churches sell forgiveness and neglect the poor.",
+     "from": 12,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Moroni speaks to those who do not believe in Christ, asking how they could dwell with a holy God while remaining filthy.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Moroni testifies that God is a God of miracles who never changes, urges readers to pray in Christ's name, and defends his written style.",
+     "from": 15,
+     "to": 37
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "volume": "bofm",
+ "book": "enos",
+ "summary": {
+  "text": "Enos, the son of Jacob, goes into the forests to hunt beasts, where his father's teachings about eternal life sink deep into his heart. Kneeling in prayer all day and into the night, he hears the Lord's voice forgive his sins because of his faith in Christ. Enos then prays for the Nephites and struggles in prayer for the Lamanites, receiving a covenant that the Lord will preserve the Nephite records and bring them forth to the Lamanites in his own due time. Afterward, Enos prophesies among the Nephites, describes ongoing wars and the Lamanites' wild, idolatrous life, and closes in old age rejoicing in his Redeemer and awaiting his rest.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Enos goes to hunt beasts in the forests, remembers his father's words, prays all day and into the night, and hears a voice forgiving his sins because of his faith in Christ.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Enos prays for the Nephites and struggles in prayer for the Lamanites, and the Lord covenants to preserve the Nephite records and bring them forth to the Lamanites in his own due time.",
+     "from": 9,
+     "to": 18
+    },
+    {
+     "text": "Enos prophesies among the Nephites, contrasts their farming and stiffneckedness with the Lamanites' wild, idolatrous life and ongoing wars, and rejoices in his Redeemer as he nears the grave.",
+     "from": 19,
+     "to": 27
+    }
+   ]
+  }
+ ]
+}

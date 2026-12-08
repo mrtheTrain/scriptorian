@@ -1,0 +1,32 @@
+{
+ "volume": "bofm",
+ "book": "4-ne",
+ "summary": {
+  "text": "Following Jesus Christ's visit, all people across the land convert to the Lord, live with all things in common, and enjoy nearly two hundred years of peace, unity, and miracles with no Nephites, Lamanites, or other divisions. Eventually, a small group breaks away to take the name Lamanites, followed by growing pride, costly apparel, false churches, and the revival of Gadianton's robbers. Wickedness spreads until only the three disciples and a few righteous remain, and after three hundred and twenty years, Ammaron hides all the sacred records in the hill Shim.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Thirty-six years after Christ's birth, all the people convert, hold all things in common, perform miracles, and live in peace with no divisions for more than a hundred years.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "A small group takes the name Lamanites, pride and costly apparel return, false churches arise, and persecutors try in vain to kill the three disciples.",
+     "from": 20,
+     "to": 34
+    },
+    {
+     "text": "People divide again into Nephites and Lamanites, Gadianton's robbers spread across the land, and Ammaron hides the sacred records unto the Lord.",
+     "from": 35,
+     "to": 49
+    }
+   ]
+  }
+ ]
+}

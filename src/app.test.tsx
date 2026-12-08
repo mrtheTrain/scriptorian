@@ -58,6 +58,34 @@ describe("the reader", () => {
   });
 });
 
+describe("summaries", () => {
+  const mainText = () => document.querySelector("main")?.textContent ?? "";
+
+  it("shows a chapter's summary in the reader, with links to its verses", async () => {
+    renderAt("/bofm/alma/32");
+    await waitFor(() => expect(mainText()).toMatch(/Chapter summary/), { timeout: 15000 });
+    expect(mainText()).toMatch(/hill Onidah/);
+    expect(document.querySelector('main a[href="/bofm/alma/32#v26"]')).not.toBeNull();
+  });
+
+  it("shows a book's summary and every chapter's on the book page", async () => {
+    renderAt("/bofm/1-ne");
+    await waitFor(() => expect(mainText()).toMatch(/Chapter by chapter/), { timeout: 15000 });
+    expect(mainText()).toMatch(/Lehi/);
+    expect(document.querySelector('main a[href="/bofm/1-ne/22#v23"]')).not.toBeNull();
+  });
+
+  it("shows the volume summary on the home page, and nothing for books without summaries", async () => {
+    renderAt("/");
+    await waitFor(() => expect(mainText()).toMatch(/About .*Book of Mormon/), { timeout: 15000 });
+    cleanup();
+    renderAt("/ot/gen/1");
+    await waitFor(() => expect(mainText()).toMatch(/Genesis 1/), { timeout: 15000 });
+    await new Promise((r) => setTimeout(r, 200));
+    expect(mainText()).not.toMatch(/Chapter summary/);
+  });
+});
+
 describe("dictionary", () => {
   it("normalizes words as they appear in verses", () => {
     expect(normalizeWord("Lord’s,")).toBe("lord's");

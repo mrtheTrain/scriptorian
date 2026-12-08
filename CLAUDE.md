@@ -82,6 +82,17 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   OCR repair. It prints coverage (~1,100 of ~1,800 Bible names) and the unrecognized-word share
   (~3.2%). Show Easton only for names that appear in the Bible, always attributed, quoted as
   printed, never as the app's voice. Never use the Church's Bible Dictionary or Guide to the Scriptures.
+- **Summaries** (`public/summaries/`, committed; shapes in `src/lib/summaries.ts`, shown by
+  `components/Summaries.tsx`): `index.json` holds each volume's summary and the books that have
+  summaries; `<vol>/<book>.json` a book summary and 1-4 sentences per chapter, each covering a verse
+  range in order. Shown folded in the reader (open state remembered), on the book page, and under
+  each volume on the home page, labeled as AI-drafted and checked. Drafted in Gemini by the owner
+  (no API keys) and then read against the verses by hand: drafts often put a fact one verse range
+  off, or pull a name or detail from another chapter. `npm run summaries:check`
+  (`scripts/lib/summaries-check.mjs`, tested) catches bad or skipped ranges, names the volume's
+  text never capitalizes, and quotations that aren't word for word; it can't tell whether a sentence
+  says what its verses say, so every new summary must still be read against its verses. Descriptive
+  only: no doctrine or application, never the Church's chapter headings. Book of Mormon done.
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).

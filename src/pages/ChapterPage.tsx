@@ -7,6 +7,7 @@ import { Breadcrumbs, Loading, Problem } from "../ui";
 import WordPanel from "../components/WordPanel";
 import VersePanel from "../components/VersePanel";
 import AskPanel from "../components/AskPanel";
+import { ChapterSummaryBox } from "../components/Summaries";
 import { useAuth } from "../lib/auth";
 import { useAskAccount } from "../lib/askAccount";
 import { isAskConfigured } from "../lib/firebase";
@@ -127,7 +128,8 @@ export default function ChapterPage() {
           </Link>
         </div>
       </div>
-      <p className="mb-6 text-sm text-stone-500">Tap a word for its 1828 meaning, or a verse number for related verses.</p>
+      <p className="mb-4 text-sm text-stone-500">Tap a word for its 1828 meaning, or a verse number for related verses.</p>
+      <ChapterSummaryBox volume={volume} book={book} chapter={n} label={label} />
       <ol className="space-y-3 font-scripture text-lg leading-relaxed" onClick={onTextClick}>
         {ch.verses.map((text, i) => {
           const [pv, pi] = picked?.at.split(":").map(Number) ?? [];
