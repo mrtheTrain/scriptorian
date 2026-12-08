@@ -92,8 +92,8 @@ describe("word-level repair", () => {
   it("applies the h->li confusion", () => {
     expect(repair("quahties")).toBe("qualities");
   });
-  it("applies word-initial ff->w only", () => {
-    expect(repair("ffiseman")).toBe("wiseman");
+  it("applies word-initial ff->w only, restoring an authority's capital", () => {
+    expect(repair("ffiseman")).toBe("Wiseman");
     expect(repair("affections")).toBe("affections");
   });
   it("applies the 7-confusions", () => {
@@ -259,6 +259,58 @@ describe("review fixes", () => {
   });
   it("repairs heljier to helper", () => {
     expect(textOf(load2("adjutor"))).toContain("A helper.");
+  });
+  it("recovers headwords whose C or G the OCR misread, and renames one the text confirms", () => {
+    expect(load2("emplastic")?.[0].p.join(" ")).toContain("as emplastic applications");
+    expect(load2("bosom")?.[0].p.join(" ")).toContain("Put thy hand in thy bosom.");
+  });
+});
+
+describe("several misreadings in one word", () => {
+  const vocab: [string, number][] = [
+    ["appointed", 300], ["protected", 200], ["small", 2000], ["preparation", 150], ["established", 400],
+    ["mountains", 300], ["heads", 300], ["hearts", 250], ["whose", 900], ["the", 90000], ["into", 3000],
+    ["person", 900], ["applied", 400], ["practice", 300], ["plants", 200], ["goods", 100], ["of", 90000],
+    ["a", 90000], ["an", 20000], ["word", 900], ["seems", 200], ["be", 9000], ["this", 8000], ["to", 90000],
+    ["different", 800], ["officer", 200], ["preside", 50], ["not", 9000], ["in", 90000], ["party", 200],
+    ["order", 500], ["flesh", 300], ["their", 5000], ["matter", 400], ["application", 100], ["emplastic", 3],
+  ];
+  const { repair: r } = makeRepairer({
+    headwords: new Set([...vocab.map(([w]) => w), "skillet", "fuliginous", "emplastie"]),
+    scripture: new Map([["the", 60000], ["small", 500], ["mountains", 200], ["heads", 100], ["hearts", 100],
+      ["whose", 300], ["into", 900], ["of", 9000], ["a", 9000], ["be", 3000], ["this", 2000], ["to", 9000],
+      ["appointed", 50], ["established", 60], ["flesh", 300], ["their", 2000], ["in", 9000], ["not", 3000]]),
+    names: new Set(),
+    ocrFreq: new Map([...vocab, ["diflerent", 39]]),
+    capFreq: new Map([["Walton", 200], ["Mergus", 3]]),
+    lemmas: lemmaCandidates,
+  });
+  it("fixes words with two or three misread letters", () => {
+    expect(r("an officer appoiiiteil to preside")).toBe("an officer appointed to preside");
+    expect(r("in a siiiall party")).toBe("in a small party");
+    expect(r("the establislicd order")).toBe("the established order");
+    expect(r("the moimtains")).toBe("the mountains");
+  });
+  it("leaves a near tie and real rare words alone", () => {
+    expect(r("their heails")).toBe("their heails"); // heads or hearts
+    expect(r("a skillet")).toBe("a skillet");
+    expect(r("fuliginous matter")).toBe("fuliginous matter");
+  });
+  it("reads '])' and '|)' as p, keeping the space the mark took", () => {
+    expect(r("a])erson")).toBe("a person");
+    expect(r("ap])lied to")).toBe("applied to");
+    expect(r("of])lants")).toBe("of plants");
+  });
+  it("repairs English inside an etymology bracket, not etymons", () => {
+    expect(r("[This seems to be a diflerent word.]")).toBe("[This seems to be a different word.]");
+    expect(r("[Sax. diflerent, a word.]")).toBe("[Sax. diflerent, a word.]");
+  });
+  it("repairs a misreading with a glued apostrophe", () => {
+    expect(r("a difl'erent word")).toBe("a different word");
+    expect(r("ff'alton.")).toBe("Walton.");
+  });
+  it("does not echo text toward a headword the OCR damaged", () => {
+    expect(r("an emplastic application", "emplastie")).toBe("an emplastic application");
   });
 });
 
