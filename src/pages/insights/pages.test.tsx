@@ -65,6 +65,21 @@ describe("every insight page renders", () => {
   });
 });
 
+describe("name pages render", () => {
+  it.each([
+    ["/names", /People & places/],
+    ["/names/Moses", /Moses/],
+    ["/names/Jacob?v=bofm", /Jacob/],
+    ["/names/Nephi%20(son%20of%20Lehi)", /Nephi \(son of Lehi\)/],
+    ["/names/Nobodyatall", /Nobodyatall/],
+    ["/names/Moses?v=zz", /Moses/],
+  ] as [string, RegExp][])("%s", async (url, heading) => {
+    const errors = await renderAt(url);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(heading);
+    expect(errors).toEqual([]);
+  });
+});
+
 describe("malformed links don't crash", () => {
   it.each([
     "/insights/phrases?book=nonsense",

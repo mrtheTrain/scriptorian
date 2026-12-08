@@ -5,8 +5,8 @@ import { findCitations } from "../lib/citations";
 import { loadLibrary, type Library } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
 
-/** Paragraph text with Webster's scripture citations turned into links to the reader. */
-function Linked({ text, library }: { text: string; library?: Library }) {
+/** Paragraph text with Webster's (or Easton's) scripture citations turned into links to the reader. */
+export function Linked({ text, library }: { text: string; library?: Library }) {
   const chapters = (volume: string, book: string) =>
     library?.volumes.find((v) => v.id === volume)?.books.find((b) => b.id === book)?.chapters ?? (library ? 0 : undefined);
   const parts: ReactNode[] = [];

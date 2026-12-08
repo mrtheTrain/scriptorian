@@ -68,6 +68,20 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   = PNG with title and credit via html-to-image, "Download spreadsheet" = CSV via `src/lib/export.ts`),
   and give it a `Connections` strip (`InsightsHub.tsx`) linking into at least one other insight with the
   reader's book/word/person carried in the URL (`?book=`, `?w=`, `?name=`, `?a=&b=`).
+- **Names** (`/names`, `/names/:label?v=<volume>`, `src/pages/NamePage.tsx`, `src/lib/names.ts`): an
+  entry for each person, place and people in `names.json`, built in the browser from our own data
+  (first mention, family with the verse behind each link, books, names mentioned together, every
+  verse). `?v=` only when another entry shares the label (`nodePath`). In the reader, tapping a name
+  opens a name card in `WordPanel`, resolved to the namesake whose verses include that verse
+  (`nameAtVerse`). Bible names add **Easton's Bible Dictionary** (1893, Library of Congress scan,
+  public domain): `npm run easton:fetch` → `data/raw/easton/`, `npm run easton:build` (after
+  `insights:build` and `dict:build`) → `public/easton/<letter>.json` (`{ key: [{ h, m?, p[] }] }`,
+  committed, shapes in `src/lib/easton.ts`). Only articles on names the Bible uses are kept (no
+  topical, book or language articles: they carry Easton's 19th-century Protestant views); damaged
+  headwords are recovered by alphabetical order and OCR look-alikes, and the text gets Webster's
+  OCR repair. It prints coverage (~1,100 of ~1,800 Bible names) and the unrecognized-word share
+  (~3.2%). Show Easton only for names that appear in the Bible, always attributed, quoted as
+  printed, never as the app's voice. Never use the Church's Bible Dictionary or Guide to the Scriptures.
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { lookup, normalizeWord, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
 import DictionaryEntry from "../components/DictionaryEntry";
@@ -38,7 +38,15 @@ export default function DictionaryPage() {
       </form>
       {loading && word && <Loading />}
       {error && <Problem>The dictionary couldn't be loaded.</Problem>}
-      {data && data.entries.length === 0 && <p className="text-stone-600 dark:text-stone-400">No entry for “{data.word}”.</p>}
+      {data && data.entries.length === 0 && (
+        <p className="text-stone-600 dark:text-stone-400">
+          No entry for “{data.word}”. If it's a name, try{" "}
+          <Link to={`/names/${encodeURIComponent(data.word.charAt(0).toUpperCase() + data.word.slice(1))}`} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+            People & places
+          </Link>
+          .
+        </p>
+      )}
       {data && data.entries.length > 0 && (
         <div className="space-y-8">
           {data.key !== data.word && (
@@ -51,7 +59,14 @@ export default function DictionaryPage() {
           ))}
         </div>
       )}
-      <p className="mt-12 border-t border-stone-200 pt-4 text-xs text-stone-500 dark:border-stone-800">
+      <p className="mt-8 text-sm text-stone-500">
+        Webster rarely defines names. For the people and places of the scriptures, see{" "}
+        <Link to="/names" className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+          People & places
+        </Link>
+        .
+      </p>
+      <p className="mt-4 border-t border-stone-200 pt-4 text-xs text-stone-500 dark:border-stone-800">
         Text recognized from the{" "}
         <a href={SOURCE.scan} className="underline hover:text-stone-700 dark:hover:text-stone-300" target="_blank" rel="noreferrer">
           University of California's scan

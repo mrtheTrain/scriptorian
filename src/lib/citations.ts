@@ -97,7 +97,8 @@ const ordinal = "(?:([123]|I{1,3})\\s*)?";
 const name = "([A-Z][a-z]{1,7})";
 const chapter = "([ivxlcIVXLC]{1,7}|\\d{1,3})";
 // A verse number may follow the chapter, but not the "2" of a next citation like "2 Cor.".
-const PATTERN = new RegExp(`\\b${ordinal}${name}(?:[.,]\\s*|\\s+)${chapter}(?=[.,;:\\s]|$)\\.?(?:\\s*(\\d{1,3})\\b(?!\\s+[A-Z][a-z]))?`, "g");
+// Easton writes chapter and verse with a colon ("Gen. 21:22-34").
+const PATTERN = new RegExp(`\\b${ordinal}${name}(?:[.,]\\s*|\\s+)${chapter}(?=[.,;:\\s]|$)\\.?(?:\\s*:?\\s*(\\d{1,3})\\b(?!\\s+[A-Z][a-z]))?`, "g");
 
 /** Citations in a paragraph, in order. Chapters beyond `chapters(volume, book)` are ignored. */
 export function findCitations(text: string, chapters?: (volume: string, book: string) => number | undefined): Citation[] {

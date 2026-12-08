@@ -145,7 +145,7 @@ export default function ChapterPage() {
           );
         })}
       </ol>
-      {picked && <WordPanel word={picked.word} onClose={close} />}
+      {picked && <WordPanel word={picked.word} at={{ volume, book, chapter: n, verse: Number(picked.at.split(":")[0]) }} onClose={close} />}
       {relatedTo && (
         <VersePanel volume={volume} book={book} chapter={n} verse={relatedTo} text={ch.verses[relatedTo - 1]} title={data.chapters.length === 1 ? `${data.title} 1` : heading} onClose={close} onAsk={canAsk ? () => openAsk(relatedTo) : undefined} />
       )}

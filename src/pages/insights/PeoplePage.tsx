@@ -8,6 +8,7 @@ import VerseList from "../../components/VerseList";
 import { Loading, Problem } from "../../ui";
 import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
+import { nodePath } from "../../lib/names";
 
 const KINDS: { id: NameKind; label: string; shape: GraphNode["shape"] }[] = [
   { id: "person", label: "People", shape: "circle" },
@@ -308,6 +309,9 @@ export default function PeoplePage() {
             </nav>
           )}
           <p className="mt-3 text-xs text-stone-500">
+            <Link to={nodePath(names, sel)} className="mr-3 font-medium text-amber-700 hover:underline dark:text-amber-400">
+              Full entry for {view.label(sel)}
+            </Link>
             <Link to={`/word/${encodeURIComponent(names.nodes[sel][0].replace(/ \(.*$/, "").toLowerCase())}`} className="hover:underline">
               Word page for “{names.nodes[sel][0].replace(/ \(.*$/, "")}”
             </Link>
