@@ -47,7 +47,9 @@ function getModel(): Promise<GenerativeModel> {
       provider: new ReCaptchaEnterpriseProvider(import.meta.env.VITE_RECAPTCHA_SITE_KEY),
       isTokenAutoRefreshEnabled: true,
     });
-    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    // Replay protection is enforced for AI Logic in the console, so each request needs a fresh
+    // single-use App Check token; an ordinary (reusable) token is rejected with a 401.
+    const ai = getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
     return getGenerativeModel(ai, {
       model: MODEL,
       systemInstruction: SYSTEM,
