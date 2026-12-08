@@ -176,7 +176,8 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
       </div>
     );
   } else if (index.data) {
-    const starters = scope.verse ? VERSE_STARTERS : CHAPTER_STARTERS;
+    // D&C has sections, not chapters.
+    const starters = scope.verse ? VERSE_STARTERS : scope.volume === "dc" ? CHAPTER_STARTERS.map((s) => s.replace("chapter", "section")) : CHAPTER_STARTERS;
     body = (
       <div className="space-y-5 py-3">
         {history.length === 0 && (
