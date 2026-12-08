@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { loadNarrators } from "../../lib/insights";
-import { loadVerseIndex } from "../../lib/stats";
+import { formatRef, loadVerseIndex } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import VerseList from "../../components/VerseList";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Pager, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Pager, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const PAGE = 10;
 
@@ -42,6 +43,19 @@ export default function NarratorsPage() {
       <InsightHeader title="Narrators">
         <p>Every place a writer or speaker names himself: “I, Nephi”, “I, Mormon”, “I Paul”, “I John”. Book by book, these are the voices telling the story.</p>
       </InsightHeader>
+      <div className="mb-4">
+        <Exportable
+          title="Narrators"
+          image={false}
+          csv={() => ({
+            header: ["Volume", "Book", "Narrator", "Verses", "Where"],
+            rows: data.data![0].map((n) => {
+              const b = index.layout.books[n.book];
+              return [VOLUME_NAMES[b.v], b.t, `I, ${n.name}`, n.verses.length, n.verses.map((id) => formatRef(index.ref(id))).join("; ")];
+            }),
+          })}
+        />
+      </div>
       <div className="mb-6 space-y-4">
         {Object.keys(VOLUME_NAMES)
           .filter((v) => view.byVol.has(v))
@@ -89,6 +103,11 @@ export default function NarratorsPage() {
           <Pager page={page} pages={Math.ceil(cur.verses.length / PAGE)} onPage={setPage} />
         </section>
       )}
+      <Connections links={[
+          ...(cur ? [{ to: `/insights/people?vol=${index.layout.books[cur.book].v}&name=${encodeURIComponent(cur.name)}`, label: `${cur.name} among people & places` }] : []),
+          ...(cur ? [{ to: `/insights/phrases?book=${index.layout.books[cur.book].v}/${index.layout.books[cur.book].b}`, label: `Favorite phrases of ${index.layout.books[cur.book].t}` }] : []),
+          { to: "/insights/timeline", label: "Book of Mormon timeline" },
+        ]} />
     </>
   );
 }

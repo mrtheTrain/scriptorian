@@ -6,7 +6,8 @@ import { tokenize } from "../../lib/textstats";
 import { THEMES } from "../../lib/themes";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { BookSelect, InsightHeader } from "./InsightsHub";
+import { BookSelect, Connections, InsightHeader } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const SERIES = [
   { color: "var(--vol-ot)", dash: "" },
@@ -20,31 +21,38 @@ export default function ThemeTrailPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const pick = params.get("book") ?? "bofm/alma";
-  const themes = (params.get("t") ?? "war,joy,faith").split(",").filter((t) => THEMES.some((x) => x.id === t)).slice(0, 3);
+  // Any one word can be traced too (?w=), alongside up to two themes.
+  const word = (params.get("w") ?? "").toLowerCase().replace(/[^a-z'-]/g, "");
+  const themes = (params.get("t") ?? (word ? "" : "war,joy,faith")).split(",").filter((t) => THEMES.some((x) => x.id === t)).slice(0, word ? 2 : 3);
+  const [draft, setDraft] = useState("");
+  const go = (patch: { book?: string; t?: string[]; w?: string }) => {
+    const next = { book: patch.book ?? pick, t: (patch.t ?? themes).join(","), w: patch.w ?? word };
+    setParams(Object.fromEntries(Object.entries(next).filter(([, v]) => v)), { replace: true });
+  };
   const [hover, setHover] = useState<number | null>(null);
   const layout = useAsync(loadLayout, []);
   const book = useAsync(() => loadBook(...(pick.split("/") as [string, string])), [pick]);
 
   const series = useMemo(() => {
     if (!book.data) return null;
-    return themes.map((id) => {
-      const words = new Set(THEMES.find((t) => t.id === id)!.words);
+    const specs = [...themes.map((id) => ({ id, label: THEMES.find((t) => t.id === id)!.label, words: new Set(THEMES.find((t) => t.id === id)!.words) })), ...(word ? [{ id: "word", label: `“${word}”`, words: new Set([word]) }] : [])];
+    return specs.map(({ id, label, words }) => {
       return {
         id,
-        label: THEMES.find((t) => t.id === id)!.label,
+        label,
         values: book.data!.chapters.map((c) => {
           const tokens = c.verses.flatMap((v) => tokenize(v));
           return (1000 * tokens.filter((t) => words.has(t)).length) / Math.max(tokens.length, 1);
         }),
       };
     });
-  }, [book.data, themes.join(",")]);
+  }, [book.data, themes.join(","), word]);
 
   if (layout.loading) return <Loading />;
   if (layout.error || !layout.data) return <Problem>The book list couldn't be loaded.</Problem>;
   const toggle = (id: string) => {
-    const next = themes.includes(id) ? themes.filter((t) => t !== id) : [...themes, id].slice(-3);
-    if (next.length) setParams({ book: pick, t: next.join(",") }, { replace: true });
+    const next = themes.includes(id) ? themes.filter((t) => t !== id) : [...themes, id].slice(word ? -2 : -3);
+    if (next.length || word) go({ t: next });
   };
   const n = book.data?.chapters.length ?? 0;
   const max = Math.max(1, ...(series ?? []).flatMap((s) => s.values));
@@ -59,7 +67,29 @@ export default function ThemeTrailPage() {
         <p>Follow up to three themes chapter by chapter through a book, measured as uses of each theme's words per 1,000 words. Select a chapter to read it.</p>
       </InsightHeader>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <BookSelect books={layout.data.books} value={pick} onChange={(v) => setParams({ book: v, t: themes.join(",") }, { replace: true })} label="Book" />
+        <BookSelect books={layout.data.books} value={pick} onChange={(v) => go({ book: v })} label="Book" />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            go({ w: draft.trim().toLowerCase() });
+            setDraft("");
+          }}
+          className="flex gap-1"
+        >
+          <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Trace any word" aria-label="Trace any word" className="w-36 rounded-full border border-stone-300 bg-white px-3 py-1 text-sm dark:border-stone-700 dark:bg-stone-900" />
+          <button className="rounded-full bg-amber-600 px-3 py-1 text-sm font-semibold text-white hover:bg-amber-700">Trace</button>
+        </form>
+        {word && (
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-500 bg-stone-100 py-0.5 pl-2.5 pr-1 text-sm font-semibold dark:bg-stone-800">
+            <svg width="18" height="8" aria-hidden>
+              <line x1="1" y1="4" x2="17" y2="4" stroke={SERIES[themes.length].color} strokeWidth="3" strokeDasharray={SERIES[themes.length].dash} strokeLinecap="round" />
+            </svg>
+            “{word}”
+            <button onClick={() => go({ w: "", t: themes.length ? themes : ["faith"] })} aria-label={`Stop tracing ${word}`} className="rounded-full px-1.5 hover:bg-stone-200 dark:hover:bg-stone-700">
+              ✕
+            </button>
+          </span>
+        )}
       </div>
       <div className="mb-4 flex flex-wrap gap-1.5 text-sm">
         {THEMES.map((t) => {
@@ -85,6 +115,14 @@ export default function ThemeTrailPage() {
       <p className="mb-2 min-h-5 text-sm text-stone-500" aria-live="polite">
         {hover !== null && series ? `${label} ${hover + 1}: ${series.map((s) => `${s.label} ${s.values[hover].toFixed(1)}`).join(" · ")} per 1,000 words` : `${n} ${label.toLowerCase()}s. Hover the chart for values.`}
       </p>
+      <Exportable
+        title="A theme across a book"
+        subtitle={`${series?.map((x) => x.label).join(", ") ?? ""} · ${book.data?.title ?? ""}`}
+        csv={() => ({
+          header: [label, ...(series ?? []).map((x) => `${x.label} per 1,000 words`)],
+          rows: Array.from({ length: n }, (_, i) => [i + 1, ...(series ?? []).map((x) => Math.round(x.values[i] * 100) / 100)]),
+        })}
+      >
       {book.loading || !series ? (
         <div className="h-72 animate-pulse rounded-2xl bg-amber-100/40 dark:bg-stone-900" />
       ) : (
@@ -133,6 +171,14 @@ export default function ThemeTrailPage() {
           ))}
         </svg>
       )}
+      </Exportable>
+      <Connections
+        links={[
+          { to: `/insights/themes?books=${pick}`, label: `Theme profile of ${book.data?.title ?? "this book"}` },
+          { to: `/insights/phrases?book=${pick}`, label: "Its favorite phrases" },
+          ...(word ? [{ to: `/insights/web?w=${encodeURIComponent(word)}`, label: `Word web for “${word}”` }] : []),
+        ]}
+      />
     </>
   );
 }

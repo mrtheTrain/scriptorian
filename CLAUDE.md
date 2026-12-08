@@ -62,6 +62,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `components/ForceGraph.tsx` (d3-force, laid out once). Chart colors are tokens in `index.css`
   (`--kind-*`, `--heat-*`, `--chart-surface`); keep a second cue (shape, dash) besides color.
   Present patterns as candidates for the reader to weigh, never as claims.
+  Every insight is also a generator: wrap its key chart in `components/Exportable.tsx` ("Download image"
+  = PNG with title and credit via html-to-image, "Download spreadsheet" = CSV via `src/lib/export.ts`),
+  and give it a `Connections` strip (`InsightsHub.tsx`) linking into at least one other insight with the
+  reader's book/word/person carried in the URL (`?book=`, `?w=`, `?name=`, `?a=&b=`).
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).

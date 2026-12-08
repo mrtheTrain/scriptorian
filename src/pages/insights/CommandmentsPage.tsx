@@ -4,7 +4,8 @@ import { loadCommandments, VOLUME_IDS } from "../../lib/insights";
 import { formatRef, loadVerseIndex, refPath } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Pager, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Pager, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const PAGE = 40;
 
@@ -46,7 +47,9 @@ export default function CommandmentsPage() {
         </p>
       </InsightHeader>
 
-      <section className="mb-6 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
+      <div className="mb-6">
+      <Exportable title="Thou shalt… the books that speak this way most" csv={() => ({ header: ["Book", "Shalt not", "Shalt", "Per 10,000 words"], rows: view.top.map((t) => [t.book.t, t.neg, t.pos, Math.round((100000 * (t.pos + t.neg)) / t.book.words) / 10]) })}>
+      <section className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
         <h2 className="mb-2 font-semibold">The books that speak this way most</h2>
         <p className="mb-2 text-xs text-stone-500">Per 10,000 words; the darker part of each bar is “shalt not”.</p>
         <ul className="space-y-0.5">
@@ -68,6 +71,8 @@ export default function CommandmentsPage() {
         </ul>
       </section>
 
+      </Exportable>
+      </div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Segmented
           label="Which"
@@ -96,7 +101,15 @@ export default function CommandmentsPage() {
           className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm focus:border-amber-500 focus:outline-none dark:border-stone-700 dark:bg-stone-900"
         />
       </div>
-      <p className="mb-2 text-sm text-stone-500">{view.shown.length.toLocaleString()} found</p>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-stone-500">{view.shown.length.toLocaleString()} found</p>
+        <Exportable
+          title="Thou shalt"
+          subtitle={[kind === "neg" ? "shalt not" : kind === "pos" ? "shalt" : "", vol && VOLUME_NAMES[vol], q && `“${q}”`].filter(Boolean).join(" · ")}
+          image={false}
+          csv={() => ({ header: ["Verse", "Kind", "Clause"], rows: view.shown.map(([id, neg, text]) => [formatRef(index.ref(id)), neg ? "shalt not" : "shalt", text]) })}
+        />
+      </div>
       <ol className="divide-y divide-stone-100 rounded-2xl border border-stone-200 bg-white px-4 dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900">
         {view.shown.slice(page * PAGE, page * PAGE + PAGE).map(([id, , text], k) => {
           const r = index.ref(id);
@@ -111,6 +124,12 @@ export default function CommandmentsPage() {
         })}
       </ol>
       <Pager page={page} pages={Math.ceil(view.shown.length / PAGE)} onPage={setPage} />
+      <Connections links={[
+          ...(view.top[0] ? [{ to: `/insights/phrases?book=${view.top[0].book.v}/${view.top[0].book.b}`, label: `Favorite phrases of ${view.top[0].book.t}` }] : []),
+          ...(q ? [{ to: `/insights/web?w=${encodeURIComponent(q.toLowerCase())}`, label: `Word web for “${q}”` }] : []),
+          { to: "/insights/questions", label: "Every question asked" },
+          { to: "/insights/formulas", label: "Signature phrases" },
+        ]} />
     </>
   );
 }

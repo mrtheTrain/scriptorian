@@ -5,7 +5,8 @@ import { loadVerseIndex } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import VerseList from "../../components/VerseList";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Pager, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Pager, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const VOLS = ["ot", "nt", "bofm", "dc", "pgp"];
 const PAGE = 10;
@@ -49,7 +50,15 @@ export default function NumbersPage() {
           ]}
         />
       </div>
-      <div className="mb-6 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
+      <div className="mb-6">
+      <Exportable
+        title="Numbers in scripture"
+        csv={() => ({
+          header: ["Number", "Mentions", ...VOLS.map((v) => VOLUME_NAMES[v])],
+          rows: data.data![0].map((x) => [x.value, x.n, ...VOLS.map((v) => x.byVol[v] ?? 0)]),
+        })}
+      >
+      <div className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
         <ul className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2">
           {view.list.map((x) => (
             <li key={x.value}>
@@ -83,6 +92,8 @@ export default function NumbersPage() {
         </div>
       </div>
 
+      </Exportable>
+      </div>
       {cur && (
         <section>
           <h2 className="mb-1 text-lg font-semibold">
@@ -96,6 +107,11 @@ export default function NumbersPage() {
           <Pager page={page} pages={Math.ceil(cur.verses.length / PAGE)} onPage={setPage} />
         </section>
       )}
+      <Connections links={[
+          ...(WORDS[picked] ? [{ to: `/insights/web?w=${WORDS[picked]}`, label: `Word web for “${WORDS[picked]}”` }] : []),
+          { to: "/insights/timeline", label: "Book of Mormon timeline (dated years)" },
+          { to: "/insights/nature", label: "Nature in scripture" },
+        ]} />
     </>
   );
 }

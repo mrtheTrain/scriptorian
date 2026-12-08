@@ -4,7 +4,8 @@ import { loadUnique } from "../../lib/insights";
 import { loadLayout } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 export default function UniquePage() {
   const [params, setParams] = useSearchParams();
@@ -60,7 +61,13 @@ export default function UniquePage() {
         ))}
       </div>
 
-      <section className="mb-8 rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+      <div className="mb-8">
+      <Exportable
+        title="Words of one book"
+        subtitle={current.book.t}
+        csv={() => ({ header: ["Book", "Word", "Uses (all in this book)"], rows: view.rows.flatMap((r) => r.only.map(([w, n]) => [r.book.t, w, n])) })}
+      >
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
         <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold">
           <VolumeSwatch vol={current.book.v} /> Only in {current.book.t}
         </h2>
@@ -86,6 +93,8 @@ export default function UniquePage() {
         {current.onlyCount > current.only.length && <p className="mt-3 text-xs text-stone-500">Showing the {current.only.length} most used of {current.onlyCount}.</p>}
       </section>
 
+      </Exportable>
+      </div>
       <h2 className="mb-1 text-lg font-semibold">Every book compared</h2>
       <p className="mb-3 text-sm text-stone-500">Words found only in that book, per 10,000 of its words. Select a book to see its words.</p>
       <div className="space-y-4">
@@ -117,6 +126,11 @@ export default function UniquePage() {
           );
         })}
       </div>
+      <Connections links={[
+          { to: `/insights/phrases?book=${current.book.v}/${current.book.b}`, label: `Favorite phrases of ${current.book.t}` },
+          { to: `/insights/compare?a=${current.book.v}/${current.book.b}`, label: `Compare ${current.book.t} with another book` },
+          ...(current.only[0] ? [{ to: `/insights/web?w=${current.only.slice(0, 4).map((w) => w[0]).join(",")}`, label: "These words as a word web" }] : []),
+        ]} />
     </>
   );
 }

@@ -6,7 +6,8 @@ import { formatRef, loadCorpus, loadVerseIndex, refPath, type VerseIndex } from 
 import { isContentWord, tokenize } from "../../lib/textstats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 /** Same light stemming as scripts/insights/chiasmus.mjs. */
 const stem = (w: string) => w.replace(/(?:eth|est|ed|s)$/, "") || w;
@@ -72,6 +73,13 @@ function SmallList({ index }: { index: VerseIndex }) {
   if (!data.data || !texts.data || shown.some(([id]) => !texts.data!.has(id))) return <Loading />;
   return (
     <>
+      <div className="mb-3">
+        <Exportable
+          title="Mirrored wording within a verse"
+          image={false}
+          csv={() => ({ header: ["Verse", "Verses spanned", "Mirrored words (outside in)"], rows: data.data!.small.map(([id, span, words]) => [formatRef(index.ref(id)), span, words.join(" · ")]) })}
+        />
+      </div>
       <ol className="space-y-3">
         {shown.map(([id, span, words]) => {
           const r = index.ref(id);
@@ -130,6 +138,11 @@ function MirrorMap({ index, volume, book, chapter }: { index: VerseIndex; volume
   const cell = size / view.n;
   const title = `${index.layout.books[index.bookIndex(volume, book)]?.t ?? book} ${chapter}`;
   return (
+    <Exportable
+      title="Mirror map"
+      subtitle={title}
+      csv={() => ({ header: ["Level", "Verse", "Mirrors verse", "Shared words"], rows: view.pairs.map(([i, j], k) => [LETTERS[k] ?? k + 1, i + 1, j + 1, view.shared(i, j).join(" ")]) })}
+    >
     <div className="grid items-start gap-5 lg:grid-cols-[auto_1fr]">
       <div>
         <svg width={size + 30} height={size + 30} role="img" aria-label={`Mirror map of ${title}`} className="rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
@@ -183,13 +196,25 @@ function MirrorMap({ index, volume, book, chapter }: { index: VerseIndex; volume
                 <Link to={`/${volume}/${book}/${chapter}#v${j + 1}`} className="font-medium hover:underline">
                   v{j + 1}
                 </Link>{" "}
-                <span className="text-stone-500">{view.shared(i, j).slice(0, 3).join(", ")}</span>
+                <span className="text-stone-500">
+                  {view.shared(i, j)
+                    .slice(0, 3)
+                    .map((w, k) => (
+                      <span key={w}>
+                        {k > 0 && ", "}
+                        <Link to={`/insights/web?w=${encodeURIComponent(w)}`} className="hover:text-amber-700 hover:underline dark:hover:text-amber-400" title={`Word web for “${w}”`}>
+                          {w}
+                        </Link>
+                      </span>
+                    ))}
+                </span>
               </span>
             </li>
           ))}
         </ol>
       </div>
     </div>
+    </Exportable>
   );
 }
 
@@ -272,6 +297,13 @@ export default function ChiasmusPage() {
             ))}
           </div>
           <MirrorMap index={idx} volume={volume} book={book} chapter={chapter} />
+          <Connections
+            links={[
+              { to: `/insights/theme-trail?book=${volume}/${book}`, label: `Themes across ${bookInfo?.t ?? "this book"}` },
+              { to: `/insights/phrases?book=${volume}/${book}`, label: `Favorite phrases of ${bookInfo?.t ?? "this book"}` },
+              { to: "/insights/quotations", label: "Shared passages" },
+            ]}
+          />
         </>
       )}
 
@@ -279,6 +311,7 @@ export default function ChiasmusPage() {
         <>
           <p className="mb-3 text-sm text-stone-500">Verses whose own wording mirrors itself, marked A, B, C… from the outside in. Strongest first.</p>
           <SmallList index={idx} />
+          <Connections links={[{ to: "/insights/phrases", label: "Favorite phrases" }, { to: "/insights/questions", label: "Every question asked" }]} />
         </>
       )}
 

@@ -6,7 +6,8 @@ import { loadVerseIndex } from "../../lib/stats";
 import { tokenize } from "../../lib/textstats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { BookSelect, InsightHeader } from "./InsightsHub";
+import { Connections, BookSelect, InsightHeader } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 /** The verses of one book that contain a phrase (matched on words, ignoring punctuation and case). */
 function PhraseVerses({ volume, book, phrase }: { volume: string; book: string; phrase: string }) {
@@ -59,6 +60,9 @@ export default function PhrasesPage() {
       <div className="mb-4">
         <BookSelect books={view.books} value={pick} onChange={(v) => setParams({ book: v }, { replace: true })} label="Book" />
       </div>
+      <div className="mb-3">
+        <Exportable title="Favorite phrases" subtitle={view.book.t} image={false} csv={() => ({ header: ["Book", "Phrase", "Times in this book", "Books that use it"], rows: data.data![0].flatMap((bp) => bp.phrases.map(([p, n, k]) => [view.books[bp.i].t, p, n, k])) })} />
+      </div>
       {view.phrases.length === 0 ? (
         <p className="text-stone-500">This book has no phrase it repeats three times that others rarely use.</p>
       ) : (
@@ -89,6 +93,11 @@ export default function PhrasesPage() {
           ))}
         </ol>
       )}
+      <Connections links={[
+          { to: `/insights/compare?a=${pick}`, label: `Compare ${view.book.t} with another book` },
+          { to: `/insights/theme-trail?book=${pick}`, label: `Themes across ${view.book.t}` },
+          ...(open ? [{ to: `/insights/web?w=${open.split(" ").filter((w) => w.length > 3).slice(0, 3).join(",")}`, label: `Word web for “${open}”` }] : []),
+        ]} />
     </>
   );
 }

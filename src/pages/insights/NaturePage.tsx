@@ -3,7 +3,8 @@ import { Link } from "react-router";
 import { loadNature } from "../../lib/insights";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const VOLS = ["ot", "nt", "bofm", "dc", "pgp"];
 
@@ -38,6 +39,14 @@ export default function NaturePage() {
           ]}
         />
       </div>
+      <Exportable
+        title="Nature in scripture"
+        subtitle={c.label}
+        csv={() => ({
+          header: ["Category", "Word", "Total uses", ...VOLS.map((v) => VOLUME_NAMES[v])],
+          rows: d.categories.flatMap((cat) => cat.words.map(([w, by]) => [cat.label, w, VOLS.reduce((s, v) => s + (by[v] ?? 0), 0), ...VOLS.map((v) => by[v] ?? 0)])),
+        })}
+      >
       <div className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
         <ul className="space-y-0.5">
           {words.map(([w, by]) => (
@@ -62,7 +71,13 @@ export default function NaturePage() {
           ))}
         </div>
       </div>
+      </Exportable>
       <p className="mt-3 text-xs text-stone-500">Words counted: {c.words.map(([w]) => w).join(", ")}. Select a word for every verse it's in.</p>
+      <Connections links={[
+          { to: `/insights/web?w=${words.slice(0, 5).map(([w]) => w).join(",")}`, label: `${c.label} as a word web` },
+          { to: `/insights/theme-trail?w=${words[0]?.[0] ?? ""}&book=ot/ps`, label: `Trace “${words[0]?.[0] ?? ""}” through Psalms` },
+          { to: "/insights/numbers", label: "Numbers in scripture" },
+        ]} />
     </>
   );
 }

@@ -6,7 +6,8 @@ import { useAsync } from "../../lib/useAsync";
 import ForceGraph, { type GraphLink, type GraphNode } from "../../components/ForceGraph";
 import VerseList from "../../components/VerseList";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const KINDS: { id: NameKind; label: string; shape: GraphNode["shape"] }[] = [
   { id: "person", label: "People", shape: "circle" },
@@ -104,7 +105,15 @@ export default function PeoplePage() {
   if (data.loading) return <Loading />;
   if (data.error || !view) return <Problem>This data couldn't be loaded. Run <code>npm run insights:build</code>.</Problem>;
   const { names, index } = view;
-  const sel = selected !== null && names.nodes[Number(selected)] ? Number(selected) : null;
+  // ?name= (from other insights) picks the most mentioned node with that name, in this volume if possible.
+  const byName = params.get("name");
+  const nameIndex = byName
+    ? names.nodes
+        .map((n, i) => ({ n, i }))
+        .filter(({ n }) => n[0] === byName || n[0].startsWith(`${byName} (`) || n[0].endsWith(` ${byName}`))
+        .sort((a, b) => Number(b.n[2] === vol || b.n[2] === "all") - Number(a.n[2] === vol || a.n[2] === "all") || b.n[3].length - a.n[3].length)[0]?.i
+    : undefined;
+  const sel = selected !== null && names.nodes[Number(selected)] ? Number(selected) : (nameIndex ?? null);
   const volBooks = vol ? index.layout.books.filter((b) => b.v === vol) : [];
 
   // The selected node's companions, family line and verses.
@@ -191,7 +200,28 @@ export default function PeoplePage() {
         </label>
       </div>
 
-      <ForceGraph nodes={view.nodes} links={view.links} selected={sel === null ? null : String(sel)} onSelect={(id) => set({ n: id })} label="Network of people and places" labelCount={Math.min(40, size)} />
+      <Exportable
+        title="People & places"
+        subtitle={book ? volBooks.find((b) => b.b === book)?.t : vol ? VOLUME_NAMES[vol] : "All the scriptures"}
+        csv={() => {
+          const top = (i: number) =>
+            [...view.weights]
+              .filter(([k]) => k.split(":").map(Number).includes(i))
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 5)
+              .map(([k, w]) => `${view.label(k.split(":").map(Number).find((x) => x !== i)!)} (${w})`)
+              .join("; ");
+          return {
+            header: ["Name", "Kind", "Volume", "Verses here", "Most often with (verses together)"],
+            rows: view.nodes.map((nd) => {
+              const i = Number(nd.id);
+              return [view.label(i), SINGULAR[names.nodes[i][1]], names.nodes[i][2] === "all" ? "All" : VOLUME_NAMES[names.nodes[i][2]], nd.value, top(i)];
+            }),
+          };
+        }}
+      >
+        <ForceGraph nodes={view.nodes} links={view.links} selected={sel === null ? null : String(sel)} onSelect={(id) => set({ n: id, name: null })} label="Network of people and places" labelCount={Math.min(40, size)} />
+      </Exportable>
 
       {sel !== null && (
         <section className="mt-5 rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
@@ -279,8 +309,21 @@ export default function PeoplePage() {
           </p>
         </section>
       )}
+      <Connections
+        links={[
+          ...(sel !== null && names.nodes[sel][1] === "person"
+            ? [{ to: `/insights/web?w=${encodeURIComponent(baseName(names.nodes[sel][0]).toLowerCase())}`, label: `Word web for ${baseName(names.nodes[sel][0])}` }]
+            : []),
+          { to: "/insights/narrators", label: "Narrators" },
+          ...(vol === "bofm" || !vol ? [{ to: "/insights/timeline", label: "Book of Mormon timeline" }] : []),
+          ...(book ? [{ to: `/insights/phrases?book=${vol}/${book}`, label: `Favorite phrases of ${volBooks.find((b) => b.b === book)?.t}` }] : []),
+        ]}
+      />
     </>
   );
 }
 
 const n2 = (v: string) => (v === "all" ? "across the scriptures" : VOLUME_NAMES[v]);
+
+/** "Captain Moroni" -> "Moroni", "Nephi (son of Lehi)" -> "Nephi". */
+const baseName = (label: string) => label.replace(/ \(.*$/, "").replace(/^(?:King|Captain) /, "");

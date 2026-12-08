@@ -4,7 +4,8 @@ import { loadNewWords, type NewWord } from "../../lib/insights";
 import { loadLayout } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 type Vol = "bofm" | "dc" | "pgp";
 
@@ -45,11 +46,19 @@ export default function NewWordsPage() {
         {d.notInBible.toLocaleString()} of the {d.vocabulary.toLocaleString()} different words in the {VOLUME_NAMES[vol]} never appear in the Bible. The {list.length} most used{" "}
         {kind} (used at least twice) are shown, sized by uses.
       </p>
+      <Exportable
+        title="Words the Bible never uses"
+        subtitle={`${VOLUME_NAMES[vol]} · ${kind}`}
+        csv={() => ({
+          header: ["Volume", "Kind", "Word", "Uses", "Books"],
+          rows: (["bofm", "dc", "pgp"] as Vol[]).flatMap((v) => (["words", "names"] as const).flatMap((k) => nw[v][k].map(([w, n, bi]) => [VOLUME_NAMES[v], k === "words" ? "word" : "name", w, n, bi.map((i) => layout.books[i].t).join("; ")]))),
+        })}
+      >
       <ul className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
         {list.map(([w, n, bookIdx]) => (
           <li key={w}>
             <Link
-              to={`/word/${encodeURIComponent(w)}?in=${vol}`}
+              to={kind === "names" ? `/insights/people?vol=${vol}&name=${encodeURIComponent(w.charAt(0).toUpperCase() + w.slice(1))}` : `/word/${encodeURIComponent(w)}?in=${vol}`}
               title={`${n} uses in ${bookIdx.map((i) => layout.books[i].t).join(", ")}`}
               className="font-display text-stone-800 hover:text-amber-700 hover:underline dark:text-stone-200 dark:hover:text-amber-400"
               style={{ fontSize: `${0.85 + 1.3 * Math.sqrt(n / max)}rem` }}
@@ -60,6 +69,12 @@ export default function NewWordsPage() {
           </li>
         ))}
       </ul>
+      </Exportable>
+      <Connections links={[
+          { to: `/insights/web?w=${list.slice(0, 5).map((x) => x[0]).join(",")}`, label: "The top words as a word web" },
+          { to: `/insights/unique`, label: "Words of one book" },
+          { to: `/insights/compare?a=ot/isa&b=bofm/2-ne`, label: "Compare Isaiah and 2 Nephi" },
+        ]} />
     </>
   );
 }

@@ -5,7 +5,8 @@ import { loadVerseIndex } from "../../lib/stats";
 import { useStudyMap, useStudySettings } from "../../lib/study";
 import { useAsync } from "../../lib/useAsync";
 import { Loading } from "../../ui";
-import { InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 export default function StudyMapPage() {
   const { user, ready, available, signIn } = useAuth();
@@ -71,6 +72,17 @@ export default function StudyMapPage() {
       <p className="mb-2 min-h-5 text-sm text-stone-500" aria-live="polite">
         {hover ?? "Each square is a chapter; gold ones you've read. Select one to open it."}
       </p>
+      <Exportable
+        title="My study map"
+        subtitle={`${readTotal.toLocaleString()} of ${totalChapters.toLocaleString()} chapters read`}
+        csv={() => ({
+          header: ["Volume", "Book", "Chapters read", "Chapters in book", "Which chapters"],
+          rows: books.map((b) => {
+            const r = [...readOf(b.v, b.b)].sort((x, y) => x - y);
+            return [VOLUME_NAMES[b.v], b.t, r.length, b.c.length, r.join(" ")];
+          }),
+        })}
+      >
       <div className="space-y-5">
         {vols.map(({ v, list, total, read }) => (
           <section key={v}>
@@ -112,6 +124,7 @@ export default function StudyMapPage() {
         ))}
       </div>
 
+      </Exportable>
       <section className="mt-8">
         <h2 className="mb-2 text-lg font-semibold">Words you've looked up</h2>
         {map.lookups.length === 0 ? (
@@ -132,6 +145,10 @@ export default function StudyMapPage() {
       <p className="mt-8 text-xs text-stone-500">
         To pause or clear your map, go to <Link to="/settings" className="underline">Settings</Link>.
       </p>
+      <Connections links={[
+          ...(map.lookups.length ? [{ to: `/insights/web?w=${map.lookups.slice(0, 6).map(([w]) => encodeURIComponent(w)).join(",")}`, label: "Your looked-up words as a word web" }] : []),
+          { to: "/insights/fingerprints", label: "Book fingerprints" },
+        ]} />
     </>
   );
 }

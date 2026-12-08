@@ -184,3 +184,18 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
     </nav>
   );
 }
+
+/** "Keep exploring": links from one insight into others, carrying what the reader picked. */
+export function Connections({ links }: { links: { to: string; label: string }[] }) {
+  if (!links.length) return null;
+  return (
+    <nav aria-label="Keep exploring" className="mt-6 flex flex-wrap items-center gap-2 border-t border-stone-200 pt-4 text-sm dark:border-stone-800">
+      <span className="font-semibold text-stone-500">Keep exploring:</span>
+      {links.map((l) => (
+        <Link key={l.to + l.label} to={l.to} className="rounded-full bg-amber-100 px-3 py-1 font-medium text-amber-900 hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-100 dark:hover:bg-amber-900/70">
+          {l.label} →
+        </Link>
+      ))}
+    </nav>
+  );
+}

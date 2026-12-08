@@ -5,7 +5,8 @@ import { loadBook } from "../../lib/scriptures";
 import { formatRef, loadVerseIndex, refPath, type VerseIndex } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const W = 960, BASE = 330;
 
@@ -76,7 +77,7 @@ export default function QuotationsPage() {
         return index.bookIndex(pa.volume, pa.book) === focusIndex || index.bookIndex(pb.volume, pb.book) === focusIndex;
       });
     }
-    return { q, index, books, x, pairs, maxWords, volSpans: [...volSpans], passages: passages.slice(0, 60), passageCount: passages.length };
+    return { q, index, books, x, pairs, maxWords, volSpans: [...volSpans], passages: passages.slice(0, 60), all: passages, passageCount: passages.length };
   }, [data.data, focus, pair]);
 
   if (data.loading) return <Loading />;
@@ -131,6 +132,14 @@ export default function QuotationsPage() {
         )}
       </p>
 
+      <Exportable
+        title="Shared passages"
+        subtitle={pair ? `${books[Number(pair.split(":")[0])].t} and ${books[Number(pair.split(":")[1])].t}` : focus ? books.find((b) => `${b.v}/${b.b}` === focus)?.t : undefined}
+        csv={() => ({
+          header: ["Passage", "Shared with", "Shared words", "Opening words"],
+          rows: view.all.map((p) => [rangeLabel(index, p[0], p[1]), rangeLabel(index, p[2], p[3]), p[4], p[5]]),
+        })}
+      >
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
         <svg viewBox={`0 0 ${W} ${BASE + 60}`} className="min-w-[640px]" role="img" aria-label="Arc diagram of passages shared between books">
           {view.pairs
@@ -174,6 +183,7 @@ export default function QuotationsPage() {
             ))}
         </svg>
       </div>
+      </Exportable>
 
       <section className="mt-6">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
@@ -216,6 +226,19 @@ export default function QuotationsPage() {
           })}
         </ol>
       </section>
+      <Connections
+        links={
+          pair
+            ? [
+                { to: `/insights/compare?a=${books[Number(pair.split(":")[0])].v}/${books[Number(pair.split(":")[0])].b}&b=${books[Number(pair.split(":")[1])].v}/${books[Number(pair.split(":")[1])].b}`, label: `Compare ${books[Number(pair.split(":")[0])].t} and ${books[Number(pair.split(":")[1])].t}` },
+                { to: `/insights/phrases?book=${books[Number(pair.split(":")[1])].v}/${books[Number(pair.split(":")[1])].b}`, label: `Favorite phrases of ${books[Number(pair.split(":")[1])].t}` },
+              ]
+            : [
+                { to: "/insights/compare?a=ot/isa&b=bofm/2-ne", label: "Compare Isaiah and 2 Nephi" },
+                { to: "/insights/chiasmus", label: "Mirrored passages" },
+              ]
+        }
+      />
     </>
   );
 }

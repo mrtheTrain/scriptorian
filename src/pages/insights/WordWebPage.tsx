@@ -1,9 +1,10 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
-import { loadWord, type WordInfo } from "../../lib/stats";
+import { loadLayout, loadWord, type WordInfo } from "../../lib/stats";
+import Exportable from "../../components/Exportable";
 import { useAsync } from "../../lib/useAsync";
 import ForceGraph, { type GraphLink, type GraphNode } from "../../components/ForceGraph";
-import { InsightHeader } from "./InsightsHub";
+import { Connections, InsightHeader } from "./InsightsHub";
 
 const START = "faith";
 
@@ -23,6 +24,7 @@ export default function WordWebPage() {
     return list.filter((x): x is [string, WordInfo] => x[1] !== null);
   }, [words.join(",")]);
 
+  const layout = useAsync(loadLayout, []);
   const graph = useMemo(() => {
     const nodes = new Map<string, GraphNode>();
     const links: GraphLink[] = [];
@@ -39,6 +41,16 @@ export default function WordWebPage() {
     return { nodes: [...nodes.values()], links };
   }, [infos.data, per]);
 
+  // Where the focus word is used most, to trace it there.
+  const focus = selected ?? words[0];
+  const focusInfo = infos.data?.find(([w]) => w === focus)?.[1];
+  const topBook = focusInfo && layout.data ? layout.data.books[[...focusInfo.b].sort((a, b) => b[1] - a[1])[0][0]] : null;
+  const connections = topBook
+    ? [
+        { to: `/insights/theme-trail?book=${topBook.v}/${topBook.b}&w=${encodeURIComponent(focus)}`, label: `Trace “${focus}” across ${topBook.t}` },
+        { to: `/insights/phrases?book=${topBook.v}/${topBook.b}`, label: `Favorite phrases of ${topBook.t}` },
+      ]
+    : [];
   const setWords = (list: string[]) => setParams({ w: [...new Set(list)].join(",") }, { replace: true });
   const add = (e: FormEvent) => {
     e.preventDefault();
@@ -84,6 +96,14 @@ export default function WordWebPage() {
       </div>
       {missing.length > 0 && <p className="mb-2 text-sm text-stone-500">Not in the word index: {missing.join(", ")} (too rare, too common, or not in the scriptures).</p>}
 
+      <Exportable
+        title="Word web"
+        subtitle={words.join(", ")}
+        csv={() => ({
+          header: ["Word", "Companion", "Verses with both", "Strength (logDice)"],
+          rows: (infos.data ?? []).flatMap(([w, info]) => info.c.slice(0, per).map(([o, n, d]) => [w, o, n, d])),
+        })}
+      >
       {infos.loading ? (
         <div className="aspect-[9/6] animate-pulse rounded-2xl bg-amber-100/40 dark:bg-stone-900" />
       ) : (
@@ -114,6 +134,8 @@ export default function WordWebPage() {
           </Link>
         )}
       </div>
+      </Exportable>
+      <Connections links={connections} />
     </>
   );
 }

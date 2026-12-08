@@ -4,7 +4,8 @@ import { loadFingerprints, type Fingerprint } from "../../lib/insights";
 import { formatRef, loadVerseIndex, refPath } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 type Measure = "perVerse" | "perSentence" | "letters" | "richness";
 const MEASURES: { id: Measure; label: string; text: string; unit: string }[] = [
@@ -47,6 +48,14 @@ export default function FingerprintsPage() {
         <strong className="text-stone-700 dark:text-stone-300">{extremes[1].book.t}</strong> ({extremes[1][measure]}).
       </p>
 
+      <Exportable
+        title="Book fingerprints"
+        subtitle={m.label}
+        csv={() => ({
+          header: ["Volume", "Book", "Verses", "Words", ...MEASURES.map((x) => x.label), "Longest verse", "Longest verse words"],
+          rows: rows.map((r) => [VOLUME_NAMES[r.book.v], r.book.t, r.verses, r.words, ...MEASURES.map((x) => r[x.id]), formatRef(index.ref(r.longest[0])), r.longest[1]]),
+        })}
+      >
       <div className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
         {Object.keys(VOLUME_NAMES).map((v) => {
           const list = rows.filter((r) => r.book.v === v);
@@ -83,6 +92,7 @@ export default function FingerprintsPage() {
         </div>
       </div>
 
+      </Exportable>
       <details className="mt-6" open>
         <summary className="cursor-pointer text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">Every book, sorted by {m.label.toLowerCase()}</summary>
         <div className="mt-2 overflow-x-auto">
@@ -126,6 +136,11 @@ export default function FingerprintsPage() {
           </table>
         </div>
       </details>
+      <Connections links={[
+          { to: `/insights/compare?a=${extremes[0].book.v}/${extremes[0].book.b}&b=${extremes[1].book.v}/${extremes[1].book.b}`, label: `Compare ${extremes[0].book.t} and ${extremes[1].book.t}` },
+          { to: "/insights/formulas", label: "Signature phrases" },
+          { to: "/insights/unique", label: "Words of one book" },
+        ]} />
     </>
   );
 }

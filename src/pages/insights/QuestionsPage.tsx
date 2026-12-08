@@ -4,7 +4,8 @@ import { loadQuestions, VOLUME_IDS } from "../../lib/insights";
 import { formatRef, loadVerseIndex, refPath } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const PAGE = 40;
 const STARTERS = ["where art thou", "what is man", "why", "who shall", "how long", "what lack I", "lovest thou me"];
@@ -83,7 +84,15 @@ export default function QuestionsPage() {
       {data.error && <Problem>This data couldn't be loaded. Run <code>npm run insights:build</code>.</Problem>}
       {view && (
         <>
-          <p className="mb-2 text-sm text-stone-500">{view.shown.length.toLocaleString()} questions</p>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-stone-500">{view.shown.length.toLocaleString()} questions</p>
+            <Exportable
+              title="Every question asked"
+              subtitle={[VOLUME_NAMES[vol], book && view.books.find(([id]) => id === book)?.[1].title, q && `“${q}”`].filter(Boolean).join(" · ")}
+              image={false}
+              csv={() => ({ header: ["Verse", "Question"], rows: view.shown.map((r) => [formatRef(r.ref), r.text]) })}
+            />
+          </div>
           <ol className="divide-y divide-stone-100 rounded-2xl border border-stone-200 bg-white px-4 dark:divide-stone-800 dark:border-stone-800 dark:bg-stone-900">
             {view.shown.slice(page * PAGE, page * PAGE + PAGE).map((r, k) => (
               <li key={`${r.id}-${k}`} className="py-3">
@@ -109,6 +118,14 @@ export default function QuestionsPage() {
           )}
         </>
       )}
+      <Connections
+        links={[
+          ...(book ? [{ to: `/insights/phrases?book=${vol}/${book}`, label: `Favorite phrases of ${view?.books.find(([id]) => id === book)?.[1].title ?? "this book"}` }] : []),
+          ...(q ? [{ to: `/insights/web?w=${encodeURIComponent(q.split(/s+/).filter((w) => w.length > 3).slice(0, 3).join(",") || q)}`, label: `Word web for “${q}”` }] : []),
+          { to: "/insights/commandments", label: "Thou shalt… (every commandment)" },
+          { to: "/insights/narrators", label: "Narrators" },
+        ]}
+      />
     </>
   );
 }

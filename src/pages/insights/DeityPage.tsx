@@ -4,17 +4,35 @@ import { loadDeity, type DeityData } from "../../lib/insights";
 import { loadLayout } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 /** One hue, light to dark (sequential): the share of the darkest step. */
 const shade = (t: number) => (t <= 0 ? "transparent" : `color-mix(in oklab, var(--heat-strong) ${Math.round(12 + 88 * Math.sqrt(t))}%, var(--chart-surface))`);
 
 /** A books × phrases heatmap (per 10,000 words), shared by Names for Deity and Signature phrases. */
-export function BookHeatmap({ load, title, intro, columnLabel = "name" }: { load: () => Promise<DeityData>; title: string; intro: ReactNode; columnLabel?: string }) {
+export function BookHeatmap({
+  load,
+  title,
+  intro,
+  columnLabel = "name",
+  cellLink,
+  cellLinkLabel,
+  links = [],
+}: {
+  load: () => Promise<DeityData>;
+  title: string;
+  intro: ReactNode;
+  columnLabel?: string;
+  /** Where a cell leads (another insight, for that book and column). */
+  cellLink?: (book: { v: string; b: string; t: string }, column: { id: string; label: string }) => string | null;
+  cellLinkLabel?: (book: { t: string }, column: { label: string }) => string;
+  links?: { to: string; label: string }[];
+}) {
   const data = useAsync(() => Promise.all([load(), loadLayout()]), [load]);
   const [scale, setScale] = useState<"name" | "all">("name");
   const [numbers, setNumbers] = useState(false);
-  const [tip, setTip] = useState<string | null>(null);
+  const [tip, setTip] = useState<{ text: string; to: string | null; label: string } | null>(null);
 
   const table = useMemo(() => {
     if (!data.data) return null;
@@ -51,9 +69,21 @@ export function BookHeatmap({ load, title, intro, columnLabel = "name" }: { load
           <input type="checkbox" checked={numbers} onChange={(e) => setNumbers(e.target.checked)} className="accent-amber-600" /> Show numbers
         </label>
         <span className="text-sm text-stone-500" aria-live="polite">
-          {tip ?? "Hover or tap a cell for details."}
+          {tip ? tip.text : "Hover or tap a cell for details."}
+          {tip?.to && (
+            <Link to={tip.to} className="ml-2 font-semibold text-amber-700 hover:underline dark:text-amber-400">
+              {tip.label} →
+            </Link>
+          )}
         </span>
       </div>
+      <Exportable
+        title={title}
+        csv={() => ({
+          header: ["Volume", "Book", ...table.names.flatMap((n) => [`${n.label} (uses)`, `${n.label} (per 10,000 words)`])],
+          rows: table.byVol.flatMap(([vol, rows]) => rows.map((r) => [VOLUME_NAMES[vol], r.book.t, ...r.counts.flatMap((c, k) => [c, Math.round(r.rates[k] * 10) / 10])])),
+        })}
+      >
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
         <table className="border-separate border-spacing-0.5 text-xs">
           <thead>
@@ -87,14 +117,18 @@ export function BookHeatmap({ load, title, intro, columnLabel = "name" }: { load
                     </th>
                     {r.rates.map((rate, k) => {
                       const t = rate / (scale === "name" ? table.colMax[k] || 1 : table.allMax);
-                      const detail = `${r.book.t} · ${table.names[k].label}: ${r.counts[k].toLocaleString()} uses, ${rate.toFixed(1)} per 10,000 words`;
+                      const detail = {
+                        text: `${r.book.t} · ${table.names[k].label}: ${r.counts[k].toLocaleString()} uses, ${rate.toFixed(1)} per 10,000 words.`,
+                        to: cellLink?.(r.book, table.names[k]) ?? null,
+                        label: cellLinkLabel?.(r.book, table.names[k]) ?? "Open",
+                      };
                       return (
                         <td
                           key={k}
-                          title={detail}
+                          title={detail.text}
                           onMouseEnter={() => setTip(detail)}
                           onClick={() => setTip(detail)}
-                          className="h-6 min-w-8 rounded-[3px] text-center tabular-nums"
+                          className={`h-6 min-w-8 rounded-[3px] text-center tabular-nums ${cellLink ? "cursor-pointer" : ""}`}
                           style={{ background: r.counts[k] ? shade(t) : "var(--heat-none)", color: t > 0.45 ? "var(--heat-ink)" : undefined }}
                         >
                           {numbers && r.counts[k] > 0 ? (rate >= 10 ? Math.round(rate) : rate.toFixed(1)) : ""}
@@ -116,6 +150,8 @@ export function BookHeatmap({ load, title, intro, columnLabel = "name" }: { load
         <span>More</span>
         <span className="ml-3 inline-block h-3 w-6 rounded-sm" style={{ background: "var(--heat-none)" }} /> <span>None</span>
       </div>
+      </Exportable>
+      <Connections links={links} />
     </>
   );
 }
@@ -125,6 +161,12 @@ export default function DeityPage() {
     <BookHeatmap
       load={loadDeity}
       title="Names for Deity"
+      cellLink={(book, col) => (/^(?:the )?w+$/.test(col.label) ? `/insights/theme-trail?book=${book.v}/${book.b}&w=${col.label.replace(/^the /, "").toLowerCase()}` : `/insights/phrases?book=${book.v}/${book.b}`)}
+      cellLinkLabel={(book, col) => (/^(?:the )?w+$/.test(col.label) ? `Trace “${col.label.replace(/^the /, "")}” across ${book.t}` : `Favorite phrases of ${book.t}`)}
+      links={[
+        { to: "/insights/formulas", label: "Signature phrases" },
+        { to: "/insights/web?w=redeemer,lamb,messiah", label: "Word web: Redeemer, Lamb, Messiah" },
+      ]}
       intro={
           <p>
             How often each book uses each name or title, per 10,000 words. Stronger color means more. Phrases are counted whole, so “Lord God” isn't also counted as “Lord”

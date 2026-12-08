@@ -5,7 +5,8 @@ import { THEMES } from "../../lib/themes";
 import { loadLayout } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, InsightHeader, VOLUME_NAMES } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 /** Series slots (validated categorical order), each with a second cue: its dash pattern. */
 const SERIES = [
@@ -76,6 +77,11 @@ export default function ThemesPage() {
         ))}
       </div>
 
+      <Exportable
+        title="Theme profiles"
+        subtitle={view.series.map((x) => x.book.t).join(", ")}
+        csv={() => ({ header: ["Theme", "Words counted", ...view.series.map((x) => `${x.book.t} (per 10,000 words)`)], rows: view.themes.map((th, k) => [th.label, THEMES[k].words.join(" "), ...view.series.map((x) => x.rates[k])]) })}
+      >
       <div className="grid items-start gap-6 md:grid-cols-[1fr_15rem]">
         <svg viewBox={`-60 -10 ${SIZE + 120} ${SIZE + 20}`} role="img" aria-label={`Theme profile of ${view.series.map((s) => s.book.t).join(", ")}`} className="w-full rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
           {[0.25, 0.5, 0.75, 1].map((t) => (
@@ -150,6 +156,7 @@ export default function ThemesPage() {
         </div>
       </div>
 
+      </Exportable>
       <details className="mt-6 text-sm">
         <summary className="cursor-pointer font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">Which words make up each theme</summary>
         <ul className="mt-2 space-y-1 text-stone-600 dark:text-stone-400">
@@ -160,6 +167,11 @@ export default function ThemesPage() {
           ))}
         </ul>
       </details>
+      <Connections links={[
+          ...(view.series[0] ? [{ to: `/insights/theme-trail?book=${view.series[0].key}`, label: `Themes across ${view.series[0].book.t}, chapter by chapter` }] : []),
+          ...(view.series[1] ? [{ to: `/insights/compare?a=${view.series[0].key}&b=${view.series[1].key}`, label: `Compare ${view.series[0].book.t} and ${view.series[1].book.t}` }] : []),
+          { to: "/insights/fingerprints", label: "Book fingerprints" },
+        ]} />
     </>
   );
 }

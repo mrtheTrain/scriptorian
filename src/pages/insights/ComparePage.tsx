@@ -5,7 +5,8 @@ import { loadLayout } from "../../lib/stats";
 import { countWords, isContentWord, keyness } from "../../lib/textstats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { BookSelect, InsightHeader } from "./InsightsHub";
+import { Connections, BookSelect, InsightHeader } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const SIDES = [
   { color: "var(--vol-ot)", label: "A" },
@@ -62,7 +63,7 @@ export default function ComparePage() {
           <ul className="space-y-0.5 text-sm">
             {list.map((s) => (
               <li key={s.w} className="grid grid-cols-[7rem_1fr_auto] items-center gap-2" title={`${s[own]} uses here, ${s[other]} in the other book`}>
-                <Link to={`/word/${encodeURIComponent(s.w)}`} className="truncate font-medium hover:underline">
+                <Link to={`/insights/web?w=${encodeURIComponent(s.w)}`} title={`Word web for “${s.w}”`} className="truncate font-medium hover:underline">
                   {s.w}
                 </Link>
                 <span className="h-2.5">
@@ -100,6 +101,18 @@ export default function ComparePage() {
           <p className="mb-4 text-sm text-stone-500">
             {view.A.title}: {view.ca.total.toLocaleString()} words · {view.B.title}: {view.cb.total.toLocaleString()} words
           </p>
+          <Exportable
+            title="Compare two books"
+            subtitle={`${view.A.title} and ${view.B.title}`}
+            csv={() => ({
+              header: ["Word", "Leans toward", `Uses in ${view.A.title}`, `Uses in ${view.B.title}`, "Log-likelihood"],
+              rows: [
+                ...view.moreA.map((x) => [x.w, view.A.title, x.x, x.y, Math.round(x.g * 10) / 10]),
+                ...view.moreB.map((x) => [x.w, view.B.title, x.x, x.y, Math.round(x.g * 10) / 10]),
+                ...view.shared.map((x) => [x.w, "both alike", x.x, x.y, Math.round(x.g * 10) / 10]),
+              ],
+            })}
+          >
           <div className="grid gap-4 md:grid-cols-2">
             <Column side={0} title={`More in ${view.A.title}`} list={view.moreA} own="x" other="y" />
             <Column side={1} title={`More in ${view.B.title}`} list={view.moreB} own="y" other="x" />
@@ -116,8 +129,14 @@ export default function ComparePage() {
               ))}
             </ul>
           </section>
+          </Exportable>
         </>
       )}
+      <Connections links={[
+          { to: `/insights/themes?books=${a},${b}`, label: "Their theme profiles" },
+          { to: `/insights/phrases?book=${a}`, label: "Favorite phrases of the first book" },
+          { to: `/insights/phrases?book=${b}`, label: "Favorite phrases of the second book" },
+        ]} />
     </>
   );
 }

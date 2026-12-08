@@ -4,7 +4,8 @@ import { loadTimeline, type TimelineEvent } from "../../lib/insights";
 import { formatRef, loadVerseIndex, refPath } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
-import { InsightHeader, Segmented } from "./InsightsHub";
+import { Connections, InsightHeader, Segmented } from "./InsightsHub";
+import Exportable from "../../components/Exportable";
 
 const RANGES = {
   all: [0, 1030, "The whole record"],
@@ -13,6 +14,7 @@ const RANGES = {
 } as const;
 type RangeId = keyof typeof RANGES;
 
+const ERA_SOURCE = { lehi: "Lehi leaving Jerusalem", judges: "Reign of the judges", christ: "Sign of Christ's birth" };
 const ERA_TEXT = { lehi: "years after Lehi left Jerusalem", judges: "year of the reign of the judges", christ: "year after the sign of Christ's birth" };
 
 const describe = (e: TimelineEvent) => (e[1] === "lehi" ? `${e[2]} ${ERA_TEXT.lehi}` : `${e[2]}${["th", "st", "nd", "rd"][e[2] % 10 > 3 || [11, 12, 13].includes(e[2] % 100) ? 0 : e[2] % 10]} ${ERA_TEXT[e[1]]}`);
@@ -58,8 +60,16 @@ export default function TimelinePage() {
         <Segmented label="Range" value={range} onChange={setRange} options={(Object.keys(RANGES) as RangeId[]).map((k) => [k, RANGES[k][2]])} />
       </div>
       <p className="mb-2 min-h-5 text-sm text-stone-500" aria-live="polite">
-        {hover ? `${formatRef(index.ref(hover[0]))}: ${describe(hover)}${hover[1] !== "lehi" ? ` (year ${hover[3]} after Lehi left)` : ""}${hover[4] ? ", foretold" : ""}` : "Hover a dot for its verse; select it to read."}
+        {hover ? `${formatRef(index.ref(hover[0]))}: ${describe(hover)}${hover[1] !== "lehi" ? ` (year ${hover[3]} after Lehi left)` : ""}${hover[4] ? ", foretold" : ""}` : "Hover a dot for its verse; select it to read. Select a book name for its people and places."}
       </p>
+      <Exportable
+        title="Book of Mormon timeline"
+        subtitle={RANGES[range][2]}
+        csv={() => ({
+          header: ["Verse", "Book", "Counted from", "Year in that count", "Years since Lehi left Jerusalem", "Foretold"],
+          rows: view.t.events.map((e) => [formatRef(index.ref(e[0])), index.ref(e[0]).title, ERA_SOURCE[e[1]], e[2], e[3], e[4] ? "yes" : ""]),
+        })}
+      >
       <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
         <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[640px]" role="img" aria-label="Dated verses of the Book of Mormon by book and year">
           {/* era bands: the judges' band labeled at its left, the sign's at its right, so they never collide */}
@@ -90,9 +100,11 @@ export default function TimelinePage() {
             const cy = top + k * ROW + ROW / 2;
             return (
               <g key={r.book}>
-                <text x={LABEL - 10} y={cy + 4} textAnchor="end" className="fill-stone-700 font-sans text-[12px] font-semibold dark:fill-stone-300">
-                  {r.title}
-                </text>
+                <Link to={`/insights/people?vol=bofm&book=${r.book}`} aria-label={`People and places in ${r.title}`}>
+                  <text x={LABEL - 10} y={cy + 4} textAnchor="end" className="fill-stone-700 font-sans text-[12px] font-semibold hover:fill-amber-700 hover:underline dark:fill-stone-300">
+                    {r.title}
+                  </text>
+                </Link>
                 <line x1={LABEL} y1={cy} x2={W - 20} y2={cy} stroke="var(--color-stone-200)" strokeDasharray="2 4" />
                 {r.events
                   .filter((e) => e[3] >= lo && e[3] <= hi)
@@ -129,6 +141,7 @@ export default function TimelinePage() {
           A year foretold (“six hundred years from the time…”)
         </span>
       </div>
+      </Exportable>
 
       <h2 className="mb-2 mt-8 text-lg font-semibold">How much time each book covers</h2>
       <p className="mb-3 text-sm text-stone-500">From its first dated verse to its last. Some books linger over a few years; 4 Nephi passes through two centuries in a single chapter.</p>
@@ -153,6 +166,13 @@ export default function TimelinePage() {
           })}
         </tbody>
       </table>
+      <Connections
+        links={[
+          { to: "/insights/people?vol=bofm", label: "Book of Mormon people & places" },
+          { to: "/insights/narrators", label: "Who tells each part (narrators)" },
+          { to: "/insights/theme-trail?book=bofm/alma&t=war,joy", label: "War and joy across Alma" },
+        ]}
+      />
     </>
   );
 }
