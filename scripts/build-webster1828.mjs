@@ -374,7 +374,10 @@ function paragraphs(lines) {
       // bracket open it still ends the paragraph when the definition has clearly begun
       // inside it (a definitional boundary) or the bracket text has run long: holding on
       // for a later "]" traps the definition inside the bracket.
-      if (/[.\]:;!?"]$/.test(cur.trim()) && (depth === 0 || !closeBeforeNextSense[idx] || bracketCloseBoundary(cur) >= 0 || cur.trim().length > 400)) {
+      // An etymology that broke after a language abbreviation ("…Sw. mynta; Dan." /
+      // "mynte; G. münze…") is not finished: the abbreviation's period is not a sentence end.
+      const midEtymology = depth > 0 && /\b(?:Sax|L|It|Sp|Fr|Gr|D|G|Sw|Dan|Russ|Port|Arm|Heb|W|Ir|Qu|Ar|Eth|Ch|Syr|Goth|Sans|Pers|Teut|Ice|Norm)\.$/.test(cur.trim());
+      if (!midEtymology && /[.\]:;!?"]$/.test(cur.trim()) && (depth === 0 || !closeBeforeNextSense[idx] || bracketCloseBoundary(cur) >= 0 || cur.trim().length > 400)) {
         flush(depth > 0);
         depth = 0;
       }
@@ -532,7 +535,84 @@ function paragraphs(lines) {
       }
     }
   }
-  return restoreSenses(tidied);
+  return finishEntry(restoreSenses(tidied));
+}
+
+const ETYM_WORD = /^(?:Qu|See|Sax|Saxon|L|Lat|Fr|Gr|D|G|Sw|Dan|Russ|It|Sp|Port|Arm|Heb|W|Ir|Eth|Ar|Ch|Chal|Syr|Goth|Sans|Pers|Teut|Eng|Norm|Ice|This|Hence|Whence|It)\b/;
+/** Drop an unmatched "]" at the very end (the bracket close appended to a paragraph the definition ran into). */
+const dropStrayClose = (s) => {
+  let d = 0;
+  for (const ch of s) if (ch === "[") d++; else if (ch === "]") d--;
+  return d < 0 && s.endsWith("]") ? s.slice(0, -1).trimEnd() : s;
+};
+
+/**
+ * Last tidy-up of an entry's paragraphs.
+ * 1. A numeral standing alone ("1.", a lone "I" line whose sense text went elsewhere) joins
+ *    the paragraph after it, or is dropped: on its own it is an empty sense.
+ * 2. The reader folds a first paragraph that opens with "[" away as the etymology, so a
+ *    definition the OCR ran into it is hidden. Split it out after the bracket's close: a
+ *    real "]" followed by a definition ("[L.] In botany, one of…", "[L. abdo…] Having the
+ *    power…"), or a garbled close (".^", ".)", ".'", "}") right before a definitional opening
+ *    ("[See Burse.) A treasurer…", "Squint' To the corner…"), or a period before an "In
+ *    <field>," opening ("…to bind. In Jewish antiquity, a part…").
+ */
+function finishEntry(paras) {
+  const out = [];
+  for (let i = 0; i < paras.length; i++) {
+    const p = paras[i];
+    if (/^\d{1,2}\.$/.test(p)) {
+      const next = paras[i + 1];
+      if (next && !/^\d{1,2}\.\s/.test(next) && !next.startsWith("[")) {
+        out.push(`${p} ${next}`);
+        i++;
+      }
+      continue;
+    }
+    out.push(p);
+  }
+  const first = out[0];
+  if (!first?.startsWith("[")) return out;
+  let d = 0;
+  let close = -1;
+  for (let j = 0; j < first.length; j++) {
+    if (first[j] === "[") d++;
+    else if (first[j] === "]" && --d === 0) {
+      close = j;
+      break;
+    }
+  }
+  let head = null;
+  let tail = null;
+  if (close > 0 && close < first.length - 1) {
+    const after = first.slice(close + 1).replace(/^[\s.,;:!|}]+/, "");
+    const word = after.match(/^[A-Za-z]+/)?.[0] ?? "";
+    const upperOk = /^[A-Z]/.test(after) && !ETYM_WORD.test(after) && /\s/.test(after.trim());
+    // A lowercase run-on is a definition with a damaged opening ("recline as at table."),
+    // unless it is more etymology (LORD: "in Saxon, is in like manner written…").
+    const lowerOk = /^[a-z]/.test(after) && /\.\s*\]$/.test(first.slice(0, close + 1)) && !/\b(?:Sax|Saxon|L\.|Lat|Fr\.|Gr\.|Heb\.|Teutonic|word|derived)\b/.test(after) && /[.;]/.test(after);
+    if (after.length >= 8 && word.length >= 2 && (upperOk || lowerOk)) {
+      head = first.slice(0, close + 1);
+      tail = after;
+    }
+  } else {
+    const garbled = /(?<=[a-z])(\.?)(?:\^|'?\)|'|\}|1)\s+(?=(?:The|A|An|To|That|In|Having|Being|Any|One|Pertaining|Relating|Belonging|Of)\s|[A-Z][a-z]+(?:,?\s+[a-z]+){0,3}\s*;)/.exec(first);
+    const field = /(?<=[a-z]\.)\s+(?=In\s+[A-Za-z'’^]+(?:\s+[a-z]+)?\s*,)/.exec(first);
+    const m = [garbled, field].filter(Boolean).sort((x, y) => x.index - y.index)[0];
+    if (m && m.index < 300) {
+      head = m === garbled ? first.slice(0, m.index) + (m[1] || "") + "]" : first.slice(0, m.index) + "]";
+      tail = first.slice(m.index + m[0].length).trim();
+    }
+  }
+  if (head === null || !tail || tail.length < 8) return out;
+  // The bracket goes on past the split point (an unmatched "]" before the tail's end:
+  // "[L. supra and] folium, a leaf.] In botany…"): the etymology is not over yet.
+  let td = 0;
+  for (const ch of tail.slice(0, -1)) if (ch === "[") td++; else if (ch === "]" && --td < 0) return out;
+  // "In Spanish, formerly embargo signified…" is more etymology, not a definition.
+  if (/^(?:The\s+(?:Latin|Greek|French|Saxon|Welsh|word|primary|radical|original|sense|root)\b|In\s+(?:this|the)\s+word\b|In\s+elements\b)/.test(tail)) return out;
+  if (/^In\s+(?:Spanish|French|Persic|Persian|Welsh|Latin|Greek|Saxon|Hebrew|Arabic|German|Dutch|Italian|Danish|Swedish|Russian|Irish|Armenian|Gothic|English|Portuguese|Chaldee|Syriac|Ethiopic|Sanscrit|Hindoo|Celtic|Teutonic|Norman|Gaelic|Erse|Cornish)\b/.test(tail)) return out;
+  return [head.trim(), dropStrayClose(tail), ...out.slice(1)];
 }
 
 /**

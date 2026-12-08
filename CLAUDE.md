@@ -26,7 +26,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   misreadings like "tlie" → "the", plus one look-alike-letter slips for one-off words; recurring
   words and recurring capitalized words such as Webster's authorities are never changed). It prints
   coverage and the share of unrecognized words in definitions (~95% of scripture word uses covered,
-  ~3.7% unrecognized); keep both from getting worse. Check accuracy with `SHOW_FIXES=1` (random
+  ~3.3% unrecognized); keep both from getting worse, and check `node scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with `SHOW_FIXES=1` (random
   sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
   Irregular forms (spake → speak) are in `scripts/lib/words.mjs`. Don't use the other 1828 datasets on
   GitHub: they are unlicensed or share-alike.

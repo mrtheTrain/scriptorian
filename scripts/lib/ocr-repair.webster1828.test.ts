@@ -215,3 +215,49 @@ describe("sense restoration guards", () => {
     expect(senseNumbers(mortality)).toEqual([1, 2, 4, 5]);
   });
 });
+
+describe("review fixes", () => {
+  it("keeps repairing a definition after a stray mid-text '['", () => {
+    expect(repair("drawn to the [jicrijihery, and hence of some part")).toBe("drawn to the [jicrijihery, and hence of some part");
+    expect(repair("the [jicrijihery, and quahties of it")).toContain("qualities");
+    // An etymology paragraph that never closes stays protected.
+    expect(repair("[Sax. quahties of the word")).toContain("quahties");
+  });
+  it("leaves pronunciation respellings alone", () => {
+    const { repair: r } = makeRepairer({
+      headwords: new Set(["uncap", "sport"]), scripture: new Map(), names: new Set(),
+      ocrFreq: new Map([["uncap", 40], ["sport", 60]]), capFreq: new Map(), lemmas: lemmaCandidates,
+    });
+    expect(r("uncup'pled. Disjoined")).toBe("uncup'pled. Disjoined");
+    expect(r("Discolored; spott.'d: dyed")).toBe("Discolored; spott.'d: dyed");
+  });
+
+  const load2 = (k: string) => load(`${k.replace(/-/g, "").slice(0, 2).padEnd(2, "_")}.json`)[k];
+  it("takes definitions out of the folded etymology paragraph", () => {
+    // The reader folds a first paragraph opening with "[" away as the etymology.
+    for (const [key, def] of [
+      ["abditive", "Having the power"],
+      ["bursar", "A treasurer"],
+      ["confraternity", "A brothprhood"],
+      ["acinus", "In botany"],
+      ["asquint", "To the corner"],
+      ["mint", "A plant of the genus Mentha"],
+    ] as const) {
+      const entries = load2(key);
+      const hit = entries.find((e) => e.p.some((p) => p.startsWith(def)));
+      expect(hit, key).toBeTruthy();
+      expect(hit!.p[0].startsWith("["), key).toBe(true);
+      expect(hit!.p[0].endsWith("]"), key).toBe(true);
+    }
+  });
+  it("does not split an etymology at a '[' that keeps going", () => {
+    expect(load2("lord")[0].p[0]).toContain("in Saxon");
+    expect(load2("embarrass").some((e) => e.p.some((p) => p.startsWith("In Spanish")))).toBe(false);
+  });
+  it("leaves no empty numeral paragraphs or numeral-only entries", () => {
+    for (const k of ["hasting", "invisibility", "vermil"]) expect(load2(k)?.some((e) => e.p.every((p) => /^\d{1,2}\.$/.test(p))) ?? false, k).toBe(false);
+  });
+  it("repairs heljier to helper", () => {
+    expect(textOf(load2("adjutor"))).toContain("A helper.");
+  });
+});

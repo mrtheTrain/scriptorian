@@ -12,7 +12,7 @@
 
 const CONFUSIONS = [
   ["li", "h"], ["il", "h"], ["h", "li"], ["tl", "th"], ["U", "li"], ["fl", "ff"], ["fl", "ffi"], ["fi", "ffi"], ["ff", "w"], ["rn", "m"], ["m", "rn"],
-  ["im", "u"], ["iu", "in"], ["ii", "u"], ["ii", "n"], ["cl", "d"], ["d", "cl"], ["ri", "n"], ["in", "m"], ["ni", "m"], ["7n", "m"], ["7m", "m"], ["7l", "n"], ["7i", "n"], ["iun", "um"],
+  ["im", "u"], ["iu", "in"], ["ii", "u"], ["ii", "n"], ["cl", "d"], ["d", "cl"], ["ri", "n"], ["in", "m"], ["ni", "m"], ["ji", "p"], ["7n", "m"], ["7m", "m"], ["7l", "n"], ["7i", "n"], ["iun", "um"],
   ["vv", "w"], ["cli", "ch"], ["(j", "p"], ["(i", "p"], ["1", "l"], ["0", "o"], ["^", "s"], ["«", "s"], ["£", "f"],
   ["c", "e"], ["e", "c"], ["l", "i"], ["i", "l"], ["f", "t"], ["t", "f"], ["h", "b"], ["b", "h"], ["u", "n"], ["n", "u"],
   ["v", "y"], ["K", "E"], ["q", "o"],
@@ -492,7 +492,17 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
         }
       }
     }
-    if (start < text.length) segs.push({ text: text.slice(start), bracket: depth > 0 });
+    if (start < text.length) {
+      const tail = text.slice(start);
+      // An unclosed "[" protects the rest only when the paragraph is an etymology (it opens
+      // with the bracket). A stray mid-definition "[" ("to the [jicrijihery, and hence the
+      // semidiameter of tlie circle") shields just its own word; the rest is still repaired.
+      if (depth > 0 && start > 0) {
+        const word = tail.match(/^\[\S*/)[0];
+        segs.push({ text: word, bracket: true });
+        if (word.length < tail.length) segs.push({ text: tail.slice(word.length), bracket: false });
+      } else segs.push({ text: tail, bracket: depth > 0 });
+    }
     return segs;
   }
 
@@ -545,9 +555,16 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
         seen.tokens++;
         if (!isWord(tok.toLowerCase())) seen.unknownBefore++;
       }
-      let fixed = fixToken(tok);
+      // A piece of a pronunciation respelling ("uncup'pled", "spott.'d", "enli'vn") is not a
+      // word on its own: an accent mark splits it, so a "fix" of the piece garbles the
+      // pronunciation ("uncap'pled"). Contractions and possessives ("'s", "'t") are not this.
+      const after = whole.slice(offset + tok.length, offset + tok.length + 6);
+      let respelling = /^\.['’][a-z]|^['’](?!(?:s|t|re|ve|ll|d|m)\b)[a-z]/.test(after) || /[a-z]['’]$/.test(whole.slice(Math.max(0, offset - 2), offset));
+      // …but "ol'tlie" is "of the" with a glued apostrophe: a fix to a very common word stands.
+      if (respelling && freq(fixToken(tok).toLowerCase()) >= 2000) respelling = false;
+      let fixed = respelling ? tok : fixToken(tok);
       // The echo check is entry-specific, so it runs outside fixToken's cache.
-      if (fixed === tok && isLower) fixed = headwordEcho(tok, headwordKey, whole.slice(Math.max(0, offset - 40), offset)) ?? tok;
+      if (fixed === tok && isLower && !respelling) fixed = headwordEcho(tok, headwordKey, whole.slice(Math.max(0, offset - 40), offset)) ?? tok;
       if (fixed !== tok) noteFix(tok, fixed);
       if (isLower && !isWord(fixed.replace(/^\(/, "").toLowerCase())) seen.unknownAfter++;
       return fixed;
