@@ -55,7 +55,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   families (`NATURE`), narrators ("I, Nephi" / "I Paul"), "thou shalt (not)" clauses, set phrases
   (`FORMULAS`, drawn with the Deity heatmap's `BookHeatmap`), each book's favorite 3-5 word phrases,
   and words the Restoration scriptures use that the Bible never does (spelling variants like
-  labor/labour and show/shew excluded; names split off). Compare two books and a theme across a book
+  labor/labour and show/shew excluded; names split off), and conversations (who speaks, from
+  "X said unto Y" and its kin, and who speaks to whom when the text names both; listeners can be
+  groups such as "the disciples"). Compare two books and a theme across a book
   are computed in the browser from the book text. It prints spot checks; keep Alma
   36 finding its mirror on the chiasmus mirror map, and Isaiah ↔ 2 Nephi at the top of quotations.
   Pages live in `src/pages/insights/` (lazy-loaded) under `/insights/*`; networks use
@@ -118,4 +120,21 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   anything AI Logic can't do.
 - Keep the Content-Security-Policy in `firebase.json` tight; add a host only when a feature
   needs it. No analytics or third-party trackers.
-- `npm run build` (tsc + vite) must pass before committing.
+- `npm run build` (tsc + vite) and `npm test` must pass before committing.
+
+## Tests
+- Vitest (`npm test`, `npm run test:coverage`). `tests/setup.ts` answers fetches for `/scriptures`,
+  `/stats`, `/insights` and `/dictionary` from `public/`, so tests run on the real data.
+- Unit tests sit beside the code (`src/lib/*.test.ts`). Data tests for the insight builders
+  (`scripts/insights/insights.test.ts`) pin facts that must survive any tuning: 3 Nephi 1:1 at year
+  600, Isaiah ↔ 2 Nephi first in shared passages, Alma 36's mirror, the Ten Commandments, etc. Add
+  one whenever a heuristic changes or a bug is fixed.
+- Smoke tests render every page through `<App>` in jsdom (`src/app.test.tsx`,
+  `src/pages/insights/pages.test.tsx`), including malformed links (`?book=nonsense`, `?pair=999:1`):
+  pages must show a message, never crash. Every insight must keep an export and a Keep exploring link.
+- Firestore rules: `npm run test:rules` (needs Java; starts the emulator). Update
+  `tests/rules/firestore.rules.test.ts` whenever the rules or a client write change.
+- `components/ErrorBoundary.tsx` wraps the routes: a page error shows a message and keeps the header;
+  a missing code chunk after a deploy reloads once.
+- Scripted edits: write regexes with `String.raw` or the Edit tool. Shell heredocs have turned `\b`
+  into a backspace character before, which silently breaks a regex.

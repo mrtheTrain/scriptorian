@@ -4,7 +4,7 @@ import { useAuth } from "../../lib/auth";
 import { loadVerseIndex } from "../../lib/stats";
 import { useStudyMap, useStudySettings } from "../../lib/study";
 import { useAsync } from "../../lib/useAsync";
-import { Loading } from "../../ui";
+import { Loading, Problem } from "../../ui";
 import { Connections, InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
 
@@ -17,6 +17,7 @@ export default function StudyMapPage() {
 
   if (!available) return <p className="text-stone-600 dark:text-stone-400">Sign-in isn't set up on this copy of Scriptorian.</p>;
   if (!ready || index.loading) return <Loading />;
+  if (index.error) return <Problem>The list of books couldn't be loaded. Please reload the page.</Problem>;
   if (!user)
     return (
       <>

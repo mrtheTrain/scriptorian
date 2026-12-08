@@ -25,6 +25,12 @@ const today = () => {
 export function useAskAccount(uid: string | undefined) {
   const [settings, setSettings] = useState<AskSettings | null>(null);
   const [used, setUsed] = useState(0);
+  // The day's count follows the date past midnight.
+  const [day, setDay] = useState(today);
+  useEffect(() => {
+    const t = setInterval(() => setDay(today()), 60_000);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     setSettings(null);
@@ -36,7 +42,7 @@ export function useAskAccount(uid: string | undefined) {
       () => setSettings(DEFAULTS),
     );
     const offUsage = onSnapshot(
-      doc(db, "users", uid, "usage", today()),
+      doc(db, "users", uid, "usage", day),
       (snap) => setUsed((snap.data()?.count as number | undefined) ?? 0),
       () => setUsed(0),
     );
@@ -44,7 +50,7 @@ export function useAskAccount(uid: string | undefined) {
       offSettings();
       offUsage();
     };
-  }, [uid]);
+  }, [uid, day]);
 
   return { settings, used, remaining: Math.max(0, DAILY_LIMIT - used) };
 }

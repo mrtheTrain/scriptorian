@@ -9,6 +9,7 @@ const SECTIONS: { title: string; cards: Card[] }[] = [
     cards: [
       { to: "/insights/people", icon: "👥", title: "People & places", text: "Who appears with whom, where they went, and the family lines the text records." },
       { to: "/insights/timeline", icon: "⏳", title: "Book of Mormon timeline", text: "Every verse that tells the year, on one line from Lehi leaving Jerusalem to Moroni's farewell." },
+      { to: "/insights/conversations", icon: "🗣️", title: "Conversations", text: "Who speaks most, and who speaks to whom: the Lord and Moses, Alma and Zeezrom, Jesus and his disciples." },
       { to: "/insights/narrators", icon: "🖋️", title: "Narrators", text: "“I, Nephi”, “I, Mormon”, “I John”: the voices who name themselves, book by book." },
       { to: "/insights/quotations", icon: "🔗", title: "Shared passages", text: "Where one book quotes another at length: Isaiah in Nephi, Malachi in 3 Nephi, the Gospels side by side." },
     ],

@@ -51,11 +51,15 @@ const PATTERNS = [
   ["god", /\bGod\b|\bGOD\b/g],
 ];
 
+/** Books where "son of man" is God's address to the prophet, not a title of Deity. */
+const SON_OF_MAN_IS_THE_PROPHET = new Set(["ezek", "dan"]);
+
 export function deity({ books, verses }) {
   const counts = books.map(() => Object.fromEntries(DEITY.map((d) => [d.id, 0])));
   for (const v of verses) {
     let text = v.text;
     for (const [id, re] of PATTERNS) {
+      if (id === "son-of-man" && SON_OF_MAN_IS_THE_PROPHET.has(books[v.book].b)) continue;
       text = text.replace(re, () => {
         counts[v.book][id]++;
         return "…"; // consumed, so shorter titles inside it aren't counted again

@@ -9,3 +9,8 @@ dist
 
 # Raw downloaded source data (rebuild with npm run data:fetch)
 data/raw
+
+# Emulator logs
+firestore-debug.log
+firebase-debug.log
+coverage/

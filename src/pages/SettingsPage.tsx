@@ -11,7 +11,7 @@ export default function SettingsPage() {
   const { available, ready, user, signIn, signOut } = useAuth();
   const { settings, remaining } = useAskAccount(user?.uid);
   const study = useStudySettings(user?.uid);
-  const [clearing, setClearing] = useState<"idle" | "confirm" | "busy" | "done">("idle");
+  const [clearing, setClearing] = useState<"idle" | "confirm" | "busy" | "done" | "failed">("idle");
 
   if (!available) return <p className="text-stone-600 dark:text-stone-400">Sign-in isn't set up on this copy of Scriptorian, so there's nothing to set here.</p>;
   if (!ready) return <Loading />;
@@ -65,8 +65,12 @@ export default function SettingsPage() {
                 <button
                   onClick={async () => {
                     setClearing("busy");
-                    await clearStudyMap(user.uid);
-                    setClearing("done");
+                    try {
+                      await clearStudyMap(user.uid);
+                      setClearing("done");
+                    } catch {
+                      setClearing("failed");
+                    }
                   }}
                   className="rounded-full bg-red-700 px-3 py-1 text-sm font-semibold text-white hover:bg-red-800"
                 >
@@ -82,7 +86,7 @@ export default function SettingsPage() {
                 disabled={clearing === "busy"}
                 className="rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold hover:bg-stone-100 disabled:opacity-50 dark:border-stone-700 dark:hover:bg-stone-800"
               >
-                {clearing === "busy" ? "Clearing…" : clearing === "done" ? "Cleared" : "Clear my study map"}
+                {clearing === "busy" ? "Clearing…" : clearing === "done" ? "Cleared" : clearing === "failed" ? "Couldn't clear it. Try again" : "Clear my study map"}
               </button>
             )}
           </div>

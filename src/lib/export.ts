@@ -30,8 +30,11 @@ const cell = (v: string | number) => {
 };
 
 /** Downloads a CSV (with a byte-order mark, so Excel reads accents and dashes correctly). */
+/** CSV text: fields with commas, quotes or line breaks are quoted, with quotes doubled. */
+export const csvText = (csv: Csv) => [csv.header, ...csv.rows].map((r) => r.map(cell).join(",")).join("\r\n");
+
 export function downloadCsv(title: string, csv: Csv) {
-  const text = [csv.header, ...csv.rows].map((r) => r.map(cell).join(",")).join("\r\n");
+  const text = csvText(csv);
   download(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }), `${fileSlug(title)}.csv`);
 }
 

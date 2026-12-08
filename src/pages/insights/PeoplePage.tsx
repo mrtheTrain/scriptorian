@@ -200,6 +200,11 @@ export default function PeoplePage() {
         </label>
       </div>
 
+      {byName && nameIndex === undefined && selected === null && (
+        <p className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm dark:border-amber-900/50 dark:bg-amber-950/30">
+          “{byName}” isn't among the names found here. It may be too rare, or the text may use it as an ordinary word.
+        </p>
+      )}
       <Exportable
         title="People & places"
         subtitle={book ? volBooks.find((b) => b.b === book)?.t : vol ? VOLUME_NAMES[vol] : "All the scriptures"}
@@ -315,6 +320,7 @@ export default function PeoplePage() {
             ? [{ to: `/insights/web?w=${encodeURIComponent(baseName(names.nodes[sel][0]).toLowerCase())}`, label: `Word web for ${baseName(names.nodes[sel][0])}` }]
             : []),
           { to: "/insights/narrators", label: "Narrators" },
+          { to: `/insights/conversations${vol ? `?vol=${vol}` : ""}`, label: "Who speaks to whom" },
           ...(vol === "bofm" || !vol ? [{ to: "/insights/timeline", label: "Book of Mormon timeline" }] : []),
           ...(book ? [{ to: `/insights/phrases?book=${vol}/${book}`, label: `Favorite phrases of ${volBooks.find((b) => b.b === book)?.t}` }] : []),
         ]}

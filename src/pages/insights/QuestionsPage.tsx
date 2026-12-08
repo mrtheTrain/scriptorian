@@ -121,7 +121,7 @@ export default function QuestionsPage() {
       <Connections
         links={[
           ...(book ? [{ to: `/insights/phrases?book=${vol}/${book}`, label: `Favorite phrases of ${view?.books.find(([id]) => id === book)?.[1].title ?? "this book"}` }] : []),
-          ...(q ? [{ to: `/insights/web?w=${encodeURIComponent(q.split(/s+/).filter((w) => w.length > 3).slice(0, 3).join(",") || q)}`, label: `Word web for “${q}”` }] : []),
+          ...(q ? [{ to: `/insights/web?w=${encodeURIComponent(q.split(/\s+/).filter((w) => w.length > 3).slice(0, 3).join(",") || q)}`, label: `Word web for “${q}”` }] : []),
           { to: "/insights/commandments", label: "Thou shalt… (every commandment)" },
           { to: "/insights/narrators", label: "Narrators" },
         ]}

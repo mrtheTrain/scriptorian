@@ -58,7 +58,7 @@ export function timeline({ books, verses }) {
         if (seen.has(key)) continue; // the same year said twice in a verse
         seen.add(key);
         // Prophecies of a year to come ("six hundred years from the time ... shall the Lord raise up a Messiah").
-        const foretold = /(?:shall|would|will|should)/.test(v.text) && e === "lehi" && /six hundred years/i.test(v.text) && vid < id("3-ne", 1, 1) ? 1 : 0;
+        const foretold = /\b(?:shall|would|will|should)\b/.test(v.text) && e === "lehi" && /\bsix hundred years\b/i.test(v.text) && vid < id("3-ne", 1, 1) ? 1 : 0;
         events.push([vid, e, y, lehi, foretold]);
       }
     }

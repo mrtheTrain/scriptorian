@@ -6,7 +6,7 @@ import { countQuestion, DailyLimitReached, DAILY_LIMIT, saveAskSettings, useAskA
 import { formatRef, loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 
-type Exchange = { question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
+type Exchange = { id: number; question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
 
 const CHAPTER_STARTERS = ["What is this chapter about?", "Who is speaking here, and to whom?", "Which ideas come back again and again in this chapter?"];
 const VERSE_STARTERS = ["What does this verse mean in its setting?", "Where else do the scriptures say something like this?", "What do the key words in this verse mean?"];
@@ -111,20 +111,26 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
 
   // Block bodies: an effect must return nothing or a cleanup function (scrollIntoView returns a
   // Promise in current browsers, which React would try to call as the cleanup).
+  // Each new scope starts a new conversation; answers still streaming from the old one are dropped.
+  const conversation = useRef(0);
+  const nextId = useRef(0);
   useEffect(() => {
+    conversation.current++;
     setHistory([]);
   }, [scope.volume, scope.book, scope.chapter, scope.verse]);
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [history.length]);
 
-  const update = (i: number, patch: Partial<Exchange>) => setHistory((h) => h.map((ex, k) => (k === i ? { ...ex, ...patch } : ex)));
-
   const ask = async (q: string) => {
     q = q.trim().slice(0, MAX_QUESTION);
     if (!q || !user || busy || !index.data) return;
-    const i = history.length;
-    setHistory((h) => [...h, { question: q, answer: "", done: false }]);
+    const i = nextId.current++;
+    const mine = conversation.current;
+    const update = (id: number, patch: Partial<Exchange>) => {
+      if (conversation.current === mine) setHistory((h) => h.map((ex) => (ex.id === id ? { ...ex, ...patch } : ex)));
+    };
+    setHistory((h) => [...h, { id: i, question: q, answer: "", done: false }]);
     setQuestion("");
     try {
       await countQuestion(user.uid);
@@ -190,8 +196,8 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
             </div>
           </div>
         )}
-        {history.map((ex, i) => (
-          <section key={i} className="space-y-2">
+        {history.map((ex) => (
+          <section key={ex.id} className="space-y-2">
             <p className="font-semibold text-stone-800 dark:text-stone-200">{ex.question}</p>
             <Answer ex={ex} index={index.data!} />
           </section>

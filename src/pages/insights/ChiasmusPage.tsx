@@ -3,35 +3,13 @@ import { Link, useSearchParams } from "react-router";
 import { loadChiasmus } from "../../lib/insights";
 import { loadBook } from "../../lib/scriptures";
 import { formatRef, loadCorpus, loadVerseIndex, refPath, type VerseIndex } from "../../lib/stats";
-import { isContentWord, tokenize } from "../../lib/textstats";
+import { mirrorMap, stem } from "../../lib/mirror";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
 import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
 
-/** Same light stemming as scripts/insights/chiasmus.mjs. */
-const stem = (w: string) => w.replace(/(?:eth|est|ed|s)$/, "") || w;
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-/** The longest set of nested pairs (palindromic subsequence) where match(i, j) says units i and j mirror. */
-function mirrored(n: number, match: (i: number, j: number) => boolean): [number, number][] {
-  const dp = Array.from({ length: n }, () => new Int16Array(n));
-  for (let len = 2; len <= n; len++)
-    for (let i = 0; i + len - 1 < n; i++) {
-      const j = i + len - 1;
-      let best = Math.max(dp[i + 1][j], dp[i][j - 1]);
-      if (match(i, j)) best = Math.max(best, (len > 2 ? dp[i + 1][j - 1] : 0) + 1);
-      dp[i][j] = best;
-    }
-  const out: [number, number][] = [];
-  let i = 0, j = n - 1;
-  while (i < j) {
-    if (match(i, j) && dp[i][j] === (j - i > 1 ? dp[i + 1][j - 1] : 0) + 1) out.push([i++, j--]);
-    else if (dp[i][j] === dp[i + 1][j]) i++;
-    else j--;
-  }
-  return out;
-}
 
 /** A verse with its mirrored words marked A, B, C… from the outside in. */
 function MarkedVerse({ text, words }: { text: string; words: string[] }) {
@@ -110,29 +88,20 @@ function SmallList({ index }: { index: VerseIndex }) {
 
 function MirrorMap({ index, volume, book, chapter }: { index: VerseIndex; volume: string; book: string; chapter: number }) {
   const data = useAsync(() => Promise.all([loadBook(volume, book), loadCorpus()]), [volume, book]);
-  const [hover, setHover] = useState<[number, number] | null>(null);
+  const [hoverRaw, setHover] = useState<[number, number] | null>(null);
   const view = useMemo(() => {
     if (!data.data) return null;
     const [b, corpus] = data.data;
     const verses = b.chapters[chapter - 1]?.verses ?? [];
-    const n = verses.length;
-    // Uncommon words (fewer than 1,200 uses in all the scriptures) in at most four verses of the chapter.
-    const sets = verses.map((t) => new Set(tokenize(t).filter(isContentWord).filter((w) => (corpus.counts[w] ?? 0) <= 1200).map(stem).filter((w) => w.length > 2)));
-    const inChapter = new Map<string, number>();
-    for (const s of sets) for (const w of s) inChapter.set(w, (inChapter.get(w) ?? 0) + 1);
-    for (const s of sets) for (const w of [...s]) if ((inChapter.get(w) ?? 0) > 4) s.delete(w);
-    const shared = (i: number, j: number) => [...sets[i]].filter((w) => sets[j].has(w));
-    const cells: [number, number, string[]][] = [];
-    for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {
-      const s = shared(i, j);
-      if (s.length) cells.push([i, j, s]);
-    }
-    const pairs = n > 2 ? mirrored(n, (i, j) => j - i >= 2 && shared(i, j).length > 0) : [];
+    const { n, cells, pairs, shared } = mirrorMap(verses, corpus.counts);
     const onPath = new Set(pairs.map(([i, j]) => `${i}:${j}`));
     return { verses, n, cells, pairs, onPath, shared };
   }, [data.data, chapter]);
 
+  if (data.error) return <Problem>That chapter wasn't found. Choose a book and chapter above.</Problem>;
   if (!view) return <Loading />;
+  // The map can be swapped for a shorter chapter without the mouse leaving it.
+  const hover = hoverRaw && hoverRaw[1] < view.n ? hoverRaw : null;
   if (view.n < 3) return <p className="text-stone-500">This chapter is too short for a mirror map.</p>;
   const size = Math.min(560, Math.max(240, view.n * 14));
   const cell = size / view.n;
@@ -344,6 +313,19 @@ export default function ChiasmusPage() {
               })}
             </ol>
           )}
+          {found.data && (
+            <div className="mt-3">
+              <Exportable
+                title="Mirrored chapters"
+                image={false}
+                csv={() => ({
+                  header: ["Chapter", "Levels", "Mirrored verses (outside in)"],
+                  rows: found.data!.big.map(([bi, ch, pairs]) => [`${idx.layout.books[bi].t} ${ch}`, pairs.length, pairs.map(([a, b, w]) => `${idx.ref(a).verse}↔${idx.ref(b).verse} ${w}`).join("; ")]),
+                })}
+              />
+            </div>
+          )}
+          <Connections links={[{ to: "/insights/quotations", label: "Shared passages" }, { to: "/insights/fingerprints", label: "Book fingerprints" }]} />
         </>
       )}
     </>

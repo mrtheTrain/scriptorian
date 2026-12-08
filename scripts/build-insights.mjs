@@ -17,7 +17,7 @@ import { timeline } from "./insights/timeline.mjs";
 import { quotations } from "./insights/quotations.mjs";
 import { chiasmus } from "./insights/chiasmus.mjs";
 import { names } from "./insights/names.mjs";
-import { commandments, fingerprints, formulas, narrators, nature, newWords, numbers, phrases } from "./insights/more.mjs";
+import { commandments, conversations, fingerprints, formulas, narrators, nature, newWords, numbers, phrases } from "./insights/more.mjs";
 
 const OUT = "public/insights";
 const t0 = Date.now();
@@ -94,4 +94,7 @@ for (const b of ["alma", "isa", "ezek", "matt", "dc", "moses"]) {
 const nw = newWords(corpus, isContentWord);
 await write("newwords.json", nw);
 for (const [vol, x] of Object.entries(nw)) console.log(`  not in the Bible, ${vol}: ${x.notInBible} of ${x.vocabulary} words, words ${x.words.slice(0, 14).map((w) => w[0]).join(", ")}; names ${x.names.slice(0, 6).map((w) => w[0]).join(", ")}`);
+const conv = conversations(corpus, people);
+await write("conversations.json", conv);
+console.log(`conversations: ${conv.speakers.length} speakers, top ${conv.speakers.slice(0, 10).map((x) => `${x.name} (${x.vol}) ${x.verses.length}`).join(", ")}; ${conv.pairs.length} pairs; top: ${conv.pairs.slice(0, 8).map((c) => `${c.speaker}→${c.listener} (${c.vol}) ${c.verses.length}`).join(", ")}`);
 console.log(`second set done (${time()})`);

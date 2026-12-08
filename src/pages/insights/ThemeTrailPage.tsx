@@ -29,7 +29,7 @@ export default function ThemeTrailPage() {
     const next = { book: patch.book ?? pick, t: (patch.t ?? themes).join(","), w: patch.w ?? word };
     setParams(Object.fromEntries(Object.entries(next).filter(([, v]) => v)), { replace: true });
   };
-  const [hover, setHover] = useState<number | null>(null);
+  const [hoverRaw, setHover] = useState<number | null>(null);
   const layout = useAsync(loadLayout, []);
   const book = useAsync(() => loadBook(...(pick.split("/") as [string, string])), [pick]);
 
@@ -55,6 +55,8 @@ export default function ThemeTrailPage() {
     if (next.length || word) go({ t: next });
   };
   const n = book.data?.chapters.length ?? 0;
+  // The chart can be swapped for a shorter book without the mouse leaving it.
+  const hover = hoverRaw !== null && hoverRaw < n ? hoverRaw : null;
   const max = Math.max(1, ...(series ?? []).flatMap((s) => s.values));
   const x = (i: number) => PAD.l + ((W - PAD.l - PAD.r) * (n > 1 ? i / (n - 1) : 0.5));
   const y = (v: number) => H - PAD.b - ((H - PAD.t - PAD.b) * v) / max;
@@ -123,7 +125,9 @@ export default function ThemeTrailPage() {
           rows: Array.from({ length: n }, (_, i) => [i + 1, ...(series ?? []).map((x) => Math.round(x.values[i] * 100) / 100)]),
         })}
       >
-      {book.loading || !series ? (
+      {book.error ? (
+        <Problem>That book wasn't found. Choose one from the list.</Problem>
+      ) : book.loading || !series ? (
         <div className="h-72 animate-pulse rounded-2xl bg-amber-100/40 dark:bg-stone-900" />
       ) : (
         <svg

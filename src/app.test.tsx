@@ -1,0 +1,74 @@
+// @vitest-environment jsdom
+/** Smoke tests for the reader: each main page renders with the real data, and the reader's panels open. */
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { AuthProvider } from "./lib/auth";
+import App from "./App";
+import { lookup, normalizeWord } from "./lib/dictionary";
+
+afterEach(cleanup);
+
+function renderAt(url: string) {
+  return render(
+    <MemoryRouter initialEntries={[url]}>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </MemoryRouter>,
+  );
+}
+
+describe("the reader", () => {
+  it.each([
+    ["/", /Scriptorian|Today's verse/i],
+    ["/bofm/alma", /Alma/],
+    ["/bofm/alma/32", /Alma 32/],
+    ["/dc/dc/4", /Doctrine and Covenants 4|Section 4/],
+    ["/word/faith", /faith/],
+    ["/dictionary/faith", /faith/i],
+    ["/settings", /Sign-in isn't set up|Settings/],
+  ])("%s renders", async (url, text) => {
+    const errors: unknown[] = [];
+    const spy = vi.spyOn(console, "error").mockImplementation((...a) => errors.push(a));
+    renderAt(url);
+    await waitFor(() => expect(document.querySelector("main")?.textContent).toMatch(text), { timeout: 15000 });
+    await new Promise((r) => setTimeout(r, 200));
+    spy.mockRestore();
+    expect(screen.queryByText(/Something went wrong on this page/)).toBeNull();
+    expect(errors).toEqual([]);
+  });
+
+  it("shows a friendly message for a chapter or page that doesn't exist", async () => {
+    renderAt("/bofm/alma/999");
+    await waitFor(() => expect(document.querySelector("main")?.textContent).toMatch(/wasn't found/), { timeout: 15000 });
+    cleanup();
+    renderAt("/no/such/page/here");
+    await waitFor(() => expect(document.querySelector("main")?.textContent?.length).toBeGreaterThan(0), { timeout: 15000 });
+  });
+
+  it("opens Webster 1828 when a word is tapped, and related verses for a verse number", async () => {
+    renderAt("/bofm/alma/32");
+    await waitFor(() => expect(document.querySelector('[data-word="faith"]')).not.toBeNull(), { timeout: 15000 });
+    fireEvent.click(document.querySelector('[data-word="faith"]')!);
+    await waitFor(() => expect(screen.getByRole("dialog", { name: /Webster 1828: faith/ })).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Verses related to verse 21" }));
+    await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ })).toBeTruthy());
+    await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ }).textContent).toMatch(/similar/), { timeout: 15000 });
+  });
+});
+
+describe("dictionary", () => {
+  it("normalizes words as they appear in verses", () => {
+    expect(normalizeWord("Lord’s,")).toBe("lord's");
+    expect(normalizeWord("“Faith")).toBe("faith");
+  });
+  it("finds inflected scripture forms through their headword", async () => {
+    const r = await lookup("sleepeth");
+    expect(r.key).toBe("sleep");
+    expect(r.entries.length).toBeGreaterThan(0);
+  });
+  it("returns no entries for a word it doesn't have", async () => {
+    expect((await lookup("qwertyzz")).entries).toEqual([]);
+  });
+});

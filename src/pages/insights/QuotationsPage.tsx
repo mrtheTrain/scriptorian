@@ -46,7 +46,10 @@ export default function QuotationsPage() {
   const [params, setParams] = useSearchParams();
   const data = useAsync(() => Promise.all([loadQuotations(), loadVerseIndex()]), []);
   const focus = params.get("book"); // "vol/book": only arcs touching it
-  const pair = params.get("pair"); // "a:b" book indexes
+  // "a:b" book indexes; anything malformed or out of range (a bad link) is ignored.
+  const rawPair = params.get("pair");
+  const bookCount = data.data?.[1].layout.books.length ?? 0;
+  const pair = rawPair && /^\d+:\d+$/.test(rawPair) && rawPair.split(":").every((n) => Number(n) < bookCount) ? rawPair : null;
   const [hover, setHover] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
 

@@ -18,6 +18,7 @@ const SIZE = 420, R = 150, C = SIZE / 2;
 
 export default function ThemesPage() {
   const [params, setParams] = useSearchParams();
+  // Three picker slots, kept in place ("bofm/alma,,nt/heb" leaves the middle one empty).
   const picked = (params.get("books") ?? "bofm/alma,bofm/mosiah,nt/heb").split(",").slice(0, 3);
   const data = useAsync(() => Promise.all([loadThemes(), loadLayout()]), []);
 
@@ -30,7 +31,10 @@ export default function ThemesPage() {
       return sorted[Math.floor(sorted.length * 0.95)] || 1;
     });
     const books = t.books.map((b) => ({ ...b, book: layout.books[b.i], key: `${layout.books[b.i].v}/${layout.books[b.i].b}` }));
-    const series = picked.map((key) => books.find((b) => b.key === key)).filter((b) => b !== undefined);
+    const series = picked
+      .map((key, slot) => ({ slot, book: picked.indexOf(key) === slot ? books.find((b) => b.key === key) : undefined }))
+      .filter((x) => x.book !== undefined)
+      .map(({ slot, book }) => ({ ...book!, slot }));
     return { themes: t.themes, scale, books, series };
   }, [data.data, picked.join(",")]);
 
@@ -44,9 +48,9 @@ export default function ThemesPage() {
   };
   const setBook = (slot: number, key: string) => {
     const next = [...picked];
-    if (key) next[slot] = key;
-    else next.splice(slot, 1);
-    setParams({ books: next.filter(Boolean).join(",") }, { replace: true });
+    while (next.length < 3) next.push("");
+    next[slot] = key;
+    setParams({ books: next.join(",").replace(/,+$/, "") }, { replace: true });
   };
   const groups = Object.keys(VOLUME_NAMES).map((v) => [v, view.books.filter((b) => b.book.v === v)] as const);
 
@@ -99,23 +103,23 @@ export default function ThemesPage() {
               </g>
             );
           })}
-          {view.series.map((s, i) => (
+          {view.series.map((s) => (
             <polygon
               key={s.key}
               points={s.rates.map((r, k) => point(k, r / view.scale[k]).join(",")).join(" ")}
-              fill={SERIES[i].color}
+              fill={SERIES[s.slot].color}
               fillOpacity={0.12}
-              stroke={SERIES[i].color}
+              stroke={SERIES[s.slot].color}
               strokeWidth={2}
-              strokeDasharray={SERIES[i].dash}
+              strokeDasharray={SERIES[s.slot].dash}
               strokeLinejoin="round"
             />
           ))}
-          {view.series.map((s, i) =>
+          {view.series.map((s) =>
             s.rates.map((r, k) => {
               const [x, y] = point(k, r / view.scale[k]);
               return (
-                <circle key={`${s.key}-${k}`} cx={x} cy={y} r={4} fill={SERIES[i].color} stroke="var(--chart-surface)" strokeWidth={2}>
+                <circle key={`${s.key}-${k}`} cx={x} cy={y} r={4} fill={SERIES[s.slot].color} stroke="var(--chart-surface)" strokeWidth={2}>
                   <title>{`${s.book.t} · ${view.themes[k].label}: ${r} per 10,000 words`}</title>
                 </circle>
               );
@@ -128,10 +132,10 @@ export default function ThemesPage() {
             <thead className="text-left text-xs text-stone-500">
               <tr>
                 <th className="py-1 font-medium">Per 10,000 words</th>
-                {view.series.map((s, i) => (
+                {view.series.map((s) => (
                   <th key={s.key} className="py-1 text-right font-medium" style={{ color: undefined }}>
                     <svg width="16" height="8" aria-hidden className="mr-1 inline">
-                      <line x1="1" y1="4" x2="15" y2="4" stroke={SERIES[i].color} strokeWidth="3" strokeDasharray={SERIES[i].dash} />
+                      <line x1="1" y1="4" x2="15" y2="4" stroke={SERIES[s.slot].color} strokeWidth="3" strokeDasharray={SERIES[s.slot].dash} />
                     </svg>
                     {s.book.t.length > 9 ? s.book.t.slice(0, 8) + "…" : s.book.t}
                   </th>

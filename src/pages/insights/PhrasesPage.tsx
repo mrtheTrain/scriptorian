@@ -43,9 +43,11 @@ export default function PhrasesPage() {
   const view = useMemo(() => {
     if (!data.data) return null;
     const [ph, index] = data.data;
-    const [v, b] = pick.split("/");
-    const i = index.bookIndex(v, b);
-    return { books: index.layout.books, book: index.layout.books[i], phrases: ph[i]?.phrases ?? [], v, b };
+    // A book that doesn't exist (a bad link) falls back to Alma.
+    let [v, b] = pick.split("/");
+    let i = index.bookIndex(v ?? "", b ?? "");
+    if (i < 0) [v, b, i] = ["bofm", "alma", index.bookIndex("bofm", "alma")];
+    return { books: index.layout.books, book: index.layout.books[i], phrases: ph[i]?.phrases ?? [], v, b, key: `${v}/${b}` };
   }, [data.data, pick]);
 
   if (data.loading) return <Loading />;

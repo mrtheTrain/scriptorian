@@ -74,3 +74,10 @@ export const loadCommandments = () => getJson<CommandmentsData>("/insights/comma
 export const loadFormulas = () => getJson<DeityData>("/insights/formulas.json");
 export const loadPhrases = () => getJson<BookPhrases[]>("/insights/phrases.json");
 export const loadNewWords = () => getJson<NewWordsData>("/insights/newwords.json");
+
+// ---- Conversations ----
+export type ConversationsData = {
+  speakers: { name: string; vol: string; verses: number[] }[];
+  pairs: { speaker: string; listener: string; vol: string; verses: number[] }[];
+};
+export const loadConversations = () => getJson<ConversationsData>("/insights/conversations.json");

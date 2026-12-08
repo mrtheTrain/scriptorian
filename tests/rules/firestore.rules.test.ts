@@ -1,0 +1,89 @@
+/**
+ * firestore.rules: owner-only study data with exact fields. Each write the app makes (src/lib/study.ts,
+ * src/lib/askAccount.ts) must pass, and anything else must fail.
+ */
+import { readFileSync } from "node:fs";
+import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
+import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
+import { arrayUnion, deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+
+let env: RulesTestEnvironment;
+
+beforeAll(async () => {
+  env = await initializeTestEnvironment({
+    projectId: "demo-scriptorian",
+    firestore: { rules: readFileSync("firestore.rules", "utf8"), host: "127.0.0.1", port: 8085 },
+  });
+});
+afterAll(async () => env?.cleanup());
+beforeEach(async () => env.clearFirestore());
+
+const alice = () => env.authenticatedContext("alice").firestore();
+const bob = () => env.authenticatedContext("bob").firestore();
+const anon = () => env.unauthenticatedContext().firestore();
+
+describe("ownership", () => {
+  it("lets a reader read and write only their own documents", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/study"), { track: true, updatedAt: serverTimestamp() }));
+    await assertSucceeds(getDoc(doc(alice(), "users/alice/settings/study")));
+    await assertFails(getDoc(doc(bob(), "users/alice/settings/study")));
+    await assertFails(setDoc(doc(bob(), "users/alice/settings/study"), { track: false, updatedAt: serverTimestamp() }));
+    await assertFails(getDoc(doc(anon(), "users/alice/settings/study")));
+  });
+  it("denies everything outside users/{uid}", async () => {
+    await assertFails(setDoc(doc(alice(), "public/x"), { a: 1 }));
+    await assertFails(getDoc(doc(alice(), "users/alice")));
+  });
+});
+
+describe("study map", () => {
+  it("records chapters the way recordChapter does (merge + arrayUnion)", async () => {
+    const ref = doc(alice(), "users/alice/reading/bofm.alma");
+    await assertSucceeds(setDoc(ref, { chapters: arrayUnion(32), updatedAt: serverTimestamp() }, { merge: true }));
+    await assertSucceeds(setDoc(ref, { chapters: arrayUnion(33), updatedAt: serverTimestamp() }, { merge: true }));
+  });
+  it("rejects bad book ids, extra fields and client timestamps", async () => {
+    await assertFails(setDoc(doc(alice(), "users/alice/reading/not-a-book-id"), { chapters: [1], updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/reading/bofm.alma"), { chapters: [1], note: "x", updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/reading/bofm.alma"), { chapters: [1], updatedAt: new Date(2000, 0, 1) }));
+  });
+  it("counts lookups up by one only", async () => {
+    const ref = doc(alice(), "users/alice/lookups/faith");
+    await assertFails(setDoc(ref, { count: 5, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(ref, { count: 1, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(ref, { count: 2, updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(ref, { count: 10, updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/lookups/Not A Word!"), { count: 1, updatedAt: serverTimestamp() }));
+  });
+  it("lets the owner clear the map", async () => {
+    await setDoc(doc(alice(), "users/alice/lookups/hope"), { count: 1, updatedAt: serverTimestamp() });
+    await assertSucceeds(deleteDoc(doc(alice(), "users/alice/lookups/hope")));
+    await assertFails(deleteDoc(doc(bob(), "users/alice/lookups/hope")));
+  });
+});
+
+describe("study companion", () => {
+  it("saves settings with exactly the allowed fields", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: true, acknowledged: true, updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: "yes", acknowledged: true, updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/settings/other"), { enabled: true, acknowledged: true, updatedAt: serverTimestamp() }));
+  });
+  it("counts questions up by one, to the daily limit of 20", async () => {
+    const ref = doc(alice(), "users/alice/usage/2026-12-07");
+    await assertFails(setDoc(ref, { count: 2, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(ref, { count: 1, updatedAt: serverTimestamp() }));
+    for (let n = 2; n <= 20; n++) await assertSucceeds(updateDoc(ref, { count: n, updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { count: 21, updatedAt: serverTimestamp() }));
+    await assertFails(deleteDoc(ref));
+    await assertFails(setDoc(doc(alice(), "users/alice/usage/today"), { count: 1, updatedAt: serverTimestamp() }));
+  });
+});
+
+describe("notes and highlights", () => {
+  it("accepts a valid note and highlight and rejects bad refs or colors", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/notes/n1"), { ref: "bofm.alma.32.21", text: "Faith", tags: ["faith"], createdAt: serverTimestamp(), updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/notes/n2"), { ref: "alma 32:21", text: "x", tags: [], updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/highlights/bofm.alma.32.21"), { color: "yellow", updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/highlights/bofm.alma.32.21"), { color: "neon", updatedAt: serverTimestamp() }));
+  });
+});

@@ -65,11 +65,23 @@ For local development against emulators: `npm run emulators` and set
 - [ ] Study journal and study plans
 - [ ] Export your data
 
+### 4b. More insights
+- [x] Conversations: who speaks most, and who speaks to whom
+- [x] Every insight exports (image and/or spreadsheet) and links to related insights
+
 ### 5. AI study companion
 - [x] Ask questions about a chapter or verse; answers grounded in and citing the scripture text, quotations checked against it
 - [ ] "Find related passages" by meaning, not just words (embeddings)
 - [x] Gemini through Firebase AI Logic (free tier) with App Check; no API key in the client
 - [ ] Optional "use your own Gemini key" setting for heavy use
+
+### 6. Future: General Conference
+- [ ] Bring General Conference talks into the data (talks, speakers, dates), checking the Church's
+  terms of use first: unlike the scripture text, talks are copyrighted
+- [ ] Link talks to the verses they cite, both ways: from a verse, the talks that quote it; from a
+  talk, its scripture references in the reader
+- [ ] Conference in the insights: most-cited verses by decade, speakers' favorite passages, themes
+  over time
 
 ## Content & copyright
 The verse text comes from [bcbooks/scriptures-json](https://github.com/bcbooks/scriptures-json)

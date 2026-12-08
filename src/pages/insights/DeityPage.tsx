@@ -161,8 +161,8 @@ export default function DeityPage() {
     <BookHeatmap
       load={loadDeity}
       title="Names for Deity"
-      cellLink={(book, col) => (/^(?:the )?w+$/.test(col.label) ? `/insights/theme-trail?book=${book.v}/${book.b}&w=${col.label.replace(/^the /, "").toLowerCase()}` : `/insights/phrases?book=${book.v}/${book.b}`)}
-      cellLinkLabel={(book, col) => (/^(?:the )?w+$/.test(col.label) ? `Trace “${col.label.replace(/^the /, "")}” across ${book.t}` : `Favorite phrases of ${book.t}`)}
+      cellLink={(book, col) => (/^(?:the )?\w+$/.test(col.label) ? `/insights/theme-trail?book=${book.v}/${book.b}&w=${col.label.replace(/^the /, "").toLowerCase()}` : `/insights/phrases?book=${book.v}/${book.b}`)}
+      cellLinkLabel={(book, col) => (/^(?:the )?\w+$/.test(col.label) ? `Trace “${col.label.replace(/^the /, "")}” across ${book.t}` : `Favorite phrases of ${book.t}`)}
       links={[
         { to: "/insights/formulas", label: "Signature phrases" },
         { to: "/insights/web?w=redeemer,lamb,messiah", label: "Word web: Redeemer, Lamb, Messiah" },

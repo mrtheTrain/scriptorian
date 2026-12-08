@@ -1,9 +1,17 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  test: {
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
+    setupFiles: ["tests/setup.ts"],
+    environment: "node",
+    testTimeout: 30000,
+    coverage: { include: ["src/lib/**", "scripts/insights/**", "src/components/**", "src/pages/**"], reporter: ["text-summary", "text"] },
+  },
   build: {
     rollupOptions: {
       output: {

@@ -9,6 +9,7 @@ import DictionaryPage from "./pages/DictionaryPage";
 import ExplorePage from "./pages/ExplorePage";
 import WordPage from "./pages/WordPage";
 import SettingsPage from "./pages/SettingsPage";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { lazy, Suspense } from "react";
 import { Loading } from "./ui";
 
@@ -34,6 +35,7 @@ const FormulasPage = lazy(() => import("./pages/insights/FormulasPage"));
 const PhrasesPage = lazy(() => import("./pages/insights/PhrasesPage"));
 const ThemeTrailPage = lazy(() => import("./pages/insights/ThemeTrailPage"));
 const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
+const ConversationsPage = lazy(() => import("./pages/insights/ConversationsPage"));
 
 const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
 
@@ -82,6 +84,7 @@ export default function App() {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-6">
+        <ErrorBoundary key={pathname}>
         <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -114,11 +117,13 @@ export default function App() {
           <Route path="/insights/phrases" element={<PhrasesPage />} />
           <Route path="/insights/theme-trail" element={<ThemeTrailPage />} />
           <Route path="/insights/new-words" element={<NewWordsPage />} />
+          <Route path="/insights/conversations" element={<ConversationsPage />} />
           <Route path="/:volume/:book" element={<BookPage />} />
           <Route path="/:volume/:book/:chapter" element={<ChapterPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </ErrorBoundary>
       </main>
     </div>
   );

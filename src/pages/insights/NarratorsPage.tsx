@@ -107,6 +107,7 @@ export default function NarratorsPage() {
           ...(cur ? [{ to: `/insights/people?vol=${index.layout.books[cur.book].v}&name=${encodeURIComponent(cur.name)}`, label: `${cur.name} among people & places` }] : []),
           ...(cur ? [{ to: `/insights/phrases?book=${index.layout.books[cur.book].v}/${index.layout.books[cur.book].b}`, label: `Favorite phrases of ${index.layout.books[cur.book].t}` }] : []),
           { to: "/insights/timeline", label: "Book of Mormon timeline" },
+          { to: "/insights/conversations", label: "Conversations" },
         ]} />
     </>
   );

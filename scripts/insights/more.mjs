@@ -43,7 +43,8 @@ export function numbers({ books, verses }) {
     for (const m of v.text.matchAll(re)) {
       const phrase = m[1].trim().replace(/\s+and$/i, "");
       if (/^(?:one|first|zero)$/i.test(phrase)) continue;
-      if (/(?:th|st|nd|rd)$/i.test(phrase)) continue; // ordinals ("the third day") are dates and orders, not amounts
+      // Ordinals ("the third day", "the hundredth") are dates and orders, not amounts. "Thousand" is not one.
+      if (/(?:first|second|third|[^s]th|hundredth|thousandth)$/i.test(phrase) && !/thousand$/i.test(phrase)) continue;
       const value = parseNumber(phrase);
       if (!value || value < 2) continue;
       let e = byValue.get(value);
@@ -251,4 +252,74 @@ export function newWords({ books, verses }, isContentWord) {
     out[vol] = { vocabulary: vocab.size, notInBible: counts.size, words: shape(words), names: shape(names) };
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------------------------
+/**
+ * Conversations: who speaks to whom. "X said unto Y" (spake, answered, cried, saith, commanded) and
+ * "said X unto Y", where X and Y are people (or the Lord). Names are kept apart by volume, like the
+ * names network. `people`: names recognized as people.
+ */
+export function conversations({ books, verses }, people) {
+  const LORD = /^(?:the )?(?:Lord|LORD)(?: God| GOD)?$|^God$|^the Lord God$/;
+  // Listeners are often groups ("his disciples", "the people", "his brethren").
+  const GROUPS = [
+    [/^(?:his|the|my) disciples$/i, "the disciples"],
+    [/^(?:the|his|my|this) people$/i, "the people"],
+    [/^(?:his|my|our|their) brethren$/i, "his brethren"],
+    [/^the multitude$/i, "the multitude"],
+    [/^the children of Israel$/i, "the children of Israel"],
+    [/^the twelve$/i, "the twelve"],
+  ];
+  const norm = (raw, asListener = false) => {
+    const s = raw.replace(/^(?:king|queen|prophet) /i, "").trim();
+    if (asListener) for (const [re, label] of GROUPS) if (re.test(s)) return label;
+    if (LORD.test(s)) return "The Lord";
+    if (s === "Jesus" || s === "Christ") return "Jesus";
+    return people.has(s) ? s : null;
+  };
+  const SPEAKER = String.raw`((?:the )?(?:Lord|LORD)(?: God| GOD)?|God|[A-Z][a-z]+)`;
+  const LISTENER = String.raw`((?:the )?(?:Lord|LORD)(?: God| GOD)?|God|(?:his|the|my|our|their|this) (?:disciples|people|brethren|multitude|twelve)|the children of Israel|[A-Z][a-z]+)`;
+  const VERB = String.raw`(?:answered and said|said|spake|answered|cried|saith|commanded|called)`;
+  const forward = new RegExp(String.raw`\b${SPEAKER},?\s+${VERB}\s+(?:again\s+)?unto\s+${LISTENER}\b`, "g");
+  const inverted = new RegExp(String.raw`\b${VERB}\s+${SPEAKER}\s+unto\s+${LISTENER}\b`, "g");
+  // Anyone named as speaking, whoever they speak to ("Jesus said unto them", "thus saith the Lord").
+  const speaks = new RegExp(String.raw`\b${SPEAKER},?\s+(?:answered and said|said|spake|answered|cried|saith|commanded)\b|\b(?:said|saith|spake|answered)\s+${SPEAKER}\b`, "g");
+  const speakers = new Map(); // "speaker|vol" -> verse ids
+  const pairs = new Map(); // "speaker|listener|vol" -> verse ids
+  for (const v of verses) {
+    for (const m of v.text.matchAll(speaks)) {
+      const a = norm(m[1] ?? m[2]);
+      if (!a) continue;
+      const key = `${a}|${a === "The Lord" || a === "Jesus" ? "all" : books[v.book].v}`;
+      if (!speakers.has(key)) speakers.set(key, []);
+      const list = speakers.get(key);
+      if (list[list.length - 1] !== v.id) list.push(v.id);
+    }
+    const vol = books[v.book].v;
+    for (const re of [forward, inverted])
+      for (const m of v.text.matchAll(re)) {
+        const a = norm(m[1]), b = norm(m[2], true);
+        if (!a || !b || a === b) continue;
+        // The Lord and Jesus are the same everywhere; people are kept apart by volume.
+        const key = `${a}|${b}|${a === "The Lord" && b === "The Lord" ? "all" : vol}`;
+        if (!pairs.has(key)) pairs.set(key, []);
+        const list = pairs.get(key);
+        if (list[list.length - 1] !== v.id) list.push(v.id);
+      }
+  }
+  return {
+    speakers: [...speakers]
+      .map(([k, ids]) => {
+        const [name, vol] = k.split("|");
+        return { name, vol, verses: ids };
+      })
+      .sort((x, y) => y.verses.length - x.verses.length),
+    pairs: [...pairs]
+      .map(([k, ids]) => {
+        const [speaker, listener, vol] = k.split("|");
+        return { speaker, listener, vol, verses: ids };
+      })
+      .sort((x, y) => y.verses.length - x.verses.length),
+  };
 }

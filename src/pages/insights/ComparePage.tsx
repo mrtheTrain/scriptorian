@@ -96,6 +96,7 @@ export default function ComparePage() {
         </button>
       </div>
       {data.loading && <Loading />}
+      {data.error && <Problem>One of those books wasn't found. Choose both from the lists.</Problem>}
       {view && (
         <>
           <p className="mb-4 text-sm text-stone-500">
