@@ -47,7 +47,8 @@ export function lemmaCandidates(word, { strict = false } = {}) {
   const w = word.toLowerCase();
   const out = [w];
   const add = (s) => s.length >= 2 && !out.includes(s) && out.push(s);
-  for (const base of IRREGULAR[w] ?? []) if (!out.includes(base)) out.push(base);
+  // Object.hasOwn: a plain IRREGULAR[w] lookup finds Object.prototype members ("constructor").
+  for (const base of (Object.hasOwn(IRREGULAR, w) ? IRREGULAR[w] : [])) if (!out.includes(base)) out.push(base);
 
   if (w.endsWith("'s")) return [w, ...lemmaCandidates(w.slice(0, -2)).filter((c) => c !== w)];
   if (w.endsWith("s'")) add(w.slice(0, -1)), add(w.slice(0, -2));
