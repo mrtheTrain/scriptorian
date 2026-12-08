@@ -1,0 +1,217 @@
+/**
+ * Tests for the Webster 1828 OCR cleanup (paragraph structure, sense restoration,
+ * word repair). The entry regressions read the generated dictionary JSON, so run
+ * `npm run dict:build` before `npx vitest run` — the tests check the shipped data,
+ * not a fixture copy of it.
+ *
+ * The unit tests build a synthetic repairer with a small vocabulary so each rule
+ * (and each must-not-fire guard) is exercised in isolation.
+ */
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { makeRepairer } from "./ocr-repair.mjs";
+import { lemmaCandidates } from "./words.mjs";
+
+const headwords = new Set([
+  "connection", "affection", "quality", "different", "effect", "carthage", "heaven",
+  "wiseman", "make", "human", "part", "from", "some", "friend", "all", "thy", "lost", "seest", "even",
+  "tost", "take", "lake", "fall", "fell", "lock", "pope", "cotton", "wotton", "shah",
+]);
+const scripture = new Map<string, number>([
+  ["dan", 5], ["from", 5000], ["some", 3000], ["all", 5000], ["thy", 500], ["thou", 800],
+  ["make", 1000], ["human", 50], ["heaven", 100], ["lost", 30], ["take", 100], ["lake", 20], ["even", 100],
+  ["fall", 60], ["fell", 50], ["different", 10],
+]);
+const names = new Set(["daniel", "james"]);
+const ocrFreq = new Map<string, number>([
+  ["connection", 100], ["con", 1], ["nection", 1], ["affection", 50], ["qualities", 40],
+  ["quahties", 2], ["different", 300], ["diflerent", 13], ["effect", 140], ["eflect", 80],
+  ["cartilage", 30], ["carthage", 5], ["heaven", 200], ["heavn", 12], ["wiseman", 30], ["even", 300], ["evn", 2],
+  ["make", 500], ["human", 100], ["part", 200], ["from", 1000], ["some", 500], ["friend", 100],
+  ["all", 1000], ["thy", 200], ["allthy", 1], ["lost", 310], ["tost", 12], ["take", 800],
+  ["lake", 200], ["fall", 400], ["fell", 80], ["locke", 60], ["thou", 300], ["pope", 300],
+  ["cotton", 40], ["wotton", 60],
+]);
+const capFreq = new Map<string, number>([
+  ["Tliou", 8], ["Thou", 500], ["Locke", 50], ["Pope", 1600], ["Popi", 5], ["Cotton", 9],
+  ["Wotton", 66], ["Dict", 5], ["Did", 25], ["Wiseman", 30],
+]);
+
+const { repair } = makeRepairer({ headwords, scripture, names, ocrFreq, capFreq, lemmas: lemmaCandidates });
+
+describe("guardrails", () => {
+  it("leaves bracketed etymology text untouched", () => {
+    expect(repair("[Sax. hlaf, loaf, and ford, afford, to give; a hread-giver.] A master.")).toContain("hread-giver");
+    expect(repair("[L. anxietas, from ango. See Anger.] Concern.")).toBe("[L. anxietas, from ango. See Anger.] Concern.");
+  });
+  it("leaves scripture citations untouched", () => {
+    expect(repair("See Dan. iv. and John in.")).toBe("See Dan. iv. and John in.");
+  });
+  it("leaves a recurring authority untouched", () => {
+    expect(repair("Locke.")).toBe("Locke.");
+    expect(repair("Dict.")).toBe("Dict.");
+  });
+  it("does not join 'a part'", () => {
+    expect(repair("a part of it")).toBe("a part of it");
+  });
+  it("keeps possessive and contraction apostrophes", () => {
+    expect(repair("the lord's house")).toBe("the lord's house");
+    expect(repair("don't do it")).toBe("don't do it");
+    expect(repair("o'clock")).toBe("o'clock");
+  });
+});
+
+describe("structure passes", () => {
+  it("joins split words", () => {
+    expect(repair("con nection")).toBe("connection");
+  });
+  it("repairs hyphen junk", () => {
+    expect(repair("fi-om the")).toBe("from the");
+  });
+  it("drops glued punctuation", () => {
+    expect(repair("some! qualities")).toBe("some qualities");
+    expect(repair("a' friend")).toBe("a friend");
+    expect(repair("see'st")).toBe("seest");
+  });
+  it("splits joined function words", () => {
+    expect(repair("allthy")).toBe("all thy");
+  });
+});
+
+describe("word-level repair", () => {
+  it("fixes recurring misreadings through the capped classic path", () => {
+    expect(repair("eflect")).toBe("effect");
+    expect(repair("diflerent")).toBe("different");
+  });
+  it("does not let the cap fix recurring real words", () => {
+    expect(repair("cartilage")).toBe("cartilage");
+  });
+  it("restores a dropped letter when the winner dominates", () => {
+    expect(repair("evn")).toBe("even");
+  });
+  it("applies the h->li confusion", () => {
+    expect(repair("quahties")).toBe("qualities");
+  });
+  it("applies word-initial ff->w only", () => {
+    expect(repair("ffiseman")).toBe("wiseman");
+    expect(repair("affections")).toBe("affections");
+  });
+  it("applies the 7-confusions", () => {
+    expect(repair("7nake")).toBe("make");
+  });
+  it("applies the iun->um confusion", () => {
+    expect(repair("hiunan")).toBe("human");
+  });
+  it("fixes recurring capitalized misreadings", () => {
+    expect(repair("Tliou")).toBe("Thou");
+  });
+});
+
+describe("context fixes", () => {
+  it("replaces a headword echo", () => {
+    expect(repair("an isle tost in fog", "lost")).toBe("an isle lost in fog");
+  });
+  it("does not echo a common neighbour or an inflection", () => {
+    expect(repair("a lake", "take")).toBe("a lake");
+    expect(repair("he fell", "fall")).toBe("he fell");
+  });
+  it("restores thou shalt", () => {
+    expect(repair("Thou shall love")).toBe("Thou shalt love");
+    expect(repair("thou shall not steal")).toBe("thou shalt not steal");
+  });
+  it("restores a Shak. attribution in attribution position", () => {
+    expect(repair("But now I was the lord Of this fair mansion. Shah", "lord")).toBe(
+      "But now I was the lord Of this fair mansion. Shak.",
+    );
+    expect(repair("the Shah of Persia", "shah")).toBe("the Shah of Persia");
+  });
+  it("restores a lone attribution paragraph", () => {
+    expect(repair("Popi.")).toBe("Pope.");
+    expect(repair("Cotton.")).toBe("Cotton.");
+  });
+});
+
+describe("words.mjs", () => {
+  it("lemmaCandidates('constructor') does not throw", () => {
+    expect(() => lemmaCandidates("constructor")).not.toThrow();
+    expect(lemmaCandidates("constructor")).toContain("constructor");
+  });
+});
+
+// Entry regressions on the generated dictionary (run dict:build first).
+type Entry = { h: string; pos?: string; p: string[] };
+const load = (file: string): Record<string, Entry[]> =>
+  JSON.parse(readFileSync(new URL(`../../public/dictionary/${file}`, import.meta.url), "utf8"));
+const lo = load("lo.json");
+const bo = load("bo.json");
+const mo = load("mo.json");
+const textOf = (entries: Entry[]) => entries.flatMap((e) => e.p).join("\n");
+const senseNumbers = (e: Entry) =>
+  e.p.map((p) => p.match(/^(\d{1,2})\. /)?.[1]).filter(Boolean).map(Number);
+
+describe("LOST", () => {
+  const lost = lo.lost[0];
+  it("numbers senses 1..8 in order", () => {
+    expect(senseNumbers(lost)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+  it("has no split or echoed garbles left", () => {
+    const t = textOf(lo.lost);
+    expect(t).not.toContain("squander ed");
+    expect(t).not.toContain("tost");
+    expect(t).not.toContain("des troyed");
+    expect(t).toContain("Ruined; destroyed; wasted or squandered");
+    expect(t).toContain("Bewildered; perplexed");
+    expect(t).toContain("Alienated; insensible");
+  });
+});
+
+describe("LORD", () => {
+  const lord = lo.lord[0];
+  it("keeps the etymology in one bracket paragraph with no fake sense", () => {
+    expect(lord.p[0].startsWith("[")).toBe(true);
+    expect(lord.p[0]).toContain("hread-giver"); // bracket-protected: left as scanned
+    expect(lord.p.some((p) => p.startsWith("1. in Saxon"))).toBe(false);
+  });
+  it("runs senses 1..6 with the Scripture sense following", () => {
+    expect(senseNumbers(lord)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(lord.p.some((p) => p.includes("Supreme Being"))).toBe(true);
+  });
+  it("reads Shak., not Shah", () => {
+    const t = textOf([lord]);
+    expect(t).not.toContain("Shah");
+    expect(t).toContain("Shak.");
+  });
+});
+
+describe("LOVE", () => {
+  it("repairs the verb entry's garbles", () => {
+    const t = textOf(lo.love);
+    expect(t).toContain("qualities");
+    expect(t).toContain("affection");
+    expect(t).toContain("connection");
+    expect(t).toContain("a friend");
+    expect(t).not.toContain("quahties");
+    expect(t).not.toContain("some!");
+    expect(t).not.toContain("con nection");
+    expect(t).not.toContain("a' friend");
+    expect(t).not.toContain("allthy");
+    expect(t).not.toContain("Tliou");
+    expect(t).not.toContain("Thou shall");
+  });
+  it("restores the lone Pope attribution", () => {
+    expect(lo.love[1].p).toContain("Pope.");
+  });
+});
+
+describe("sense restoration guards", () => {
+  it("does not invent a numeral without a confirming gap (BOOBY)", () => {
+    const booby = bo.booby[0];
+    expect(booby.p.some((p) => p.startsWith("2. I'ellow"))).toBe(false);
+    expect(booby.p[1]).toContain("a stupid I'ellow; a lubber");
+  });
+  it("does not number a quotation as a sense (MORTALITY)", () => {
+    const mortality = mo.mortality[0];
+    expect(mortality.p.some((p) => p.startsWith("3. Gladly"))).toBe(false);
+    expect(senseNumbers(mortality)).toEqual([1, 2, 4, 5]);
+  });
+});

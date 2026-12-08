@@ -11,8 +11,8 @@
 // Brackets (etymologies, full of foreign words) are never touched.
 
 const CONFUSIONS = [
-  ["li", "h"], ["il", "h"], ["tl", "th"], ["U", "li"], ["fl", "ff"], ["fl", "ffi"], ["fi", "ffi"], ["rn", "m"], ["m", "rn"],
-  ["im", "u"], ["iu", "in"], ["ii", "u"], ["ii", "n"], ["cl", "d"], ["d", "cl"], ["ri", "n"], ["in", "m"], ["ni", "m"],
+  ["li", "h"], ["il", "h"], ["h", "li"], ["tl", "th"], ["U", "li"], ["fl", "ff"], ["fl", "ffi"], ["fi", "ffi"], ["ff", "w"], ["rn", "m"], ["m", "rn"],
+  ["im", "u"], ["iu", "in"], ["ii", "u"], ["ii", "n"], ["cl", "d"], ["d", "cl"], ["ri", "n"], ["in", "m"], ["ni", "m"], ["7n", "m"], ["7m", "m"], ["7l", "n"], ["7i", "n"], ["iun", "um"],
   ["vv", "w"], ["cli", "ch"], ["(j", "p"], ["(i", "p"], ["1", "l"], ["0", "o"], ["^", "s"], ["«", "s"], ["£", "f"],
   ["c", "e"], ["e", "c"], ["l", "i"], ["i", "l"], ["f", "t"], ["t", "f"], ["h", "b"], ["b", "h"], ["u", "n"], ["n", "u"],
   ["v", "y"], ["K", "E"], ["q", "o"],
@@ -63,6 +63,12 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
   const score = (w) => freq(w) + 3 * (scripture.get(w) ?? 0) + (headwords.has(w) ? 5 : 0);
   const occurs = (c) => ocrFreq.has(c) || scripture.has(c) || headwords.has(c);
 
+  // Tails of known words ("tence" in "sentence", "iness" in "happiness"): tokens
+  // like these are hyphenation fragments, and their own frequency is real evidence.
+  const suffixFragments = new Set();
+  for (const w of [...headwords, ...scripture.keys()])
+    for (let i = 1; i + 4 <= w.length; i++) suffixFragments.add(w.slice(i));
+
   /** The single best candidate, if it clearly beats the runner-up (3x as common). */
   const best = (found) => {
     const ranked = [...found].sort((a, b) => score(b) - score(a));
@@ -72,18 +78,37 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
   };
 
   /** Classic misreadings: a fix from the table, far more common than the misreading itself. */
-  function classic(tok, accept) {
+  function classic(tok, accept, selfFreq = null) {
     const found = new Set();
     for (const [from, to] of CONFUSIONS)
       for (let i = tok.indexOf(from); i >= 0; i = tok.indexOf(from, i + 1)) {
+        // "ff" for "w" is a word-initial misreading (ffiseman, ffalton); medial
+        // "ff" is real (affections, doff) and must not become "w".
+        if (from === "ff" && i !== 0) continue;
+        // A token containing "7" is repaired only by a 7-confusion (7nake, 7massy,
+        // 7less): any other candidate still carries the 7 and is garble-to-garble.
+        if (tok.includes("7") && !from.startsWith("7")) continue;
         const c = (tok.slice(0, i) + to + tok.slice(i + from.length)).toLowerCase();
         if (occurs(c) && accept(c)) found.add(c);
       }
     const b = best(found);
-    const self = freq(tok.replace(/^\(/, "").toLowerCase());
+    const bare = tok.replace(/^\(/, "").toLowerCase();
+    // A misreading the OCR repeats ("diflerent", "eflect") must not shield itself
+    // with its own frequency: cap the self term for longer tokens. But a recurring
+    // real word or fragment ("cartilage", "iness", "tained", "tence") is also
+    // frequent, so the capped path additionally requires a strictly known,
+    // overwhelmingly common candidate and never applies to a token that is the
+    // tail of a known word (a hyphenation fragment, not a misreading).
+    const capped = bare.length >= 5 && freq(bare) > 4 && !suffixFragments.has(bare);
     // Short words need a stronger case: "loot"/"loof", "park"/"pare" are both real.
-    const ratio = tok.length <= 4 ? 10 : 3;
-    return b && score(b) >= ratio * Math.max(self, 1) ? b : null;
+    // A caller may judge the token by its capitalized frequency instead (selfFreq):
+    // "Tlie" recurs as a misreading, so its lowercase frequency must not shield it.
+    const ratio = selfFreq !== null || tok.length <= 4 ? 10 : 3;
+    // The cap only ever adds fixes: a candidate that already beats the token's full
+    // frequency keeps winning exactly as before ("oflender" -> "offender").
+    const uncappedOk = score(b) >= ratio * Math.max(selfFreq ?? freq(bare), 1);
+    const cappedOk = capped && score(b) >= ratio * 4 && known(b) && score(b) >= 100;
+    return b && (uncappedOk || cappedOk) ? b : null;
   }
 
   /**
@@ -93,16 +118,75 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
    */
   function edit(tok, accept) {
     const t = tok.replace(/^\(/, "").toLowerCase();
-    if (t.length < 5 || freq(t) > 2 || !/^[a-z^«£01]+$/.test(t)) return null;
-    const found = new Set();
-    const tryAdd = (c) => occurs(c) && accept(c) && found.add(c);
+    if (t.length < 5 || freq(t) > 2 || !/^[a-z^«£01]+$/.test(t)) return null; // "7" tokens: classic 7-confusions only
+    const subs = new Set();
+    const dels = new Set();
+    const trySub = (c) => occurs(c) && accept(c) && subs.add(c);
+    const tryDel = (c) => occurs(c) && accept(c) && dels.add(c);
     for (let i = 0; i < t.length; i++) {
-      for (const ch of ALPHABET) if (ch !== t[i] && looksAlike(t[i], ch)) tryAdd(t.slice(0, i) + ch + t.slice(i + 1));
-      if (i > 0 && i < t.length - 1) tryAdd(t.slice(0, i) + t.slice(i + 1));
+      for (const ch of ALPHABET) if (ch !== t[i] && looksAlike(t[i], ch)) trySub(t.slice(0, i) + ch + t.slice(i + 1));
+      if (i > 0 && i < t.length - 1) tryDel(t.slice(0, i) + t.slice(i + 1));
     }
-    if (t.length >= 6) for (let i = 1; i < t.length; i++) for (const ch of ALPHABET) tryAdd(t.slice(0, i) + ch + t.slice(i));
-    const b = best(found);
-    return b && score(b) >= 10 ? b : null;
+    const bSub = best(subs);
+    // A substitution fix wins outright (also at headword score >=5: "brech" -> "broch",
+    // not the insertion "breach"), so insertions cannot dilute its margin
+    // ("laven" -> "raven", not blocked by "leaven").
+    if (bSub && (score(bSub) >= 10 || (headwords.has(bSub) && score(bSub) >= 5))) return bSub;
+    // A token that splits cleanly into two words ("acton" -> "act on") is two
+    // words, not one word missing a letter ("action").
+    let splits = 0;
+    for (let s = 2; s <= t.length - 2; s++) {
+      const a = t.slice(0, s), c = t.slice(s);
+      if (common2(a) && common2(c) && known(a) && known(c) && (FUNCTION_WORDS.has(a) || FUNCTION_WORDS.has(c))) splits++;
+    }
+    if (splits === 1) return null;
+    const ins = new Set();
+    const tryIns = (c) => occurs(c) && accept(c) && ins.add(c);
+    for (let i = 1; i < t.length; i++) for (const ch of ALPHABET) tryIns(t.slice(0, i) + ch + t.slice(i));
+    const bi = best(ins);
+    const bDel = best(dels);
+    // A deletion fix yields to a dominant insertion ("brough" -> "brought", not "bough").
+    if (bDel && score(bDel) >= 10) {
+      if (bi && known(bi) && score(bi) >= 3 * score(bDel)) return bi;
+      return bDel;
+    }
+    return bi && known(bi) && score(bi) >= 10 ? bi : null;
+  }
+
+  /**
+   * Strong dropped-letter fix for short or repeated words edit() cannot reach
+   * ("heavn" -> "heaven", "evn" -> "even", "powr" -> "power"): insertions only —
+   * substitutions/deletions at this length turn garbles into unrelated real words
+   * ("tmie" -> "tie", "smn" -> "sun", "holp" -> "help" for the archaic past tense
+   * Webster is discussing). The winner must be a strictly known word scoring >=50
+   * and beating the runner-up 5x.
+   */
+  function editStrong(tok, accept) {
+    const t = tok.replace(/^\(/, "").toLowerCase();
+    if (t.length < 3 || !/^[a-z]+$/.test(t)) return null;
+    if (freq(t) > (t.length >= 5 ? 15 : 10)) return null;
+    const found = new Set();
+    const tryAdd = (c) => occurs(c) && accept(c) && known(c) && found.add(c);
+    for (let i = 1; i < t.length; i++) for (const ch of ALPHABET) tryAdd(t.slice(0, i) + ch + t.slice(i));
+    let b = null;
+    for (const c of found) if (!b || score(c) > score(b)) b = c;
+    if (!b || score(b) < (t.length >= 5 ? 50 : 200)) return null;
+    // The winner must dominate every one-step neighbour, not just other insertions:
+    // a substitution neighbour ("orer" -> "over", "acis" -> "acts", "seah" -> "seal")
+    // is at least as plausible an OCR slip as the dropped letter.
+    const neighbours = new Set(found);
+    for (let i = 0; i < t.length; i++) {
+      for (const ch of ALPHABET) if (ch !== t[i]) {
+        const c = t.slice(0, i) + ch + t.slice(i + 1);
+        if (occurs(c) && known(c)) neighbours.add(c);
+      }
+      if (i > 0 && i < t.length - 1) {
+        const c = t.slice(0, i) + t.slice(i + 1);
+        if (occurs(c) && known(c)) neighbours.add(c);
+      }
+    }
+    for (const c of neighbours) if (c !== b && score(b) < 5 * Math.max(score(c), 1)) return null;
+    return b;
   }
 
   // Words the OCR text repeats are real (technical terms, old spellings, words whose headword was
@@ -115,12 +199,247 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
   const capTargets = new Set(names);
   for (const [w, n] of capFreq) if (n >= 20) capTargets.add(w.toLowerCase());
   const commonWord = (c) => isWord(c) && freq(c) >= 50; // sentence starts: "Tlie" -> "The"
+  // Citation abbreviations and Shakespeare-attribution garbles are not common words:
+  // "Dict." must not become "Diet", and "Shali" is stage-15's "Shak.", not "Shall".
+  const CAP_PROTECT = new Set(["dict", "dicl", "shah", "shale", "shali", "shok"]);
 
   const cache = new Map();
   let fixes = 0;
   // SHOW_FIXES=1 prints a random sample of the changes, for checking the repair's accuracy.
   const changes = process.env.SHOW_FIXES ? [] : null;
   const seen = { tokens: 0, unknownBefore: 0, unknownAfter: 0 };
+  const noteFix = (from, to) => {
+    fixes++;
+    if (changes && Math.random() < 0.004) changes.push(`${from} -> ${to}`);
+  };
+
+  const common = (w) => isWord(w) && freq(w) >= 20;
+  const common2 = (w) => isWord(w) && ((scripture.get(w) ?? 0) >= 20 || freq(w) >= 100);
+
+  // Structure passes (outside brackets only). Each is gated by the same precision rules as
+  // the word-level repair: a change is made only when the result is a known word and the
+  // original is not plausibly real text.
+
+  // A split word's fragment is rarely a function word; a function-word part means the pair
+  // is running text ("for ager", "transgress or", "to wage"), not a split word.
+  const FUNCTION_PARTS = new Set([
+    "of", "the", "all", "thy", "any", "off", "after", "to", "in", "on", "by", "for", "and",
+    "a", "an", "or", "with", "as", "at", "from", "into", "upon", "over", "under", "before",
+    "between", "through", "against", "without", "within", "about", "is", "are", "was", "were",
+    "be", "been", "it", "its", "this", "that", "these", "those", "he", "she", "they", "we",
+    "you", "his", "her", "their", "our", "your", "my", "not", "no", "nor", "but", "if", "than",
+    "then", "so", "such", "each", "every", "other", "more", "most", "much", "many", "one", "two",
+    "who", "whom", "what", "which", "when", "where", "why", "how", "less", "away", "up", "down",
+    "out", "back", "forth", "home",
+  ]);
+
+  /** Join words split by a stray space ("con nection" -> "connection", "Jeho vah" -> "Jehovah"). */
+  function joinSplits(seg) {
+    const toks = [...seg.matchAll(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)];
+    if (toks.length < 2) return seg;
+    let out = "";
+    let last = 0;
+    for (let i = 0; i < toks.length; i++) {
+      const a = toks[i];
+      const b = toks[i + 1];
+      out += seg.slice(last, a.index);
+      let joined = null;
+      if (b && seg.slice(a.index + a[0].length, b.index) === " ") {
+        if (a[0].includes("-") && /^[a-z]+$/.test(b[0])) {
+          // A hyphen fragment running into the next word ("law-i ful" -> "lawful").
+          // When the next token is a real running-text word ("g-uilt by", "w-ord is"),
+          // only a directly known joined form may join — an edit-step candidate there
+          // invents words ("guilty", "words") out of ordinary prose.
+          const aJoined = a[0].replace(/-/g, "");
+          const j0 = aJoined + b[0];
+          // Two real words side by side ("ac-t or", "a-ny thing") are running text,
+          // not fragments of one word — never join them, even into a headword.
+          if (known(aJoined) && known(b[0])) joined = null;
+          else if (known(j0) && (headwords.has(j0) || scripture.has(j0) || score(j0) >= 50)) joined = j0;
+          else if (!FUNCTION_PARTS.has(b[0]) && !common(b[0])) joined = hyphenCandidate(j0, 10, 3);
+        } else if (/^[a-z]+$/.test(a[0]) && /^[a-z]+$/.test(b[0])) {
+          const j = a[0] + b[0];
+          const singleOk = !(a[0].length === 1 && (a[0] === "a" || a[0] === "i") && isWord(b[0]));
+          const functionPart = FUNCTION_PARTS.has(a[0]) || FUNCTION_PARTS.has(b[0]);
+          const shortFragment = a[0].length <= 2 && known(b[0]) && freq(b[0]) >= 20;
+          // Two common known words side by side are running text ("maid servant", "round head").
+          const bothCommonKnown = known(a[0]) && known(b[0]) && freq(a[0]) >= 20 && freq(b[0]) >= 20;
+          // "told ed" is not "tolded": no suffix join onto an already-inflected form.
+          const doubleInflection = b[0] === "ed" && lemmas(a[0]).some((c) => c !== a[0] && headwords.has(c));
+          // The joined form must be strictly known (a headword/scripture word, or a scored
+          // inflection), not merely a recurring misreading like "ofthe" or "liean". An
+          // inflection counts by its lemma's score ("enterprises" by "enterprise").
+          const joinedKnown =
+            known(j) &&
+            (headwords.has(j) || scripture.has(j) || score(j) >= 10 || lemmas(j, { strict: true }).some((c) => headwords.has(c) && score(c) >= 10));
+          if (j.length >= 4 && singleOk && !functionPart && !shortFragment && !bothCommonKnown && !doubleInflection && joinedKnown) joined = j;
+        } else if (/^[A-Z][a-z]+$/.test(a[0]) && /^[a-z]+$/.test(b[0])) {
+          const j = (a[0] + b[0]).toLowerCase();
+          if ((names.has(j) || capTargets.has(j) || (known(j) && freq(j) >= 20)) && !common(b[0])) joined = j[0].toUpperCase() + j.slice(1);
+        }
+      }
+      if (joined) {
+        noteFix(`${a[0]} ${b[0]}`, joined);
+        out += joined;
+        last = b.index + b[0].length;
+        i++;
+      } else {
+        out += a[0];
+        last = a.index + a[0].length;
+      }
+    }
+    return out + seg.slice(last);
+  }
+
+  /**
+   * One classic/edit step from a joined hyphen form ("fiom" -> "from",
+   * "gianted" -> "granted", "uing" -> "using"). A one-step neighbour of a garble
+   * is weak evidence, so the winner must beat the runner-up by `margin` and be a
+   * strictly known, solidly scored word — not just any real word ("ding", "tion",
+   * "lion" for "from"). The split-join caller passes looser limits: two fragments
+   * agreeing on one word is stronger evidence than a lone hyphen token.
+   */
+  function hyphenCandidate(joined, minScore = 100, margin = 5) {
+    const found = new Set();
+    const tryAdd = (c) => {
+      if (c && c !== joined && occurs(c) && isWord(c)) found.add(c);
+    };
+    for (const [from, to] of CONFUSIONS)
+      for (let i = joined.indexOf(from); i >= 0; i = joined.indexOf(from, i + 1)) {
+        if (from === "ff" && i !== 0) continue; // word-initial only, as in classic()
+        tryAdd((joined.slice(0, i) + to + joined.slice(i + from.length)).toLowerCase());
+      }
+    if (joined.length >= 4) {
+      for (let i = 0; i < joined.length; i++) {
+        for (const ch of ALPHABET) if (ch !== joined[i] && looksAlike(joined[i], ch)) tryAdd(joined.slice(0, i) + ch + joined.slice(i + 1));
+        if (i > 0 && i < joined.length - 1) tryAdd(joined.slice(0, i) + joined.slice(i + 1));
+      }
+      for (let i = 1; i < joined.length; i++) for (const ch of ALPHABET) tryAdd(joined.slice(0, i) + ch + joined.slice(i));
+    }
+    let b = null;
+    let runnerUp = 0;
+    for (const c of found) {
+      const s = score(c);
+      if (!b || s > score(b)) {
+        runnerUp = b ? score(b) : runnerUp;
+        b = c;
+      } else if (s > runnerUp) runnerUp = s;
+    }
+    if (!b || !known(b) || score(b) < minScore || score(b) < margin * Math.max(runnerUp, 1)) return null;
+    // A garble two edits from a function word probably is that function word, not a
+    // content-word neighbour ("liom" -> "lion" for "from", "comse" -> "come" for
+    // "course"): leave the typo visible rather than guess the content word.
+    if (!FUNCTION_WORDS_GUARD.has(b)) {
+      for (const fw of FUNCTION_WORDS_GUARD) if (editDistance(joined, fw) <= 2) return null;
+    }
+    return b;
+  }
+
+  const FUNCTION_WORDS_GUARD = new Set(
+    "from of the all thy any off after to in on by for and with as at or an is are was were be it its this that he she they we you his her their our your my not no nor but if than then so such each every other more most much many one two who what which when where why how some".split(" ")
+  );
+
+  function editDistance(a, b) {
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++)
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  /** Hyphen junk: "fi-om" -> "from", "ordinal-y" -> "ordinary" (real compounds stay). */
+  function hyphenJunk(seg) {
+    return seg.replace(/[a-z]+(?:-[a-z]+)+/g, (tok, offset, str) => {
+      if (str[offset - 1] === "'") return tok; // "monk's-hood": possessive compound, not junk
+      if (headwords.has(tok) || scripture.has(tok)) return tok;
+      const parts = tok.split("-");
+      // A compound of known words ("ferry-boat", "eye-lids") is Webster's hyphenation, not junk.
+      if (parts.every((p) => known(p) && p.length >= 2)) return tok;
+      const joined = tok.replace(/-/g, "");
+      // A joined form that is itself a headword/scripture word is the word ("uni-son"
+      // -> "unison", not "union"); otherwise prefer a classic/edit step from it
+      // ("gi-anted" -> "granted", not "gianted"). Garbles with no good candidate
+      // stay visible typos ("can-led", "ciu-e").
+      const b =
+        headwords.has(joined) || scripture.has(joined)
+          ? joined
+          : (joined.length >= 4 ? hyphenCandidate(joined) : null) ??
+            (known(joined) && score(joined) >= 50 ? joined : null);
+      if (!b) return tok;
+      noteFix(tok, b);
+      return b;
+    });
+  }
+
+  /** Punctuation glued to words: "some! qualities", "a' friend", "afl'ection", "dukes] and". */
+  function gluedPunct(seg) {
+    let s = seg;
+    s = s.replace(/[a-z]+'[a-z]+/g, (tok) => {
+      if (/'(s|t|re|ve|ll|d|m)$/.test(tok) || tok === "o'clock") return tok;
+      const bare = tok.replace(/'/g, "");
+      if (!isWord(bare)) return tok;
+      noteFix(tok, bare);
+      return bare;
+    });
+    s = s.replace(/([a-z]{2,})'(?=[,;:])/g, (m, w) => {
+      if (w.endsWith("s") || !isWord(w)) return m;
+      noteFix(m, w);
+      return w;
+    });
+    s = s.replace(/\b([ai])'\s+(?=[a-z])/g, (m, w) => {
+      noteFix(m.trim(), w);
+      return w + " ";
+    });
+    s = s.replace(/([a-z]+)!\s+(?=[a-z])/g, (m, w) => {
+      if (!isWord(w)) return m;
+      noteFix(m.trim(), w);
+      return w + " ";
+    });
+    s = s.replace(/([a-z]+)"\./g, (m, w) => {
+      if (!isWord(w)) return m;
+      noteFix(m, w + ".");
+      return w + ".";
+    });
+    s = s.replace(/([a-z]+)\](?=[\s.,;:!?]|$)/g, (m, w) => {
+      if (!isWord(w)) return m;
+      noteFix(m, w);
+      return w;
+    });
+    return s;
+  }
+
+  const FUNCTION_WORDS = new Set(["of", "the", "all", "thy", "any", "off", "after", "to", "in", "on", "by", "for", "and"]);
+  const PREFIX_PARTS = new Set(["over", "under", "after", "fore", "out", "up", "down", "by", "with", "through", "counter", "inter", "off"]);
+  /** Joined function words: "allthy" -> "all thy", "offthe" -> "off the" (one split only). */
+  function joinedSplits(seg) {
+    return seg.replace(/\b[a-z]{4,}\b/g, (tok) => {
+      if (isWord(tok) || freq(tok) > 3) return tok;
+      if (allHeadwords.has(tok)) return tok; // a headword in its own right ("balloon")
+      // A token the word-level repair can fix as one word is one word, not two
+      // joined ones ("theus" -> "thus", not "the us"; "ballon" -> "balloon").
+      if (classic(tok, isWord) ?? edit(tok, isWord)) return tok;
+      if (isWord(tok + "g")) return tok; // truncated "-ing" ("springin"), not verb + "in"
+      const splits = [];
+      for (let s = 2; s <= tok.length - 2; s++) {
+        const a = tok.slice(0, s), b = tok.slice(s);
+        if (
+          common2(a) && common2(b) && known(a) && known(b) &&
+          (FUNCTION_WORDS.has(a) || FUNCTION_WORDS.has(b)) &&
+          (b.length >= 3 || FUNCTION_WORDS.has(b)) &&
+          !allHeadwords.has(a + "-" + b) && // solid spelling of a hyphenated headword ("aftermost")
+          !(PREFIX_PARTS.has(a) && b.length >= 3) // solid prefix compound ("overall")
+        )
+          splits.push([a, b]);
+      }
+      if (splits.length !== 1) return tok;
+      const out = splits[0].join(" ");
+      noteFix(tok, out);
+      return out;
+    });
+  }
 
   function fixToken(tok) {
     if (cache.has(tok)) return cache.get(tok);
@@ -129,38 +448,183 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     const bare = tok.slice(paren.length);
     const lower = bare.toLowerCase();
     if (/^[A-Z]/.test(bare)) {
-      const oneOff = (capFreq.get(bare) ?? 0) <= 1;
+      const cf = capFreq.get(bare) ?? 0;
+      const oneOff = cf <= 1;
       const fragment = /[a-z][A-Z]|^[A-Z]{2,}/.test(bare); // "iMENT", "lCATE": broken headwords
       if (oneOff && !fragment && /[a-z]/.test(bare) && !names.has(lower) && !isWord(lower)) {
         const b = classic(bare, (c) => capTargets.has(c) || commonWord(c)) ?? edit(bare, (c) => capTargets.has(c));
         // "Ufe" is "life": a capital U standing for "li" stays lowercase.
         if (b) out = paren + (bare.startsWith("U") && b.startsWith("li") ? b : b[0].toUpperCase() + b.slice(1));
+      } else if (cf < 20 && !fragment && /[a-z]/.test(bare) && !names.has(lower) && !isWord(lower) && !CAP_PROTECT.has(lower)) {
+        // A capitalized misreading the OCR repeats ("Tlie", "Tliou") is fixed toward a
+        // common word when the candidate overwhelms its capitalized frequency.
+        // Authorities recur 20+ times and stay protected by the cf bound.
+        const b = classic(bare, (c) => capTargets.has(c) || commonWord(c), cf);
+        if (b) out = paren + (bare.startsWith("U") && b.startsWith("li") ? b : b[0].toUpperCase() + b.slice(1));
       }
-    } else if (!isWord(lower) && !(paren && isWord(lower))) {
-      const b = classic(tok, isWord) ?? edit(tok, isWord);
+    } else if (!isWord(lower) && !allHeadwords.has(lower) && !(paren && isWord(lower))) {
+      // A token that is a headword in its own right ("tench", "stye", "sigma") is a
+      // real word even when the trusted-headword filter excluded it.
+      const b = classic(tok, isWord) ?? edit(tok, isWord) ?? editStrong(tok, isWord);
       if (b) out = b;
     }
     cache.set(tok, out);
     return out;
   }
 
-  /** Repair a paragraph. Bracketed text is left as is. */
-  function repair(text) {
-    return text.replace(/\[[^\]]*\]|\(?[A-Za-z^«£01]*[A-Za-z][A-Za-z^«£01]*/g, (tok) => {
-      if (tok.startsWith("[") || tok.replace(/^\(/, "").length < 3) return tok;
+  /** Split a paragraph into bracket spans and outside text (depth-aware; a stray "]" stays outside). */
+  function segmentsOf(text) {
+    const segs = [];
+    let depth = 0;
+    let start = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] === "[") {
+        if (depth === 0) {
+          if (i > start) segs.push({ text: text.slice(start, i), bracket: false });
+          start = i;
+        }
+        depth++;
+      } else if (text[i] === "]" && depth > 0) {
+        depth--;
+        if (depth === 0) {
+          segs.push({ text: text.slice(start, i + 1), bracket: true });
+          start = i + 1;
+        }
+      }
+    }
+    if (start < text.length) segs.push({ text: text.slice(start), bracket: depth > 0 });
+    return segs;
+  }
+
+  /**
+   * Headword echo: inside an entry, a known word one look-alike/confusion substitution
+   * from the headword, far rarer than the headword and not an inflection of it, is the
+   * headword misread ("tost" for "lost" in LOST). Real neighbours stay: "lake" in TAKE
+   * is too common to be an echo, and "fell"/"held"/"came" are inflections of their keys.
+   */
+  function headwordEcho(tok, key, prevText = "") {
+    if (!key || key.length < 4) return null;
+    const paren = tok.startsWith("(") ? "(" : "";
+    const t = tok.slice(paren.length).toLowerCase();
+    if (t === key || t.length !== key.length || !/^[a-z]+$/.test(t)) return null;
+    if (!isWord(t) || (scripture.get(t) ?? 0) > 2) return null;
+    if (score(key) < 20 * Math.max(score(t), 1)) return null;
+    if (lemmas(t).includes(key)) return null;
+    // Contexts where the neighbour word is doing its own work: an etymon after a
+    // language abbreviation ("Sax. leas"), a listed inflection ("pret. and pp. smelled,
+    // smelt"), or a verb infinitive of a different headword ("to qualify" in QUALITY).
+    if (/\b(?:Sax|L|Gr|Fr|D|G|Sw|Dan|Russ|It|Sp|Port|Arm|Heb|W|Ir|Qu|Goth|Eng)\.\s*$/.test(prevText)) return null;
+    if (/pret\.|pp\./.test(prevText.slice(-30))) return null;
+    if (/\bto\s+$/.test(prevText) && allHeadwords.has(t)) return null;
+    let diff = -1;
+    for (let i = 0; i < t.length; i++) {
+      if (t[i] === key[i]) continue;
+      if (diff >= 0) {
+        diff = -2;
+        break;
+      }
+      diff = i;
+    }
+    if (diff >= 0 && looksAlike(t[diff], key[diff])) return paren + key;
+    for (const [from, to] of CONFUSIONS)
+      for (let i = t.indexOf(from); i >= 0; i = t.indexOf(from, i + 1))
+        if (t.slice(0, i) + to + t.slice(i + from.length) === key) return paren + key;
+    return null;
+  }
+
+  function repairSegment(seg, headwordKey = null) {
+    let s = seg;
+    s = joinSplits(s);
+    s = hyphenJunk(s);
+    s = gluedPunct(s);
+    s = joinedSplits(s);
+    return s.replace(/\(?[A-Za-z^«£017]*[A-Za-z][A-Za-z^«£017]*/g, (tok, offset, whole) => {
+      if (tok.replace(/^\(/, "").length < 3) return tok;
       const isLower = /^[a-z]/.test(tok);
       if (isLower) {
         seen.tokens++;
         if (!isWord(tok.toLowerCase())) seen.unknownBefore++;
       }
-      const fixed = fixToken(tok);
-      if (fixed !== tok) {
-        fixes++;
-        if (changes && Math.random() < 0.004) changes.push(`${tok} -> ${fixed}`);
-      }
+      let fixed = fixToken(tok);
+      // The echo check is entry-specific, so it runs outside fixToken's cache.
+      if (fixed === tok && isLower) fixed = headwordEcho(tok, headwordKey, whole.slice(Math.max(0, offset - 40), offset)) ?? tok;
+      if (fixed !== tok) noteFix(tok, fixed);
       if (isLower && !isWord(fixed.replace(/^\(/, "").toLowerCase())) seen.unknownAfter++;
       return fixed;
     });
+  }
+
+  const SHAK_VARIANTS = ["Shah", "Shale", "Shali", "Shok"];
+  const KNOWN_AUTHORITIES = ["Dryden", "Milton", "Pope", "Locke", "Bailey", "Spenser", "Boyle"];
+
+  /** Repair a paragraph. Bracketed text is left as is. */
+  function repair(text, headwordKey = null) {
+    const segs = segmentsOf(text);
+    const parts = segs.map((seg) => (seg.bracket ? seg.text : repairSegment(seg.text, headwordKey)));
+    // Context fixes, outside brackets only.
+    for (let i = 0; i < parts.length; i++) {
+      if (segs[i].bracket) continue;
+      let s = parts[i];
+      // "thou shall" is always "thou shalt" in Webster's quotations.
+      s = s.replace(/\b(thou) (shall)\b/gi, (m, a, b) =>
+        (a[0] === "T" ? "Thou" : "thou") + " " + (b === "SHALL" ? "SHALT" : "shalt"),
+      );
+      // A Shakespeare attribution the OCR read as Shah/Shale/Shali/Shok, in attribution
+      // position (paragraph-final, or right before another authority), is "Shak.".
+      // In the SHAH entry itself the word is the subject, not an attribution.
+      if (headwordKey !== "shah") {
+        const beforeAuth = new RegExp(`\\b(?:${SHAK_VARIANTS.join("|")})\\.? (?=(?:${KNOWN_AUTHORITIES.join("|")})\\b)`, "g");
+        s = s.replace(beforeAuth, () => {
+          noteFix("Shah", "Shak.");
+          return "Shak. ";
+        });
+        if (i === parts.length - 1) {
+          s = s.replace(new RegExp(`\\b(?:${SHAK_VARIANTS.join("|")})\\.?\\s*$`), () => {
+            noteFix("Shah", "Shak.");
+            return "Shak.";
+          });
+        }
+      }
+      parts[i] = s;
+    }
+    let out = parts.join("");
+    // A paragraph that is only an attribution ("Popi.") is that authority misread:
+    // the best capitalized target within one substitution or deletion.
+    const lone = out.trim().match(/^([A-Z][a-z]{2,})(\.?)$/);
+    if (lone && !capTargets.has(lone[1].toLowerCase()) && !names.has(lone[1].toLowerCase())) {
+      const t = lone[1].toLowerCase();
+      const tokenCap = Math.max(capFreq.get(lone[1]) ?? 0, 1);
+      // Candidates are recurring authorities, not scripture names or sentence-start
+      // common words: real surnames one edit away ("Cotton", "Ames", "Ward") must not
+      // be "fixed" into "Wotton", "James" or "Hard". The authority must recur at
+      // least 30x as often as the garble ("Popi" 5 -> "Pope" 1613).
+      const candCap = (c) => capFreq.get(c[0].toUpperCase() + c.slice(1)) ?? 0;
+      let best = null;
+      let runnerUp = 0;
+      for (const c of capTargets) {
+        if (names.has(c) || candCap(c) < 20 || candCap(c) < 30 * tokenCap) continue;
+        if (Math.abs(c.length - t.length) > 1) continue;
+        let d = 0;
+        if (c.length === t.length) {
+          for (let k = 0; k < t.length; k++) if (c[k] !== t[k]) d++;
+        } else {
+          const [short, long] = c.length < t.length ? [c, t] : [t, c];
+          let k = 0;
+          while (k < short.length && short[k] === long[k]) k++;
+          d = short.slice(k) === long.slice(k + 1) ? 1 : 2;
+        }
+        if (d !== 1) continue;
+        if (!best || candCap(c) > candCap(best)) {
+          runnerUp = best ? candCap(best) : runnerUp;
+          best = c;
+        } else if (candCap(c) > runnerUp) runnerUp = candCap(c);
+      }
+      if (best && candCap(best) > runnerUp) {
+        noteFix(lone[1], best);
+        out = best[0].toUpperCase() + best.slice(1) + lone[2];
+      }
+    }
+    return out;
   }
 
   return { repair, fixes: () => fixes, stats: () => seen, isWord, sample: () => changes ?? [] };
