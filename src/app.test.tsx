@@ -75,6 +75,13 @@ describe("summaries", () => {
     expect(document.querySelector('main a[href="/bofm/1-ne/22#v23"]')).not.toBeNull();
   });
 
+  it("shows a Doctrine and Covenants section's summary", async () => {
+    renderAt("/dc/dc/4");
+    await waitFor(() => expect(mainText()).toMatch(/Section summary/), { timeout: 15000 });
+    expect(mainText()).toMatch(/eye single to God's glory/);
+    expect(document.querySelector('main a[href="/dc/dc/4#v4"]')).not.toBeNull();
+  });
+
   it("shows the volume summary on the home page, and nothing for books without summaries", async () => {
     renderAt("/");
     await waitFor(() => expect(mainText()).toMatch(/About .*Book of Mormon/), { timeout: 15000 });

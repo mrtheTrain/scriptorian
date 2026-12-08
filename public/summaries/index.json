@@ -19,6 +19,12 @@
     "ether",
     "moro"
    ]
+  },
+  "dc": {
+   "text": "The Doctrine and Covenants records revelations given mostly through Joseph Smith, Jun., as the Lord brings forth the Book of Mormon and organizes his church and priesthood. Early sections counsel witnesses and scribes, set out church offices, and gather the saints to Ohio and Missouri to build Zion. Later revelations describe the celestial, terrestrial and telestial glories, the oath and covenant of the priesthood, and a word of wisdom, and command houses to the Lord's name in Kirtland and Nauvoo; in the Kirtland house, Moses, Elias and Elijah commit priesthood keys. Closing sections hold letters and revelations from times of persecution, baptism for the dead, the new and everlasting covenant of marriage, the martyrdom of Joseph and Hyrum Smith, and a vision of the redemption of the dead.",
+   "books": [
+    "dc"
+   ]
   }
  }
 }
