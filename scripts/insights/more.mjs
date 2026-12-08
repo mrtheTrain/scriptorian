@@ -69,13 +69,54 @@ export const NATURE = [
   { id: "water", label: "Water & land", words: "sea seas river rivers water waters fountain fountains well wells spring springs mountain mountains hill hills valley valleys wilderness desert rock rocks stone stones sand dust".split(" ") },
 ];
 
+const near = (tokens, i, words, span = 3) => tokens.slice(Math.max(0, i - span), i + span + 1).some((t) => words.has(t));
+const METALS = new Set(["gold", "silver", "brass", "iron", "copper", "tin"]);
+const WATER = new Set(["water", "waters", "fountain", "fountains", "dry", "well", "wells"]);
+const SOWING = new Set("sow sowed soweth sower sowing sown plant planted planteth ground field fields herb herbs yielding grain mustard corn harvest reap tree trees wheat barley fig vine grass kind".split(" "));
+const PALM_TREES =(tokens, i) => tokens[i + 1] !== "of"; // not "the palm(s) of his hand(s)"
+
+/**
+ * Nature words that are usually something else ("bear witness", "lead them", "do well"): each is
+ * counted only where the context shows the nature sense, and the page says which sense. The rules
+ * were checked against every use in the text (see the nature test).
+ */
+export const SENSES = {
+  // "a bear", "the bear": every one is the animal; "bear record", "shall bear" never follow these.
+  bear: { note: "the animal, not “bear witness”", test: (t, i) => t[i - 1] === "a" || t[i - 1] === "the" },
+  // "sank as lead", "a talent of lead", "the lead is consumed", "tin and iron and lead";
+  // not "lead them" nor "take the lead of".
+  lead: { note: "the metal, not “lead them”", test: (t, i) => ["as", "of"].includes(t[i - 1]) || (t[i - 1] === "the" && t[i + 1] !== "of") || near(t, i, METALS) },
+  // "a well of water", "by the well"; not "do well", "the well advised", "my well beloved".
+  well: {
+    note: "a well of water, not “do well”",
+    test: (t, i) => ["the", "a", "this", "that"].includes(t[i - 1]) && !["advised", "beloved", "doth", "favoured", "pleased", "pleasing", "done", "known", "watered"].includes(t[i + 1]),
+  },
+  // "a spring of water", "a corrupt spring … fountain"; not "spring up", "next spring".
+  spring: { note: "a spring of water, not “spring up” or the season", test: (t, i) => !["up", "forth", "out"].includes(t[i + 1]) && near(t, i, WATER, 4) },
+  // Mostly "thy seed" (offspring); counted only where sowing, planting or plants are in view.
+  seed: { note: "seed that is sown or planted, not offspring", test: (t, i) => near(t, i, SOWING, 5) },
+  seeds: { note: "seeds that are sown or planted", test: (t, i) => near(t, i, SOWING, 5) },
+  // "springs of water"; not the bow's springs (1 Ne 16:21).
+  springs: { note: "springs of water", test: (t, i) => !near(t, i, new Set(["bow", "bows"]), 6) },
+  palm: { note: "the palm tree, not the palm of the hand", test: PALM_TREES },
+  palms: { note: "palm branches, not the palms of the hands", test: PALM_TREES },
+};
+
 export function nature({ books, verses }) {
   const where = new Map();
   for (const cat of NATURE) for (const w of cat.words) where.set(w, cat.id);
   const counts = new Map(); // word -> { vol: n }
+  const senseVerses = new Map(); // word -> verse ids, for words counted in one sense only
   for (const v of verses)
-    for (const t of v.tokens) {
+    for (const [i, t] of v.tokens.entries()) {
       if (!where.has(t)) continue;
+      const sense = SENSES[t];
+      if (sense) {
+        if (!sense.test(v.tokens, i)) continue;
+        const ids = senseVerses.get(t) ?? [];
+        if (ids[ids.length - 1] !== v.id) ids.push(v.id);
+        senseVerses.set(t, ids);
+      }
       let c = counts.get(t);
       if (!c) counts.set(t, (c = {}));
       const vol = books[v.book].v;
@@ -85,6 +126,7 @@ export function nature({ books, verses }) {
   for (const b of books) volWords[b.v] = (volWords[b.v] ?? 0) + b.words;
   return {
     volWords,
+    senses: Object.fromEntries([...senseVerses].map(([w, ids]) => [w, { note: SENSES[w].note, verses: ids }])),
     categories: NATURE.map((cat) => ({
       id: cat.id,
       label: cat.label,

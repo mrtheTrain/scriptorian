@@ -52,7 +52,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   namesakes split by volume and by `SPLITS` ranges in `names.mjs`). A second set in
   `scripts/insights/more.mjs`: book fingerprints (verse/sentence/word length, moving-window
   vocabulary range), numbers written in words (cardinals; "one" and ordinals skipped), nature word
-  families (`NATURE`), narrators ("I, Nephi" / "I Paul"), "thou shalt (not)" clauses, set phrases
+  families (`NATURE`; words that are usually something else, like "bear" in "bear witness", "lead",
+  "well", "spring", "seed" as offspring, "palm" of the hand, are counted only in the sense set by
+  `SENSES`, and the page lists those verses), narrators ("I, Nephi" / "I Paul"), "thou shalt (not)" clauses, set phrases
   (`FORMULAS`, drawn with the Deity heatmap's `BookHeatmap`), each book's favorite 3-5 word phrases,
   and words the Restoration scriptures use that the Bible never does (spelling variants like
   labor/labour and show/shew excluded; names split off), and conversations (who speaks, from

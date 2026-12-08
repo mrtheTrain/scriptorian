@@ -194,6 +194,32 @@ describe("the second set", () => {
     const animals = d.categories.find((c) => c.id === "animals")!;
     expect(animals.words.find(([w]) => w === "lamb")?.[1].ot).toBeGreaterThan(50);
   });
+  it("counts nature words only in their nature sense: bear the animal, not “bear witness”", () => {
+    const d = nature(corpus);
+    const total = (cat: string, w: string) =>
+      Object.values(d.categories.find((c) => c.id === cat)!.words.find(([x]) => x === w)?.[1] ?? {}).reduce((a, n) => a + n, 0);
+    const refs = (w: string) => d.senses[w].verses.map(ref);
+    // The animal: David's lion and bear, Isaiah's cow and bear; never "bear record" or "bear a son".
+    expect(refs("bear")).toEqual(expect.arrayContaining(["1-sam 17:34", "isa 11:7", "2-ne 21:7"]));
+    expect(total("animals", "bear")).toBeLessThan(20);
+    expect(refs("bear")).not.toContain("lev 12:5");
+    expect(d.categories.find((c) => c.id === "animals")!.words[0][0]).not.toBe("bear");
+    // The metal ("sank as lead"), not "lead us not into temptation" nor "take the lead of meetings".
+    expect(refs("lead")).toContain("ex 15:10");
+    expect(refs("lead")).not.toContain("matt 6:13");
+    expect(refs("lead")).not.toContain("dc 20:44");
+    // A well of water, not "my well beloved"; a spring of water, not "spring up, O well".
+    expect(refs("well")).toContain("john 4:11");
+    expect(refs("well")).not.toContain("2-ne 15:1");
+    expect(refs("spring")).toContain("isa 58:11");
+    expect(refs("spring")).not.toContain("num 21:17");
+    // Seed that is sown (Alma 32), not offspring ("thy seed shall be numbered").
+    expect(refs("seed")).toContain("alma 32:28");
+    expect(refs("seed")).not.toContain("gen 13:16");
+    // Palm trees, not the palm of the hand; the bow's springs aren't water.
+    expect(refs("palm")).not.toContain("john 18:22");
+    expect(refs("springs")).not.toContain("1-ne 16:21");
+  });
   it("finds the Ten Commandments", () => {
     const c = commandments(corpus);
     expect(c.list.some(([id, neg, text]) => ref(id) === "ex 20:13" && neg === 1 && /kill/i.test(text))).toBe(true);

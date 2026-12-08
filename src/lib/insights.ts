@@ -55,7 +55,12 @@ export const VOLUME_IDS = ["ot", "nt", "bofm", "dc", "pgp"] as const;
 export type Fingerprint = { i: number; verses: number; words: number; perVerse: number; perSentence: number; letters: number; richness: number; longest: [number, number] };
 export type NumberEntry = { value: number; n: number; byVol: Record<string, number>; verses: number[] };
 /** [word, uses by volume] */
-export type NatureData = { volWords: Record<string, number>; categories: { id: string; label: string; words: [string, Record<string, number>][] }[] };
+export type NatureData = {
+  volWords: Record<string, number>;
+  /** Words counted in one sense only ("bear" the animal), with the verses that were counted. */
+  senses?: Record<string, { note: string; verses: number[] }>;
+  categories: { id: string; label: string; words: [string, Record<string, number>][] }[];
+};
 export type Narrator = { book: number; name: string; verses: number[] };
 /** [verse id, negative (1) or not (0), clause] */
 export type Commandment = [number, 0 | 1, string];

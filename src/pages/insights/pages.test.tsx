@@ -4,7 +4,7 @@
  * pairs, chapters, names) show a page or a gentle message instead of crashing.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { AuthProvider } from "../../lib/auth";
 import App from "../../App";
@@ -61,6 +61,17 @@ describe("every insight page renders", () => {
     const errors = await renderAt(url);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(heading);
     expect(screen.queryByRole("alert")).toBeNull();
+    expect(errors).toEqual([]);
+  });
+});
+
+describe("nature words counted in one sense", () => {
+  it("shows only the verses where “bear” is the animal", async () => {
+    const errors = await renderAt("/insights/nature");
+    fireEvent.click(screen.getByRole("button", { name: /^bear, counted as the animal/ }));
+    await waitFor(() => expect(screen.getByRole("heading", { name: /“bear”: the animal/ })).toBeTruthy());
+    await waitFor(() => expect(document.querySelector("main")?.textContent).toMatch(/1 Samuel 17:34/), { timeout: 15000 });
+    expect(document.querySelector("main")?.textContent).not.toMatch(/bear record/i);
     expect(errors).toEqual([]);
   });
 });
