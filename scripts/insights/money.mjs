@@ -104,7 +104,7 @@ const ALMA11 = [
 
 /** Passages to read: [book, chapter, first verse, last verse], with a phrase that must be in the range. */
 const STORIES = [
-  { title: "The widow's two mites", text: "She cast in more than they all.", passages: [["mark", 12, 41, 44], ["luke", 21, 1, 4]], must: /two mites/ },
+  { title: "The widow's two mites", text: "A poor widow's gift at the treasury, and what Jesus says of it.", passages: [["mark", 12, 41, 44], ["luke", 21, 1, 4]], must: /two mites/ },
   { title: "The tribute money", text: "“Whose is this image and superscription?”", passages: [["matt", 22, 15, 22], ["mark", 12, 13, 17], ["luke", 20, 20, 26]], must: /penny/ },
   { title: "Thirty pieces of silver", text: "The price agreed with Judas, and what became of it; and Zechariah's thirty pieces.", passages: [["matt", 26, 14, 16], ["matt", 27, 3, 10], ["zech", 11, 12, 13]], must: /thirty pieces of silver/ },
   { title: "The coin in the fish's mouth", text: "Peter is sent to the sea for the tribute.", passages: [["matt", 17, 24, 27]], must: /piece of money/ },
