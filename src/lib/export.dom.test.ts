@@ -120,6 +120,7 @@ describe("Instagram card", () => {
   it("carries the wordmark, title, scope, note and credit, with the chart laid out narrow", () => {
     const { sheet } = cardSheet(chart(), { title: "People & places", subtitle: "Book of Mormon", note: "Bigger shapes: more verses." });
     expect(sheet.classList).toContain("export-paper");
+    expect(sheet.classList).toContain("export-card");
     expect(sheet.style.width).toBe(`${CARD.width}px`);
     expect(sheet.style.height).toBe(`${CARD.height}px`);
     const text = sheet.textContent ?? "";
@@ -149,6 +150,9 @@ describe("index.css", async () => {
   const css = fs.readFileSync("src/index.css", "utf8");
   it("turns dark mode off inside an exported image", () => {
     expect(css).toMatch(/@custom-variant dark\s*\{[\s\S]*?prefers-color-scheme: dark[\s\S]*?:not\(\.export-paper, \.export-paper \*\)/);
+  });
+  it("stacks wide-screen side-by-side layouts inside a card", () => {
+    expect(css).toMatch(/\.export-card \[class\*="lg:grid-cols-"\][\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
   });
   it("gives exported images the light chart tokens", () => {
     const light = css.match(/:root,\s*\.export-paper\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";

@@ -167,7 +167,7 @@ const CARD_PAD = 28;
 /** The width the chart is laid out at: narrow, so its type is large once the card is on a phone. */
 export const CARD_CHART_WIDTH = CARD.width - 2 * CARD_PAD;
 /** A chart taller than this share of its width-fitted size is shown from the top, not shrunk to illegibility. */
-const MIN_SHRINK = 0.7;
+const MIN_SHRINK = 0.6;
 
 export type CardFit = { scale: number; cropped: boolean; left: number; top: number };
 
@@ -197,7 +197,7 @@ export function cardDescription(caption: ImageCaption, cropped = false) {
 
 /** The card: wordmark, title, scope and note, the chart fitted below, and the credit. Call `fit` once it is in the page. */
 export function cardSheet(node: HTMLElement, caption: ImageCaption) {
-  const sheet = el("div", "export-paper flex flex-col bg-stone-50 font-sans text-stone-900");
+  const sheet = el("div", "export-paper export-card flex flex-col bg-stone-50 font-sans text-stone-900");
   Object.assign(sheet.style, { width: `${CARD.width}px`, height: `${CARD.height}px`, padding: `${CARD_PAD}px`, boxSizing: "border-box", backgroundColor: PAPER });
 
   const head = el("div", "shrink-0");

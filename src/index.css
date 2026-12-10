@@ -79,6 +79,12 @@
 .export-paper {
   color-scheme: light;
 }
+/* An Instagram card is narrow whatever the window: side-by-side layouts for wide screens stack. */
+.export-card [class*="md:grid-cols-"],
+.export-card [class*="lg:grid-cols-"],
+.export-card [class*="xl:grid-cols-"] {
+  grid-template-columns: minmax(0, 1fr);
+}
 @media (prefers-color-scheme: dark) {
   :root {
     --vol-ot: #3987e5;
