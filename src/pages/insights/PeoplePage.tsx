@@ -9,6 +9,7 @@ import { Loading, Problem } from "../../ui";
 import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
 import { nodePath } from "../../lib/names";
+import { pairsCsv, peopleCsv, type PeopleRow } from "../../lib/peopleCsv";
 
 const KINDS: { id: NameKind; label: string; shape: GraphNode["shape"] }[] = [
   { id: "person", label: "People", shape: "circle" },
@@ -116,6 +117,13 @@ export default function PeoplePage() {
     : undefined;
   const sel = selected !== null && names.nodes[Number(selected)] ? Number(selected) : (nameIndex ?? null);
   const volBooks = vol ? index.layout.books.filter((b) => b.v === vol) : [];
+  const scope = (book ? volBooks.find((b) => b.b === book)?.t : vol ? VOLUME_NAMES[vol] : undefined) ?? "All the scriptures";
+  const rows = (): PeopleRow[] =>
+    view.nodes.map((nd) => {
+      const i = Number(nd.id);
+      const n = names.nodes[i];
+      return { id: i, label: view.label(i), kind: SINGULAR[n[1]], entry: n[2] === "all" ? "All volumes" : VOLUME_NAMES[n[2]], verses: nd.value };
+    });
 
   // The selected node's companions, family line and verses.
   const companions =
@@ -208,23 +216,9 @@ export default function PeoplePage() {
       )}
       <Exportable
         title="People & places"
-        subtitle={book ? volBooks.find((b) => b.b === book)?.t : vol ? VOLUME_NAMES[vol] : "All the scriptures"}
-        csv={() => {
-          const top = (i: number) =>
-            [...view.weights]
-              .filter(([k]) => k.split(":").map(Number).includes(i))
-              .sort((a, b) => b[1] - a[1])
-              .slice(0, 5)
-              .map(([k, w]) => `${view.label(k.split(":").map(Number).find((x) => x !== i)!)} (${w})`)
-              .join("; ");
-          return {
-            header: ["Name", "Kind", "Volume", "Verses here", "Most often with (verses together)"],
-            rows: view.nodes.map((nd) => {
-              const i = Number(nd.id);
-              return [view.label(i), SINGULAR[names.nodes[i][1]], names.nodes[i][2] === "all" ? "All" : VOLUME_NAMES[names.nodes[i][2]], nd.value, top(i)];
-            }),
-          };
-        }}
+        subtitle={scope}
+        csv={() => peopleCsv(rows(), view.weights, scope)}
+        more={[{ label: "Download pairs spreadsheet", title: "People & places pairs", csv: () => pairsCsv(rows(), view.weights, scope) }]}
       >
         <ForceGraph nodes={view.nodes} links={view.links} selected={sel === null ? null : String(sel)} onSelect={(id) => set({ n: id, name: null })} label="Network of people and places" labelCount={Math.min(40, size)} />
       </Exportable>

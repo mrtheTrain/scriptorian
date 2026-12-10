@@ -6,6 +6,7 @@ import { downloadCsv, downloadImage, type Csv } from "../lib/export";
  * on paper (light, whatever the app's theme) with a title, subtitle (the scope: a book, a word) and a
  * credit line naming the source; "Download spreadsheet" saves its data as CSV. Pass `image={false}`
  * for list-only insights, or omit `csv` for image-only ones. `source` overrides the default credit.
+ * `more` adds further spreadsheets (another cut of the same data), each with its own button.
  */
 export default function Exportable({
   title,
@@ -13,6 +14,7 @@ export default function Exportable({
   source,
   csvScope,
   csv,
+  more = [],
   image = true,
   children,
 }: {
@@ -22,6 +24,7 @@ export default function Exportable({
   /** What the spreadsheet covers, when that's more than the subtitle (e.g. "all books"); names the file. */
   csvScope?: string;
   csv?: () => Csv;
+  more?: { label: string; title: string; csv: () => Csv }[];
   image?: boolean;
   children?: ReactNode;
 }) {
@@ -37,12 +40,12 @@ export default function Exportable({
       setBusy(null);
     }
   };
-  const saveCsv = () => {
-    if (!csv) return;
+  const saveCsv = (name: string, make?: () => Csv) => {
+    if (!make) return;
     setBusy("csv");
     try {
       const scope = csvScope ?? subtitle;
-      downloadCsv(scope ? `${title} ${scope}` : title, csv());
+      downloadCsv(scope ? `${name} ${scope}` : name, make());
     } finally {
       setBusy(null);
     }
@@ -65,10 +68,15 @@ export default function Exportable({
           </button>
         )}
         {csv && (
-          <button onClick={saveCsv} disabled={busy !== null} className={button}>
+          <button onClick={() => saveCsv(title, csv)} disabled={busy !== null} className={button}>
             <span aria-hidden>📊</span> Download spreadsheet
           </button>
         )}
+        {more.map((m) => (
+          <button key={m.label} onClick={() => saveCsv(m.title, m.csv)} disabled={busy !== null} className={button}>
+            <span aria-hidden>📊</span> {m.label}
+          </button>
+        ))}
       </div>
     </div>
   );
