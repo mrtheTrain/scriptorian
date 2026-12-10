@@ -19,6 +19,15 @@ const CONFUSIONS = [
 ];
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz";
 
+// Misreadings multi() may combine within one word, token side first: "ii" for "u"/"n", "iii"
+// for "m", "jj"/"ji" for "p" or "g", "li" for "h", "il"/"cl" for "d", "iv" for "w"…
+const MULTI_CONFUSIONS = [
+  ["ii", "u"], ["ii", "n"], ["ii", "h"], ["iii", "m"], ["iii", "ui"], ["iii", "in"], ["ni", "m"], ["in", "m"], ["rn", "m"], ["ri", "n"], ["rii", "m"],
+  ["li", "h"], ["il", "h"], ["h", "li"], ["li", "b"], ["h", "b"], ["il", "d"], ["cl", "d"], ["ji", "p"], ["jj", "p"], ["jj", "g"], ["ij", "g"],
+  ["ti", "u"], ["tl", "th"], ["fl", "ff"],["vv", "w"], ["iv", "w"], ["m", "rn"], ["m", "in"], ["u", "ii"], ["n", "ii"],
+  ["ui", "m"], ["iu", "m"], ["ri", "u"], ["im", "un"], ["tli", "th"], ["tl", "d"], ["m", "ni"], ["ii", "m"], ["ij", "y"], ["j", "y"], ["^", "s"], ["«", "s"], ["£", "f"], ["!", "l"], ["!", "i"], ["|", "l"], ["|", "i"],
+];
+
 // Letters the OCR confuses with each other (similar shapes in the 1828 typeface). Junk characters
 // (^ « £ 0 1) may stand for any letter.
 const ALIKE = ["aeocsu", "iltfjr", "hbk", "nmu", "vyw", "gqy", "pq", "dl"];
@@ -189,6 +198,162 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     return b;
   }
 
+  /**
+   * Several look-alike misreadings in one word ("appoiiiteil" -> "appointed", "jirotectcd" ->
+   * "protected", "prejjaration" -> "preparation"), which the one-step repairs above cannot reach.
+   * A weighted edit distance: an OCR confusion from MULTI_CONFUSIONS costs 0.5, a look-alike letter
+   * (never the first) 0.6, a stray junk mark 0.3; no other change is allowed. The best word must be
+   * close for its length, attested, and clearly beat every other word (by 0.5, or 3x as common
+   * when closer than 1). Only for rare tokens of 5+ letters that look damaged, with no clean
+   * two-word split.
+   */
+  function multi(tok, accept) {
+    const t = tok.replace(/^\(/, "").toLowerCase();
+    // A recurring token is usually a real word; a recurring misreading ("sivell", "disoriler")
+    // is fixed below only by a single confusion into a far more common word.
+    if (t.length < 5 || freq(t) > 10 || !/^[a-z^«£!'|]+$/.test(t) || !/[a-z]{2}/.test(t)) return null;
+    // "kViseman", "iOUghl": a capital second letter means the start is too damaged to place;
+    // an inner "U" or "H" stands for "ll"/"li" ("compeUing" is "compelling"), which the
+    // lowercase comparison would misread.
+    if (/^\(?[a-z][A-Z]/.test(tok) || /[a-z][UH]/.test(tok)) return null;
+    const bare = t.replace(/[^a-z]/g, "");
+    const cands = multiCandidates(t);
+    // Only a token that looks damaged: a letter triple real words (almost) never have ("iio",
+    // "bne", "cme"). Rare real words ("fuliginous", "skillet", "misgave") have none.
+    // An undamaged-looking token may still be fixed by one table confusion into a common word
+    // ("sivell" -> "swell", "convemences" -> "conveniences"), checked after scoring.
+    const looksDamaged = bare !== t || triples(bare).some((g) => (multiVocab.triples.get(g) ?? 0) <= 2);
+    // Only look-alikes and table confusions, no plain slips ("ratik" is not "ratio",
+    // "hypercritical" not "hypocritical"); a short word gets one, a longer word more.
+    const limit = bare.length <= 6 ? 0.5 : bare.length <= 8 ? 1 : 2;
+    let best = null, bestCost = Infinity, second = null, secondCost = Infinity;
+    for (const c of cands) {
+      if (!accept(c)) continue;
+      const cost = ocrCost(t, c, limit + 1, true);
+      if (cost < bestCost || (cost === bestCost && score(c) > score(best))) {
+        second = best; secondCost = bestCost;
+        best = c; bestCost = cost;
+      } else if (cost < secondCost || (cost === secondCost && score(c) > score(second))) {
+        second = c; secondCost = cost;
+      }
+    }
+    // The word must be attested (scripture, or the text itself), not a damaged headword.
+    multiInfo = `${bestCost.toFixed(1)} vs ${second}:${secondCost.toFixed(1)}`;
+    if (!best || bestCost > limit || score(best) < 10 || !(scripture.has(best) || freq(best) >= 3)) return null;
+    // At most about one misread letter in seven of the word ("suliiiient" is not "sediment").
+    if (bestCost > 0.5 && bestCost > 0.15 * best.length) return null;
+    if (freq(t) > 2 && (bestCost > 0.5 || score(best) < 20 * freq(t))) return null;
+    if (!looksDamaged && (bestCost > 0.5 || score(best) < 50 || bare.length < 6)) return null;
+    // Not a piece of a word ("ousness", "impu") or a short abbreviation ("tim").
+    if (best.length < 4 || (suffixFragments.has(best) && !scripture.has(best) && !allHeadwords.has(best))) return null;
+    // The runner-up must be a full point further away: a near tie is a guess.
+    if (second && (secondCost - bestCost < 0.5 || (secondCost - bestCost < 1 && score(best) < 3 * score(second)))) return null;
+    // Two words run together are two words ("intolong" -> "into long"), not one garble.
+    for (let s = 2; s <= bare.length - 2; s++) {
+      const a = bare.slice(0, s), b = bare.slice(s);
+      if (common2(a) && common2(b) && (FUNCTION_PARTS.has(a) || FUNCTION_PARTS.has(b))) return null;
+    }
+    return best;
+  }
+
+  // Vocabulary for multi(): strictly known words with some weight, indexed by letter pairs.
+  let multiVocab = null;
+  let multiInfo = "";
+  const pairs = (w) => {
+    const s = `^${w}$`;
+    const out = new Set();
+    for (let i = 0; i + 1 < s.length; i++) out.add(s.slice(i, i + 2));
+    return out;
+  };
+  const triples = (w) => {
+    const s = `^${w}$`;
+    const out = [];
+    for (let i = 0; i + 2 < s.length; i++) out.push(s.slice(i, i + 3));
+    return out;
+  };
+  function multiCandidates(t) {
+    if (!multiVocab) {
+      multiVocab = { words: [], index: new Map(), triples: new Map() };
+      // Letter triples of every real word (headwords too, however rare), for the damage test.
+      for (const w of new Set([...allHeadwords, ...scripture.keys()]))
+        if (/^[a-z]+$/.test(w) && (scripture.has(w) || confirmed.has(w))) for (const g of new Set(triples(w))) multiVocab.triples.set(g, (multiVocab.triples.get(g) ?? 0) + 1);
+      const all = new Set([...headwords, ...scripture.keys(), ...ocrFreq.keys()]);
+      for (const w of all) {
+        if (w.length < 3 || !/^[a-z]+$/.test(w) || !known(w) || score(w) < 5) continue;
+        const id = multiVocab.words.push(w) - 1;
+        for (const p of pairs(w)) {
+          if (!multiVocab.index.has(p)) multiVocab.index.set(p, []);
+          multiVocab.index.get(p).push(id);
+        }
+      }
+    }
+    const bare = t.replace(/[^a-z]/g, "");
+    const hits = new Map();
+    for (const p of pairs(bare)) for (const id of multiVocab.index.get(p) ?? []) hits.set(id, (hits.get(id) ?? 0) + 1);
+    const need = Math.max(2, Math.floor((bare.length + 1) * 0.35));
+    const own = pairs(bare).size;
+    // Ranked by shared letter pairs relative to both lengths (Jaccard), so a short common word
+    // ("small" for "siiiall") is not crowded out by long words sharing a few pairs.
+    return [...hits]
+      .filter(([id, n]) => {
+        const w = multiVocab.words[id];
+        return n >= need && w.length >= bare.length - 4 && w.length <= bare.length + 2;
+      })
+      .map(([id, n]) => [id, n / (own + multiVocab.words[id].length + 1 - n)])
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 300)
+      .map(([id]) => multiVocab.words[id]);
+  }
+
+  /** Weighted OCR distance from token `t` to word `w` (see multi()); Infinity past `cap` or 2+ hard edits. */
+  function ocrCost(t, w, cap = Infinity, noHard = false) {
+    const n = t.length, m = w.length;
+    // dp[i][j] = [cost, hard edits]; kept as two flat arrays.
+    const cost = new Float64Array((n + 1) * (m + 1)).fill(Infinity);
+    const hard = new Uint8Array((n + 1) * (m + 1));
+    const at = (i, j) => i * (m + 1) + j;
+    cost[0] = 0;
+    // Best cost reached so far in each row: a confusion like "iii" -> "m" jumps rows, so the
+    // search may stop only when no row ahead holds a path under the cap either.
+    const rowBest = new Float64Array(n + 1).fill(Infinity);
+    rowBest[0] = 0;
+    const relax = (i, j, ni, nj, c, h) => {
+      const from = at(i, j), to = at(ni, nj);
+      const hh = hard[from] + h;
+      if (hh > (noHard ? 0 : 1)) return;
+      const v = cost[from] + c;
+      if (v < cost[to] || (v === cost[to] && hh < hard[to])) {
+        cost[to] = v;
+        hard[to] = hh;
+        if (v < rowBest[ni]) rowBest[ni] = v;
+      }
+    };
+    // The table confusions that start at each position of the token.
+    const startsAt = Array.from({ length: n + 1 }, (_, i) => MULTI_CONFUSIONS.filter(([from]) => t.startsWith(from, i)));
+    for (let i = 0; i <= n; i++) {
+      let ahead = Infinity;
+      for (let k = i; k <= Math.min(n, i + 3); k++) ahead = Math.min(ahead, rowBest[k]);
+      if (ahead > cap) return Infinity;
+      for (let j = 0; j <= m; j++) {
+        const here = cost[at(i, j)];
+        if (here === Infinity) continue;
+        if (i < n && j < m) {
+          if (t[i] === w[j]) relax(i, j, i + 1, j + 1, 0, 0);
+          // The first letter changes only by a table confusion ("iv" -> "w", "h" -> "li"): a
+          // look-alike swap there makes another word ("tveaned" is "weaned", not "leaned").
+          else if (i > 0 && /[a-z]/.test(t[i]) && looksAlike(t[i], w[j])) relax(i, j, i + 1, j + 1, 0.6, 0);
+          else if (i > 0) relax(i, j, i + 1, j + 1, 1, 1);
+        }
+        if (i < n && (i > 0 || !/[a-z]/.test(t[i]))) relax(i, j, i + 1, j, /[a-z]/.test(t[i]) ? 1 : 0.3, /[a-z]/.test(t[i]) ? 1 : 0); // extra mark in the token
+        if (j < m && j > 0) relax(i, j, i, j + 1, 1, 1); // letter the OCR dropped (not the first)
+        for (const [from, to] of startsAt[i]) if (w.startsWith(to, j)) relax(i, j, i + from.length, j + to.length, 0.5, 0);
+      }
+    }
+    // A repair that needs a plain slip must otherwise be close ("crawfish" is not "clownish").
+    if (hard[at(n, m)] && cost[at(n, m)] > 1.5) return Infinity;
+    return cost[at(n, m)];
+  }
+
   // Words the OCR text repeats are real (technical terms, old spellings, words whose headword was
   // lost), unless they are a classic misreading ("tlie" appears thousands of times).
   const frequent = new Set();
@@ -263,7 +428,13 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
           const functionPart = FUNCTION_PARTS.has(a[0]) || FUNCTION_PARTS.has(b[0]);
           const shortFragment = a[0].length <= 2 && known(b[0]) && freq(b[0]) >= 20;
           // Two common known words side by side are running text ("maid servant", "round head").
-          const bothCommonKnown = known(a[0]) && known(b[0]) && freq(a[0]) >= 20 && freq(b[0]) >= 20;
+          // A Latin or technical piece ("juris diction") is not running English: each word must
+          // be a scripture word or very common in the text.
+          const everyday = (w) => scripture.has(w) || freq(w) >= 100;
+          const bothKnown = known(a[0]) && known(b[0]) && freq(a[0]) >= 20 && freq(b[0]) >= 20;
+          // ...and when both pieces are words, only a joined form that is a word in its own right
+          // (a headword or scripture word) joins them, not an inflection ("use ding" -> "useding").
+          const bothCommonKnown = bothKnown && ((everyday(a[0]) && everyday(b[0])) || !(allHeadwords.has(a[0] + b[0]) || scripture.has(a[0] + b[0])));
           // "told ed" is not "tolded": no suffix join onto an already-inflected form.
           const doubleInflection = b[0] === "ed" && lemmas(a[0]).some((c) => c !== a[0] && headwords.has(c));
           // The joined form must be strictly known (a headword/scripture word, or a scored
@@ -377,12 +548,25 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
   /** Punctuation glued to words: "some! qualities", "a' friend", "afl'ection", "dukes] and". */
   function gluedPunct(seg) {
     let s = seg;
-    s = s.replace(/[a-z]+'[a-z]+/g, (tok) => {
+    s = s.replace(/[a-z]+'[a-z]+/g, (tok, offset, whole) => {
       if (/'(s|t|re|ve|ll|d|m)$/.test(tok) || tok === "o'clock") return tok;
       const bare = tok.replace(/'/g, "");
-      if (!isWord(bare)) return tok;
-      noteFix(tok, bare);
-      return bare;
+      // Inside a capitalized word ("Sha'k", "Du'ight") only drop the mark; never respell it.
+      if (offset > 0 && /[A-Za-z]/.test(whole[offset - 1])) {
+        if (!isWord(bare)) return tok;
+        noteFix(tok, bare);
+        return bare;
+      }
+      // "difl'erent", "afl'ection": the mark sits in a misreading. One classic fix into a common
+      // word is safe; a pronunciation respelling ("rav'l", "uncup'pled") has none.
+      const authority = /^ff[a-z]{3,}$/.test(bare) && (capFreq.get("W" + bare.slice(2)) ?? 0) >= 20 ? "W" + bare.slice(2) : null;
+      const fixed = isWord(bare) ? bare : authority ?? (() => {
+        const c = classic(bare, isWord);
+        return c && bare.length >= 5 && score(c) >= 100 ? c : null;
+      })();
+      if (!fixed) return tok;
+      noteFix(tok, fixed);
+      return fixed;
     });
     s = s.replace(/([a-z]{2,})'(?=[,;:])/g, (m, w) => {
       if (w.endsWith("s") || !isWord(w)) return m;
@@ -488,7 +672,10 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     } else if (!isWord(lower) && !allHeadwords.has(lower) && !(paren && isWord(lower))) {
       // A token that is a headword in its own right ("tench", "stye", "sigma") is a
       // real word even when the trusted-headword filter excluded it.
-      const b = classic(tok, isWord) ?? edit(tok, isWord) ?? editStrong(tok, isWord);
+      // An authority whose capital "W" the OCR read as "ff" ("ffiseman", "ffalton",
+      // "ffoodward") is that authority, capitalized again.
+      const authority = /^ff[a-z]{3,}$/.test(tok) && (capFreq.get("W" + tok.slice(2)) ?? 0) >= 20 ? "W" + tok.slice(2) : null;
+      const b = authority ?? classic(tok, isWord) ?? edit(tok, isWord) ?? editStrong(tok, isWord);
       if (b) out = b;
     }
     cache.set(tok, out);
@@ -558,12 +745,18 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
       }
       diff = i;
     }
+    // A "c" in the text where the key has "e" means the key is the misreading (EMPLASTIE,
+    // ARISTOCRATIE, DOMESTIE): the text's "emplastic" is right.
+    if (diff >= 0 && t[diff] === "c" && key[diff] === "e") return null;
     if (diff >= 0 && looksAlike(t[diff], key[diff])) return paren + key;
     for (const [from, to] of CONFUSIONS)
       for (let i = t.indexOf(from); i >= 0; i = t.indexOf(from, i + 1))
         if (t.slice(0, i) + to + t.slice(i + from.length) === key) return paren + key;
     return null;
   }
+
+  const multiMemo = new Map();
+  const LANG_BEFORE = /\b(?:Sax|L|Lat|Gr|Fr|D|G|Sw|Dan|Russ|It|Sp|Port|Arm|Heb|W|Ir|Qu|Goth|Eng|Ar|Ch|Syr|Pers|Teut|Ice|Norm|Sans|Corn|Arm|Scot|Old)\.\s*$/;
 
   function repairSegment(seg, headwordKey = null) {
     let s = seg;
@@ -588,9 +781,69 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
       let fixed = respelling ? tok : fixToken(tok);
       // The echo check is entry-specific, so it runs outside fixToken's cache.
       if (fixed === tok && isLower && !respelling) fixed = headwordEcho(tok, headwordKey, whole.slice(Math.max(0, offset - 40), offset)) ?? tok;
+      // Several misreadings in one word. Not for a foreign word right after its language
+      // ("Sp. coqueta", "L. lapidis"), nor for a piece of a hyphenated or accented word, nor for
+      // the species of a Latin name ("Mergus minuius").
+      const before = whole.slice(Math.max(0, offset - 30), offset);
+      const latinName = /[^.!?]\s[A-Z][a-z]+\s$/.test(before) && /(?:us|um|is|a|ae|i)$/.test(tok);
+      if (fixed === tok && isLower && !respelling && !latinName && !/[-'’]$/.test(before) && !/^[-'’]/.test(whole.slice(offset + tok.length)) && !LANG_BEFORE.test(before.slice(-12))) {
+        if (!multiMemo.has(tok)) multiMemo.set(tok, isWord(tok.toLowerCase()) || allHeadwords.has(tok.toLowerCase()) ? null : multi(tok, isWord));
+        const m = multiMemo.get(tok);
+        if (m) {
+          fixed = (tok.startsWith("(") ? "(" : "") + m;
+          // SHOW_MULTI=1 lists every multi-slip repair in context, for reviewing its precision.
+          if (process.env.SHOW_MULTI) console.log(`  multi ${tok} -> ${m} [${multiInfo}] …${whole.slice(Math.max(0, offset - 30), offset + tok.length + 30)}…`);
+        }
+      }
+      // A Latin set phrase is not English to repair ("sui generis" is not "sui generic").
+      if (fixed !== tok && /\b(?:sui|ad|ex|per|inter|sine)\s$/.test(before)) fixed = tok;
       if (fixed !== tok) noteFix(tok, fixed);
       if (isLower && !isWord(fixed.replace(/^\(/, "").toLowerCase())) seen.unknownAfter++;
       return fixed;
+    });
+  }
+
+  /**
+   * A "p" read as bracket marks: "|)erson", "ap])lied", "s))ecies", and with the space before it
+   * lost, "of])lants" -> "of plants". Runs before bracket parsing, since the "]" would otherwise
+   * read as an etymology closing. Changed only when the result is a known word.
+   */
+  function bracketP(text) {
+    return text.replace(/([A-Za-z]*)(?:\]\)|\|\)|\)\)|\]\|)([a-z]+)(?=[\s,.;:!?)]|$)/g, (m, a, b, offset, whole) => {
+      const lowA = a.toLowerCase();
+      let out = null;
+      if (known(lowA + "p" + b)) out = a + "p" + b;
+      // Two words only when the first is a real word on its own ("of])lants", not "im|)ul").
+      else if (a && (scripture.has(lowA) || FUNCTION_PARTS.has(lowA)) && b.length >= 3 && known("p" + b)) out = a + " p" + b;
+      // "goods;))ractice": the mark also took the space after the punctuation.
+      if (out && !a && /[,;:]$/.test(whole.slice(0, offset))) out = " " + out;
+      if (!out) return m;
+      noteFix(m, out);
+      return out;
+    });
+  }
+
+  /**
+   * English prose inside an etymology bracket ("This seems to be a diflerent word", "witli",
+   * "iised"). Etymons are foreign, so only a misreading from BRACKET_CONFUSIONS that yields a
+   * common English word is fixed, and never a word right after its language ("Sax. treowth").
+   */
+  const BRACKET_CONFUSIONS = [["li", "h"], ["tl", "th"], ["fl", "ff"], ["ii", "u"], ["ii", "n"], ["rn", "m"], ["cl", "d"]];
+  function bracketEnglish(seg) {
+    return seg.replace(/\b[a-z]{4,}\b/g, (tok, offset, whole) => {
+      if (isWord(tok) || LANG_BEFORE.test(whole.slice(Math.max(0, offset - 12), offset))) return tok;
+      // Pieces of a broken word ("clo.se", "-tion") are not words to fix.
+      if (/^(?:[-'’]|\.[a-z])/.test(whole.slice(offset + tok.length)) || /(?:[-'’]|[a-z]\.)$/.test(whole.slice(0, offset))) return tok;
+      const found = new Set();
+      for (const [from, to] of BRACKET_CONFUSIONS)
+        for (let i = tok.indexOf(from); i >= 0; i = tok.indexOf(from, i + 1)) {
+          const c = tok.slice(0, i) + to + tok.slice(i + from.length);
+          if (known(c) && freq(c) >= 100) found.add(c);
+        }
+      const b = best(found);
+      if (!b || score(b) < 10 * Math.max(freq(tok), 1)) return tok;
+      noteFix(tok, b);
+      return b;
     });
   }
 
@@ -599,8 +852,9 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
 
   /** Repair a paragraph. Bracketed text is left as is. */
   function repair(text, headwordKey = null) {
+    text = bracketP(text);
     const segs = segmentsOf(text);
-    const parts = segs.map((seg) => (seg.bracket ? seg.text : repairSegment(seg.text, headwordKey)));
+    const parts = segs.map((seg) => (seg.bracket ? bracketEnglish(seg.text) : repairSegment(seg.text, headwordKey)));
     // Context fixes, outside brackets only.
     for (let i = 0; i < parts.length; i++) {
       if (segs[i].bracket) continue;
@@ -667,5 +921,17 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     return out;
   }
 
-  return { repair, fixes: () => fixes, stats: () => seen, isWord, sample: () => changes ?? [] };
+  /** For tuning: what multi() makes of a token, and the nearest words with their OCR cost. */
+  function probe(tok) {
+    const t = tok.toLowerCase();
+    multiCandidates(t);
+    const ranked = multiCandidates(t)
+      .map((c) => [c, ocrCost(t, c, 4, true)])
+      .filter(([, c]) => c < 4)
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, 5);
+    return `${tok} -> ${multi(tok, isWord)} (${ranked.map(([c, k]) => `${c}:${k}`).join(" ")})`;
+  }
+
+  return { repair, fixes: () => fixes, stats: () => seen, isWord, probe, sample: () => changes ?? [] };
 }

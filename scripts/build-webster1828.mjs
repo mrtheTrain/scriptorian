@@ -50,6 +50,11 @@ function fixHeadword(w) {
     .replace(/VV|\\V/g, "W")
     .replace(/([CSTGW])(?:II|lI|Il|ll|1I|11|1l)(?=[A-Z'])/g, "$1H") // CH, SH, TH, GH, WH read as "CII", "Sll"…
     .replace(/\.?\\/g, "A")
+    // A lowercase "e" among capitals is a "C" ("ACeOM'PLISH", "DEeLI'NE"), and "tI" before E or
+    // I a "G" ("IM'AtIE", "LAN'GUAtIE", "DIL'ItIENT"); before "ON" or "C" it is "TI"
+    // (ANNIHILA'tION, HERE'tIC).
+    .replace(/(?<=[A-Z'])e(?=[A-Z']|$)|^e(?=[A-Z]{2})/g, "C")
+    .replace(/(?<=[A-Z'])t[Il1i](?=[EI])/g, "G")
     .replace(/(?<=[A-Z'])(?:ii|1I|1i|li|Ii)(?=[A-Z'])/g, "H")
     .replace(/[1l!i]/g, "I")
     .replace(/0/g, "O");
@@ -826,7 +831,64 @@ for (const e of raw) {
   }
 }
 
-const { repair, fixes, stats, sample } = makeRepairer({
+// A damaged headword the confusions above miss ("boqk", "bosoim", "admontsh", "accept-ance" from
+// "ACCEPT' ANCE") is renamed to a scripture word with no entry yet when the spelling is one edit
+// away (two for longer words the entry uses twice) and the entry's own text uses that word: the
+// definition of BOSOM says "bosom". Inflections of the key stay (BOOKED is not "book").
+const editDistance = (a, b) => {
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+};
+const ALIKE = ["aeocsu", "iltfjr", "hbk", "nmu", "vyw", "gqy", "pq", "dl"];
+/** Same length, and every differing letter an OCR look-alike ("dilitient" / "diligent"). */
+const alikeOnly = (a, b) => a.length === b.length && [...a].every((ch, i) => ch === b[i] || ALIKE.some((g) => g.includes(ch) && g.includes(b[i])));
+{
+  const keys = new Set(raw.map((e) => e.key));
+  const uncovered = new Set();
+  for (const w of scripture.keys()) {
+    if (names.has(w) || w.length < 3 || lemmaCandidates(w).some((c) => keys.has(c))) continue;
+    uncovered.add(w);
+    // The base form is the better name ("members" -> MEMBER), when it is a scripture word too.
+    for (const c of lemmaCandidates(w, { strict: true })) if (c !== w && scripture.has(c) && !keys.has(c)) uncovered.add(c);
+  }
+  const byFirst = new Map();
+  for (const w of uncovered) byFirst.set(w[0], [...(byFirst.get(w[0]) ?? []), w]);
+  for (const e of raw) {
+    if (scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
+    if (lemmaCandidates(e.key, { strict: true }).some((c) => c !== e.key && keys.has(c))) continue; // CONDITING from CONDITE
+    const flat = e.key.replace(/-/g, "");
+    const body = e.lines.join(" ").toLowerCase().slice(0, 4000);
+    const opening = body.replace(/\[[^\]]*\]?/g, " ").replace(/\s+/g, " ").replace(/^[^a-z]+/, "").slice(0, 60);
+    const uses = (w) => (body.match(new RegExp(String.raw`\b${w}\b`, "g")) ?? []).length;
+    const hits = [];
+    for (const w of byFirst.get(flat[0]) ?? []) {
+      if (lemmaCandidates(e.key).includes(w) || lemmaCandidates(w).includes(e.key)) continue;
+      const d = flat === w ? 0 : editDistance(flat, w);
+      // A letter added or dropped at the end makes another real word (MINSTRELSY, TREEN).
+      if (flat.length !== w.length && (flat.startsWith(w) || w.startsWith(flat))) continue;
+      // A definition that opens with the word defines it as a synonym ("RELIVE, To revive;").
+      if (opening.includes(w)) continue;
+      const u = uses(w);
+      if (u >= 1 && (d <= 1 || (d === 2 && w.length >= 6 && u >= 2 && alikeOnly(flat, w)))) hits.push([w, d, u]);
+    }
+    hits.sort((a, b) => a[1] - b[1] || b[2] - a[2]);
+    if (!hits.length || (hits[1] && hits[1][1] === hits[0][1])) continue;
+    const [w] = hits[0];
+    if (process.env.SHOW_RENAMES) console.log(`  rename ${e.key} -> ${w} (text uses it)`);
+    keys.add(w);
+    uncovered.delete(w);
+    e.key = w;
+    e.word = w.toUpperCase();
+    renamed++;
+  }
+}
+
+const { repair, fixes, stats, sample, probe } = makeRepairer({
   headwords: new Set(raw.map((e) => e.key)),
   scripture,
   names,
@@ -834,6 +896,12 @@ const { repair, fixes, stats, sample } = makeRepairer({
   capFreq,
   lemmas: lemmaCandidates,
 });
+
+// PROBE=word,word prints what the multi-slip repair makes of each word, then stops (for tuning).
+if (process.env.PROBE) {
+  for (const w of process.env.PROBE.split(",")) console.log(probe(w));
+  process.exit(0);
+}
 
 const byKey = new Map();
 for (const e of raw) {
