@@ -25,6 +25,92 @@
    "books": [
     "dc"
    ]
+  },
+  "ot": {
+   "text": "The Old Testament begins with God's creation of the heavens, the earth, and mankind, the fall in Eden, the flood in Noah's days, and God's covenant with Abraham, Isaac, and Jacob. Jacob's descendants multiply in Egypt until Moses leads them out through the Red sea, receives the law at mount Sinai, and guides them toward Canaan. Under Joshua, Israel enters the promised land, is governed by judges, and later unites under kings Saul, David, and Solomon, who builds the temple in Jerusalem. After the kingdom divides into Israel and Judah, prophets warn both nations until Assyria and Babylon carry them captive; under Cyrus a remnant returns to rebuild the temple, and Nehemiah later rebuilds Jerusalem's walls. Books of psalms, wisdom, and prophecy stand beside these histories.",
+   "books": [
+    "gen",
+    "ex",
+    "lev",
+    "num",
+    "deut",
+    "josh",
+    "judg",
+    "ruth",
+    "1-sam",
+    "2-sam",
+    "1-kgs",
+    "2-kgs",
+    "1-chr",
+    "2-chr",
+    "ezra",
+    "neh",
+    "esth",
+    "job",
+    "ps",
+    "prov",
+    "eccl",
+    "song",
+    "isa",
+    "jer",
+    "lam",
+    "ezek",
+    "dan",
+    "hosea",
+    "joel",
+    "amos",
+    "obad",
+    "jonah",
+    "micah",
+    "nahum",
+    "hab",
+    "zeph",
+    "hag",
+    "zech",
+    "mal"
+   ]
+  },
+  "nt": {
+   "text": "The New Testament opens with four accounts—Matthew, Mark, Luke, and John—of the birth, baptism by John, ministry, parables, miracles, crucifixion, and resurrection of Jesus Christ, who sends his apostles to preach to all nations. The book of Acts records the coming of the Holy Ghost at Jerusalem, the growth of the church among Jews and Gentiles, and the journeys of Peter, and of Paul and his companions as far as Rome. Epistles from Paul, James, Peter, John, and Jude address congregations and leaders across the Roman world with counsel on faith, unity, church order, and endurance in trials. The volume closes with the Revelation of John on Patmos, describing visions of seven churches, judgments on the earth, and a new heaven and new earth.",
+   "books": [
+    "matt",
+    "mark",
+    "luke",
+    "john",
+    "acts",
+    "rom",
+    "1-cor",
+    "2-cor",
+    "gal",
+    "eph",
+    "philip",
+    "col",
+    "1-thes",
+    "2-thes",
+    "1-tim",
+    "2-tim",
+    "titus",
+    "philem",
+    "heb",
+    "james",
+    "1-pet",
+    "2-pet",
+    "1-jn",
+    "2-jn",
+    "3-jn",
+    "jude",
+    "rev"
+   ]
+  },
+  "pgp": {
+   "text": "The Pearl of Great Price opens with the book of Moses, recording God's vision to Moses of the Creation, the Fall of Adam and Eve, Cain and Abel, Enoch's city of Zion taken into God's bosom, and Noah before the flood. The book of Abraham recounts Abraham's deliverance from an idolatrous altar in Ur, his journey to Canaan and Egypt, his vision of Kolob and of the intelligences organized before the world was, and the Gods organizing the earth and mankind. Joseph Smith—Matthew records Jesus's teachings on the Mount of Olives regarding Jerusalem's fall and his return, Joseph Smith—History tells of Joseph Smith's first vision, Moroni's visits, and the restoration of the Aaronic Priesthood, and the Articles of Faith summarize thirteen core beliefs.",
+   "books": [
+    "moses",
+    "abr",
+    "js-m",
+    "js-h",
+    "a-of-f"
+   ]
   }
  }
 }

@@ -1,0 +1,69 @@
+{
+ "volume": "nt",
+ "book": "titus",
+ "summary": {
+  "text": "Paul writes to Titus, whom he left in Crete to set things in order and ordain elders in every city, detailing the qualities of blameless bishops and warning against unruly talkers. He instructs Titus to teach aged men, aged women, young people, and servants to live soberly and adorn the doctrine of God. Paul further directs him to remind believers to obey rulers, be ready for every good work, and avoid foolish questions and hereticks. In closing, Paul plans to send Artemas or Tychicus, asks Titus to meet him at Nicopolis, and asks him to greet those who love Paul and his companions in the faith.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul, a servant of God and an apostle of Jesus Christ, greets Titus, his own son after the common faith, wishing him grace, mercy, and peace.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Paul reminds Titus that he left him in Crete to set in order things wanting and ordain elders in every city, listing the blameless qualities required of a bishop.",
+     "from": 5,
+     "to": 9
+    },
+    {
+     "text": "He warns of unruly and vain talkers, especially they of the circumcision, quoting a prophet of their own who called the Cretians alway liars, and urges Titus to rebuke them sharply.",
+     "from": 10,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul instructs Titus to speak things which become sound doctrine, teaching aged men, aged women, young women, and young men to be sober, and to shew himself a pattern of good works.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He exhorts servants to be obedient unto their own masters, declaring that the grace of God hath appeared to all men, teaching them to live soberly, righteously, and godly.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul bids Titus put them in mind to be subject to principalities and powers, reminding him how God saved them not by works of righteousness, but according to his mercy.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He instructs Titus to avoid foolish questions, genealogies, and contentions about the law, and to reject a man that is an heretick after the first and second admonition.",
+     "from": 9,
+     "to": 11
+    },
+    {
+     "text": "Paul plans to send Artemas or Tychicus, asks Titus to come to Nicopolis for the winter, directs him to bring Zenas the lawyer and Apollos, and sends greetings.",
+     "from": 12,
+     "to": 15
+    }
+   ]
+  }
+ ]
+}

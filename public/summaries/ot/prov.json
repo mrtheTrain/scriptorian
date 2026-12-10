@@ -1,0 +1,615 @@
+{
+ "volume": "ot",
+ "book": "prov",
+ "summary": {
+  "text": "The book of Proverbs opens with the proverbs of Solomon the son of David, king of Israel, calling his son to seek wisdom and the fear of the LORD. Early chapters personify wisdom crying out in the streets and recount warnings against sinners and the strange woman. From the tenth chapter onward, short sayings contrast the wise and the foolish, the righteous and the wicked, and diligent hands with sloth. Later sections preserve words of the wise, proverbs of Solomon copied out by the men of Hezekiah king of Judah, the words of Agur the son of Jakeh, and the words of king Lemuel taught by his mother, ending with the virtuous woman.",
+  "chapters": [
+   1,
+   2,
+   5,
+   8,
+   10,
+   22,
+   25,
+   30,
+   31
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The proverbs of Solomon the son of David, king of Israel, are set forth to give wisdom, instruction, and understanding, declaring that \"the fear of the LORD\" is the beginning of knowledge.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "A father warns his son not to consent when sinners entice him to lay wait for blood and shed innocent blood for spoil.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "Wisdom crieth without in the streets and gates, reproving simple ones, scorners, and fools who hated knowledge and refused her counsel.",
+     "from": 20,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "A father tells his son to receive his words, incline his ear to wisdom, and seek understanding like silver and hid treasures.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "When wisdom enters the heart, discretion and understanding keep him from the evil man and from the strange woman who forsakes the guide of her youth.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "The upright shall dwell in the land, while the wicked shall be cut off from the earth and transgressors rooted out of it.",
+     "from": 20,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "A father urges his son to keep his commandments, trust in the LORD with all his heart, and honor the LORD with his substance.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Happy is the man that findeth wisdom, whose merchandise is better than silver and gold, and by whom the LORD founded the earth.",
+     "from": 13,
+     "to": 26
+    },
+    {
+     "text": "The son is told not to withhold good from them to whom it is due, nor devise evil against his neighbor, for the LORD blesseth the habitation of the just.",
+     "from": 27,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "A father calls his children to hear his instruction, recalling how his own father taught him to get wisdom and not forsake it.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He contrasts the path of the just, which shines more and more unto the perfect day, with the way of the wicked, which is as darkness.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "He urges his son to keep his heart with all diligence, put away a froward mouth, and ponder the path of his feet.",
+     "from": 20,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "A father warns his son against the lips of a strange woman, whose end is bitter as wormwood and whose feet go down to death.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He tells his son to drink waters out of his own cistern and rejoice with the wife of his youth, for the ways of man are before the eyes of the LORD.",
+     "from": 15,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "A son is warned against becoming surety for a friend and is told to go to the ant, which provideth her meat in the summer.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "A naughty person walks with a froward mouth, and seven things are named as an abomination unto the LORD, including a proud look and a lying tongue.",
+     "from": 12,
+     "to": 19
+    },
+    {
+     "text": "A father repeats his commandment to beware of the evil woman and the adulteress, warning that jealousy is the rage of a man.",
+     "from": 20,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "A father tells his son to keep his words and bind them upon his fingers so wisdom may keep him from the strange woman.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Looking through his casement, he sees a young man void of understanding in the twilight met by a woman with the attire of an harlot.",
+     "from": 6,
+     "to": 20
+    },
+    {
+     "text": "With much fair speech she causes him to yield, and he goes after her as an ox goes to the slaughter, toward the chambers of death.",
+     "from": 21,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Wisdom and understanding stand in the top of high places and beside the gates, crying to the simple and to fools to hear her instruction.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Wisdom declares that by her kings reign and princes decree justice, and that her fruit is better than gold and choice silver.",
+     "from": 12,
+     "to": 21
+    },
+    {
+     "text": "Wisdom tells how the LORD possessed her in the beginning before the depths, mountains, and heavens were made, when she was daily his delight.",
+     "from": 22,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Wisdom hath builded her house, killed her beasts, mingled her wine, and sent forth her maidens to invite the simple to eat of her bread.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "A foolish woman sits at the door of her house and calls to passersby, though the dead are there and her guests are in the depths of hell.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The proverbs of Solomon begin by contrasting a wise son who maketh a glad father with a foolish son, and diligent hands with a slack hand.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Hatred stirreth up strifes but love covereth all sins, the tongue of the just is as choice silver, and he that refraineth his lips is wise.",
+     "from": 12,
+     "to": 21
+    },
+    {
+     "text": "The blessing of the LORD maketh rich, and the fear of the LORD prolongeth days, while the years of the wicked shall be shortened.",
+     "from": 22,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "A false balance is abomination to the LORD, and sayings contrast the integrity of the upright with the perverseness of transgressors and pride.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "A talebearer revealeth secrets, a merciful man doeth good to his own soul, and where no counsel is the people fall.",
+     "from": 12,
+     "to": 21
+    },
+    {
+     "text": "He that withholdeth corn shall be cursed by the people, he that trusteth in his riches shall fall, and he that winneth souls is wise.",
+     "from": 22,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Whoso loveth instruction loveth knowledge, and a virtuous woman is a crown to her husband.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "A righteous man regardeth the life of his beast, and the lip of truth shall be established for ever while a lying tongue is but for a moment.",
+     "from": 10,
+     "to": 20
+    },
+    {
+     "text": "There shall no evil happen to the just, and the hand of the diligent shall bear rule while the slothful shall be under tribute.",
+     "from": 21,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "A wise son heareth his father's instruction, and he that keepeth his mouth keepeth his life.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Only by pride cometh contention, wealth gotten by vanity shall be diminished, and hope deferred maketh the heart sick.",
+     "from": 9,
+     "to": 16
+    },
+    {
+     "text": "He that walketh with wise men shall be wise, a good man leaveth an inheritance to his children's children, and he that spareth his rod hateth his son.",
+     "from": 17,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Every wise woman buildeth her house while the foolish plucketh it down with her hands, and a faithful witness will not lie.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "There is a way which seemeth right unto a man whose end is the ways of death, and the simple believeth every word.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "In all labour there is profit, in the fear of the LORD is strong confidence, and righteousness exalteth a nation.",
+     "from": 23,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "\"A soft answer turneth away wrath\", and the eyes of the LORD are in every place beholding the evil and the good.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "A merry heart maketh a cheerful countenance, and better is a dinner of herbs where love is than a stalled ox and hatred therewith.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "The LORD is far from the wicked but heareth the prayer of the righteous, and before honour is humility.",
+     "from": 23,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The preparations of the heart in man and the answer of the tongue are from the LORD, who weigheth the spirits and makes even enemies to be at peace.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "It is abomination to kings to commit wickedness, how much better is it to get wisdom than gold, and \"pride goeth before destruction\".",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "Pleasant words are as an honeycomb, a froward man soweth strife, and the lot is cast into the lap but the whole disposing thereof is of the LORD.",
+     "from": 23,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Better is a dry morsel and quietness therewith than an house full of sacrifices with strife, and the LORD trieth the hearts.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "A reproof entereth more into a wise man than an hundred stripes into a fool, and \"a friend loveth at all times\".",
+     "from": 10,
+     "to": 18
+    },
+    {
+     "text": "A merry heart doeth good like a medicine, and even a fool, when he holdeth his peace, is counted wise.",
+     "from": 19,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "The words of a man's mouth are as deep waters, and the name of the LORD is a strong tower into which the righteous runneth and is safe.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He that answereth a matter before he heareth it finds folly and shame, death and life are in the power of the tongue, and a friend sticketh closer than a brother.",
+     "from": 13,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Better is the poor that walketh in his integrity than he that is perverse in his lips and is a fool, and wealth maketh many friends.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The discretion of a man deferreth his anger, a foolish son is the calamity of his father, and a prudent wife is from the LORD.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "There are many devices in a man's heart, yet the counsel of the LORD shall stand, and judgments are prepared for scorners.",
+     "from": 20,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Wine is a mocker and strong drink is raging, a sluggard will not plow by reason of the cold, and the just man walketh in his integrity.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Even a child is known by his doings, the hearing ear and the seeing eye are made by the LORD, and bread of deceit is sweet at first.",
+     "from": 11,
+     "to": 20
+    },
+    {
+     "text": "Man's goings are of the LORD, the spirit of man is the candle of the LORD, and the glory of young men is their strength.",
+     "from": 21,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The king's heart is in the hand of the LORD as the rivers of water, and to do justice and judgment is more acceptable to the LORD than sacrifice.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Whoso stoppeth his ears at the cry of the poor shall also cry himself and not be heard, and he that loveth pleasure shall be a poor man.",
+     "from": 11,
+     "to": 20
+    },
+    {
+     "text": "He that followeth after righteousness and mercy findeth life, and the horse is prepared against the day of battle, but safety is of the LORD.",
+     "from": 21,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "A good name is rather to be chosen than great riches, and \"train up a child\" is spoken alongside warnings about debt and the poor.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "The words of the wise begin, urging the hearer to bow down his ear, not rob the poor, and make no friendship with an angry man.",
+     "from": 17,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "A hearer is told to consider what is before him when sitting to eat with a ruler, not to labour to be rich, and not to remove the old landmark.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "A father rejoices when his son's heart is wise, warns against envying sinners and against winebibbers and riotous eaters of flesh, and tells him to buy the truth.",
+     "from": 15,
+     "to": 25
+    },
+    {
+     "text": "A father asks his son to give him his heart, warns against the whore and the strange woman, and asks who hath woe and redness of eyes: they that tarry long at the wine.",
+     "from": 26,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Be not envious against evil men, through wisdom is an house builded, and if thou faint in the day of adversity thy strength is small.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Rejoice not when thine enemy falleth, fret not thyself because of evil men, and fear thou the LORD and the king.",
+     "from": 13,
+     "to": 22
+    },
+    {
+     "text": "More sayings of the wise declare it is not good to have respect of persons in judgment, and describe the field of the slothful overgrown with thorns and nettles.",
+     "from": 23,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Proverbs of Solomon copied out by the men of Hezekiah king of Judah begin with the honour of kings and the counsel not to put oneself forth in the king's presence.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "A word fitly spoken is like apples of gold in pictures of silver, and a man is told to withdraw his foot from his neighbour's house.",
+     "from": 11,
+     "to": 20
+    },
+    {
+     "text": "If thine enemy be hungry give him bread to eat, as cold waters to a thirsty soul so is good news from a far country, and an uncontrolled spirit is like a broken city.",
+     "from": 21,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Honour is not seemly for a fool, as a dog returneth to his vomit so a fool returneth to his folly, and answer not a fool according to his folly.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "The slothful man saith there is a lion in the way and turneth upon his bed as a door upon his hinges.",
+     "from": 13,
+     "to": 16
+    },
+    {
+     "text": "Where no wood is the fire goeth out and where there is no talebearer the strife ceaseth, while burning lips and a wicked heart are like a potsherd covered with silver dross.",
+     "from": 17,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Boast not thyself of to morrow, open rebuke is better than secret love, and faithful are \"the wounds of a friend\".",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "\"Iron sharpeneth iron\", hell and destruction are never full, and though thou shouldest bray a fool in a mortar his foolishness will not depart from him.",
+     "from": 11,
+     "to": 22
+    },
+    {
+     "text": "A man is told to be diligent to know the state of his flocks and look well to his herds, for riches are not for ever.",
+     "from": 23,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "The wicked flee when no man pursueth but the righteous are bold as a lion, and he that keepeth the law is a wise son.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He that covereth his sins shall not prosper, but whoso confesseth and forsaketh them shall have mercy.",
+     "from": 11,
+     "to": 19
+    },
+    {
+     "text": "He that hasteth to be rich hath an evil eye, he that trusteth in his own heart is a fool, and he that giveth unto the poor shall not lack.",
+     "from": 20,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "When the righteous are in authority the people rejoice, a king by judgment establisheth the land, and the rod and reproof give wisdom.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Where there is no vision the people perish, correct thy son and he shall give thee rest, and the fear of man bringeth a snare.",
+     "from": 16,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "The words of Agur the son of Jakeh spoken unto Ithiel and Ucal declare that every word of God is pure and ask for neither poverty nor riches.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Agur describes four generations that are wicked and four things that never say enough: the grave, the barren womb, the earth, and fire.",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "text": "He names four things too wonderful for him, four the earth cannot bear, four that are little upon the earth yet exceeding wise, and four that are comely in going.",
+     "from": 18,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The words of king Lemuel, the prophecy that his mother taught him, warn him not to give his strength unto women nor drink wine, and to judge righteously for the poor.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The chapter asks who can find a virtuous woman, describing how her husband trusts in her, how she works with wool and flax, buys a field, and stretches out her hand to the poor.",
+     "from": 10,
+     "to": 22
+    },
+    {
+     "text": "Her husband is known in the gates, her children arise up and call her blessed, and a woman that feareth the LORD shall be praised.",
+     "from": 23,
+     "to": 31
+    }
+   ]
+  }
+ ]
+}

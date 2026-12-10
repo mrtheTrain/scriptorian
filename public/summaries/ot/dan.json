@@ -1,0 +1,248 @@
+{
+ "volume": "ot",
+ "book": "dan",
+ "summary": {
+  "text": "Taken to Babylon when Nebuchadnezzar besieges Jerusalem, Daniel and his three fellows refuse the king's meat and receive wisdom from God. Daniel interprets Nebuchadnezzar's dream of a great image, while Shadrach, Meshach, and Abed-nego survive the fiery furnace and Nebuchadnezzar is humbled until he praises the King of heaven. Under Belshazzar, Daniel reads the writing on the wall before Darius the Median takes the kingdom, and God delivers Daniel from the lions' den. In later visions, Daniel sees four beasts, the Ancient of days, a ram and he goat, Gabriel's seventy weeks, and future kings before being told to seal the book until the end.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Nebuchadnezzar king of Babylon besieges Jerusalem in Jehoiakim's third year and brings Daniel, Hananiah, Mishael, and Azariah to serve in the king's palace.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Daniel purposes not to defile himself with the king's meat or wine, and Melzar gives the four youths pulse and water for ten days, finding them fairer.",
+     "from": 8,
+     "to": 16
+    },
+    {
+     "text": "God gives the four children knowledge and skill in all learning, and Daniel understands visions and dreams, continuing unto the first year of king Cyrus.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Nebuchadnezzar dreams a troubling dream and orders Babylon's wise men slain when they cannot tell it, so Daniel asks the king for time.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Daniel and his fellows pray to the God of heaven, the secret is revealed to Daniel in a night vision, and Arioch brings him before the king.",
+     "from": 17,
+     "to": 30
+    },
+    {
+     "text": "Daniel describes a great image of gold, silver, brass, iron, and clay broken by a stone cut out without hands, representing kingdoms and God's kingdom.",
+     "from": 31,
+     "to": 45
+    },
+    {
+     "text": "Nebuchadnezzar falls upon his face, worships Daniel, makes him ruler over the province of Babylon, and sets Shadrach, Meshach, and Abed-nego over the province's affairs.",
+     "from": 46,
+     "to": 49
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Nebuchadnezzar sets up an image of gold in the plain of Dura and commands all to worship it, but Chaldeans accuse Shadrach, Meshach, and Abed-nego of refusing.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "When the three men refuse to serve his gods, the furious king heats the furnace seven times more and has mighty men cast them bound inside.",
+     "from": 13,
+     "to": 23
+    },
+    {
+     "text": "Nebuchadnezzar sees four men walking loose in the fire, calls the three servants of the most high God out unharmed, and promotes them in Babylon.",
+     "from": 24,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Nebuchadnezzar sends a decree telling of his dream of a great tree reaching to heaven that a watcher commanded to cut down, leaving its stump.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Belteshazzar interprets the dream, saying the king will be driven from men to eat grass as oxen for seven times until he knows the most High rules.",
+     "from": 19,
+     "to": 27
+    },
+    {
+     "text": "Twelve months later, as Nebuchadnezzar boasts over Babylon, he is driven from men until his understanding returns and he praises the King of heaven.",
+     "from": 28,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Belshazzar drinks wine from the vessels of Jerusalem's temple, fingers of a man's hand write upon the wall, and when the wise men cannot read it the queen tells of Daniel.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Daniel is brought in, refuses the king's gifts, and reminds Belshazzar how the most high God humbled Nebuchadnezzar while Belshazzar lifted himself up.",
+     "from": 13,
+     "to": 24
+    },
+    {
+     "text": "Daniel reads the writing—\"MENE, MENE, TEKEL, UPHARSIN\"—declaring the kingdom divided, and that night Belshazzar is slain and Darius the Median takes the kingdom.",
+     "from": 25,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Darius prefers Daniel above the presidents and princes, who have the king sign a decree against petitions to any God or man save the king, then find Daniel praying three times a day.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Darius labours to deliver Daniel but must cast him into the den of lions, where God sends his angel to shut the lions' mouths.",
+     "from": 14,
+     "to": 23
+    },
+    {
+     "text": "Darius has Daniel's accusers cast into the lions' den and decrees that all people tremble and fear before the God of Daniel.",
+     "from": 24,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "In Belshazzar's first year, Daniel dreams of four great beasts rising from the sea: a lion, a bear, a leopard, and a fourth dreadful beast with ten horns.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Daniel sees the Ancient of days sit on a fiery throne, the fourth beast slain, and one like the Son of man given an everlasting dominion.",
+     "from": 9,
+     "to": 14
+    },
+    {
+     "text": "One standing by tells Daniel the four beasts are four kings, and that the saints of the most High shall take the kingdom.",
+     "from": 15,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "In Belshazzar's third year, Daniel sees a vision at Shushan by the river of Ulai of a two-horned ram broken by a he goat with a notable horn.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Gabriel explains that the ram represents the kings of Media and Persia and the rough goat is the king of Grecia, leaving Daniel sick certain days.",
+     "from": 15,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "In Darius's first year, Daniel reads Jeremiah's years and prays with fasting and sackcloth, confessing Israel's sins and asking God to forgive.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "While Daniel prays, Gabriel flies to him and declares that seventy weeks are determined upon his people and the holy city to finish transgression.",
+     "from": 20,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "In Cyrus's third year, after mourning three weeks by the river Hiddekel, Daniel sees a man clothed in linen whose voice sounds like a multitude.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The messenger strengthens Daniel and explains that the prince of Persia withstood him twenty and one days until Michael came to help him.",
+     "from": 10,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The messenger tells Daniel of Persian kings and a mighty king whose kingdom will break, followed by wars between the kings of the south and north.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "He foretells a vile person who gains the kingdom by flatteries, pollutes the sanctuary, and removes the daily sacrifice while people knowing God are strong.",
+     "from": 20,
+     "to": 35
+    },
+    {
+     "text": "He describes a king who magnifies himself above every god and plants his tabernacles in the glorious holy mountain before coming to his end.",
+     "from": 36,
+     "to": 45
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The messenger tells Daniel that Michael will stand up in a time of trouble, many sleeping in the dust will awake, and Daniel must seal the book.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Daniel sees two others by the river and hears the man in linen swear when these wonders will end, telling Daniel to rest until the end.",
+     "from": 5,
+     "to": 13
+    }
+   ]
+  }
+ ]
+}

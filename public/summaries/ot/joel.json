@@ -1,0 +1,74 @@
+{
+ "volume": "ot",
+ "book": "joel",
+ "summary": {
+  "text": "The word of the LORD comes to Joel, describing a devastation of locusts, drought, and fire that strips the land and cuts off offerings from the house of the LORD. Joel calls the elders, priests, and inhabitants of Zion to blow the trumpet, fast, and weep before the LORD as the day of the LORD approaches. In response, the LORD promises to drive away the northern army, restore the years eaten by the locust, pour out his spirit upon all flesh, and judge all nations in the valley of Jehoshaphat while dwelling in Zion.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The word of the LORD comes to Joel, calling the old men and inhabitants of the land to hear how palmerworm, locust, cankerworm, and caterpiller have wasted the vine and fig tree.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Joel calls the priests and husbandmen to lament and fast because the meat offering and drink offering are cut off from the house of the LORD.",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "text": "Joel cries to the LORD as the day of the LORD is at hand, with fire devouring the pastures and beasts groaning for lack of water.",
+     "from": 15,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "A trumpet is blown in Zion to warn of a great and strong people advancing like fire and horsemen on the day of the LORD.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD calls the people to turn to him with fasting and weeping, and the priests weep between the porch and the altar.",
+     "from": 12,
+     "to": 17
+    },
+    {
+     "text": "The LORD becomes jealous for his land, promises to remove the northern army and restore the years the locust ate, and declares he will pour out his spirit upon all flesh.",
+     "from": 18,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD declares he will bring again the captivity of Judah and Jerusalem and gather all nations into the valley of Jehoshaphat, rebuking Tyre, Zidon, and Palestine.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The nations are summoned to prepare for war and come down to the valley of decision, where the LORD will roar out of Zion.",
+     "from": 9,
+     "to": 16
+    },
+    {
+     "text": "The LORD promises that Judah and Jerusalem shall dwell for ever while Egypt and Edom become desolate, and the LORD dwells in Zion.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "volume": "nt",
+ "book": "1-cor",
+ "summary": {
+  "text": "Paul and Sosthenes write to the church of God at Corinth, addressing divisions reported by the house of Chloe over Paul, Apollos, and Cephas. Paul urges unity in Christ crucified, instructs them to remove a wicked person, warns against lawsuits and fornication, and answers questions about marriage, meats offered to idols, and his own ministry. He gives instructions on head coverings, the Lord's supper, spiritual gifts, charity, and orderly prophesying and speaking in tongues. Paul affirms the resurrection of Jesus Christ and of the dead, instructs them on a collection for the saints, and sends greetings from Asia, Aquila, and Priscilla.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul and Sosthenes greet the church of God at Corinth, thanking God for the grace given them in Jesus Christ.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Paul reports that the house of Chloe told him of contentions among them, with some saying they belong to Paul, Apollos, Cephas, or Christ.",
+     "from": 10,
+     "to": 17
+    },
+    {
+     "text": "He declares that God chose the foolish and weak things of the world through the preaching of Christ crucified, so no flesh should glory in his presence.",
+     "from": 18,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul reminds the Corinthians that he came among them declaring God's testimony not with enticing words, but in demonstration of the Spirit and power.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He states that God's hidden wisdom is revealed to believers by his Spirit, which the natural man does not receive.",
+     "from": 6,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul writes that their envying and strife show they are carnal, and explains that he planted and Apollos watered, while God gave the increase.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He compares their work to building on the foundation, which is Jesus Christ, where fire shall try every man's work, and calls them the temple of God.",
+     "from": 10,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul describes himself and his fellow laborers as stewards of God's mysteries, warning the Corinthians not to be puffed up for one against another.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He contrasts their fullness with the apostles' hunger, persecution, and labor, and writes that he has sent Timotheus to bring them into remembrance of his ways.",
+     "from": 8,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Paul addresses a report of fornication among them and urges them to purge out the old leaven, because Christ our passover is sacrificed for us.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He clarifies his earlier letter not to company with fornicators or covetous persons who are called brethren, and instructs them to put away that wicked person.",
+     "from": 9,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Paul reproves them for going to law before unbelievers instead of settling matters among the saints.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He warns that the unrighteous shall not inherit God's kingdom, and urges them to flee fornication because their body is the temple of the Holy Ghost.",
+     "from": 9,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Paul answers what they wrote about marriage, instructing husbands and wives to render due benevolence and not depart from one another.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "He counsels each person to abide in the calling wherein he was called, whether circumcised or uncircumcised, servant or free.",
+     "from": 17,
+     "to": 24
+    },
+    {
+     "text": "Concerning virgins and widows, Paul gives his judgment that it is good to remain unmarried to attend upon the Lord without distraction, though marrying is not sin.",
+     "from": 25,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Concerning things offered to idols, Paul states that there is one God and one Lord Jesus Christ, though not every man has this knowledge.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He warns them not to let their liberty become a stumblingblock to a weak brother's conscience.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Paul asks whether he and Barnabas lack the right to forbear working, yet states he used none of these rights lest he hinder the gospel of Christ.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "He writes that he became all things to all men to save some, comparing his discipline to running a race for an incorruptible crown.",
+     "from": 16,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Paul recalls Israel's fathers in the wilderness, noting that many fell through idolatry and lust, and warns believers to flee from idolatry.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He writes that believers cannot partake of the Lord's table and the table of devils, and instructs them to do all to the glory of God.",
+     "from": 15,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Paul gives instructions on praying and prophesying with covered or uncovered heads.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "He reproves divisions at their gatherings and recounts how the Lord Jesus took bread and the cup, urging them to examine themselves before eating and drinking.",
+     "from": 17,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Paul writes concerning spiritual gifts, stating that diversities of gifts, administrations, and operations come from the same Spirit, Lord, and God.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He compares the church to one body with many members, none able to say to another that it has no need of it, and lists apostles, prophets, and teachers.",
+     "from": 12,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Paul writes that speaking in tongues, prophecy, knowledge, or giving to the poor profit nothing without charity.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He describes charity as suffering long and being kind, and states that faith, hope, and charity abide, with charity being the greatest.",
+     "from": 4,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Paul urges them to desire spiritual gifts, especially to prophesy, because prophesying edifies the church whereas an unknown tongue needs interpretation.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "He gives order for speaking in tongues and prophesying in the church, instructs women to keep silence there, and urges all things be done decently and in order.",
+     "from": 26,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Paul declares the gospel that Christ died, was buried, and rose again, appearing to Cephas, the twelve, over five hundred brethren, James, and Paul himself.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He argues that if the dead rise not, faith is vain, but Christ is risen as the firstfruits, and in him all shall be made alive.",
+     "from": 12,
+     "to": 34
+    },
+    {
+     "text": "Paul answers how the dead are raised, contrasting the natural and spiritual bodies, and writes that at the last trump the dead shall be raised incorruptible.",
+     "from": 35,
+     "to": 58
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Paul directs them to lay by in store on the first day of the week as he ordered the churches of Galatia, and shares his plan to pass through Macedonia.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He asks them to receive Timotheus, mentions Apollos, commends the house of Stephanas, Fortunatus, and Achaicus, and sends greetings from Asia, Aquila, and Priscilla.",
+     "from": 10,
+     "to": 24
+    }
+   ]
+  }
+ ]
+}

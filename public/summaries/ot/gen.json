@@ -1,0 +1,1211 @@
+{
+ "volume": "ot",
+ "book": "gen",
+ "summary": {
+  "text": "God creates the heaven, the earth, and mankind, and places Adam and Eve in Eden until they eat of the forbidden tree and are driven out. After wickedness fills the earth, God sends a flood, saving Noah and his family in an ark, and later scatters the people at Babel. God calls Abram to Canaan and promises him a seed and a land, renewing his covenant with Abraham, Isaac, and Jacob, whose name becomes Israel. Jacob's sons sell Joseph into Egypt, where Joseph interprets Pharaoh's dreams, saves Egypt and his family from famine, and brings Israel's household into Goshen; Jacob and Joseph die in Egypt.",
+  "chapters": [
+   1,
+   2,
+   3,
+   6,
+   7,
+   8,
+   11,
+   12,
+   15,
+   17,
+   21,
+   26,
+   28,
+   32,
+   37,
+   41,
+   45,
+   46,
+   49,
+   50
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the beginning God creates the heaven and the earth, and divides light from darkness on the first day.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "God makes the firmament, gathers the waters into seas, and brings forth grass, herbs, and fruit trees on the earth.",
+     "from": 6,
+     "to": 13
+    },
+    {
+     "text": "God sets lights in the firmament, fills the waters and the air with living creatures, and makes beasts of the earth.",
+     "from": 14,
+     "to": 25
+    },
+    {
+     "text": "God creates man in his own image, male and female, blesses them, and gives them dominion over every living thing.",
+     "from": 26,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "God finishes his work, rests on the seventh day, and sanctifies it.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD God forms man of the dust of the ground, breathes into his nostrils the breath of life, and plants a garden in Eden.",
+     "from": 4,
+     "to": 14
+    },
+    {
+     "text": "The LORD God puts the man in the garden to dress and keep it, and forbids him to eat of the tree of the knowledge of good and evil.",
+     "from": 15,
+     "to": 17
+    },
+    {
+     "text": "Adam names every beast and fowl, and the LORD God makes a woman from Adam's rib and brings her unto him.",
+     "from": 18,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The serpent speaks to the woman, who eats of the forbidden tree and gives also unto her husband, and they sew fig leaves together.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD God calls to Adam in the garden, and Adam and the woman confess what they have done.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "The LORD God curses the serpent, appoints sorrow to the woman, and curses the ground for Adam's sake.",
+     "from": 14,
+     "to": 19
+    },
+    {
+     "text": "Adam names his wife Eve, the LORD God clothes them with coats of skins, and drives them out of Eden.",
+     "from": 20,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Eve bears Cain and Abel, and the LORD has respect unto Abel and his offering, but not unto Cain and his offering.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Cain rises up against Abel his brother in the field and slays him, and the LORD sets a mark upon Cain.",
+     "from": 8,
+     "to": 15
+    },
+    {
+     "text": "Cain dwells in the land of Nod, builds a city, and his descendants include Lamech, Jabal, Jubal, and Tubal-cain.",
+     "from": 16,
+     "to": 24
+    },
+    {
+     "text": "Adam and Eve have another son named Seth, and Seth has a son named Enos.",
+     "from": 25,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "This book records the generations of Adam through Seth, Enos, Cainan, Mahalaleel, and Jared.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Enoch walks with God three hundred years after the birth of Methuselah, and God takes him.",
+     "from": 21,
+     "to": 24
+    },
+    {
+     "text": "Methuselah lives nine hundred sixty and nine years, and his son Lamech begets Noah.",
+     "from": 25,
+     "to": 31
+    },
+    {
+     "text": "Noah becomes the father of Shem, Ham, and Japheth.",
+     "from": 32,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The sons of God marry the daughters of men, and the LORD sees that the wickedness of man is great in the earth.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Noah finds grace in the eyes of the LORD, being a just man and perfect in his generations.",
+     "from": 8,
+     "to": 10
+    },
+    {
+     "text": "God tells Noah that the earth is filled with violence and commands him to build an ark of gopher wood.",
+     "from": 11,
+     "to": 16
+    },
+    {
+     "text": "God establishes his covenant with Noah and commands him to bring his family, living creatures, and food into the ark.",
+     "from": 17,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The LORD commands Noah to enter the ark with his house and with clean and unclean beasts and fowls.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Noah, his wife, his sons, and his sons' wives enter the ark, and the fountains of the great deep break up.",
+     "from": 6,
+     "to": 16
+    },
+    {
+     "text": "The flood waters prevail forty days and increase upon the earth until all high hills under the whole heaven are covered.",
+     "from": 17,
+     "to": 20
+    },
+    {
+     "text": "Every living substance on the face of the earth dies, and only Noah and those with him in the ark remain alive.",
+     "from": 21,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "God remembers Noah, makes a wind pass over the earth, and the ark rests upon the mountains of Ararat.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Noah sends forth a raven and a dove, and the dove returns with an olive leaf in her mouth.",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "text": "God commands Noah to go forth out of the ark with his family and every living creature.",
+     "from": 13,
+     "to": 19
+    },
+    {
+     "text": "Noah builds an altar unto the LORD and offers burnt offerings, and the LORD promises not to smite every living thing again.",
+     "from": 20,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "God blesses Noah and his sons, gives them every moving thing for meat, and forbids eating flesh with the blood.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "God establishes his covenant with Noah, his seed, and every living creature, setting his bow in the cloud as a token.",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "text": "Noah plants a vineyard, drinks wine, and is uncovered in his tent; Ham tells his brothers, and Shem and Japheth cover him.",
+     "from": 18,
+     "to": 23
+    },
+    {
+     "text": "Noah awakes, curses Canaan, blesses Shem and Japheth, and dies at nine hundred and fifty years old.",
+     "from": 24,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The generations of Noah's sons are recorded, beginning with the sons of Japheth who divide the isles of the Gentiles.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The sons of Ham include Cush, Mizraim, Phut, and Canaan, and Nimrod becomes a mighty hunter whose kingdom begins at Babel.",
+     "from": 6,
+     "to": 20
+    },
+    {
+     "text": "The sons of Shem include Elam, Asshur, Arphaxad, Lud, and Aram, and in Peleg's days the earth is divided.",
+     "from": 21,
+     "to": 31
+    },
+    {
+     "text": "These are the families of the sons of Noah by which the nations are divided in the earth after the flood.",
+     "from": 32,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The whole earth has one language, and men build a city and a tower in the land of Shinar.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD confounds their language so they cannot understand one another, scatters them abroad, and calls the place Babel.",
+     "from": 5,
+     "to": 9
+    },
+    {
+     "text": "The generations of Shem are traced down to Terah, who begets Abram, Nahor, and Haran.",
+     "from": 10,
+     "to": 26
+    },
+    {
+     "text": "Terah takes Abram, Sarai, and Lot from Ur of the Chaldees to Haran, where Terah dies.",
+     "from": 27,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The LORD tells Abram to leave his country, and Abram departs from Haran at seventy-five with Sarai and Lot into Canaan.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD appears to Abram at Sichem and promises the land to his seed, and Abram builds altars at Sichem and near Beth-el.",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "text": "Because of a grievous famine, Abram goes down into Egypt and tells Sarai to say she is his sister.",
+     "from": 10,
+     "to": 13
+    },
+    {
+     "text": "Pharaoh takes Sarai into his house, the LORD plagues Pharaoh's house, and Pharaoh sends Abram and Sarai away.",
+     "from": 14,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Abram returns from Egypt with Lot to the place of the altar between Beth-el and Hai.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Because their substance is great and their herdsmen strive, Abram offers Lot his choice of the land.",
+     "from": 5,
+     "to": 9
+    },
+    {
+     "text": "Lot chooses the plain of Jordan and pitches his tent toward Sodom, while Abram dwells in Canaan.",
+     "from": 10,
+     "to": 13
+    },
+    {
+     "text": "The LORD promises all the land to Abram and his seed, and Abram moves his tent to Mamre in Hebron.",
+     "from": 14,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Four kings led by Chedorlaomer defeat five kings in the vale of Siddim, pillage Sodom and Gomorrah, and take Lot captive.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Abram arms three hundred and eighteen trained servants, pursues the kings unto Hobah, and brings back Lot and all the goods.",
+     "from": 13,
+     "to": 16
+    },
+    {
+     "text": "Melchizedek king of Salem brings bread and wine, blesses Abram, and receives tithes from him.",
+     "from": 17,
+     "to": 20
+    },
+    {
+     "text": "Abram refuses to take anything from the king of Sodom lest the king say he made Abram rich.",
+     "from": 21,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The LORD promises Abram a son of his own and tells him his seed shall be as the stars.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Abram divides animals for a sacrifice as the LORD instructs him, and a deep sleep falls upon Abram.",
+     "from": 7,
+     "to": 12
+    },
+    {
+     "text": "The LORD tells Abram that his seed shall be strangers and afflicted four hundred years before coming out with great substance.",
+     "from": 13,
+     "to": 16
+    },
+    {
+     "text": "A smoking furnace and burning lamp pass between the pieces, and the LORD makes a covenant with Abram.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Sarai gives her handmaid Hagar to Abram, and when Hagar conceives, Sarai deals hardly with her so she flees.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The angel of the LORD finds Hagar by a fountain in the wilderness and tells her to return and submit to Sarai.",
+     "from": 7,
+     "to": 10
+    },
+    {
+     "text": "The angel tells Hagar she shall bear a son named Ishmael, and Hagar calls the LORD \"Thou God seest me.\"",
+     "from": 11,
+     "to": 14
+    },
+    {
+     "text": "Hagar bears Ishmael to Abram when Abram is fourscore and six years old.",
+     "from": 15,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "The LORD appears to Abram at ninety-nine, changes his name to Abraham, and makes an everlasting covenant with him.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "God commands Abraham to circumcise every male in his house as a token of the covenant.",
+     "from": 9,
+     "to": 14
+    },
+    {
+     "text": "God changes Sarai's name to Sarah and promises a son named Isaac by her, while promising also to bless Ishmael.",
+     "from": 15,
+     "to": 22
+    },
+    {
+     "text": "Abraham circumcises himself, Ishmael, and every male in his house that same day.",
+     "from": 23,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Three men appear to Abraham by the plains of Mamre, and Abraham and Sarah prepare a meal for them.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD promises Sarah will have a son, and Sarah laughs within herself.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "The LORD tells Abraham he will go down to see the sin of Sodom and Gomorrah.",
+     "from": 16,
+     "to": 22
+    },
+    {
+     "text": "Abraham pleads with the LORD to spare Sodom for the sake of fifty down to ten righteous people.",
+     "from": 23,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Two angels come to Sodom at even, and Lot brings them into his house while the men of Sodom surround it.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The angels warn Lot to flee with his family, and take him, his wife, and his two daughters out of the city.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "The LORD rains brimstone and fire upon Sodom and Gomorrah, and Lot's wife looks back and becomes a pillar of salt.",
+     "from": 23,
+     "to": 29
+    },
+    {
+     "text": "Lot leaves Zoar to dwell in a cave in the mountain, where his two daughters bear Moab and Ben-ammi by him.",
+     "from": 30,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Abraham journeys to Gerar and says Sarah is his sister, and Abimelech king of Gerar takes her.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "God warns Abimelech in a dream not to touch Sarah because she is a man's wife.",
+     "from": 3,
+     "to": 7
+    },
+    {
+     "text": "Abimelech reproves Abraham, restores Sarah with gifts, and Abraham prays to God, who heals Abimelech's house.",
+     "from": 8,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Sarah bears Isaac when Abraham is an hundred years old, and Abraham circumcises him the eighth day.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Sarah sees Hagar's son mocking and tells Abraham to cast out the bondwoman and her son, and God comforts Abraham.",
+     "from": 9,
+     "to": 13
+    },
+    {
+     "text": "Abraham sends Hagar and the child away into the wilderness of Beer-sheba, where God opens her eyes to a well.",
+     "from": 14,
+     "to": 21
+    },
+    {
+     "text": "Abraham and Abimelech make a covenant at Beer-sheba over a well of water, and Abraham plants a grove there.",
+     "from": 22,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "God commands Abraham to take Isaac to the land of Moriah and offer him there for a burnt offering.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Abraham builds an altar, binds Isaac, and stretches forth his hand to slay his son.",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "text": "The angel of the LORD calls from heaven to spare Isaac, and Abraham offers a ram caught in a thicket.",
+     "from": 11,
+     "to": 14
+    },
+    {
+     "text": "The angel of the LORD swears to bless Abraham's seed, and Abraham returns to Beer-sheba and hears of Nahor's children.",
+     "from": 15,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Sarah dies at Kirjath-arba in Canaan at an hundred and twenty-seven years old, and Abraham mourns for her.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Abraham speaks with the sons of Heth to buy a buryingplace and refuses Ephron's offer of a gift.",
+     "from": 3,
+     "to": 13
+    },
+    {
+     "text": "Abraham weighs four hundred shekels of silver to Ephron for the field and cave of Machpelah and buries Sarah there.",
+     "from": 14,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Abraham sends his eldest servant to Mesopotamia to take a wife for Isaac from his own kindred.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "At a well outside the city of Nahor, Rebekah gives water to the servant and his camels.",
+     "from": 10,
+     "to": 27
+    },
+    {
+     "text": "Rebekah runs home, and her brother Laban and father Bethuel hear the servant's errand and agree to give Rebekah.",
+     "from": 28,
+     "to": 53
+    },
+    {
+     "text": "Rebekah goes with the servant, meets Isaac in the field at eventide, and becomes his wife.",
+     "from": 54,
+     "to": 67
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Abraham takes Keturah to wife, gives all he has to Isaac, dies at an hundred and seventy-five, and is buried in Machpelah.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The generations of Ishmael are listed, and Ishmael dies at an hundred and thirty-seven years old.",
+     "from": 12,
+     "to": 18
+    },
+    {
+     "text": "Isaac entreats the LORD for Rebekah, who bears twins named Esau and Jacob.",
+     "from": 19,
+     "to": 26
+    },
+    {
+     "text": "Esau grows into a cunning hunter, Jacob is a plain man, and Esau sells his birthright to Jacob for pottage.",
+     "from": 27,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Because of a famine, Isaac goes to Gerar, where the LORD renews his promise to him and he calls Rebekah his sister.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Isaac prospers greatly in Gerar, digs wells, and contends with the herdsmen of Gerar until he digs Rehoboth.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "Isaac goes to Beer-sheba, where the LORD appears to him and Abimelech makes a covenant of peace with him.",
+     "from": 23,
+     "to": 33
+    },
+    {
+     "text": "Esau marries two Hittite women, which is a grief of mind unto Isaac and Rebekah.",
+     "from": 34,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Old Isaac sends Esau to hunt venison for a blessing, while Rebekah tells Jacob to bring two kids.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Jacob puts on Esau's raiment and skins, deceives Isaac, and receives the blessing.",
+     "from": 18,
+     "to": 29
+    },
+    {
+     "text": "Esau returns, learns Jacob took his blessing, weeps bitterly, and receives a lesser blessing from Isaac.",
+     "from": 30,
+     "to": 40
+    },
+    {
+     "text": "Esau hates Jacob and plans to slay him, so Rebekah bids Jacob flee to Laban in Haran and tells Isaac she is weary of the daughters of Heth.",
+     "from": 41,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "Isaac blesses Jacob and sends him to Padan-aram to take a wife from Laban's daughters, while Esau marries a daughter of Ishmael.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Jacob sleeps on a stone and dreams of a ladder reaching to heaven with angels ascending and descending.",
+     "from": 10,
+     "to": 12
+    },
+    {
+     "text": "The LORD speaks from above the ladder, promising the land and blessing to Jacob and his seed.",
+     "from": 13,
+     "to": 15
+    },
+    {
+     "text": "Jacob sets up the stone for a pillar, names the place Beth-el, and vows to give a tenth to God.",
+     "from": 16,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "Jacob arrives in the east, meets Rachel at a well, and is welcomed into Laban's house.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Jacob loves Rachel and serves Laban seven years for her, but Laban gives him Leah in the night.",
+     "from": 15,
+     "to": 25
+    },
+    {
+     "text": "Laban gives Rachel to Jacob also for another seven years of service.",
+     "from": 26,
+     "to": 30
+    },
+    {
+     "text": "The LORD opens Leah's womb, and she bears Reuben, Simeon, Levi, and Judah while Rachel remains barren.",
+     "from": 31,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "Rachel gives Bilhah to Jacob to bear Dan and Naphtali, and Leah gives Zilpah to bear Gad and Asher.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Leah bears Issachar, Zebulun, and Dinah, and God remembers Rachel, who bears Joseph.",
+     "from": 14,
+     "to": 24
+    },
+    {
+     "text": "Jacob asks Laban to let him leave, and Laban agrees to pay him the speckled and spotted cattle and goats.",
+     "from": 25,
+     "to": 36
+    },
+    {
+     "text": "Jacob sets peeled rods in the watering troughs, increases exceedingly, and grows rich in flocks and servants.",
+     "from": 37,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The LORD tells Jacob to return to his kindred, and Jacob flees secretly with his wives, children, and goods.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Laban pursues Jacob for seven days, is warned by God in a dream, and overtakes him in mount Gilead.",
+     "from": 22,
+     "to": 30
+    },
+    {
+     "text": "Laban searches Jacob's tents for his stolen images, which Rachel hides under the camel's furniture.",
+     "from": 31,
+     "to": 42
+    },
+    {
+     "text": "Jacob and Laban make a covenant on a heap of stones at Mizpah, and Laban kisses his children and departs.",
+     "from": 43,
+     "to": 55
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "Angels of God meet Jacob at Mahanaim, and Jacob sends messengers to Esau, who comes with four hundred men.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Jacob prays to God for deliverance from Esau and sends a present of flocks ahead in droves.",
+     "from": 9,
+     "to": 21
+    },
+    {
+     "text": "Jacob sends his family over the brook Jabbok and wrestles alone with a man until the breaking of the day, and the man touches the hollow of his thigh.",
+     "from": 22,
+     "to": 26
+    },
+    {
+     "text": "The man changes Jacob's name to Israel and blesses him, and Jacob calls the place Peniel.",
+     "from": 27,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Jacob lifts up his eyes, sees Esau coming with four hundred men, and bows seven times as he approaches.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Esau runs to meet Jacob, embraces him, weeps, and accepts Jacob's present after first refusing.",
+     "from": 4,
+     "to": 11
+    },
+    {
+     "text": "Esau returns to Seir while Jacob journeys to Succoth and then to Shalem, a city of Shechem, where he buys a field and erects an altar.",
+     "from": 12,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "Shechem the son of Hamor defiles Dinah the daughter of Jacob and asks Hamor to get her for his wife.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Hamor and Shechem speak with Jacob's sons, who deceitfully require every male in the city to be circumcised.",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "text": "Hamor and Shechem persuade the men of their city to be circumcised.",
+     "from": 18,
+     "to": 24
+    },
+    {
+     "text": "On the third day Simeon and Levi slay all the males, spoil the city, and take Dinah out of Shechem's house.",
+     "from": 25,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "God tells Jacob to go to Beth-el, so Jacob puts away strange gods and builds an altar there.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "God appears to Jacob again, confirms the name Israel and the promise of the land, and Jacob sets up a pillar.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "On the way to Ephrath, Rachel bears Benjamin and dies, and Jacob sets a pillar upon her grave.",
+     "from": 16,
+     "to": 20
+    },
+    {
+     "text": "Reuben lies with Bilhah, the twelve sons of Jacob are named, and Jacob comes to Isaac at Mamre, where Isaac dies at an hundred and fourscore years old.",
+     "from": 21,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "Esau takes his wives, sons, daughters, and substance to mount Seir, which is Edom.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The generations of Esau and his sons, including Eliphaz and Reuel, and the dukes of Edom are recorded.",
+     "from": 9,
+     "to": 19
+    },
+    {
+     "text": "The sons of Seir the Horite and the kings who reigned in Edom before any king reigned over Israel are listed.",
+     "from": 20,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "Jacob loves Joseph more than his brethren and makes him a coat of many colours, while his brethren hate him.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Joseph tells his brethren and father two dreams of sheaves and stars bowing down to him.",
+     "from": 5,
+     "to": 11
+    },
+    {
+     "text": "Jacob sends Joseph to his brethren, and Joseph finds them in Dothan, where they conspire against him, strip his coat, and cast him into a pit.",
+     "from": 12,
+     "to": 24
+    },
+    {
+     "text": "The brethren sell Joseph to Ishmeelites going to Egypt, dip his coat in goat's blood, and deceive Jacob.",
+     "from": 25,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "Judah marries a Canaanite woman who bears Er, Onan, and Shelah, and Er marries Tamar.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD slays Er for his wickedness and Onan for what he did, and Judah tells Tamar to remain a widow until Shelah grows.",
+     "from": 7,
+     "to": 11
+    },
+    {
+     "text": "Tamar disguises herself in a veil by the way to Timnath, and Judah lies with her and gives his signet, bracelets, and staff.",
+     "from": 12,
+     "to": 23
+    },
+    {
+     "text": "When Tamar is found with child, she presents Judah's pledges, and she bears twins named Pharez and Zarah.",
+     "from": 24,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "Potiphar an officer of Pharaoh buys Joseph, and the LORD prospers everything in Joseph's hand.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Potiphar's wife tempts Joseph day by day, and when he flees leaving his garment, she accuses him falsely.",
+     "from": 7,
+     "to": 18
+    },
+    {
+     "text": "Potiphar casts Joseph into prison, where the LORD is with him and the keeper commits all prisoners to his hand.",
+     "from": 19,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "Pharaoh's chief butler and chief baker are put in prison with Joseph, and each dreams a dream in one night.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Joseph interprets the butler's dream of three branches to mean he will be restored to his place in three days.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "Joseph interprets the baker's dream of three baskets to mean Pharaoh will hang him in three days.",
+     "from": 16,
+     "to": 19
+    },
+    {
+     "text": "Pharaoh restores the butler and hangs the baker, yet the chief butler forgets Joseph.",
+     "from": 20,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "s": [
+    {
+     "text": "After two full years Pharaoh dreams of seven fat and seven lean kine, and seven full and seven thin ears.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The chief butler remembers Joseph, and Pharaoh brings Joseph out of the dungeon to interpret the dreams.",
+     "from": 9,
+     "to": 24
+    },
+    {
+     "text": "Joseph tells Pharaoh that seven years of plenty will be followed by seven years of famine, and advises storing corn.",
+     "from": 25,
+     "to": 36
+    },
+    {
+     "text": "Pharaoh sets Joseph over all Egypt, gives him Asenath to wife, and Joseph gathers corn until famine strikes all lands.",
+     "from": 37,
+     "to": 57
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "s": [
+    {
+     "text": "Jacob sends ten of Joseph's brethren to Egypt for corn while keeping Benjamin at home.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Joseph recognizes his brethren, speaks roughly to them as spies, binds Simeon, and requires them to bring Benjamin.",
+     "from": 6,
+     "to": 24
+    },
+    {
+     "text": "The brethren find their money in their sacks on the way home and report everything to Jacob, who refuses to send Benjamin.",
+     "from": 25,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "s": [
+    {
+     "text": "When the famine is sore, Judah promises to be surety for Benjamin, and Israel sends them back with a present and double money.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The brethren fear when brought to Joseph's house, explain the returned money to the steward, and Simeon is brought out.",
+     "from": 15,
+     "to": 25
+    },
+    {
+     "text": "Joseph sees Benjamin, weeps in his chamber, and feasts his brethren, giving Benjamin five times as much as any.",
+     "from": 26,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "s": [
+    {
+     "text": "Joseph commands his steward to fill his brethren's sacks with food and put his silver cup in Benjamin's sack.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The steward overtakes the brethren, finds the cup in Benjamin's sack, and brings them back to Joseph.",
+     "from": 6,
+     "to": 17
+    },
+    {
+     "text": "Judah pleads with Joseph, recounting their father's grief, and offers himself as a bondman instead of Benjamin.",
+     "from": 18,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "s": [
+    {
+     "text": "Joseph sends every man out, weeps aloud, and makes himself known to his brethren, telling them God sent him to preserve life.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Joseph bids his brethren bring Jacob and their households into Goshen, and kisses Benjamin and all his brethren.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "Pharaoh sends wagons for Jacob's household, Joseph gives gifts to his brethren, and Jacob revives when he hears Joseph is alive.",
+     "from": 16,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "s": [
+    {
+     "text": "Israel offers sacrifices at Beer-sheba, where God tells him not to fear going down into Egypt.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Jacob and all his seed come into Egypt, and the names of the seventy souls of his house are recorded.",
+     "from": 5,
+     "to": 27
+    },
+    {
+     "text": "Judah leads the way to Goshen, where Joseph meets his father Israel and instructs his brethren what to tell Pharaoh.",
+     "from": 28,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "s": [
+    {
+     "text": "Joseph presents five of his brethren and his father Jacob to Pharaoh, who grants them the land of Goshen.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "As the famine continues, Joseph gathers all the money, cattle, and land of Egypt for Pharaoh in exchange for bread.",
+     "from": 13,
+     "to": 26
+    },
+    {
+     "text": "Israel prospers in Goshen and makes Joseph swear to bury him in the buryingplace of his fathers.",
+     "from": 27,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "s": [
+    {
+     "text": "Joseph brings his two sons Manasseh and Ephraim to sick Jacob, and Jacob adopts them as his own.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Israel crosses his hands, laying his right hand on Ephraim's head and his left on Manasseh's, and blesses them.",
+     "from": 8,
+     "to": 16
+    },
+    {
+     "text": "Joseph tries to move his father's hand, but Jacob refuses, saying the younger brother shall be greater than the elder.",
+     "from": 17,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "s": [
+    {
+     "text": "Jacob calls his sons together and speaks blessings and words concerning Reuben, Simeon, Levi, Judah, Zebulun, and Issachar.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Jacob continues speaking to Dan, Gad, Asher, Naphtali, Joseph, and Benjamin.",
+     "from": 16,
+     "to": 27
+    },
+    {
+     "text": "Jacob charges his sons to bury him in the cave of Machpelah, gathers his feet into the bed, and yields up the ghost.",
+     "from": 28,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "s": [
+    {
+     "text": "Joseph weeps over Jacob, has physicians embalm him, and goes with his brethren and Egyptians to bury him in Machpelah.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "After Jacob's death, Joseph's brethren fear his anger, and Joseph weeps and comforts them with kind words.",
+     "from": 15,
+     "to": 21
+    },
+    {
+     "text": "Joseph lives to see Ephraim's children, makes Israel's children swear to carry up his bones, and dies at an hundred and ten.",
+     "from": 22,
+     "to": 26
+    }
+   ]
+  }
+ ]
+}

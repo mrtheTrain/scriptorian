@@ -1,0 +1,602 @@
+{
+ "volume": "ot",
+ "book": "2-chr",
+ "summary": {
+  "text": "The book of 2 Chronicles begins with Solomon asking God for wisdom and building and dedicating the house of the LORD in Jerusalem. After Solomon's death, Rehoboam's harsh answer divides the kingdom, leaving Judah and Benjamin under the house of David. Successive kings of Judah—such as Asa, Jehoshaphat, Joash, Hezekiah, and Josiah—turn to the LORD or forsake him, until Nebuchadnezzar burns the temple and carries the people to Babylon. At last Cyrus king of Persia proclaims that the LORD has charged him to build a house in Jerusalem.",
+  "chapters": [
+   1,
+   3,
+   6,
+   7,
+   10,
+   14,
+   20,
+   24,
+   29,
+   34,
+   36
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Solomon and all Israel go to the high place at Gibeon, where God appears to Solomon by night and grants him wisdom and knowledge.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Solomon returns to Jerusalem, gathers chariots and horsemen, and makes silver and gold as plenteous as stones.",
+     "from": 13,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Solomon determines to build a house for the name of the LORD and sends to Huram king of Tyre for cedar trees and a cunning man.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Huram agrees in writing, sends a cunning man whose mother is of the daughters of Dan, and Solomon numbers the strangers in Israel as bearers and hewers.",
+     "from": 11,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Solomon begins to build the house of the LORD at Jerusalem in mount Moriah, overlaying the house and the most holy house with gold.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He makes two cherubims of image work, the veil of blue, purple, crimson, and fine linen, and two pillars before the house.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Solomon makes an altar of brass, a molten sea upon twelve oxen, and ten lavers for washing the burnt offering.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He makes ten candlesticks of gold, ten tables, a hundred basins, and Huram finishes the vessels and instruments for the house of God.",
+     "from": 7,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Solomon brings in the dedicated silver, gold, and vessels, and the priests carry the ark of the covenant into the oracle of the house.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "As the Levites and trumpeters praise the LORD with one sound, a cloud fills the house so the priests cannot stand to minister.",
+     "from": 11,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Solomon blesses the congregation of Israel and recounts how the LORD chose Jerusalem and allowed him to build the house.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Standing on a brasen scaffold, Solomon kneels, spreads forth his hands toward heaven, and prays that God will hear Israel and the stranger when they pray toward this house.",
+     "from": 12,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "When Solomon finishes praying, fire comes down from heaven to consume the burnt offering, and the king and people offer sacrifices and keep the feast.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD appears to Solomon by night, promising to hear his people if they humble themselves and pray, and warning against forsaking his statutes.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Solomon builds cities, subjects the remnant of the nations to tribute, and brings Pharaoh's daughter into her new house.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Solomon appoints daily offerings, courses of priests and Levites, and his servants bring gold from Ophir with Huram's ships.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The queen of Sheba comes to Jerusalem with hard questions, sees Solomon's wisdom and house, and exchanges rich gifts with him.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Solomon's yearly gold, targets, shields, ivory throne, and wealth surpass all kings of the earth until he sleeps with his fathers and Rehoboam reigns.",
+     "from": 13,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Israel comes to Shechem to make Rehoboam king and asks him to lighten the heavy yoke of his father.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Rehoboam forsakes the old men's counsel for the young men's, answers roughly, and Israel rebels against the house of David and stones Hadoram.",
+     "from": 6,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Shemaiah forbids Rehoboam from fighting Israel, so Rehoboam builds cities for defence in Judah and Benjamin.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Priests and Levites from all Israel come to Jerusalem because Jeroboam cast them off, and Rehoboam strengthens his kingdom and family.",
+     "from": 13,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "When Rehoboam forsakes the law of the LORD, Shishak king of Egypt comes against Jerusalem and takes the treasures of the house of the LORD.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Rehoboam humbles himself, reigns seventeen years in Jerusalem, and Abijah his son succeeds him.",
+     "from": 12,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Abijah wars against Jeroboam, stands upon mount Zemaraim to declare that Judah has not forsaken the LORD, and Judah cries unto the LORD.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "God smites Jeroboam before Abijah and Judah, who take cities from Israel and grow mighty.",
+     "from": 15,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Asa does good and right in the eyes of the LORD, removes strange altars and images, and builds fenced cities in peace.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "When Zerah the Ethiopian comes with a host of a thousand thousand, Asa cries to the LORD, who smites the Ethiopians before Judah.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The Spirit of God comes upon Azariah to encourage Asa, who puts away abominable idols and gathers Judah, Benjamin, and strangers from Israel.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The people enter a covenant to seek the LORD with all their heart, Asa removes his mother Maachah from being queen, and war ceases.",
+     "from": 10,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "When Baasha king of Israel builds Ramah, Asa sends silver and gold to Ben-hadad king of Syria for help.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Hanani the seer rebukes Asa for relying on Syria rather than the LORD, Asa puts him in prison, and later dies of a disease in his feet.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Jehoshaphat walks in the first ways of David, seeks the God of his father, and sends princes and Levites to teach the law in Judah.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The fear of the LORD falls upon surrounding kingdoms, who bring presents, while Jehoshaphat maintains great captains and men of war in Jerusalem.",
+     "from": 10,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Jehoshaphat joins affinity with Ahab and agrees to go to Ramoth-gilead, asking first to inquire of the LORD.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Four hundred prophets promise victory, but Micaiah prophesies Ahab's fall and is put in prison.",
+     "from": 7,
+     "to": 27
+    },
+    {
+     "text": "Ahab disguises himself in battle while Jehoshaphat cries to the LORD and is delivered, and a bowman mortally wounds Ahab.",
+     "from": 28,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Jehu the son of Hanani meets Jehoshaphat to reprove him for helping the ungodly, though he notes good things in him.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Jehoshaphat goes through Judah and appoints judges in the cities and Levites and priests in Jerusalem to judge in the fear of the LORD.",
+     "from": 4,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Moab, Ammon, and others march against Jehoshaphat, who proclaims a fast and prays before the congregation in the house of the LORD.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Jahaziel declares that the battle is God's, singers go before the army praising the LORD, and the enemies destroy one another.",
+     "from": 14,
+     "to": 24
+    },
+    {
+     "text": "Judah gathers spoil for three days, returns to Jerusalem with joy, and Jehoshaphat's ships made with Ahaziah are broken.",
+     "from": 25,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Jehoram succeeds Jehoshaphat, slays his brethren with the sword, and walks in the way of the house of Ahab.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Edom and Libnah revolt, a writing comes from Elijah foretelling a plague, Philistines and Arabians spoil his house, and Jehoram dies of a sore disease.",
+     "from": 8,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Ahaziah reigns wickedly in Jerusalem and is slain by Jehu when visiting Joram the son of Ahab.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Athaliah destroys the seed royal of Judah, but Jehoshabeath hides Joash in the house of God for six years.",
+     "from": 10,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Jehoiada the priest strengthens himself with the captains and Levites, brings out Joash, crowns him king, and commands Athaliah to be slain.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Jehoiada makes a covenant that they should be the LORD's people, breaks down the house of Baal, and sets Joash on the throne.",
+     "from": 16,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Joash repairs the house of the LORD with a chest of collections during the days of Jehoiada the priest.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "After Jehoiada dies, Joash listens to the princes of Judah, serves idols, and has Jehoiada's son Zechariah stoned in the court of the temple.",
+     "from": 15,
+     "to": 22
+    },
+    {
+     "text": "Syrians defeat Judah, and Joash's own servants conspire and slay him on his bed, leaving Amaziah to reign.",
+     "from": 23,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Amaziah slays his father's murderers, sends away hired men of Israel at a man of God's warning, and defeats Edom.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Amaziah brings back the gods of Seir and worships them, challenges Joash king of Israel, is defeated, and is slain at Lachish.",
+     "from": 14,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Uzziah seeks God in the days of Zechariah, defeats the Philistines and Arabians, strengthens Jerusalem, and equips a great army.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "When Uzziah's heart is lifted up, he enters the temple to burn incense, is smitten with leprosy on his forehead, and dwells in a several house.",
+     "from": 16,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Jotham does right in the sight of the LORD, builds the high gate of the house of the LORD, prevails over the Ammonites, and becomes mighty.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The rest of Jotham's acts are written in the book of the kings of Israel and Judah, and Ahaz his son reigns after him.",
+     "from": 7,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "Ahaz makes molten images for Baalim and burns his children in the fire, and Syria and Israel smite Judah and take many captives.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "At the prophet Oded's rebuke, the heads of Ephraim clothe and feed the captives and return them to Jericho.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "Ahaz seeks help from Tilgath-pilneser king of Assyria, shuts up the doors of the house of the LORD, and dies in Jerusalem.",
+     "from": 16,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "Hezekiah opens the doors of the house of the LORD in his first month and charges the priests and Levites to sanctify themselves and cleanse the temple.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The Levites cleanse the house in sixteen days, and Hezekiah and the rulers offer sin offerings and burnt offerings with music and joy.",
+     "from": 12,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "Hezekiah sends letters throughout Israel and Judah inviting all to keep the passover to the LORD in Jerusalem in the second month.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "A great multitude gathers, casts idolatrous altars into Kidron, keeps the passover for fourteen days with gladness, and Hezekiah prays for those who seek God.",
+     "from": 13,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The people break the images and high places, and Hezekiah appoints the courses of the priests and Levites and commands the people to bring their portion.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Chambers are prepared in the house of the LORD to store the tithes and dedicated things, which are distributed faithfully.",
+     "from": 11,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "When Sennacherib invades Judah, Hezekiah stops the fountains, repairs the wall, and encourages the people to trust in the LORD.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Sennacherib sends servants and letters railing against the LORD, Hezekiah and Isaiah pray, and an angel cuts off the Assyrian mighty men.",
+     "from": 9,
+     "to": 23
+    },
+    {
+     "text": "Hezekiah is healed of a sickness unto death, prospers in all his works, and is buried in the chiefest of the sepulchres of David's sons.",
+     "from": 24,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Manasseh rebuilds the high places, sets a carved image in the house of God, and is carried in fetters to Babylon by the Assyrians.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "In affliction Manasseh humbles himself before God, who restores him to Jerusalem, where he removes the strange gods.",
+     "from": 12,
+     "to": 20
+    },
+    {
+     "text": "Amon reigns two years in idolatry until his servants slay him, and the people make Josiah king.",
+     "from": 21,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "Josiah begins to seek the God of David in his eighth year, purges Judah and Jerusalem of high places and images, and repairs the house of the LORD.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Hilkiah finds the book of the law of the LORD given by Moses, and Huldah the prophetess declares judgment after Josiah's peaceful death.",
+     "from": 14,
+     "to": 28
+    },
+    {
+     "text": "Josiah reads the book of the covenant to the people and makes a covenant before the LORD.",
+     "from": 29,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "Josiah keeps a great passover in Jerusalem, setting the priests in their charges and providing lambs and bullocks for the people.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Josiah goes to fight Necho king of Egypt in the valley of Megiddo, is mortally wounded by archers, and is lamented by Jeremiah and all Judah.",
+     "from": 20,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "Jehoahaz, Jehoiakim, Jehoiachin, and Zedekiah reign in succession as Egypt and Nebuchadnezzar king of Babylon bring Judah under bondage.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Because the people mock God's messengers, the Chaldees burn the house of God, break the wall of Jerusalem, and carry the remnant to Babylon.",
+     "from": 15,
+     "to": 21
+    },
+    {
+     "text": "In his first year, Cyrus king of Persia proclaims that the LORD charged him to build him a house in Jerusalem and bids his people go up.",
+     "from": 22,
+     "to": 23
+    }
+   ]
+  }
+ ]
+}

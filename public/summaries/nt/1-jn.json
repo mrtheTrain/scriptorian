@@ -1,0 +1,111 @@
+{
+ "volume": "nt",
+ "book": "1-jn",
+ "summary": {
+  "text": "The epistle opens with testimony of the Word of life seen and heard, declaring that God is light and the blood of Jesus Christ cleanses from sin. It names Jesus Christ as the advocate with the Father, warns against loving the world and against antichrists, and urges readers to abide in him. It declares that believers are called the sons of God, contrasts Cain's hatred with Christ laying down his life, and commands love in deed and truth. Readers are told to try the spirits, because God is love and sent his Son. Finally, it affirms faith in the Son of God, eternal life, and keeping from idols.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The writer declares what was heard, seen, and handled of the Word of life, so that readers may have fellowship with the Father and his Son Jesus Christ.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He writes that God is light without darkness, and if we walk in the light and confess our sins, the blood of Jesus Christ cleanses us.",
+     "from": 5,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "He writes to little children that Jesus Christ is an advocate with the Father and the propitiation for sins, and knowing him means keeping his commandments.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He writes of an old yet new commandment to love one's brother, addresses children, fathers, and young men, and warns against loving the world.",
+     "from": 7,
+     "to": 17
+    },
+    {
+     "text": "He warns that many antichrists have come who deny the Father and the Son, and exhorts readers to abide in the anointing they received.",
+     "from": 18,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "He marvels that we are called the sons of God, and writes that he that committeth sin is of the devil, whereas Christ came to destroy his works.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He recalls the message to love one another, unlike Cain who slew his brother, and notes that Christ laid down his life for us.",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "text": "He urges love in deed and in truth, and states the commandment to believe on the name of Jesus Christ and love one another.",
+     "from": 18,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "He tells beloved readers to try the spirits, explaining that every spirit confessing Jesus Christ is come in the flesh is of God.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He urges them to love one another because God is love and sent his only begotten Son into the world that we might live through him.",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "text": "He testifies that the Father sent the Son to be the Saviour of the world, that perfect love casteth out fear, and he who loves God must love his brother.",
+     "from": 14,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "He writes that whoever believes Jesus is the Christ is born of God, and faith overcometh the world.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He names the witnesses in heaven and in earth, declaring that God hath given us eternal life, and this life is in his Son.",
+     "from": 6,
+     "to": 13
+    },
+    {
+     "text": "He expresses confidence that God hears prayers asked according to his will, notes a sin unto death, and closes by saying, \"Little children, keep yourselves from idols.\"",
+     "from": 14,
+     "to": 21
+    }
+   ]
+  }
+ ]
+}

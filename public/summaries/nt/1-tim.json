@@ -1,0 +1,137 @@
+{
+ "volume": "nt",
+ "book": "1-tim",
+ "summary": {
+  "text": "Paul writes to Timothy at Ephesus, charging him to silence false teachers and recounting how Christ Jesus put him, a former persecutor, into the ministry. Paul gives directions for prayer for all men and kings, the conduct of men and women, and the qualifications of bishops and deacons. He warns of departures from the faith in the latter times, urges Timothy to be an example despite his youth, and sets forth instructions regarding widows, elders, and servants. Finally, Paul warns against the love of money, charges Timothy to keep the commandment unrebukeable, and tells the rich to be rich in good works.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul greets Timothy, his own son in the faith, and reminds him that he besought him to abide at Ephesus to charge some that they teach no other doctrine.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Paul writes that the law is good if a man use it lawfully, being made not for a righteous man but for the lawless, disobedient, and ungodly.",
+     "from": 8,
+     "to": 11
+    },
+    {
+     "text": "Paul thanks Christ Jesus for counting him faithful and putting him into the ministry, though he was before a blasphemer and a persecutor, and offers praise to the King eternal.",
+     "from": 12,
+     "to": 17
+    },
+    {
+     "text": "He commits this charge to Timothy to war a good warfare, noting that Hymenæus and Alexander made shipwreck concerning faith and were delivered unto Satan.",
+     "from": 18,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul exhorts that supplications, prayers, intercessions, and giving of thanks be made for all men and for kings, declaring there is one God and one mediator, the man Christ Jesus.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He wills that men pray everywhere lifting up holy hands, and that women adorn themselves in modest apparel with shamefacedness and sobriety, learning in silence with all subjection.",
+     "from": 8,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul sets forth the qualifications of a bishop, saying he must be blameless, the husband of one wife, vigilant, sober, given to hospitality, apt to teach, and ruling his house well.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He likewise states that deacons must be grave, not doubletongued, not greedy of filthy lucre, and proved first, and that their wives must be grave, sober, and faithful.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "Hoping to come shortly, Paul writes these things so Timothy may know how to behave in the house of God, the pillar and ground of the truth.",
+     "from": 14,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul writes that the Spirit speaketh expressly that in the latter times some shall depart from the faith, forbidding to marry and commanding to abstain from meats.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He instructs Timothy to refuse profane and old wives' fables, exercise himself unto godliness, and labour and suffer reproach because they trust in the living God.",
+     "from": 6,
+     "to": 11
+    },
+    {
+     "text": "Paul tells Timothy to let no man despise his youth, to give attendance to reading, exhortation, and doctrine, and to take heed unto himself and the doctrine.",
+     "from": 12,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Paul instructs Timothy how to treat elders, younger men, and women, and directs the church to honour widows that are widows indeed while families care for their own.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He gives rules for taking a widow into the number, advising that younger widows marry, bear children, and guide the house, giving none occasion to the adversary.",
+     "from": 9,
+     "to": 16
+    },
+    {
+     "text": "Paul says elders that rule well are worthy of double honour, warns against laying hands suddenly on any man, and advises Timothy to use a little wine for his stomach's sake.",
+     "from": 17,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Paul instructs servants under the yoke to count their masters worthy of all honour, and warns against proud men who dispute about words and suppose gain is godliness.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He writes that godliness with contentment is great gain, warns that the love of money is the root of all evil, and charges Timothy to fight the good fight of faith.",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "text": "Paul charges Timothy before God and Christ Jesus to keep this commandment unrebukeable, instructs the rich to do good, and bids him avoid profane babblings and oppositions of science.",
+     "from": 13,
+     "to": 21
+    }
+   ]
+  }
+ ]
+}

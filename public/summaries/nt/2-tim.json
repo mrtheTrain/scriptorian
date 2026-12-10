@@ -1,0 +1,100 @@
+{
+ "volume": "nt",
+ "book": "2-tim",
+ "summary": {
+  "text": "Writing as a prisoner, Paul greets his beloved son Timothy, recalling the faith of Lois and Eunice and praising Onesiphorus for seeking him out in Rome. He urges Timothy to endure hardness as a good soldier, rightly divide the word of truth, and flee youthful lusts. Paul warns of perilous times in the last days, reminds Timothy of his persecutions at Antioch, Iconium, and Lystra, and affirms the profit of all scripture. Facing his departure, Paul charges Timothy to preach the word, notes that Demas forsook him and only Luke remains, and asks Timothy to bring Mark and his cloak and to come before winter.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul greets Timothy, his dearly beloved son, remembering his tears and the unfeigned faith that dwelt first in his grandmother Lois and his mother Eunice.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Paul urges Timothy not to be ashamed of the testimony of the Lord nor of him his prisoner, testifying that Christ Jesus hath abolished death through the gospel.",
+     "from": 8,
+     "to": 12
+    },
+    {
+     "text": "He tells Timothy to hold fast the form of sound words, noting that all in Asia turned away from him, including Phygellus and Hermogenes, while Onesiphorus refreshed him in Rome.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul exhorts Timothy to be strong in grace, commit what he heard to faithful men, and endure hardness as a good soldier of Jesus Christ.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He reminds Timothy to remember Jesus Christ of the seed of David, saying he endureth all things for the elect's sakes even while suffering trouble as an evil doer.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "Paul charges Timothy to study to shew himself approved unto God and shun profane babblings, mentioning Hymenæus and Philetus who erred concerning the truth.",
+     "from": 14,
+     "to": 19
+    },
+    {
+     "text": "He compares vessels in a great house, telling Timothy to flee youthful lusts, avoid foolish questions, and in meekness instruct those that oppose themselves.",
+     "from": 20,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul writes that in the last days perilous times shall come, describing lovers of their own selves and comparing men of corrupt minds to Jannes and Jambres who withstood Moses.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He reminds Timothy of his own doctrine, patience, and persecutions at Antioch, Iconium, and Lystra, adding that evil men and seducers shall wax worse and worse.",
+     "from": 10,
+     "to": 13
+    },
+    {
+     "text": "Paul exhorts Timothy to continue in the things he learned from a child, declaring that all scripture is given by inspiration of God and is profitable for doctrine and instruction.",
+     "from": 14,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul charges Timothy to preach the word in season and out of season, saying he himself is now ready to be offered and hath fought a good fight.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He asks Timothy to come shortly, noting Demas hath forsaken him for Thessalonica, Crescens went to Galatia, Titus to Dalmatia, only Luke is with him, and Alexander did him evil.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "Paul says the Lord stood with him at his first answer and delivered him from the mouth of the lion, greets Prisca, Aquila, and the household of Onesiphorus, and asks Timothy to come before winter.",
+     "from": 16,
+     "to": 22
+    }
+   ]
+  }
+ ]
+}

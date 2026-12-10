@@ -1,0 +1,85 @@
+{
+ "volume": "nt",
+ "book": "philip",
+ "summary": {
+  "text": "Paul and Timotheus write to the saints, bishops, and deacons at Philippi, thanking God for their fellowship in the gospel and reporting that Paul's bonds in Christ have furthered the gospel. Paul urges them to be likeminded in lowliness, pointing to Christ Jesus who humbled himself unto the death of the cross, and plans to send Timotheus while sending Epaphroditus back. He warns against dogs and evil workers, counts his own Jewish gains as loss for Christ, and presses toward the mark. Finally, Paul urges Euodias and Syntyche to be of the same mind, counsels them to rejoice and pray without carefulness, and thanks them for their gift.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul and Timotheus greet the saints, bishops, and deacons at Philippi, thanking God for their fellowship and praying that their love may abound.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Paul reports that his bonds in Christ are manifest in all the palace, making brethren bolder to speak the word, whether of contention or love.",
+     "from": 12,
+     "to": 20
+    },
+    {
+     "text": "He writes that to live is Christ and to die is gain, yet expects to remain for their joy, and urges them to stand fast in one spirit.",
+     "from": 21,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul urges them to be likeminded and esteem others better than themselves, having the mind of Christ Jesus, who humbled himself unto death on a cross.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He exhorts them to work out their own salvation without murmurings, shining as lights in the world.",
+     "from": 12,
+     "to": 18
+    },
+    {
+     "text": "Paul hopes to send Timotheus soon and sends back Epaphroditus, who had been sick nigh unto death while ministering to Paul's want.",
+     "from": 19,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul warns against dogs and evil workers, recounting his own Hebrew heritage and counting all things loss for the excellency of the knowledge of Christ.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He writes that he presses toward the mark for the prize of God's high calling, warning against enemies of the cross while looking for the Saviour from heaven.",
+     "from": 12,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul beseeches Euodias and Syntyche to be of the same mind, urges all to rejoice, be careful for nothing, pray with thanksgiving, and think on true things.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He rejoices that their care flourished again, notes that they alone gave to him when he departed from Macedonia, sending even to Thessalonica, acknowledges Epaphroditus's delivery, and sends greetings.",
+     "from": 10,
+     "to": 23
+    }
+   ]
+  }
+ ]
+}

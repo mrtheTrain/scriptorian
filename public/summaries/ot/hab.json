@@ -1,0 +1,59 @@
+{
+ "volume": "ot",
+ "book": "hab",
+ "summary": {
+  "text": "The prophet Habakkuk cries out to the LORD over violence and iniquity, and the LORD answers that he is raising up the Chaldeans. Habakkuk questions how the LORD can look upon treacherous dealers, then stands upon his watch to wait for an answer. The LORD tells him to write the vision plainly, declaring that the just shall live by faith and pronouncing five woes upon the proud and idolatrous. The book closes with Habakkuk's prayer, recounting the LORD's march from Teman and Paran and rejoicing in the God of his salvation even if fields and flocks fail.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Habakkuk cries to the LORD about violence and slackened law, and the LORD answers that he is raising up the bitter and hasty Chaldeans.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Habakkuk appeals to the LORD's pure eyes and asks why the wicked devour those more righteous than themselves and drag men like fishes in a net.",
+     "from": 12,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Habakkuk stands upon his watch, and the LORD commands him to write the vision plainly on tables, stating that the just shall live by his faith.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Five woes are pronounced against covetousness, blood-built towns, drunkenness, and dumb idols, while the LORD is in his holy temple and all the earth keeps silence.",
+     "from": 6,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Habakkuk prays for the LORD to revive his work and recounts God coming from Teman and mount Paran, shaking the earth and cleaving the earth with rivers.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Though Habakkuk trembles at the coming trouble, he resolves to rejoice in the LORD even if the fig tree, vine, olive, fields, and flocks fail.",
+     "from": 16,
+     "to": 19
+    }
+   ]
+  }
+ ]
+}

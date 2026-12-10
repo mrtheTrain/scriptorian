@@ -1,0 +1,667 @@
+{
+ "volume": "ot",
+ "book": "job",
+ "summary": {
+  "text": "The book of Job tells of Job in the land of Uz, an upright man whose possessions, children, and health are taken away when Satan tests him with the LORD's leave. Job's three friends—Eliphaz, Bildad, and Zophar—sit with him and speak in turn, while Job maintains his integrity and longs to plead with God. After Elihu speaks to Job and his friends, the LORD answers Job out of the whirlwind, declaring his mighty works, turns Job's captivity, and gives him twice as much as he had before.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   8,
+   11,
+   27,
+   32,
+   38,
+   40,
+   42
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the land of Uz lives Job, a perfect and upright man with seven sons, three daughters, and great substance.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Satan comes before the LORD, receives leave to touch all that Job has, and messengers report the loss of Job's oxen, asses, sheep, camels, and children.",
+     "from": 6,
+     "to": 19
+    },
+    {
+     "text": "Job rends his mantle, falls upon the ground, worships, and blesses the name of the LORD without sinning.",
+     "from": 20,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Satan appears again before the LORD, receives leave to touch Job's bone and flesh while sparing his life, and smites Job with sore boils.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Job's wife bids him curse God and die, Job rebukes her and does not sin with his lips, and Eliphaz, Bildad, and Zophar sit with him seven days in silence.",
+     "from": 9,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Job opens his mouth and curses his day, wishing the day of his birth had perished and been covered in darkness.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Job asks why he did not die from the womb, longing for the quietness of the grave where the weary are at rest.",
+     "from": 11,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Eliphaz the Temanite answers Job, reminding him how he once strengthened the weak, and asks who ever perished being innocent.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Eliphaz tells of a spirit passing before his face by night, asking if mortal man can be more just than God.",
+     "from": 12,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Eliphaz declares that affliction comes not forth of the dust, and counsels Job to seek unto God who does great and unsearchable things.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "He says happy is the man whom God corrects, for he delivers him in six troubles and promises peace and a full age.",
+     "from": 17,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Job answers that his grief is heavier than the sand of the sea and asks that God would cut him off before his strength fails.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Job says his brethren have dealt deceitfully like a brook, asks them to teach him wherein he has erred, and pleads for them to look upon him.",
+     "from": 14,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Job describes man's appointed time upon earth, his wearisome nights, and his swift days without hope.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Job asks God why he sets him as a mark, confesses he has sinned, and asks why God does not pardon his transgression before he sleeps in the dust.",
+     "from": 11,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Bildad the Shuhite asks how long Job will speak so, saying God does not pervert judgment and will restore Job if he is pure and upright.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Bildad bids Job inquire of the former age, comparing the hypocrite's hope to a spider's web while promising God will not cast away a perfect man.",
+     "from": 8,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Job acknowledges that God is wise in heart and mighty in strength, removing mountains and commanding the sun and stars.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Job says he cannot answer God in judgment or justify himself, for there is no daysman betwixt them to lay his hand upon both.",
+     "from": 14,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Weary of his life, Job asks God not to condemn him, reminding God that his hands made and fashioned him as clay.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Job says God watches over his sin and multiplies his witnesses, and asks to be left alone a little before going to the land of darkness.",
+     "from": 13,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Zophar the Naamathite reproves Job for saying his doctrine is pure and wishes God would speak and show him the secrets of wisdom.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Zophar urges Job to prepare his heart and put away iniquity, promising he will forget his misery and lie down with none to make him afraid.",
+     "from": 13,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Job answers his friends that no doubt wisdom shall die with them, yet he has understanding as well as they, and the just upright man is laughed to scorn.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Job bids them ask the beasts, fowls, and fishes, declaring that in God's hand is the soul of every living thing and he overturns kings and nations.",
+     "from": 7,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Job calls his friends physicians of no value and declares that though God slay him, yet will he trust in him and maintain his ways.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Job asks God to withdraw his hand and let him know his transgressions and sins, asking why God hides his face and counts him an enemy.",
+     "from": 20,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Job speaks of man born of a woman as few of days and full of trouble, coming forth like a flower and fleeing as a shadow.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Job wishes God would hide him in the grave until his wrath be past and asks if a man who dies shall live again.",
+     "from": 13,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Eliphaz asks if a wise man should utter vain knowledge, accusing Job of casting off fear and restraining prayer before God.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Eliphaz declares that the wicked man travails with pain all his days and dwells in desolate cities without escaping darkness.",
+     "from": 17,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Job calls his friends miserable comforters and describes how God has delivered him to the ungodly and broken him asunder.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Job says he has sewed sackcloth upon his skin, his prayer is pure, and his witness is in heaven.",
+     "from": 15,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Job says his breath is corrupt and his days are extinct, asking God to lay down a pledge for him among mockers.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Job looks to the grave as his house and asks where his hope is when all goes down to the bars of the pit.",
+     "from": 10,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Bildad asks why Job counts his friends as beasts and declares that the light of the wicked shall be put out.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Bildad describes snares, traps, and terrors waiting for the wicked man until his remembrance perishes from the earth.",
+     "from": 7,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Job asks how long his friends will vex his soul, saying God has overthrown him and put his brethren, kinsfolk, and servants far from him.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Job cries for pity, wishes his words were graven with an iron pen in the rock, and declares that he knows his redeemer lives.",
+     "from": 21,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Zophar answers in haste that the triumphing of the wicked is short and his joy is but for a moment.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Zophar says though wickedness be sweet in the wicked man's mouth, it turns to the gall of asps within him, and God's wrath falls upon him.",
+     "from": 12,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Job asks his friends to hear him and then mock on, asking why the wicked live, become old, and are mighty in power.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Job notes that one dies in full strength and another in bitterness of soul, yet both lie down alike in the dust.",
+     "from": 17,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Eliphaz asks if a man can be profitable to God, and accuses Job of taking pledges for nought, withholding water from the weary, and sending widows away empty.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Eliphaz urges Job to acquaint himself with God, lay up his words in his heart, and return to the Almighty to be built up.",
+     "from": 15,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Job wishes he knew where he might find God to order his cause before him, though he goes forward and backward and cannot perceive him.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Job says God knows the way he takes, and when he has tried him he shall come forth as gold, for he has kept his way.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Job asks why, since times are not hidden from the Almighty, those who know him do not see his days, and tells how wicked men remove landmarks, oppress the poor, and leave the needy naked.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Job describes murderers, adulterers, and thieves who rebel against the light, saying they are exalted for a little while and then brought low.",
+     "from": 13,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Bildad declares that dominion and fear are with God, who makes peace in his high places and whose armies cannot be numbered.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He asks how man can be justified with God or how he can be clean that is born of a woman.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Job asks Bildad how he has helped him that is without power, and declares that hell is naked before God and destruction has no covering.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Job speaks of God stretching out the north over the empty place, hanging the earth upon nothing, and dividing the sea with his power.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Job continues his parable, swearing by God that his lips shall not speak wickedness and that he will not remove his integrity until he dies.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Job declares the portion of a wicked man with God, whose children multiply for the sword, whose silver the innocent divide, and whom the east wind carries away.",
+     "from": 11,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "Job describes how men mine silver, gold, iron, and brass from the earth in paths no fowl knows.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Job asks where wisdom is found, saying it cannot be bought with gold, onyx, or rubies, and that God understands its way and declares the fear of the Lord is wisdom.",
+     "from": 12,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "Job longs for the months past when God preserved him, when his children were about him, and young men and princes honored him in the gate.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Job recalls how he delivered the poor, the fatherless, and the widow, put on righteousness as a garment, and dwelt as a king in the army.",
+     "from": 12,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "Job laments that younger men whose fathers he would have disdained now hold him in derision, abhor him, and spare not to spit in his face.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Job says his bones are pierced in the night, he cries to God who hears him not, and his harp is turned to mourning.",
+     "from": 16,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "Job declares he made a covenant with his eyes, walked without vanity or deceit, and kept his heart from his neighbor's wife.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Job says he did not despise his servant's cause, withhold bread from the poor, trust in gold, or rejoice at his enemy's destruction.",
+     "from": 13,
+     "to": 32
+    },
+    {
+     "text": "Wishing his adversary had written a book, Job says he would declare the number of his steps, and ends his words.",
+     "from": 33,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "The three men cease to answer Job because he is righteous in his own eyes, and the wrath of Elihu the son of Barachel the Buzite is kindled against Job and them.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Young Elihu explains he waited for the elders to speak, and now feels constrained by the spirit within him to answer without giving flattering titles.",
+     "from": 6,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Elihu bids Job hear his speeches, saying he is formed out of the clay like Job and stands in God's stead without terror.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Elihu tells Job that God speaks once, yea twice, in dreams and visions or through chastening on a bed of pain, to keep back man's soul from the pit.",
+     "from": 12,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "Elihu calls on wise men to test Job's words, declaring that God will not do wickedly nor the Almighty pervert judgment.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Elihu asks if he that hates right shall govern, reminding Job that God accepts not princes above the poor and strikes wicked men openly.",
+     "from": 16,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "Elihu answers Job's question of what profit he has if cleansed from sin, saying man's sin or righteousness does nothing to God but touches men like himself.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Elihu says men cry out under oppression without asking for God their maker, and warns Job not to speak in vain.",
+     "from": 9,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "Elihu asks Job to suffer him a little while, declaring that God is mighty, despises not any, and opens the ears of the afflicted to discipline.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Elihu urges Job to remember to magnify God's work, pointing to the drops of water, the spreading clouds, and the light God spreads and covers.",
+     "from": 16,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "Elihu speaks of God's thunder, lightning, snow, and great rain that seal up every man's hand so all may know his work.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "He asks Job to stand still and consider the wondrous works of God, who spreads out the sky and cannot be found out, being excellent in power and judgment.",
+     "from": 14,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "The LORD answers Job out of the whirlwind, asking where Job was when he laid the foundations of the earth and shut up the sea with doors.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD asks Job if he has entered the springs of the sea, the treasures of snow and hail, or bound the sweet influences of Pleiades.",
+     "from": 16,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "The LORD asks Job if he knows the time when the wild goats bring forth, or whether the unicorn will serve him and abide by his crib.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "The LORD describes the peacock, the ostrich, and the war horse rejoicing in his strength, and asks whether the hawk flies by Job's wisdom and the eagle mounts up at his command.",
+     "from": 13,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "The LORD challenges Job to answer, and Job lays his hand upon his mouth, saying he will proceed no further.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD speaks again out of the whirlwind, bidding Job deck himself with majesty if he can, and describes behemoth, whose strength is in his loins.",
+     "from": 6,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "s": [
+    {
+     "text": "The LORD asks Job if he can draw out leviathan with a hook or make a covenant with him, noting none is so fierce as to stir him up.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD describes leviathan's scales, teeth, burning lamps from his mouth, and strength upon earth without fear.",
+     "from": 12,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "s": [
+    {
+     "text": "Job answers the LORD, confessing that he spoke what he understood not, abhors himself, and repents in dust and ashes.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD rebukes Eliphaz, Bildad, and Zophar, bids them offer a burnt offering, and turns Job's captivity when he prays for his friends.",
+     "from": 7,
+     "to": 10
+    },
+    {
+     "text": "Job's brethren comfort him, the LORD blesses his latter end more than his beginning, he has seven sons and three fair daughters, and he dies old and full of days.",
+     "from": 11,
+     "to": 17
+    }
+   ]
+  }
+ ]
+}

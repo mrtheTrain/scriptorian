@@ -1,0 +1,32 @@
+{
+ "volume": "nt",
+ "book": "3-jn",
+ "summary": {
+  "text": "The elder writes to the wellbeloved Gaius, wishing him health and rejoicing that brethren testified of his walking in the truth and his charity toward brethren and strangers. He states that he wrote unto the church, but Diotrephes, who loves preeminence, receives them not, prates against them with malicious words, and casts out of the church those who would receive the brethren. The elder urges Gaius to follow what is good and commends Demetrius, who has a good report of all men. He closes without writing more by ink and pen, hoping to see Gaius shortly face to face and sending peace and greetings from friends.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The elder greets wellbeloved Gaius, wishing him prosperity and health, and rejoices to hear of his faithfulness and charity toward brethren and strangers.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He reports that Diotrephes, loving preeminence, refuses to receive them, speaks malicious words, and casts out of the church those who would receive the brethren.",
+     "from": 9,
+     "to": 10
+    },
+    {
+     "text": "He urges Gaius to follow what is good, commends Demetrius, and hopes to see Gaius shortly face to face instead of writing with ink and pen.",
+     "from": 11,
+     "to": 14
+    }
+   ]
+  }
+ ]
+}

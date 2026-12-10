@@ -1,0 +1,754 @@
+{
+ "volume": "ot",
+ "book": "ezek",
+ "summary": {
+  "text": "Among the captives by the river of Chebar, Ezekiel sees four living creatures, wheels, and the glory of the LORD, and is sent as a watchman to Israel. Through signs and visions of Jerusalem's temple, Ezekiel portrays the coming siege and the departure of the LORD's glory, while declaring individual responsibility and Israel's past unfaithfulness. After pronouncing judgments against Ammon, Moab, Edom, the Philistines, Tyrus, Zidon, and Egypt, Ezekiel hears that Jerusalem is smitten. He then prophesies restoration: a faithful shepherd, a new heart, dry bones given breath, the defeat of Gog, and a measured temple where the LORD's glory returns.",
+  "chapters": [
+   1,
+   3,
+   4,
+   8,
+   10,
+   18,
+   25,
+   26,
+   29,
+   33,
+   34,
+   36,
+   37,
+   38,
+   40,
+   43,
+   47,
+   48
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the thirtieth year by the river of Chebar, the heavens open and Ezekiel sees a whirlwind, a great cloud, and four living creatures with four faces.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Beside the creatures are wheels within wheels full of eyes, and above a crystal firmament sits the appearance of the likeness of the glory of the LORD.",
+     "from": 15,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The Spirit enters Ezekiel and sets him on his feet, as the LORD sends him to the rebellious children of Israel whether they hear or forbear.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Ezekiel is told not to fear their words or looks, and a hand spreads before him a roll written within and without with lamentations, mourning, and woe.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Ezekiel eats the roll, which tastes as honey for sweetness, and the Spirit lifts him up and brings him to the captives at Tel-abib by Chebar.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD makes Ezekiel a watchman unto the house of Israel, then commands him to shut himself in his house, dumb until the LORD opens his mouth.",
+     "from": 16,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Ezekiel portrays a siege against Jerusalem on a tile and lies on his left side 390 days for Israel and on his right side 40 days for Judah.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD commands Ezekiel to eat measured bread and drink measured water, baking his bread over dung as a sign of famine in Jerusalem.",
+     "from": 9,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Ezekiel shaves his head and beard with a sharp knife, weighing and dividing the hair to burn a third, smite a third, and scatter a third.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD declares this is Jerusalem, which changed his judgments into wickedness, so pestilence, famine, and the sword will fall upon her inhabitants.",
+     "from": 5,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Ezekiel prophesies against the mountains of Israel, declaring that the LORD will bring a sword upon them, destroy their high places, and break their idols.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "A remnant will escape among the nations and remember the LORD with loathing for their evils, knowing that he is the LORD.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The word of the LORD declares \"An end, the end is come\" upon the four corners of the land of Israel without pity.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Silver and gold will be cast in the streets as unable to deliver them in the day of the LORD's wrath, while strangers spoil his secret place.",
+     "from": 14,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "In the sixth year, the Spirit lifts Ezekiel in visions to Jerusalem's temple, where he sees the image of jealousy and elders burning incense to creeping things.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He sees women weeping for Tammuz and twenty-five men between the porch and the altar worshipping the sun toward the east.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Six men come with slaughter weapons, one of them clothed with linen with a writer's inkhorn, and the LORD bids him mark the foreheads of those who sigh over Jerusalem's abominations.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The others slay without sparing all who lack the mark, beginning at the sanctuary, and Ezekiel falls on his face asking if all the residue of Israel will be destroyed.",
+     "from": 5,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The man clothed in linen is told to take coals of fire from between the cherubims and scatter them over the city, and a cherub puts fire into his hands as the LORD's glory fills the court.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Ezekiel sees the wheels and the four cherubims lift up their wings, and the glory of the LORD departs from the threshold to the east gate.",
+     "from": 9,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The Spirit brings Ezekiel to the east gate, where twenty-five princes devise mischief, and Pelatiah dies as Ezekiel prophesies against them.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD promises to gather the scattered exiles and give them one heart and a new spirit, while the LORD's glory ascends to the mountain east of Jerusalem.",
+     "from": 14,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Ezekiel packs his stuff for removing by day and digs through the wall at twilight with a covered face as a sign for the prince in Jerusalem.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Ezekiel eats bread with quaking and drinks water with trembling, and the LORD declares his word will no longer be prolonged.",
+     "from": 17,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The LORD pronounces woe against the foolish prophets of Israel who follow their own spirit, prophesy peace where there is none, and daub walls with untempered mortar.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Woe is also spoken against the daughters of the people who sew pillows to all armholes to hunt souls.",
+     "from": 17,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Elders of Israel sit before Ezekiel, and the LORD declares he will answer idolaters according to the multitude of their idols.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Even if Noah, Daniel, and Job were in a sinful land, they would deliver only their own souls by their righteousness.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The LORD asks what a vine tree is good for compared to forest wood, noting that when both ends are burned it is meet for no work.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "So the LORD says he will set his face against the inhabitants of Jerusalem and make the land desolate because they committed a trespass.",
+     "from": 6,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The LORD describes Jerusalem as a newborn cast out in the open field whom he bade live, clothed in silk and jewels, and made to prosper into a kingdom.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Jerusalem trusts in her own beauty, plays the harlot with the Egyptians and Assyrians, and sacrifices her children, so the LORD gathers her lovers against her; she is more corrupt than Samaria and Sodom.",
+     "from": 15,
+     "to": 52
+    },
+    {
+     "text": "The LORD will bring again the captivity of Sodom, Samaria, and Jerusalem so she bears her shame, yet he will remember his covenant and establish an everlasting covenant with her.",
+     "from": 53,
+     "to": 63
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Ezekiel speaks a riddle of two great eagles and a cedar branch planted by great waters that turned its roots toward the second eagle.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD explains that Jerusalem's king broke his covenant with Babylon and turned to Egypt, yet the LORD will plant a tender twig on Israel's high mountain.",
+     "from": 11,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "The LORD forbids the proverb about sour grapes, declaring that the soul that sins shall die and a son will not bear his father's iniquity.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "If the wicked turns from his sins he shall surely live, for the LORD has no pleasure in the death of him that dies, calling Israel to turn and live.",
+     "from": 21,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Ezekiel takes up a lamentation for Israel's princes, comparing them to young lions caught in pits and brought to Egypt and Babylon.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He compares their mother to a vine planted by waters whose strong rods are broken and burned with fire.",
+     "from": 10,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "When elders of Israel come to inquire of the LORD in the seventh year, he recounts Israel's rebellions in Egypt, the wilderness, and the promised land.",
+     "from": 1,
+     "to": 32
+    },
+    {
+     "text": "The LORD swears to rule over them with a mighty hand, purge out the rebels in the wilderness, and bring Israel back to his holy mountain.",
+     "from": 33,
+     "to": 49
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The LORD commands Ezekiel to sigh bitterly as a sharpened sword is drawn against Jerusalem and Israel.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "The king of Babylon stands at the parting of the way using divination to choose Jerusalem, while the LORD promises to overturn until he comes whose right it is.",
+     "from": 18,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Ezekiel is bidden to judge the bloody city Jerusalem, where princes shed blood, the fatherless and widow are vexed, and the LORD's sabbaths are profaned.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "The LORD says Israel is become dross to be melted in Jerusalem; her prophets, priests, princes, and people all sin, and he sought a man to stand in the gap but found none.",
+     "from": 17,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "The LORD tells a parable of two sisters, Aholah (Samaria) and Aholibah (Jerusalem), who both played the harlot with Assyria and Babylon.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Therefore the LORD stirs up Aholibah's lovers from Babylon against her, and both sisters are judged for their adulteries and the blood on their hands.",
+     "from": 22,
+     "to": 49
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "In the ninth year, tenth month, and tenth day, the LORD tells Ezekiel the king of Babylon has besieged Jerusalem, giving a parable of a boiling pot.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD takes away the desire of Ezekiel's eyes with a stroke, and Ezekiel's wife dies at evening while he refrains from mourning as a sign to Israel.",
+     "from": 15,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "The LORD pronounces judgments against the Ammonites and Moab for rejoicing over the desolation of Israel's sanctuary and Judah.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He also declares vengeance upon Edom and the Philistines for dealing revengefully against Judah.",
+     "from": 12,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "In the eleventh year, because Tyrus rejoiced at Jerusalem's fall, the LORD brings many nations and Nebuchadrezzar against Tyrus to scrape her dust.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The princes of the sea lay aside their robes and lament over Tyrus as she is brought down to the pit, never to be found again.",
+     "from": 15,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Ezekiel takes up a lamentation for Tyrus, describing her as a glorious ship built with fir, cedar, oak, and ivory, trading with many nations.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "Her rowers bring her into great waters where the east wind breaks her, and all mariners and merchants weep over her fall.",
+     "from": 26,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "The LORD rebukes the prince of Tyrus for saying \"I am a God,\" comparing the king of Tyrus to an anointed cherub in Eden cast out for iniquity.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The LORD sets his face against Zidon and promises to gather the house of Israel to dwell safely in their own land.",
+     "from": 20,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "In the tenth year, the LORD speaks against Pharaoh king of Egypt as a great dragon in the rivers, promising to make Egypt desolate forty years.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "In the twenty-seventh year, the LORD promises to give the land of Egypt to Nebuchadrezzar as wages for his army's labour against Tyrus.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "The LORD declares a day of clouds near for Egypt and Ethiopia, naming Pathros, Zoan, No, Sin, Aven, Pi-beseth, and Tehaphnehes.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "In the eleventh year, the LORD declares he has broken Pharaoh's arm and will strengthen the arms of the king of Babylon.",
+     "from": 20,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "In the eleventh year, the LORD compares Pharaoh to the Assyrian, a tall cedar in Lebanon whose boughs sheltered all fowls and beasts.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Because its heart was lifted up in height, strangers cut it down and cast it to hell, showing what will happen to Pharaoh.",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "In the twelfth year, Ezekiel laments for Pharaoh, saying the LORD will spread his net over him and cover the sun and stars with darkness.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Ezekiel wails for Egypt going down to the pit among Asshur, Elam, Meshech, Tubal, Edom, and the Zidonians.",
+     "from": 17,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "The LORD again sets Ezekiel as a watchman to warn the wicked, declaring he has no pleasure in their death.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "In the twelfth year, one who escaped from Jerusalem reports \"The city is smitten,\" and the LORD opens Ezekiel's mouth while rebuking the people who hear without doing.",
+     "from": 21,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "The LORD pronounces woe against the shepherds of Israel who feed themselves instead of the flock, promising to search out his sheep himself.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "The LORD will judge between cattle and cattle, set up one shepherd, even David, over them, and make a covenant of peace.",
+     "from": 17,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "The LORD sets his face against mount Seir because it had a perpetual hatred and shed the blood of Israel in their calamity.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Because Seir claimed the two countries as its own, the LORD will make mount Seir desolate when all the earth rejoices.",
+     "from": 10,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "Ezekiel prophesies to the mountains of Israel that they will shoot forth branches and be tilled and inhabited by Israel.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "For his holy name's sake, the LORD promises to sprinkle clean water on Israel, give them a new heart and spirit, and rebuild the waste cities.",
+     "from": 16,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "The hand of the LORD sets Ezekiel in a valley full of dry bones, and as he prophesies, the bones come together, receive breath, and stand as an exceeding great army.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD tells Ezekiel to join two sticks for Judah and Ephraim into one, promising to make them one nation under one king with his sanctuary among them.",
+     "from": 15,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "The LORD sets his face against Gog of the land of Magog, prince of Meshech and Tubal, who comes with Persia, Ethiopia, and Libya against Israel's unwalled villages.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "When Gog comes up in the latter days, the LORD will call a sword against him with pestilence, rain, hailstones, and fire so many nations know the LORD.",
+     "from": 14,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "The LORD strikes Gog's bow and arrows, giving him to ravenous birds and beasts upon the mountains of Israel while Israel burns the weapons seven years.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Birds and beasts gather to the LORD's great sacrifice, and the LORD promises to bring again the captivity of Jacob and pour his spirit on Israel.",
+     "from": 17,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "In the twenty-fifth year of their captivity, God brings Ezekiel to a high mountain in Israel, where a man with a measuring reed measures the temple gates.",
+     "from": 1,
+     "to": 27
+    },
+    {
+     "text": "The man measures the inner court, the chambers, the tables for burnt offerings, and the porch of the house.",
+     "from": 28,
+     "to": 49
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "s": [
+    {
+     "text": "The man brings Ezekiel to the temple and measures the posts, the door, the most holy place, and the side chambers round about.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He measures the building behind the separate place and describes the carved cherubims and palm trees on the walls and doors.",
+     "from": 15,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "s": [
+    {
+     "text": "The man brings Ezekiel into the utter court and measures the chambers for the priests to eat the most holy things and lay their garments.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He measures the four sides of the wall round about, five hundred reeds on each side, separating the sanctuary from the profane place.",
+     "from": 15,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "s": [
+    {
+     "text": "Ezekiel sees the glory of the God of Israel return from the east gate and fill the house, promising to dwell among Israel for ever.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "The measurements of the altar are given along with ordinances for consecrating it with offerings over seven days.",
+     "from": 13,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "s": [
+    {
+     "text": "The outer east gate remains shut because the LORD entered by it, and the LORD forbids uncircumcised strangers from entering his sanctuary.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The priests the Levites, sons of Zadok, are instructed on their linen garments, marriages, judgments, and inheritance.",
+     "from": 15,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "s": [
+    {
+     "text": "A holy portion of the land is measured as an oblation for the sanctuary, priests, Levites, the city, and the prince.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Princes are commanded to use just balances and weights, and offerings for the feasts and passover are appointed.",
+     "from": 9,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "s": [
+    {
+     "text": "The gate of the inner court toward the east is opened on sabbaths and new moons, with laws for the prince's worship and offerings.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Rules are given for the prince's inheritance to his sons and servants, and Ezekiel is shown the boiling places for the sacrifices.",
+     "from": 16,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "s": [
+    {
+     "text": "Waters issue from under the threshold of the house eastward, growing from ankle-deep to a river that heals the sea and supports trees with healing leaves.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "The LORD appoints the borders of the land to be divided by inheritance among the twelve tribes of Israel and the strangers among them.",
+     "from": 13,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "s": [
+    {
+     "text": "The land is apportioned from north to south among Dan, Asher, Naphtali, Manasseh, Ephraim, Reuben, Judah, the holy oblation, Benjamin, Simeon, Issachar, Zebulun, and Gad.",
+     "from": 1,
+     "to": 29
+    },
+    {
+     "text": "The twelve gates of the city are named after the tribes of Israel, and the city's name from that day shall be \"The LORD is there.\"",
+     "from": 30,
+     "to": 35
+    }
+   ]
+  }
+ ]
+}

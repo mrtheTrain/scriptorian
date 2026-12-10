@@ -1,0 +1,468 @@
+{
+ "volume": "nt",
+ "book": "rev",
+ "summary": {
+  "text": "On the isle of Patmos, John sees Jesus Christ amid seven golden candlesticks and records letters to seven churches in Asia (1–3). Taken in spirit to heaven's throne, John sees a book with seven seals opened by the Lamb, followed by the sealing of Israel's tribes, a great multitude, seven trumpets, and two witnesses (4–11). Visions follow of a woman and a great red dragon, two beasts, the Lamb on mount Sion, seven angels pouring seven vials of wrath, the judgment of Babylon, and the marriage of the Lamb (12–19). Finally, Satan is bound a thousand years and judged, and John sees a new heaven, a new earth, and new Jerusalem (20–22).",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "God gives this Revelation to Jesus Christ, who sends it by his angel to John, who greets the seven churches in Asia.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "On the isle of Patmos on the Lord's day, John hears a great voice as of a trumpet telling him to write to the seven churches.",
+     "from": 9,
+     "to": 11
+    },
+    {
+     "text": "John turns and sees one like unto the Son of man amid seven golden candlesticks, holding seven stars, who explains the stars and candlesticks.",
+     "from": 12,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "John is told to write to the church of Ephesus, commending its labour and hatred of the Nicolaitans, yet reproving it for leaving its first love.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He writes to Smyrna of coming tribulation and imprisonment, and to Pergamos, where Antipas was slain and some hold the doctrine of Balaam, who taught Balac to cast a stumblingblock.",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "text": "He writes to Thyatira, commending its works and charity while reproving it for suffering that woman Jezebel, who calls herself a prophetess.",
+     "from": 18,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "John is told to write to the church in Sardis, warning it to be watchful and strengthen what remains, though a few have not defiled their garments.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He writes to Philadelphia, where an open door is set before it and it has kept the word of patience.",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "text": "He writes to the Laodiceans, who are neither cold nor hot, counseling them to buy gold, white raiment, and eyesalve, and saying he stands at the door and knocks.",
+     "from": 14,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "A door is opened in heaven, and John sees a throne with one sitting upon it, surrounded by a rainbow and four and twenty elders in white raiment.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Before the throne is a sea of glass, and four beasts full of eyes rest not day and night, crying, \"Holy, holy, holy, Lord God Almighty\".",
+     "from": 6,
+     "to": 8
+    },
+    {
+     "text": "When the four beasts give glory to him on the throne, the four and twenty elders fall down, cast their crowns before the throne, and worship him.",
+     "from": 9,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "John sees a book sealed with seven seals in the right hand of him on the throne, and weeps because no man is found worthy to open it.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "One of the elders tells John that the Lion of the tribe of Juda has prevailed, and John sees a Lamb as it had been slain take the book.",
+     "from": 5,
+     "to": 7
+    },
+    {
+     "text": "The four beasts and four and twenty elders sing a new song to the Lamb, and ten thousand times ten thousand angels and every creature praise the Lamb and him on the throne.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The Lamb opens the first four seals, and four horses go forth in turn: white, red, black, and a pale horse named Death, with Hell following.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "At the fifth seal, John sees under the altar the souls of them that were slain for the word of God, who receive white robes.",
+     "from": 9,
+     "to": 11
+    },
+    {
+     "text": "At the sixth seal, there is a great earthquake, the sun becomes black, the moon becomes as blood, and kings and men hide in dens and rocks.",
+     "from": 12,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Four angels hold the four winds while another angel seals a hundred and forty and four thousand from all the tribes of the children of Israel.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "After this, John beholds a great multitude of all nations, clothed with white robes and palms in their hands, standing before the throne and the Lamb.",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "text": "One of the elders tells John these came out of great tribulation, and the Lamb shall feed them and God shall wipe away all tears.",
+     "from": 13,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "When the seventh seal is opened, there is silence in heaven for half an hour, and seven angels are given seven trumpets while incense rises with prayers.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The first three angels sound, bringing hail and fire, a great mountain cast into the sea, and a star called Wormwood that makes waters bitter.",
+     "from": 7,
+     "to": 11
+    },
+    {
+     "text": "The fourth angel sounds, smiting a third part of the sun, moon, and stars, and an angel flying through heaven cries woe to the earth's inhabiters.",
+     "from": 12,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "At the fifth trumpet, a star falls and opens the bottomless pit, releasing locusts shaped like horses under a king named Abaddon or Apollyon.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "At the sixth trumpet, four angels bound in the great river Euphrates are loosed with an army of horsemen whose fire, smoke, and brimstone slay a third of men.",
+     "from": 13,
+     "to": 19
+    },
+    {
+     "text": "The rest of the men who were not killed by these plagues repented not of the works of their hands, murders, sorceries, fornication, or thefts.",
+     "from": 20,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "John sees a mighty angel clothed with a cloud and a rainbow upon his head, holding a little book open, who cries and seven thunders utter voices.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The angel lifts his hand to heaven and swears that there should be time no longer, and when the seventh angel sounds, God's mystery should be finished.",
+     "from": 5,
+     "to": 7
+    },
+    {
+     "text": "A voice from heaven bids John take the little book and eat it, and it is sweet as honey in his mouth but bitter in his belly.",
+     "from": 8,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "John is given a reed to measure the temple, and two witnesses prophesy a thousand two hundred and threescore days until the beast kills them.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "After three days and an half, the Spirit of life enters them, they ascend to heaven in a cloud, and a great earthquake destroys a tenth of the city.",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "text": "The seventh angel sounds, voices in heaven proclaim the Lord's reign, the elders worship, and the temple of God is opened in heaven.",
+     "from": 15,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "A great wonder appears in heaven: a woman clothed with the sun brings forth a man child, whom a great red dragon seeks to devour, but he is caught up to God.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Michael and his angels fight against the dragon and his angels in heaven, and the great dragon, called the Devil and Satan, is cast out into the earth.",
+     "from": 7,
+     "to": 12
+    },
+    {
+     "text": "The dragon persecutes the woman, who is given two wings of a great eagle to fly into the wilderness, and the dragon goes to make war with her remnant.",
+     "from": 13,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "John sees a beast with seven heads and ten horns rise out of the sea, receiving power from the dragon and making war with the saints.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He then sees another beast come up out of the earth with two horns like a lamb, doing great wonders and making an image to the first beast.",
+     "from": 11,
+     "to": 15
+    },
+    {
+     "text": "This second beast causes all to receive a mark in their right hand or forehead so none may buy or sell without it, and its number is six hundred threescore and six.",
+     "from": 16,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "John sees a Lamb standing on mount Sion with an hundred forty and four thousand singing a new song before the throne.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Three angels fly through heaven preaching the everlasting gospel, declaring that Babylon is fallen, and warning against worshiping the beast.",
+     "from": 6,
+     "to": 13
+    },
+    {
+     "text": "One like unto the Son of man sits on a white cloud with a sharp sickle and reaps the earth, and another angel gathers the vine into God's winepress.",
+     "from": 14,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "John sees seven angels having the seven last plagues, and those who had gotten the victory over the beast stand on a sea of glass singing the song of Moses and the Lamb.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The temple of the tabernacle of the testimony in heaven is opened, and one of the four beasts gives the seven angels seven golden vials full of God's wrath.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "A great voice commands the seven angels to pour out their vials, bringing noisome sores, turning the sea and rivers to blood, and scorching men with fire.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The fifth and sixth vials bring darkness upon the beast's seat and dry up the great river Euphrates, and unclean spirits like frogs gather the kings to a place called Armageddon.",
+     "from": 10,
+     "to": 16
+    },
+    {
+     "text": "The seventh angel pours his vial into the air, a voice says, \"It is done,\" great Babylon is remembered before God, and great hail falls upon men.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "One of the seven angels shows John a woman arrayed in purple and scarlet sitting upon a scarlet coloured beast, with \"MYSTERY, BABYLON THE GREAT\" written upon her forehead.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The angel explains the mystery of the woman and the beast with seven heads and ten horns, saying the ten horns are ten kings who shall make war with the Lamb.",
+     "from": 7,
+     "to": 14
+    },
+    {
+     "text": "He tells John that the waters are peoples and nations, the ten horns shall hate the whore and burn her with fire, and the woman is that great city.",
+     "from": 15,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Another angel comes down from heaven crying mightily that Babylon the great is fallen, and a voice calls God's people to come out of her.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The kings of the earth, the merchants, and the shipmasters stand afar off weeping and mourning over her destruction in one hour.",
+     "from": 9,
+     "to": 19
+    },
+    {
+     "text": "A mighty angel casts a great millstone into the sea, declaring that Babylon shall be thrown down and found no more at all.",
+     "from": 20,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "John hears a great voice of much people in heaven praising God for judging the great whore and rejoicing that the marriage of the Lamb is come.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "John sees heaven opened and one called Faithful and True riding a white horse, followed by the armies of heaven upon white horses.",
+     "from": 11,
+     "to": 16
+    },
+    {
+     "text": "The beast and the kings of the earth gather to make war, and the beast and false prophet are cast alive into a lake of fire.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "An angel comes down with the key of the bottomless pit and binds Satan for a thousand years, while the souls of beheaded martyrs reign with Christ.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "After the thousand years, Satan is loosed and gathers Gog and Magog against the saints, until fire devours them and the devil is cast into the lake of fire.",
+     "from": 7,
+     "to": 10
+    },
+    {
+     "text": "John sees a great white throne where the dead are judged out of the books and the book of life, and death and hell are cast into the lake of fire.",
+     "from": 11,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "John sees a new heaven and a new earth, and the holy city, new Jerusalem, coming down from God, where God shall wipe away all tears.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "One of the seven angels shows John the great city, holy Jerusalem, having twelve gates with the names of Israel's twelve tribes and twelve foundations named for the Lamb's apostles.",
+     "from": 9,
+     "to": 14
+    },
+    {
+     "text": "The angel measures the city, built of pure gold with gates of pearl, which needs no sun or moon because the glory of God and the Lamb are its light.",
+     "from": 15,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "The angel shows John a pure river of water of life proceeding from the throne of God and the Lamb, with the tree of life bearing twelve manner of fruits.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The angel affirms these sayings are faithful and true, forbids John to worship him, and Jesus testifies that he is the root and offspring of David and the bright and morning star.",
+     "from": 6,
+     "to": 17
+    },
+    {
+     "text": "A warning is given against adding to or taking away from the words of this prophecy, and John closes with, \"Even so, come, Lord Jesus.\"",
+     "from": 18,
+     "to": 21
+    }
+   ]
+  }
+ ]
+}

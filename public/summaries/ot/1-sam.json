@@ -1,0 +1,597 @@
+{
+ "volume": "ot",
+ "book": "1-sam",
+ "summary": {
+  "text": "Hannah prays for a son at Shiloh and lends Samuel to the LORD under Eli the priest. The LORD calls Samuel, and after the Philistines capture the ark and return it, Samuel judges Israel. When Israel asks for a king, Samuel anoints Saul of Benjamin. Saul wins early battles, yet disobeys the LORD and is rejected. Samuel then anoints David, who slays Goliath of Gath and wins Jonathan's friendship. Envious of David, Saul pursues him through the wilderness while David twice spares Saul's life. At the end, Saul and his sons die in battle against the Philistines on mount Gilboa.",
+  "chapters": [
+   1,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11,
+   13,
+   15,
+   16,
+   17,
+   18,
+   24,
+   26,
+   31
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Elkanah goes yearly to Shiloh to worship, where his barren wife Hannah weeps and vows to give a son to the LORD.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Eli the priest sees her praying silently, blesses her, and Hannah conceives and bears Samuel.",
+     "from": 12,
+     "to": 20
+    },
+    {
+     "text": "After weaning Samuel, Hannah brings him to the house of the LORD in Shiloh and lends him to the LORD.",
+     "from": 21,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Hannah prays and rejoices in the LORD, who brings low and lifts up.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Samuel ministers before the LORD while Eli's sons, Hophni and Phinehas, sin against the offerings and lay with the women at the door.",
+     "from": 11,
+     "to": 26
+    },
+    {
+     "text": "A man of God warns Eli that his house shall be cut off and his two sons shall die in one day.",
+     "from": 27,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD calls Samuel three times in the night while he sleeps near the ark, and Eli perceives that the LORD called the child.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD tells Samuel He will judge Eli's house for ever, and Samuel tells Eli every whit in the morning.",
+     "from": 10,
+     "to": 18
+    },
+    {
+     "text": "Samuel grows, the LORD is with him, and all Israel knows that Samuel is established to be a prophet of the LORD.",
+     "from": 19,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Israel fights the Philistines and brings the ark of the covenant from Shiloh into the camp.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The Philistines smite Israel, take the ark of God, and slay Hophni and Phinehas.",
+     "from": 10,
+     "to": 11
+    },
+    {
+     "text": "When Eli hears that the ark is taken, he falls backward from his seat and dies, and Phinehas's wife dies bearing I-chabod.",
+     "from": 12,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The Philistines bring the ark into the house of Dagon at Ashdod, where Dagon falls upon his face before the ark.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD smites Ashdod, Gath, and Ekron with emerods wherever the ark is carried, until the Philistines resolve to send it away.",
+     "from": 6,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The Philistines put the ark upon a new cart drawn by two milch kine with five golden emerods and five golden mice as a trespass offering.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The kine take the straight way to Beth-shemesh, where the men rejoice, offer the kine, and are smitten for looking into the ark.",
+     "from": 12,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The men of Kirjath-jearim fetch the ark to the house of Abinadab, where it abides twenty years.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Samuel gathers Israel to Mizpeh to put away strange gods, and the LORD thunders upon the Philistines so Israel smites them.",
+     "from": 3,
+     "to": 11
+    },
+    {
+     "text": "Samuel sets up a stone called Eben-ezer and judges Israel all the days of his life.",
+     "from": 12,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "When Samuel is old, his sons walk not in his ways, so the elders of Israel ask him to make them a king.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Samuel prays to the LORD, who bids him hearken to the people and shew them the manner of the king that shall reign over them.",
+     "from": 6,
+     "to": 18
+    },
+    {
+     "text": "The people refuse to obey Samuel's voice and insist on having a king.",
+     "from": 19,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Saul, a choice young man of Benjamin, goes with his servant to seek his father Kish's lost asses and comes to Samuel's city.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD tells Samuel that Saul shall reign over His people, and Samuel honours Saul at the feast and speaks with him on the housetop.",
+     "from": 15,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Samuel pours a vial of oil upon Saul's head, kisses him, and gives him three signs that come to pass that day.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Samuel gathers Israel at Mizpeh, where Saul is taken by lot, found hid among the stuff, and proclaimed king.",
+     "from": 14,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Nahash the Ammonite encamps against Jabesh-gilead and demands to thrust out all their right eyes.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The Spirit of God comes upon Saul, who gathers Israel and Judah, slays the Ammonites, and has his kingdom renewed at Gilgal.",
+     "from": 5,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Samuel testifies before all Israel that he has defrauded no man and recounts how the LORD delivered their fathers.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Samuel calls unto the LORD for thunder and rain in wheat harvest, and the people fear and ask him to pray for them.",
+     "from": 13,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Jonathan smites the garrison of the Philistines in Geba, and Israel gathers to Saul at Gilgal.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Saul grows impatient waiting for Samuel and offers the burnt offering himself, and Samuel tells him his kingdom shall not continue.",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "text": "The Philistines send out three companies of spoilers while Israel has neither sword nor spear save Saul and Jonathan.",
+     "from": 15,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Jonathan and his armourbearer climb between two sharp rocks at Michmash and slay twenty Philistines, causing a trembling in the host.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Saul and Israel pursue the Philistines, though Saul has charged the people not to eat until evening, and Jonathan, not hearing the oath, tastes honey.",
+     "from": 16,
+     "to": 30
+    },
+    {
+     "text": "The people eat the spoil with the blood, Saul builds an altar, and when lots reveal Jonathan, the people rescue him from death.",
+     "from": 31,
+     "to": 46
+    },
+    {
+     "text": "Saul fights against all his enemies on every side and gathers valiant men unto him.",
+     "from": 47,
+     "to": 52
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Samuel sends Saul to destroy Amalek utterly, yet Saul spares Agag the king and the best of the sheep and oxen.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Samuel confronts Saul at Gilgal and declares that the LORD hath rejected him from being king because he rejected the word of the LORD.",
+     "from": 10,
+     "to": 29
+    },
+    {
+     "text": "Saul confesses his sin, Samuel hews Agag in pieces before the LORD in Gilgal, and Samuel mourns for Saul.",
+     "from": 30,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The LORD sends Samuel to Beth-lehem to anoint one of Jesse's sons, passing by seven sons until David is brought from keeping the sheep.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "An evil spirit from the LORD troubles Saul, and David is brought to play the harp before Saul and becomes his armourbearer.",
+     "from": 14,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Goliath of Gath, a champion of the Philistines, defies the armies of Israel in the valley of Elah.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jesse sends David with food to his brethren, and David hears Goliath and tells Saul he will fight the Philistine.",
+     "from": 12,
+     "to": 37
+    },
+    {
+     "text": "Refusing Saul's armour, David takes five smooth stones and his sling, strikes Goliath in the forehead, and cuts off his head with Goliath's sword.",
+     "from": 38,
+     "to": 51
+    },
+    {
+     "text": "Israel pursues the Philistines to Ekron, and Abner brings David before Saul with Goliath's head in his hand.",
+     "from": 52,
+     "to": 58
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Jonathan makes a covenant with David and gives him his robe and weapons, and Saul sets David over the men of war.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "When the women sing that Saul hath slain his thousands and David his ten thousands, Saul eyes David and casts a javelin at him.",
+     "from": 6,
+     "to": 16
+    },
+    {
+     "text": "Saul promises Merab and then gives his daughter Michal to David after David slays two hundred Philistines.",
+     "from": 17,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Jonathan speaks well of David to Saul, yet Saul again seeks to smite David to the wall with a javelin.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Michal lets David down through a window and lays an image in the bed to deceive Saul's messengers.",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "text": "David flees to Samuel at Ramah, and Saul's messengers and Saul himself prophesy when the Spirit of God comes upon them.",
+     "from": 18,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "David asks Jonathan why Saul seeks his life, and they make a covenant with a sign of three arrows.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "At the new moon feast Saul's anger burns against Jonathan for defending David, and Saul casts a javelin at his son.",
+     "from": 24,
+     "to": 34
+    },
+    {
+     "text": "Jonathan shoots the arrows in the field, weeps with David, and sends him away in peace.",
+     "from": 35,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "David comes to Ahimelech the priest at Nob and receives hallowed bread and the sword of Goliath.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "David flees to Achish king of Gath, feigns madness at the gate, and departs.",
+     "from": 10,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "David escapes to the cave Adullam, where four hundred distressed men gather to him, and he leaves his parents with the king of Moab.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Doeg the Edomite tells Saul that Ahimelech helped David, so Saul commands Doeg to slay eighty and five priests at Nob.",
+     "from": 6,
+     "to": 19
+    },
+    {
+     "text": "Abiathar, one son of Ahimelech, escapes to David, who promises to keep him safe.",
+     "from": 20,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "David inquires of the LORD and saves the inhabitants of Keilah from the Philistines.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "David abides in the wilderness of Ziph, where Jonathan strengthens his hand in God, and Saul pursues David until a Philistine raid calls Saul away.",
+     "from": 14,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Saul enters a cave in En-gedi where David and his men are hidden, and David cuts off the skirt of Saul's robe without slaying him.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "David calls after Saul outside the cave, shows him the skirt, and Saul weeps and acknowledges that David shall surely be king.",
+     "from": 8,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Samuel dies and is buried at Ramah, and David sends men to Nabal at Carmel to ask for food, which Nabal churlishly refuses.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Nabal's wife Abigail meets David with a present of bread, wine, sheep, and fruit, turning David back from shedding blood.",
+     "from": 14,
+     "to": 35
+    },
+    {
+     "text": "The LORD smites Nabal so he dies ten days later, and David takes Abigail to wife.",
+     "from": 36,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "The Ziphites tell Saul where David hides, so Saul encamps in the hill of Hachilah.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "David and Abishai enter Saul's camp by night while a deep sleep from the LORD falls on them, and David takes Saul's spear and cruse of water.",
+     "from": 5,
+     "to": 12
+    },
+    {
+     "text": "From afar David reproves Abner and speaks to Saul, who blesses David and returns to his place.",
+     "from": 13,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "David goes to Achish king of Gath with six hundred men and receives Ziklag to dwell in.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "David invades the Geshurites, Gezrites, and Amalekites while letting Achish believe he raided Judah.",
+     "from": 8,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "The Philistines gather against Israel, and Saul is afraid because the LORD answers him not by dreams, Urim, or prophets.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Saul disguises himself by night and visits a woman with a familiar spirit at En-dor, asking her to bring up Samuel.",
+     "from": 7,
+     "to": 14
+    },
+    {
+     "text": "Samuel tells Saul that the LORD hath rent the kingdom from him and that Israel shall fall into the hand of the Philistines.",
+     "from": 15,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "The princes of the Philistines refuse to let David go with them to battle, fearing he will turn against them.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Achish tells David he is good in his sight, yet sends him and his men back to the land of the Philistines.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "David and his men return to Ziklag and find it burned by the Amalekites, who carried away their wives and children.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "After inquiring of the LORD, David pursues the Amalekites with four hundred men, guided by a sick Egyptian servant.",
+     "from": 7,
+     "to": 15
+    },
+    {
+     "text": "David smites the Amalekites, recovers all the captives and spoil, and shares the spoil equally with those who stayed by the stuff.",
+     "from": 16,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The Philistines fight against Israel on mount Gilboa, slay Jonathan, Abinadab, and Malchi-shua, and wound Saul sorely with arrows.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Saul falls upon his own sword, and the Philistines fasten his body and his sons' bodies to the wall of Beth-shan.",
+     "from": 4,
+     "to": 10
+    },
+    {
+     "text": "Valiant men of Jabesh-gilead take down the bodies by night, burn them at Jabesh, and bury their bones under a tree.",
+     "from": 11,
+     "to": 13
+    }
+   ]
+  }
+ ]
+}

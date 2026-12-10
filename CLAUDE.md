@@ -94,7 +94,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (`scripts/lib/summaries-check.mjs`, tested) catches bad or skipped ranges, names the volume's
   text never capitalizes, and quotations that aren't word for word; it can't tell whether a sentence
   says what its verses say, so every new summary must still be read against its verses. Descriptive
-  only: no doctrine or application, never the Church's chapter headings. Book of Mormon and Doctrine and Covenants (sections 1-138; the Official Declarations are not in our text) done.
+  only: no doctrine or application, never the Church's chapter headings. All five volumes done (D&C sections 1-138; the Official Declarations are not in our text).
+  Names in summaries follow the text's spelling (KJV hyphens and æ: Beth-el, Cæsar); words of book
+  and volume titles count as names.
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).

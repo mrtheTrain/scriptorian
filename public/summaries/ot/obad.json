@@ -1,0 +1,32 @@
+{
+ "volume": "ot",
+ "book": "obad",
+ "summary": {
+  "text": "The vision of Obadiah declares the LORD's word against Edom, who dwells in the clefts of the rock and trusts in pride. The LORD says Edom will be brought down, robbed, and cut off for violence against his brother Jacob, because Edom stood by and rejoiced when strangers carried away Jerusalem's substance and cast lots upon the city. The book concludes with the day of the LORD near upon all heathen, promising deliverance upon mount Zion and declaring that the kingdom shall be the LORD's.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The vision of Obadiah declares that the LORD will bring down proud Edom from the clefts of the rock and destroy the wise men out of the mount of Esau.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Edom is rebuked for violence against his brother Jacob, rejoicing over Judah's destruction, and cutting off fugitives when strangers entered Jerusalem.",
+     "from": 10,
+     "to": 14
+    },
+    {
+     "text": "The day of the LORD is declared near upon all heathen, while deliverance shall be upon mount Zion, Israel shall possess the land, and the kingdom shall be the LORD's.",
+     "from": 15,
+     "to": 21
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2369 @@
+{
+ "volume": "ot",
+ "book": "ps",
+ "summary": {
+  "text": "The book of Psalms gathers prayers, laments, thanksgivings, and songs of praise to the LORD. Opening with the blessed man who delights in the law of the LORD and the King set upon Zion, the psalms voice cries for deliverance from enemies, confessions of sin, and trust in the LORD as shepherd, rock, and refuge. Many chapters recount the LORD's covenant with David and his mighty works for Israel from Egypt and the wilderness into Jerusalem and Zion, alongside songs of longing for the house of God, the law of the LORD, and the exiles by the rivers of Babylon. The book closes with calls for all creation and everything that hath breath to praise the LORD.",
+  "chapters": [
+   1,
+   2,
+   22,
+   23,
+   51,
+   72,
+   78,
+   89,
+   105,
+   119,
+   122,
+   137,
+   150
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Blessed is the man that walketh not in the counsel of the ungodly, but his delight is in the law of the LORD.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The ungodly are like the chaff which the wind driveth away, and the way of the ungodly shall perish while the LORD knoweth the way of the righteous.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The heathen rage and the kings of the earth set themselves against the LORD and his anointed, while he that sitteth in the heavens laughs and sets his king upon his holy hill of Zion.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The king declares the decree that the LORD called him his Son, and the kings and judges of the earth are warned to serve the LORD with fear and kiss the Son.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The psalmist cries to the LORD as his enemies increase and say there is no help for him in God, yet calls the LORD a shield for him.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He lies down, sleeps, and awakes because the LORD sustains him, and asks the LORD to save him and bless his people.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The psalmist asks the God of his righteousness to hear him in distress and asks the sons of men how long they will turn his glory into shame.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He urges offering sacrifices of righteousness and trusting in the LORD, saying he will both lay him down in peace and sleep.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to give ear to his words in the morning, noting that God hath no pleasure in wickedness.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He says he will come into God's house and worship toward his holy temple, asking the LORD to lead him and let them that trust in him rejoice.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD not to rebuke him in anger, saying his bones are vexed and asking how long.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He is weary with groaning and waters his couch with tears, then bids workers of iniquity depart because the LORD hath heard his weeping.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The psalmist puts his trust in the LORD to save him from them that persecute him, asking the LORD to judge him according to his righteousness.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He says God is angry with the wicked every day, describes the wicked falling into the ditch he made, and praises the name of the LORD most high.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The psalmist declares how excellent is the LORD's name in all the earth and asks what man is when considering the heavens, moon, and stars.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He says God made man a little lower than the angels and put all things, sheep, oxen, beasts, fowl, and fish, under his feet.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The psalmist praises the LORD with his whole heart because his enemies are turned back and the LORD sits in the throne judging right.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He calls for singing praises to the LORD which dwelleth in Zion and asks for mercy against them that hate him, that the heathen may know they are but men.",
+     "from": 11,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The psalmist asks why the LORD stands afar off while the wicked in his pride persecutes the poor and says in his heart that God hath forgotten.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He asks the LORD to arise, lift up his hand, and break the arm of the wicked, declaring that \"the LORD is King\" for ever and ever.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The psalmist says he puts his trust in the LORD even when told to flee as a bird to the mountain while the wicked bend their bow.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He declares that the LORD is in his holy temple, his eyes behold the children of men, and his countenance doth behold the upright.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD for help because the godly man ceaseth and men speak vanity and flattering lips with a double heart.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD says he will arise for the oppression of the poor, and the psalmist calls the words of the LORD pure words as silver tried in a furnace.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The psalmist asks how long the LORD will forget him and hide his face, and asks the LORD to lighten his eyes lest he sleep the sleep of death.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He fears his enemy will say he has prevailed, yet trusts in the LORD's mercy and will sing unto the LORD because he hath dealt bountifully with him.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "The fool hath said in his heart there is no God, and the LORD looked down from heaven to see if any understood and sought God.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The workers of iniquity eat up God's people as they eat bread and are in great fear, and the psalmist longs for salvation out of Zion for Jacob and Israel.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The psalmist asks who shall abide in the LORD's tabernacle and dwell in his holy hill, and answers: he that walketh uprightly and speaketh the truth in his heart.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Such a one backbiteth not, honoureth them that fear the LORD, sweareth to his own hurt and changeth not, and putteth not out his money to usury.",
+     "from": 3,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The psalmist asks God to preserve him, saying the LORD is the portion of his inheritance and his lines are fallen in pleasant places.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He blesses the LORD who gives him counsel, sets the LORD always before him, and says God will not leave his soul in hell.",
+     "from": 7,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to hear the right and attend unto his cry, asking to be kept as the apple of the eye under the shadow of his wings.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He describes the wicked who compass him about like a lion, and asks the LORD to deliver his soul, saying he will behold God's face in righteousness.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "The psalmist loves the LORD as his rock and fortress, telling how the sorrows of death compassed him until he cried to the LORD.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The earth shook, smoke went out of his nostrils, and the LORD rode upon a cherub in thick darkness to draw him out of many waters.",
+     "from": 7,
+     "to": 19
+    },
+    {
+     "text": "He declares that the LORD rewarded him according to his righteousness, girded him with strength for battle, and delivered him from the strivings of the people.",
+     "from": 20,
+     "to": 45
+    },
+    {
+     "text": "He gives thanks unto the LORD among the heathen, saying God sheweth mercy to his anointed, to David, and to his seed for evermore.",
+     "from": 46,
+     "to": 50
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "The heavens declare the glory of God and the firmament sheweth his handywork, with a tabernacle set for the sun coming out as a bridegroom.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The law of the LORD is called perfect and more to be desired than gold, and the psalmist prays that the words of his mouth be acceptable.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "The speaker asks that the LORD hear in the day of trouble, send help from the sanctuary, and strengthen out of Zion.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He knows the LORD saveth his anointed, noting that some trust in chariots and horses while we will remember the name of the LORD our God.",
+     "from": 6,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The king rejoices in the LORD's strength and salvation, having received his heart's desire, a crown of pure gold, and length of days.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The psalmist declares that the LORD's hand shall find out all his enemies and swallow them in wrath, and asks the LORD to be exalted in his own strength.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "The psalmist cries, \"why hast thou forsaken me?\", recalling how the fathers trusted and were delivered while he is a reproach of men.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Strong bulls of Bashan compass him, his bones are out of joint, they part his garments and cast lots upon his vesture, and he prays for deliverance.",
+     "from": 12,
+     "to": 21
+    },
+    {
+     "text": "He vows to declare the LORD's name unto his brethren and praise him in the congregation, saying all the ends of the world shall worship before him.",
+     "from": 22,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "\"The LORD is my shepherd\", who makes the speaker lie down in green pastures and leads him beside the still waters.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Though he walks through the valley of the shadow of death he fears no evil, for God prepares a table before him and anoints his head with oil.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "The earth is the LORD's and the fulness thereof, and he that hath clean hands and a pure heart shall ascend into the hill of the LORD.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The gates and everlasting doors are called to lift up their heads so the King of glory, the LORD strong and mighty, may come in.",
+     "from": 7,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "The psalmist lifts up his soul unto the LORD, asking to be shown his ways and asking God to remember his tender mercies and not the sins of his youth.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He says the secret of the LORD is with them that fear him, asks God to look upon his affliction, and prays for God to redeem Israel.",
+     "from": 12,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to judge and examine him, saying he has walked in his integrity and has not sat with vain persons.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He loves the habitation of the LORD's house, asks not to be gathered with sinners, and says his foot standeth in an even place.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "The psalmist calls the LORD \"my light and my salvation\" and desires one thing: to dwell in the house of the LORD all the days of his life.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He asks the LORD to hear his voice and not forsake him even if father and mother forsake him, urging others to wait on the LORD.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "The psalmist cries unto the LORD his rock lest he become like them that go down into the pit, asking not to be drawn away with the wicked.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He blesses the LORD for hearing his supplications, calls the LORD his strength and shield, and asks him to save and feed his people.",
+     "from": 6,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "The mighty are called to give unto the LORD glory and strength and worship him in the beauty of holiness.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The voice of the LORD is upon the waters, breaketh the cedars of Lebanon, shaketh the wilderness of Kadesh, and blesses his people with peace.",
+     "from": 3,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "The psalmist extols the LORD for lifting him up and healing him, noting that weeping may endure for a night, but joy cometh in the morning.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "In prosperity he said he should never be moved, then cried when God hid his face, and now praises the LORD who turned his mourning into dancing.",
+     "from": 6,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The psalmist puts his trust in the LORD, commits his spirit into God's hand, and tells of his grief while his life is spent with sighing.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "He says his times are in God's hand, blesses the LORD for marvellous kindness in a strong city, and tells all who hope in the LORD to be of good courage.",
+     "from": 14,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "Blessed is he whose transgression is forgiven, and the psalmist tells how his bones waxed old until he acknowledged his sin unto the LORD.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He says the LORD is his hiding place, warns against being as the horse or mule without understanding, and calls the righteous to be glad in the LORD.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "The righteous are called to rejoice in the LORD with harp and psaltery, for by the word of the LORD were the heavens made.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Blessed is the nation whose God is the LORD, who looks from heaven upon all men, and the speakers declare that their soul waiteth for the LORD.",
+     "from": 12,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "The psalmist blesses the LORD at all times, telling how he sought the LORD and was heard, and invites others to taste and see that the LORD is good.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He calls children to hearken, says the LORD is nigh unto them that are of a broken heart, and declares that the LORD redeemeth the soul of his servants.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to plead his cause against them that fight against him and let the angel of the LORD chase them.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He recalls how he humbled his soul with fasting when his enemies were sick, asks how long the Lord will look on, and promises to praise him in the great congregation.",
+     "from": 11,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "The transgression of the wicked shows there is no fear of God before his eyes, while the LORD's mercy is in the heavens and his faithfulness reacheth unto the clouds.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The children of men put their trust under the shadow of God's wings, and the psalmist prays that the foot of pride come not against him.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "The hearer is told not to fret because of evildoers, to trust in the LORD, delight in him, and commit his way unto the LORD.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The Lord laughs at the wicked who plot against the just, and a little that a righteous man hath is better than the riches of many wicked.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "The steps of a good man are ordered by the LORD, and the speaker has been young and now is old yet never saw the righteous forsaken.",
+     "from": 23,
+     "to": 31
+    },
+    {
+     "text": "He saw the wicked in great power like a green bay tree before he passed away, and declares that the salvation of the righteous is of the LORD.",
+     "from": 32,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD not to rebuke him in wrath, saying there is no soundness in his flesh and his iniquities are gone over his head.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "His lovers and friends stand aloof from his sore, he is as a deaf man and dumb, and he confesses his iniquity and asks the LORD not to forsake him.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "The psalmist kept his mouth with a bridle while the wicked was before him, then his heart was hot within him and he asked the LORD to make him know his end.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He says his hope is in the LORD, asks to be delivered from all his transgressions, and asks God to spare him that he may recover strength.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "The psalmist waited patiently for the LORD, who brought him up out of an horrible pit and set his feet upon a rock.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He says God did not desire sacrifice and offering, declares \"in the volume of the book\" it is written of him, and preaches righteousness.",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "text": "Innumerable evils have compassed him about, and he asks the LORD to be pleased to deliver him and make no tarrying.",
+     "from": 11,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "s": [
+    {
+     "text": "Blessed is he that considereth the poor, and the psalmist asks the LORD to heal his soul because he has sinned against him.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "His enemies speak evil of him and even his own familiar friend lifted up his heel against him, yet he blesses the LORD God of Israel.",
+     "from": 5,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "s": [
+    {
+     "text": "As the hart panteth after the water brooks, so the psalmist's soul panteth after God, remembering when he went with the multitude to the house of God.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "His soul is cast down within him as he remembers God from the land of Jordan, the Hermonites, and the hill Mizar, and asks his soul why it is cast down.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "s": [
+    {
+     "text": "The psalmist asks God to judge him and plead his cause against an ungodly nation and deliver him from the deceitful and unjust man.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "He asks God to send out his light and truth to bring him unto his holy hill, where he will praise God upon the harp.",
+     "from": 3,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "s": [
+    {
+     "text": "The speakers heard with their ears what God did in the days of their fathers, driving out the heathen and planting them in the land.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Yet now God has cast them off, made them a reproach to their neighbours, and sold his people for nought.",
+     "from": 9,
+     "to": 16
+    },
+    {
+     "text": "Though they have not forgotten God, they are killed all the day long and counted as sheep for the slaughter, so they cry \"Awake, why sleepest thou, O Lord?\".",
+     "from": 17,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "s": [
+    {
+     "text": "The speaker addresses a king fairer than the children of men, praising his majesty, his sword upon his thigh, and his throne for ever and ever.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The daughter is told to forget her own people and her father's house, the king's daughter is brought in raiment of needlework, and his name shall be remembered.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "s": [
+    {
+     "text": "\"God is our refuge and strength\", so the speakers will not fear though the earth be removed and the mountains be carried into the sea.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The heathen raged, the LORD of hosts is with them, and he makes wars to cease, saying \"Be still\" and know that he is God.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "s": [
+    {
+     "text": "All people are called to clap their hands and shout unto God, for the LORD most high is a great King over all the earth.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "God is gone up with a shout, reigns over the heathen, and sits upon the throne of his holiness as the shields of the earth belong unto God.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "s": [
+    {
+     "text": "Great is the LORD in the city of our God, mount Zion on the sides of the north, which kings assembled against and fled from in haste.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The speakers tell of God's lovingkindness in his temple, bid mount Zion rejoice and the daughters of Judah be glad, and call hearers to walk about Zion, tell her towers, and mark her bulwarks.",
+     "from": 9,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "s": [
+    {
+     "text": "All peoples are called to hear a parable, noting that none can redeem his brother nor give to God a ransom for him.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Wise men die likewise as the fool and leave their wealth to others, and man that is in honour and understandeth not is like the beasts that perish.",
+     "from": 10,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "s": [
+    {
+     "text": "The mighty God, even the LORD, calls to the earth from Zion to gather his saints together that have made a covenant with him by sacrifice.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "God speaks to Israel, saying every beast of the forest is his, asking for thanksgiving and vows, and rebuking the wicked who hate instruction.",
+     "from": 7,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "s": [
+    {
+     "text": "The psalmist asks God for mercy to blot out his transgressions and wash him from his sin, confessing that against God only has he sinned.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He asks to be purged with hyssop, asks God to \"Create in me a clean heart\", and says God desires a broken and a contrite heart.",
+     "from": 7,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "s": [
+    {
+     "text": "The psalmist asks a mighty man why he boasts in mischief when his tongue devises mischiefs like a sharp razor.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The righteous shall see and fear, while the psalmist compares himself to a green olive tree in the house of God and trusts in God's mercy.",
+     "from": 6,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "s": [
+    {
+     "text": "The fool hath said in his heart there is no God, and God looked down from heaven to see if any understood and sought God.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The workers of iniquity eat up God's people as they eat bread, and the psalmist longs for the salvation of Israel out of Zion.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "s": [
+    {
+     "text": "The psalmist asks God to save him by his name because strangers are risen up against him and oppressors seek after his soul.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He declares that God is his helper, promises to sacrifice freely and praise the LORD's name, and says God has delivered him out of all trouble.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "s": [
+    {
+     "text": "The psalmist asks God to give ear to his prayer because of the oppression of the wicked, wishing for wings like a dove to fly away.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "It was not an enemy that reproached him, but his equal and acquaintance with whom he walked unto the house of God, so he casts his burden upon the LORD.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "s": [
+    {
+     "text": "The psalmist asks God to be merciful because man would swallow him up, declaring that in God he puts his trust and will not fear what flesh can do.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He asks God to put his tears into his bottle, says his vows are upon him, and praises God who delivered his soul from death.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "s": [
+    {
+     "text": "The psalmist asks God for mercy, taking refuge in the shadow of his wings while his soul is among lions and men whose teeth are spears.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "They prepared a net for his steps and fell into it themselves, and his heart is fixed to awake early and praise the Lord among the people.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "s": [
+    {
+     "text": "The psalmist asks a congregation whether they speak righteousness, saying the wicked are estranged from the womb and deaf like the adder.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He asks God to break their teeth in their mouth and let them melt away like waters, so men will say there is a God that judgeth in the earth.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "s": [
+    {
+     "text": "The psalmist asks God to deliver him from workers of iniquity and bloody men who lie in wait for his soul and run about the city like dogs.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He says the LORD shall laugh at all the heathen, calls God his defence, and promises to sing aloud of God's mercy in the morning.",
+     "from": 8,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "s": [
+    {
+     "text": "The psalmist says God has cast them off and made the earth to tremble, yet has given a banner to them that fear him, and asks God to save with his right hand.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "God speaks in his holiness of Shechem, Succoth, Gilead, Manasseh, Ephraim, Judah, Moab, Edom, and Philistia, and the speakers say through God they shall do valiantly.",
+     "from": 6,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "s": [
+    {
+     "text": "From the end of the earth the psalmist cries to God to lead him to the rock that is higher than he, desiring to abide in his tabernacle.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "God has heard his vows and will prolong the king's life, and the psalmist promises to sing praise unto God's name for ever.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "s": [
+    {
+     "text": "The psalmist says his soul waiteth upon God alone, who is his rock and salvation, and asks how long enemies will imagine mischief against a man.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He urges the people to trust in God at all times and pour out their heart before him, declaring that power and mercy belong unto God.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "s": [
+    {
+     "text": "The psalmist seeks God early in a dry and thirsty land where no water is, remembering him upon his bed and rejoicing in the shadow of his wings.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Those that seek his soul to destroy it shall fall by the sword and be a portion for foxes, while the king shall rejoice in God.",
+     "from": 8,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "s": [
+    {
+     "text": "The psalmist asks God to preserve his life from fear of the enemy who whet their tongue like a sword and shoot in secret at the perfect.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "God shall shoot at them with an arrow suddenly so their own tongue falls upon themselves, and the righteous shall be glad in the LORD.",
+     "from": 7,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "s": [
+    {
+     "text": "Praise waiteth for God in Sion, who heareth prayer, stilleth the noise of the seas, and makes the outgoings of the morning and evening to rejoice.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "God visits the earth and waters it with the river of God, crowning the year with his goodness as pastures and valleys are covered with corn.",
+     "from": 9,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "s": [
+    {
+     "text": "All lands are called to make a joyful noise unto God and come see his works, who turned the sea into dry land.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "God proved his people as silver is tried, brought them into a wealthy place, and the psalmist pays his vows and says God hath heard his prayer.",
+     "from": 8,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "s": [
+    {
+     "text": "The speakers ask God to be merciful and bless them so his way may be known upon earth and his saving health among all nations.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The nations are called to be glad and sing for joy, for the earth shall yield her increase and all the ends of the earth shall fear God.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "s": [
+    {
+     "text": "God is called to arise and let his enemies be scattered, and is named a father of the fatherless and a judge of the widows.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "When God went forth before his people through the wilderness, the earth shook and Sinai itself was moved, and kings of armies fled apace.",
+     "from": 7,
+     "to": 18
+    },
+    {
+     "text": "The goings of God in the sanctuary are seen with singers, players, and damsels, and kingdoms of the earth, including Egypt and Ethiopia, are called to sing praises.",
+     "from": 19,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "s": [
+    {
+     "text": "The psalmist cries to God because the waters are come in unto his soul and he sinks in deep mire, bearing reproach for God's sake.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He prays for deliverance in the multitude of God's mercy, telling how they gave him gall for his meat and vinegar to drink in his thirst.",
+     "from": 13,
+     "to": 21
+    },
+    {
+     "text": "He asks that his adversaries' table become a snare, praises God's name with a song, and says God will save Zion and build the cities of Judah.",
+     "from": 22,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "s": [
+    {
+     "text": "The psalmist asks God to make haste to deliver him and let them be ashamed and turned back that seek after his soul.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "He asks that all those that seek God rejoice and be glad, and cries as a poor and needy man for the LORD to make no tarrying.",
+     "from": 4,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "s": [
+    {
+     "text": "In the LORD the psalmist puts his trust from his youth, asking not to be cast off in the time of old age when his strength faileth.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He promises to hope continually and tell of God's righteousness all the day until he has shewed God's strength unto this generation.",
+     "from": 13,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "s": [
+    {
+     "text": "The psalmist asks God to give the king his judgments and righteousness, that he may judge the poor and reign from sea to sea.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Kings of Tarshish, the isles, Sheba, and Seba shall bring gifts, all nations shall call him blessed, and the prayers of David the son of Jesse are ended.",
+     "from": 9,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "s": [
+    {
+     "text": "The psalmist says his feet were almost gone when he saw the prosperity of the wicked, who have no bands in their death and set their mouth against the heavens.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He thought this too painful until he went into the sanctuary of God and understood their end, declaring that God is the strength of his heart for ever.",
+     "from": 13,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "s": [
+    {
+     "text": "The psalmist asks why God has cast them off for ever, calling him to remember mount Zion where enemies roared in the congregation and burned the sanctuary.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He recalls how God divided the sea and clave the fountain, and asks God to remember his covenant and not forget the voice of his enemies.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "s": [
+    {
+     "text": "The speakers give thanks to God, who declares he will judge uprightly when he receives the congregation.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Promotion cometh neither from the east nor from the west, for God is the judge who holds a cup of red wine for the wicked of the earth.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "s": [
+    {
+     "text": "In Judah is God known, his tabernacle is in Salem and his dwelling place in Zion, and at his rebuke both the chariot and horse are cast into a dead sleep.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "God is to be feared when he arises to judgment to save all the meek of the earth, and all round about him are called to bring presents unto him.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "s": [
+    {
+     "text": "The psalmist cried unto God in the day of his trouble, remembering his song in the night and asking if the Lord will cast off for ever.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He remembers the works of the LORD of old, when the waters saw him, lightnings lightened the world, and he led his people by Moses and Aaron.",
+     "from": 11,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "s": [
+    {
+     "text": "The speaker opens his mouth in a parable to tell the generation to come the praises of the LORD, recalling how Ephraim turned back in the day of battle.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He recounts how God divided the sea, clave the rocks in the wilderness, rained down manna, and smote Egypt with plagues before bringing Israel to his sanctuary.",
+     "from": 12,
+     "to": 55
+    },
+    {
+     "text": "Yet they tempted God in high places until he forsook the tabernacle of Shiloh, then chose Judah, mount Zion, and David his servant from following the ewes.",
+     "from": 56,
+     "to": 72
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "s": [
+    {
+     "text": "The heathen are come into God's inheritance, have defiled his holy temple, and laid Jerusalem on heaps while shedding blood like water.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The speakers ask how long God will be angry, pray for help and purging of sins for his name's sake, and promise to shew forth his praise.",
+     "from": 6,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "s": [
+    {
+     "text": "The Shepherd of Israel, who leadeth Joseph like a flock and dwelleth between the cherubims, is asked to shine forth before Ephraim, Benjamin, and Manasseh.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "God brought a vine out of Egypt that filled the land, yet now her hedges are broken down, and the speakers ask God to look down from heaven and visit it.",
+     "from": 8,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "s": [
+    {
+     "text": "The people are called to sing aloud unto God with timbrel, harp, and trumpet in the new moon, and God recalls removing Israel's shoulder from the burden and proving him at the waters of Meribah.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "God calls Israel to hear and worship no strange god, says his people would not hearken, and wishes Israel had walked in his ways, for he would have fed them with the finest of the wheat.",
+     "from": 8,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "s": [
+    {
+     "text": "God standeth in the congregation of the mighty and judgeth among the gods, asking how long they will judge unjustly and accept the persons of the wicked.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "They walk on in darkness though called gods and children of the most High, and the speaker asks God to arise and judge the earth.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "s": [
+    {
+     "text": "The psalmist asks God not to keep silence while Edom, the Ishmaelites, Moab, the Hagarenes, Gebal, Ammon, Amalek, the Philistines, Tyre, and Assur conspire against Israel.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He asks God to do unto them as unto the Midianites, Sisera, Jabin, Oreb, Zeeb, Zebah, and Zalmunna, that men may know the LORD is most high.",
+     "from": 9,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "s": [
+    {
+     "text": "The psalmist calls the LORD's tabernacles amiable, noting that even the sparrow and swallow found a nest near his altars.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He says a day in God's courts is better than a thousand, and he had rather be a doorkeeper in God's house than dwell in tents of wickedness.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "s": [
+    {
+     "text": "The speakers recall that the LORD brought back the captivity of Jacob and forgave the iniquity of his people, and ask him to shew his mercy.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The speaker will hear what God the LORD will speak, declaring that mercy and truth are met together and righteousness and peace have kissed each other.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to bow down his ear and hear him as poor and needy, saying all nations shall come and worship before him.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He asks the LORD to teach him his way and unite his heart to fear his name, praising God when the proud rise against him.",
+     "from": 11,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 87,
+   "s": [
+    {
+     "text": "The LORD loveth the gates of Zion more than all the dwellings of Jacob, and glorious things are spoken of the city of God.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Rahab, Babylon, Philistia, Tyre, and Ethiopia are named, and of Zion it shall be said that this and that man was born in her.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "s": [
+    {
+     "text": "The psalmist cries day and night before the LORD, saying his soul is full of troubles and his life draweth nigh unto the grave.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He asks if wonders shall be known in the dark, and says God has put lover and friend far from him and his acquaintance into darkness.",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 89,
+   "s": [
+    {
+     "text": "The psalmist sings of the LORD's mercies and his covenant sworn unto David, declaring that the heavens praise his wonders and Tabor and Hermon rejoice.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "God spoke in vision of finding David his servant, anointing him with holy oil, and promising that his seed and throne shall endure as the sun.",
+     "from": 19,
+     "to": 37
+    },
+    {
+     "text": "Yet now God has cast off and abhorred his anointed and profaned his crown, so the psalmist asks how long and asks God to remember his former lovingkindnesses.",
+     "from": 38,
+     "to": 52
+    }
+   ]
+  },
+  {
+   "n": 90,
+   "s": [
+    {
+     "text": "The LORD has been a dwelling place in all generations before the mountains were brought forth, and a thousand years in his sight are as yesterday.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The days of man's years are threescore years and ten, and the speakers ask the LORD to \"teach us to number our days\" and establish their work.",
+     "from": 7,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 91,
+   "s": [
+    {
+     "text": "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty and be delivered from the snare and pestilence.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Because he made the LORD his habitation, God shall give his angels charge over him to keep him in all his ways.",
+     "from": 9,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "s": [
+    {
+     "text": "It is good to give thanks unto the LORD and shew forth his lovingkindness in the morning and faithfulness every night upon the harp.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD is most high for evermore, and the righteous shall flourish like the palm tree and grow like a cedar in Lebanon.",
+     "from": 8,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "s": [
+    {
+     "text": "\"The LORD reigneth\", he is clothed with majesty, and the world is stablished that it cannot be moved.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The floods have lifted up their voice, yet the LORD on high is mightier than the noise of many waters, and holiness becometh his house.",
+     "from": 3,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 94,
+   "s": [
+    {
+     "text": "The psalmist asks the God to whom vengeance belongeth to shew himself, while the wicked slay the widow and stranger and say the LORD shall not see.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Blessed is the man whom the LORD chasteneth, and the psalmist says the LORD's mercy held him up when his foot slipped.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 95,
+   "s": [
+    {
+     "text": "The people are called to sing unto the LORD and worship him, for the sea is his and his hands formed the dry land.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "They are warned not to harden their heart as in the provocation and day of temptation in the wilderness, when God sware in his wrath.",
+     "from": 8,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 96,
+   "s": [
+    {
+     "text": "All the earth is called to sing unto the LORD a new song and declare his glory among the heathen, for the LORD made the heavens.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Kindreds are called to bring an offering into his courts, and the heavens, earth, sea, field, and trees are called to rejoice before the LORD who cometh to judge.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 97,
+   "s": [
+    {
+     "text": "The LORD reigneth, clouds and darkness are round about him, a fire goeth before him, and the hills melted like wax at his presence.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "All that serve graven images are confounded, Zion heard and was glad, and the righteous are called to rejoice in the LORD.",
+     "from": 7,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "s": [
+    {
+     "text": "The people are called to sing unto the LORD a new song for his marvellous things, remembering his mercy and truth toward the house of Israel.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "All the earth is called to make a joyful noise with harp and trumpets, and the sea, floods, and hills to be joyful before the LORD.",
+     "from": 4,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "s": [
+    {
+     "text": "The LORD reigneth and sitteth between the cherubims, great in Zion and high above all the people.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Moses and Aaron among his priests and Samuel among them that call upon his name called upon the LORD, who answered them in the cloudy pillar.",
+     "from": 6,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "s": [
+    {
+     "text": "All lands are called to make a joyful noise unto the LORD, serve him with gladness, and know that he made us and we are his sheep.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "They are called to enter into his gates with thanksgiving and into his courts with praise, for the LORD is good and his mercy is everlasting.",
+     "from": 4,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "s": [
+    {
+     "text": "The psalmist sings of mercy and judgment, promising to walk within his house with a perfect heart and set no wicked thing before his eyes.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He says he will cut off privy slanderers, look upon the faithful of the land, and destroy all the wicked of the land from the city of the LORD.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to hear his prayer in the day of trouble, saying his days are consumed like smoke and he is like a pelican of the wilderness and a sparrow alone.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD endureth for ever and shall arise and have mercy upon Zion, hearing the groaning of the prisoner and loosing those appointed to death.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "God laid the foundation of the earth and the heavens are the work of his hands, which shall wax old like a garment while his years have no end.",
+     "from": 23,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "s": [
+    {
+     "text": "The psalmist calls his soul to bless the LORD and forget not all his benefits, who forgiveth all iniquities and healeth all diseases.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD made known his ways unto Moses and his acts unto Israel, is merciful and gracious, and removes transgressions as far as the east from the west.",
+     "from": 7,
+     "to": 14
+    },
+    {
+     "text": "Man's days are as grass and a flower of the field, while the mercy of the LORD is from everlasting to everlasting, and his angels and works bless him.",
+     "from": 15,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 104,
+   "s": [
+    {
+     "text": "The psalmist blesses the LORD clothed with honour and majesty, who stretched out the heavens like a curtain and laid the foundations of the earth.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He sends springs into the valleys for wild asses and fowls, brings forth grass for cattle and wine and bread for man, and planted the cedars of Lebanon.",
+     "from": 10,
+     "to": 23
+    },
+    {
+     "text": "The earth is full of his riches, the great and wide sea holds leviathan, all creatures wait upon him for meat, and the psalmist will sing to the LORD.",
+     "from": 24,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "s": [
+    {
+     "text": "The people are called to give thanks unto the LORD and remember his covenant with Abraham, Isaac, and Jacob, when they were few in number.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "God called for a famine, sent Joseph before them who was sold for a servant, brought Israel into Egypt, and sent Moses and Aaron with signs and wonders.",
+     "from": 16,
+     "to": 36
+    },
+    {
+     "text": "He brought them forth with silver and gold, spread a cloud for a covering, gave them quails and water from the rock, and gave them the lands of the heathen.",
+     "from": 37,
+     "to": 45
+    }
+   ]
+  },
+  {
+   "n": 106,
+   "s": [
+    {
+     "text": "The people are called to praise the LORD, confessing they have sinned with their fathers who provoked him at the Red sea.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "They envied Moses and Aaron, made a calf in Horeb, murmured in their tents, and joined unto Baal-peor until Phinehas executed judgment.",
+     "from": 13,
+     "to": 33
+    },
+    {
+     "text": "They mingled among the heathen and sacrificed unto devils until God gave them into the hand of the heathen, yet remembered his covenant when they cried.",
+     "from": 34,
+     "to": 48
+    }
+   ]
+  },
+  {
+   "n": 107,
+   "s": [
+    {
+     "text": "The redeemed of the LORD are called to give thanks, telling of wanderers in the wilderness, prisoners in darkness, and fools afflicted for their iniquity who cried and were saved.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Those who go down to the sea in ships see the LORD's wonders in the deep and are brought to their desired haven, while he turns wildernesses into standing water.",
+     "from": 23,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "s": [
+    {
+     "text": "The psalmist's heart is fixed to sing and praise the LORD among the people and among the nations, asking him to be exalted above the heavens.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "God speaks in his holiness of Shechem, Succoth, Gilead, Manasseh, Ephraim, Judah, Moab, Edom, and Philistia, and the speakers say through God they shall do valiantly.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 109,
+   "s": [
+    {
+     "text": "The psalmist cries to the God of his praise because wicked and deceitful mouths are opened against him, returning hatred for his love.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He asks that a wicked man be set over his adversary, his days be few and his children fatherless, and asks the LORD to save him, for he is poor and needy.",
+     "from": 6,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 110,
+   "s": [
+    {
+     "text": "The LORD said unto my Lord, \"Sit thou at my right hand\" until his enemies are made his footstool, and his rod of strength is sent out of Zion.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD hath sworn, \"Thou art a priest for ever\" after the order of Melchizedek, and the Lord at his right hand shall strike through kings in the day of his wrath.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 111,
+   "s": [
+    {
+     "text": "The psalmist praises the LORD with his whole heart in the assembly of the upright, declaring that the works of the LORD are great.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He sent redemption unto his people and commanded his covenant for ever, and \"the fear of the LORD\" is the beginning of wisdom.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 112,
+   "s": [
+    {
+     "text": "Blessed is the man that feareth the LORD and delighteth greatly in his commandments, whose seed shall be mighty upon earth.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He shall not be afraid of evil tidings, having dispersed and given to the poor, while the wicked shall see it and be grieved.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 113,
+   "s": [
+    {
+     "text": "The servants of the LORD are called to praise his name from the rising of the sun unto the going down of the same.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD humbles himself to behold heaven and earth, raising the poor out of the dust and making the barren woman to keep house.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 114,
+   "s": [
+    {
+     "text": "When Israel went out of Egypt and the house of Jacob from a people of strange language, Judah was his sanctuary and Israel his dominion.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The sea saw it and fled, Jordan was driven back, the mountains skipped like rams, and the rock turned into a standing water.",
+     "from": 3,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 115,
+   "s": [
+    {
+     "text": "Glory is asked not for the speakers but for the LORD's name, contrasting God in the heavens with idols of silver and gold that cannot speak or see.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Israel, the house of Aaron, and them that fear the LORD are called to trust in him, for the dead praise not the LORD, but we will bless him.",
+     "from": 9,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 116,
+   "s": [
+    {
+     "text": "The psalmist loves the LORD because he heard his voice when the sorrows of death compassed him, and asks what he shall render unto the LORD.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He will take the cup of salvation, declare \"the death of his saints\" is precious in the sight of the LORD, and pay his vows in the courts of the LORD's house.",
+     "from": 13,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 117,
+   "s": [
+    {
+     "text": "All nations and all people are called to praise the LORD.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "His merciful kindness is great toward us, and the truth of the LORD endureth for ever.",
+     "from": 2,
+     "to": 2
+    }
+   ]
+  },
+  {
+   "n": 118,
+   "s": [
+    {
+     "text": "Israel, the house of Aaron, and them that fear the LORD are called to give thanks, and the speaker tells how he called upon the LORD in distress.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He declares \"I shall not die, but live\", asks for the gates of righteousness to open, and notes that the stone the builders refused is become the head stone.",
+     "from": 15,
+     "to": 23
+    },
+    {
+     "text": "\"This is the day\" the LORD hath made, the people bless him that cometh in the name of the LORD, and bind the sacrifice with cords.",
+     "from": 24,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 119,
+   "s": [
+    {
+     "text": "Blessed are the undefiled in the way who walk in the law of the LORD, and the psalmist, who has hid God's word in his heart, asks to be taught his statutes.",
+     "from": 1,
+     "to": 40
+    },
+    {
+     "text": "He trusts in God's word, remembers his judgments of old, calls the LORD his portion, and says he is a companion of all them that fear God.",
+     "from": 41,
+     "to": 80
+    },
+    {
+     "text": "His soul fainteth for salvation, God's word is settled in heaven and is \"a lamp unto my feet\", and he loves God's commandments above fine gold.",
+     "from": 81,
+     "to": 128
+    },
+    {
+     "text": "He opens his mouth and pants for God's commandments, praises God seven times a day, and asks the LORD to seek his servant who has gone astray like a lost sheep.",
+     "from": 129,
+     "to": 176
+    }
+   ]
+  },
+  {
+   "n": 120,
+   "s": [
+    {
+     "text": "In distress the psalmist cried unto the LORD and asks to be delivered from lying lips and a deceitful tongue.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He laments that he sojourns in Mesech and dwells in the tents of Kedar with him that hateth peace.",
+     "from": 5,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 121,
+   "s": [
+    {
+     "text": "The psalmist lifts up his eyes unto the hills, declaring that his help cometh from the LORD which made heaven and earth, who keepeth Israel and shall neither slumber nor sleep.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD is the keeper and shade upon the right hand, so the sun shall not smite by day nor the moon by night, and he shall preserve the going out and coming in.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 122,
+   "s": [
+    {
+     "text": "The psalmist was glad when they said let us go into the house of the LORD, where their feet stand within the gates of Jerusalem.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Thrones of judgment and the house of David are set there, and the speaker asks others to pray for the peace of Jerusalem.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 123,
+   "s": [
+    {
+     "text": "The speakers lift up their eyes unto him that dwelleth in the heavens, as the eyes of servants look unto the hand of their masters.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "They ask the LORD to have mercy upon them because they are exceedingly filled with the scorning of those that are at ease and the contempt of the proud.",
+     "from": 3,
+     "to": 4
+    }
+   ]
+  },
+  {
+   "n": 124,
+   "s": [
+    {
+     "text": "Israel says that if the LORD had not been on their side when men rose up against them, the waters had overwhelmed them.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "They bless the LORD who did not give them as a prey to their teeth, saying their soul is escaped as a bird out of the snare.",
+     "from": 6,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 125,
+   "s": [
+    {
+     "text": "They that trust in the LORD shall be as mount Zion, and as the mountains are round about Jerusalem, so the LORD is round about his people.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The speaker asks the LORD to do good unto those that be good, declaring that peace shall be upon Israel.",
+     "from": 4,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 126,
+   "s": [
+    {
+     "text": "When the LORD turned again the captivity of Zion they were like them that dream, their mouth was filled with laughter, and the heathen saw great things.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "They ask the LORD to turn again their captivity as the streams in the south, saying they that sow in tears shall reap in joy.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 127,
+   "s": [
+    {
+     "text": "Except the LORD build the house they labour in vain that build it, and except the LORD keep the city the watchman waketh in vain.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Children are an heritage of the LORD and like arrows in the hand of a mighty man, and happy is the man that hath his quiver full of them.",
+     "from": 3,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 128,
+   "s": [
+    {
+     "text": "Blessed is every one that feareth the LORD, who shall eat the labour of his hands, with a wife as a fruitful vine and children like olive plants round about his table.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Thus shall the man be blessed that feareth the LORD, who shall bless him out of Zion to see the good of Jerusalem and his children's children.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  },
+  {
+   "n": 129,
+   "s": [
+    {
+     "text": "Israel says they have afflicted him from his youth, plowing upon his back and making long furrows, yet they have not prevailed.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "They that hate Zion are wished to be confounded and turned back like grass upon the housetops that withereth afore it groweth up.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 130,
+   "s": [
+    {
+     "text": "Out of the depths the psalmist cries unto the LORD, asking him to hear his voice and noting that with him there is forgiveness.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He waits for the LORD more than they that watch for the morning, and tells Israel to hope in the LORD who shall redeem Israel.",
+     "from": 5,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 131,
+   "s": [
+    {
+     "text": "The psalmist tells the LORD his heart is not haughty nor his eyes lofty, and he exercises not himself in things too high for him.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "He has quieted himself as a child that is weaned of his mother, and tells Israel to hope in the LORD from henceforth and for ever.",
+     "from": 2,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "n": 132,
+   "s": [
+    {
+     "text": "The speakers ask the LORD to remember David and his vow to find a place for the LORD, and tell how they heard of it at Ephratah and found it in the fields of the wood.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "For David's sake God is asked not to turn away his anointed, having sworn to set his fruit upon his throne and chosen Zion for his habitation.",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 133,
+   "s": [
+    {
+     "text": "The psalmist calls it good and pleasant for brethren to dwell together in unity.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "He compares it to the precious ointment upon Aaron's beard and to the dew of Hermon that descended upon the mountains of Zion.",
+     "from": 2,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "n": 134,
+   "s": [
+    {
+     "text": "All servants of the LORD which by night stand in the house of the LORD are called to bless the LORD and lift up their hands in the sanctuary.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The LORD that made heaven and earth is asked to bless thee out of Zion.",
+     "from": 3,
+     "to": 3
+    }
+   ]
+  },
+  {
+   "n": 135,
+   "s": [
+    {
+     "text": "Servants standing in the courts of the house of God are called to praise the LORD, who chose Jacob and Israel and smote Egypt, Sihon, and Og.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Idols of the heathen are silver and gold that cannot speak or breathe, and Israel, Aaron, Levi, and they that fear the LORD are called to bless him out of Zion.",
+     "from": 15,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 136,
+   "s": [
+    {
+     "text": "The people are called to give thanks to the LORD who made the heavens, earth, sun, moon, and stars, repeating \"for his mercy endureth for ever\".",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He smote Egypt, divided the Red sea, led Israel through the wilderness, smote Sihon and Og, and gave their land to Israel, for his mercy endureth for ever.",
+     "from": 10,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 137,
+   "s": [
+    {
+     "text": "By the rivers of Babylon the exiles sat down and wept when they remembered Zion, hanging their harps upon the willows when asked to sing a song of Zion.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "They vow never to forget Jerusalem, and ask the LORD to remember the children of Edom in the day of Jerusalem and pronounce judgment on the daughter of Babylon.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 138,
+   "s": [
+    {
+     "text": "The psalmist praises the LORD with his whole heart before the gods and worships toward his holy temple, saying all the kings of the earth shall praise him.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Though the LORD be high he hath respect unto the lowly, and the psalmist says the LORD will perfect that which concerneth him.",
+     "from": 6,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 139,
+   "s": [
+    {
+     "text": "The LORD has searched and known the psalmist's downsitting, uprising, and thoughts, and whither shall he flee from God's spirit or presence.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "God covered him in his mother's womb and wrote all his members in his book, and the psalmist asks God to search his heart and lead him.",
+     "from": 13,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 140,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to deliver him from the evil and violent man who imagines mischiefs and sharpens his tongue like a serpent.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He tells the LORD \"Thou art my God\", asks that the mischief of their own lips cover his enemies, and says the upright shall dwell in his presence.",
+     "from": 6,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 141,
+   "s": [
+    {
+     "text": "The psalmist cries unto the LORD, asking that his prayer be set forth as incense and that a watch be set before his mouth.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "His eyes are unto GOD the Lord, asking not to leave his soul destitute and asking that the wicked fall into their own nets.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 142,
+   "s": [
+    {
+     "text": "The psalmist cries unto the LORD with his voice and pours out his complaint before him when his spirit was overwhelmed and no man cared for his soul.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He cries to the LORD as his refuge and portion in the land of the living, asking to be brought out of prison to praise his name.",
+     "from": 5,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 143,
+   "s": [
+    {
+     "text": "The psalmist asks the LORD to hear his prayer and enter not into judgment with his servant, remembering the days of old while his spirit fails.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He asks to hear the LORD's lovingkindness in the morning and to be taught to do God's will, for \"thy spirit is good\".",
+     "from": 8,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 144,
+   "s": [
+    {
+     "text": "The psalmist blesses the LORD his strength which teacheth his hands to war, asking what man is, and asks God to touch the mountains that they smoke.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He will sing a new song to God who giveth salvation unto kings and delivereth David, praying that their sons be as plants and garners be full.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 145,
+   "s": [
+    {
+     "text": "The psalmist extols his God, O king, saying one generation shall praise God's works to another and the LORD is gracious and full of compassion.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD upholdeth all that fall, openeth his hand to satisfy every living thing, and is nigh unto all them that call upon him in truth.",
+     "from": 11,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 146,
+   "s": [
+    {
+     "text": "The psalmist will praise the LORD while he lives, warning not to put trust in princes nor in the son of man whose breath goeth forth.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD made heaven and earth, executes judgment for the oppressed, gives food to the hungry, opens the eyes of the blind, and reigns for ever.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 147,
+   "s": [
+    {
+     "text": "It is good to sing praises unto our God, who buildeth up Jerusalem, healeth the broken in heart, and telleth the number of the stars.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jerusalem and Zion are called to praise the LORD, who strengthens the bars of her gates, gives snow like wool, and shewed his word unto Jacob and Israel.",
+     "from": 12,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 148,
+   "s": [
+    {
+     "text": "Angels, sun and moon, stars of light, heavens of heavens, dragons, deeps, fire, hail, snow, mountains, and hills are called to praise the LORD.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Kings, judges, young men and maidens, old men and children are called to praise the name of the LORD, who exalteth the horn of his people.",
+     "from": 11,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 149,
+   "s": [
+    {
+     "text": "Israel and the children of Zion are called to sing unto the LORD a new song and praise his name in the dance with timbrel and harp.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The saints are called to be joyful in glory and sing aloud upon their beds, with a twoedged sword in their hand to execute vengeance upon the heathen.",
+     "from": 5,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 150,
+   "s": [
+    {
+     "text": "All are called to praise God in his sanctuary and in the firmament of his power for his mighty acts and excellent greatness.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "They are called to praise him with trumpet, psaltery, harp, timbrel, dance, stringed instruments, organs, and cymbals, and let every thing that hath breath praise the LORD.",
+     "from": 3,
+     "to": 6
+    }
+   ]
+  }
+ ]
+}

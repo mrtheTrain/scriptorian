@@ -1,0 +1,69 @@
+{
+ "volume": "nt",
+ "book": "2-thes",
+ "summary": {
+  "text": "Paul, Silvanus, and Timotheus write again to the church of the Thessalonians, thanking God for their growing faith and patience amid tribulations. Paul urges them not to be troubled about the day of Christ, explaining that a falling away and the man of sin must be revealed before the Lord destroys that Wicked at his coming. He asks for their prayers, commands them to withdraw from disorderly brethren and work quietly for their own bread, and closes with a salutation written by his own hand.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul, Silvanus, and Timotheus greet the church of the Thessalonians and thank God that their faith groweth exceedingly and their patience endures through persecutions and tribulations.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Paul writes that the Lord Jesus shall be revealed from heaven with his mighty angels, taking vengeance on them that know not God, and prays that God count them worthy.",
+     "from": 6,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul beseeches them not to be soon shaken in mind concerning the day of Christ, saying that day shall not come except there come a falling away first.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He writes that the Lord shall consume that Wicked with the spirit of his mouth and destroy him with the brightness of his coming, and that God shall send strong delusion on them that believed not the truth.",
+     "from": 8,
+     "to": 12
+    },
+    {
+     "text": "Paul thanks God for the brethren beloved of the Lord, exhorts them to stand fast and hold the traditions taught them, and prays that God comfort and stablish their hearts.",
+     "from": 13,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul asks the brethren to pray that the word of the Lord may have free course and that he may be delivered from unreasonable and wicked men.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He commands them to withdraw from every brother that walketh disorderly, reminding them how he worked night and day for bread and commanding the idle to work with quietness.",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "text": "Paul instructs them not to be weary in well doing, to note any who obey not his word, and signs the salutation with his own hand, wishing them peace.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  }
+ ]
+}

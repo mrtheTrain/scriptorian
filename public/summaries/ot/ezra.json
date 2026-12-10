@@ -1,0 +1,173 @@
+{
+ "volume": "ot",
+ "book": "ezra",
+ "summary": {
+  "text": "The book of Ezra opens with Cyrus king of Persia proclaiming that the Jews may return to Jerusalem to build the house of the LORD. Under Jeshua and Zerubbabel, the returned captives build the altar and lay the foundation, face opposition from adversaries, and complete and dedicate the temple under Darius's decree. Later, Ezra the scribe comes from Babylon with a commission from Artaxerxes, mourns over the people's marriages with strange wives, and leads the congregation to separate from them.",
+  "chapters": [
+   1,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The LORD stirs up the spirit of Cyrus king of Persia, who proclaims throughout his kingdom that the people of God may go to Jerusalem to build the house of the LORD.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The chief of the fathers of Judah and Benjamin, with the priests and Levites, prepare to go up, and Cyrus brings forth the vessels taken by Nebuchadnezzar.",
+     "from": 5,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The children of the province who return from Babylon with Zerubbabel, Jeshua, and other leaders are numbered by their families and cities.",
+     "from": 1,
+     "to": 35
+    },
+    {
+     "text": "The returning priests, Levites, singers, porters, Nethinims, and children of Solomon's servants are listed, along with those unable to show their fathers' house.",
+     "from": 36,
+     "to": 63
+    },
+    {
+     "text": "The whole congregation numbers forty-two thousand three hundred and threescore, besides servants, and they offer freely for the house of God.",
+     "from": 64,
+     "to": 70
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "In the seventh month the people gather to Jerusalem, and Jeshua and Zerubbabel build the altar of God and keep the feast of tabernacles.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "In the second year they lay the foundation of the temple of the LORD with trumpets and cymbals, while some shout for joy and old men weep.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The adversaries of Judah and Benjamin ask to build with them, are refused by Zerubbabel and Jeshua, and trouble them in building.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Rehum and Shimshai write a letter to Artaxerxes accusing Jerusalem of rebellion, and the king commands the work on the city to cease.",
+     "from": 6,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Through the prophesying of Haggai and Zechariah, Zerubbabel and Jeshua resume building the house of God.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Tatnai and Shethar-boznai write to Darius king of Persia, reporting the builders' answer and asking that search be made for Cyrus's decree.",
+     "from": 6,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Darius finds Cyrus's roll at Achmetha and decrees that the house of God be built and funded from the king's tribute.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "The elders finish the house in the sixth year of Darius, dedicate it with sacrifices, and keep the passover with joy.",
+     "from": 13,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Ezra, a ready scribe in the law of Moses, goes up from Babylon to Jerusalem in the seventh year of Artaxerxes.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Artaxerxes gives Ezra a letter granting silver, gold, freewill offerings, and authority to appoint magistrates and teach the law of God.",
+     "from": 11,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Ezra gathers the chief men at the river Ahava, sends for Levites and Nethinims, and proclaims a fast to seek a right way from God.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "Ezra weighs the silver, gold, and vessels into the hands of the priests, and the company arrives safely in Jerusalem.",
+     "from": 24,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The princes tell Ezra that the people, priests, and Levites have taken wives from the people of the lands, and Ezra rends his garment in astonishment.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "At the evening sacrifice Ezra kneels, spreads out his hands to God, and confesses Israel's iniquities and trespasses.",
+     "from": 5,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "While Ezra weeps before the house of God, Shechaniah proposes a covenant to put away the strange wives, and the men of Judah and Benjamin gather to Jerusalem within three days.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The congregation agrees to examine the matter by elders and judges, and the priests, Levites, and Israelites who took strange wives are named.",
+     "from": 10,
+     "to": 44
+    }
+   ]
+  }
+ ]
+}

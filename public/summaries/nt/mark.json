@@ -1,0 +1,340 @@
+{
+ "volume": "nt",
+ "book": "mark",
+ "summary": {
+  "text": "The Gospel of Mark begins with John the Baptist baptizing in Jordan and Jesus preaching the gospel in Galilee, calling his twelve apostles, and casting out unclean spirits. Jesus heals the sick, stills a storm, feeds thousands, and teaches in parables before Peter confesses him as the Christ near Cæsarea Philippi. Travelling to Jerusalem, he enters the temple, disputes with chief priests and scribes, and keeps the passover with the twelve. Betrayed by Judas Iscariot in Gethsemane and delivered to Pilate, Jesus is crucified at Golgotha and buried by Joseph of Arimathæa. On the first day of the week, women find the tomb empty, the risen Jesus appears, and the apostles preach everywhere.",
+  "chapters": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   11,
+   14,
+   15,
+   16
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "John baptizes in the wilderness, Jesus is baptized in Jordan and tempted by Satan, and then Jesus preaches in Galilee and calls Simon, Andrew, James, and John.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "In Capernaum he casts out an unclean spirit in the synagogue, heals Simon's wife's mother, and cures many at evening.",
+     "from": 21,
+     "to": 34
+    },
+    {
+     "text": "After praying in a solitary place, Jesus preaches throughout Galilee and cleanses a leper.",
+     "from": 35,
+     "to": 45
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "In Capernaum, four men uncover a roof to lower a man sick of the palsy, and Jesus forgives his sins and heals him.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He calls Levi from the receipt of custom, eats with publicans and sinners, and answers questions from John's and the Pharisees' disciples about fasting.",
+     "from": 13,
+     "to": 22
+    },
+    {
+     "text": "When Pharisees question his disciples for plucking ears of corn on the sabbath, Jesus cites David and calls the Son of man Lord of the sabbath.",
+     "from": 23,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "On the sabbath in a synagogue, Jesus heals a man with a withered hand, and the Pharisees and Herodians take counsel to destroy him.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "By the sea he heals multitudes, then goes up into a mountain and ordains twelve, whose names are given.",
+     "from": 7,
+     "to": 19
+    },
+    {
+     "text": "When scribes from Jerusalem say he has Beelzebub, Jesus answers in parables and names those who do God's will as his brother, sister, and mother.",
+     "from": 20,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Teaching from a ship by the sea, Jesus speaks the parable of the sower and explains it privately to his disciples.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "He speaks of a candle, measuring, seed growing secretly, and a grain of mustard seed.",
+     "from": 21,
+     "to": 34
+    },
+    {
+     "text": "Crossing the sea in a ship during a great storm, Jesus rebukes the wind and the sea, and a great calm follows.",
+     "from": 35,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "In the country of the Gadarenes, Jesus casts unclean spirits named Legion out of a man into swine, and the healed man tells his story in Decapolis.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Jairus, a ruler of the synagogue, beseeches Jesus for his dying daughter, while a woman with an issue of blood touches his garment and is healed.",
+     "from": 21,
+     "to": 34
+    },
+    {
+     "text": "Though messengers report Jairus's daughter is dead, Jesus enters the house with Peter, James, and John and raises her.",
+     "from": 35,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "In his own country people are offended at Jesus; he sends out the twelve two by two, and Herod recalls how he beheaded John the Baptist.",
+     "from": 1,
+     "to": 29
+    },
+    {
+     "text": "When the apostles return, Jesus takes them to a desert place, teaches a great multitude, and feeds five thousand men with five loaves and two fishes.",
+     "from": 30,
+     "to": 44
+    },
+    {
+     "text": "Walking on the sea, Jesus joins his disciples in the ship and heals the sick in the land of Gennesaret.",
+     "from": 45,
+     "to": 56
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Pharisees and scribes from Jerusalem question why Jesus's disciples eat with unwashen hands, and Jesus teaches what defiles a man.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "In the borders of Tyre and Sidon, a Syrophenician woman asks Jesus to heal her daughter, and he casts out the devil.",
+     "from": 24,
+     "to": 30
+    },
+    {
+     "text": "Returning through Decapolis to the sea of Galilee, Jesus heals a man who is deaf and has an impediment in his speech.",
+     "from": 31,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Jesus feeds four thousand with seven loaves and a few small fishes, sails to Dalmanutha, and warns his disciples of the leaven of the Pharisees and Herod.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "At Bethsaida he restores sight to a blind man, and near Cæsarea Philippi Peter declares that Jesus is the Christ.",
+     "from": 22,
+     "to": 30
+    },
+    {
+     "text": "Jesus foretells his rejection, death, and resurrection, rebukes Peter, and speaks of denying oneself and taking up the cross.",
+     "from": 31,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "On a high mountain before Peter, James, and John, Jesus is transfigured with Elias and Moses, and a voice speaks from a cloud.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Jesus casts a dumb spirit out of a boy whom the disciples could not cure, and again foretells his death and resurrection.",
+     "from": 14,
+     "to": 32
+    },
+    {
+     "text": "In Capernaum he teaches the disciples about greatness, receiving a little child, not forbidding others working in his name, and avoiding offences.",
+     "from": 33,
+     "to": 50
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "In the coasts of Judæa beyond Jordan, Jesus answers Pharisees about divorce, blesses little children, and speaks to a rich man about eternal life.",
+     "from": 1,
+     "to": 31
+    },
+    {
+     "text": "Going up to Jerusalem, he foretells his death and resurrection and answers James and John who ask to sit on his right and left.",
+     "from": 32,
+     "to": 45
+    },
+    {
+     "text": "Leaving Jericho, Jesus restores sight to blind Bartimæus, the son of Timæus, who follows him in the way.",
+     "from": 46,
+     "to": 52
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "From Bethphage and Bethany, Jesus rides a colt into Jerusalem amid cries of Hosanna, looks around the temple, and returns to Bethany.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Next day he curses a barren fig tree, casts buyers and sellers out of the temple, and later teaches his disciples about faith and forgiveness.",
+     "from": 12,
+     "to": 26
+    },
+    {
+     "text": "In the temple, chief priests, scribes, and elders ask by what authority he does these things, and Jesus questions them about John's baptism.",
+     "from": 27,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Jesus speaks the parable of wicked husbandmen in a vineyard, then answers Pharisees and Herodians about tribute and Sadducees about the resurrection.",
+     "from": 1,
+     "to": 27
+    },
+    {
+     "text": "He answers a scribe concerning the first commandment of all and asks how Christ is David's son.",
+     "from": 28,
+     "to": 37
+    },
+    {
+     "text": "Warning against the scribes, Jesus watches people cast money into the treasury and points out a poor widow who cast in two mites.",
+     "from": 38,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Sitting on the mount of Olives over against the temple, Jesus tells Peter, James, John, and Andrew of coming wars, earthquakes, and tribulations.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "He speaks of the Son of man coming in the clouds and gives the parable of the fig tree.",
+     "from": 24,
+     "to": 31
+    },
+    {
+     "text": "Saying no man knows that day or hour, Jesus charges his disciples to watch.",
+     "from": 32,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "In Bethany a woman anoints Jesus's head, Judas Iscariot agrees to betray him, and Jesus keeps the passover with the twelve and institutes the bread and cup.",
+     "from": 1,
+     "to": 26
+    },
+    {
+     "text": "Jesus foretells Peter's denial, prays in Gethsemane, and is betrayed by Judas with a kiss and seized.",
+     "from": 27,
+     "to": 52
+    },
+    {
+     "text": "Led before the high priest and council, Jesus is condemned for blasphemy while Peter denies him three times beneath in the palace.",
+     "from": 53,
+     "to": 72
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Bound and brought before Pilate, Jesus is delivered up in place of Barabbas and mocked by soldiers, and Simon a Cyrenian is compelled to bear his cross to Golgotha.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "Crucified between two thieves at the third hour, Jesus cries out at the ninth hour and gives up the ghost as the temple veil is rent.",
+     "from": 24,
+     "to": 41
+    },
+    {
+     "text": "Joseph of Arimathæa begs Jesus's body from Pilate, wraps it in fine linen, and lays it in a sepulchre hewn out of a rock.",
+     "from": 42,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Early on the first day of the week, Mary Magdalene, Mary the mother of James, and Salome find the stone rolled away and a young man telling them Jesus is risen.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Jesus appears to Mary Magdalene, to two walking into the country, and to the eleven as they sit at meat.",
+     "from": 9,
+     "to": 14
+    },
+    {
+     "text": "He commands them to preach the gospel to every creature, is received up into heaven, and the apostles go forth preaching everywhere.",
+     "from": 15,
+     "to": 20
+    }
+   ]
+  }
+ ]
+}

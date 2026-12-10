@@ -1,0 +1,80 @@
+{
+ "volume": "ot",
+ "book": "jonah",
+ "summary": {
+  "text": "The word of the LORD commands Jonah to cry against Nineveh, but he flees by ship toward Tarshish, is cast into a tempestuous sea, and is swallowed by a great fish. From the fish's belly Jonah prays to the LORD, who commands the fish to vomit him onto dry land. Sent a second time to Nineveh, Jonah proclaims its overthrow, and the king and people fast in sackcloth, so God spares the city. Displeased, Jonah sits outside Nineveh under a gourd that withers, and the LORD reasons with him about sparing the great city.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The LORD commands Jonah the son of Amittai to go to Nineveh, but he flees from Joppa on a ship bound for Tarshish.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD sends a great wind upon the sea, and after lots fall on Jonah, the mariners cast him into the sea, which ceases raging.",
+     "from": 4,
+     "to": 15
+    },
+    {
+     "text": "The mariners fear the LORD and offer a sacrifice, while the LORD prepares a great fish to swallow Jonah for three days and three nights.",
+     "from": 16,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Jonah prays unto the LORD from the fish's belly, recounting how he cried out of the depths and remembered the LORD.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Jonah vows to sacrifice with thanksgiving, declaring salvation is of the LORD, and the LORD speaks to the fish, which vomits Jonah onto dry land.",
+     "from": 8,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The word of the LORD comes to Jonah a second time, and he goes to Nineveh and cries that in forty days Nineveh shall be overthrown.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The people of Nineveh believe God and proclaim a fast, and the king sits in ashes and commands man and beast to turn from evil, so God repents of the evil.",
+     "from": 5,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Jonah is very angry that God spared Nineveh and asks the LORD to take his life, then builds a booth east of the city to see what becomes of it.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD prepares a gourd for shade, then a worm and east wind that make Jonah faint, and asks why Jonah pities the gourd while God should not spare Nineveh.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  }
+ ]
+}

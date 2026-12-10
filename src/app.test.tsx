@@ -82,14 +82,13 @@ describe("summaries", () => {
     expect(document.querySelector('main a[href="/dc/dc/4#v4"]')).not.toBeNull();
   });
 
-  it("shows the volume summary on the home page, and nothing for books without summaries", async () => {
+  it("shows the volume summary on the home page, and Bible chapters have summaries too", async () => {
     renderAt("/");
     await waitFor(() => expect(mainText()).toMatch(/About .*Book of Mormon/), { timeout: 15000 });
+    expect(mainText()).toMatch(/About .*Old Testament/);
     cleanup();
     renderAt("/ot/gen/1");
-    await waitFor(() => expect(mainText()).toMatch(/Genesis 1/), { timeout: 15000 });
-    await new Promise((r) => setTimeout(r, 200));
-    expect(mainText()).not.toMatch(/Chapter summary/);
+    await waitFor(() => expect(mainText()).toMatch(/Chapter summary/), { timeout: 15000 });
   });
 });
 

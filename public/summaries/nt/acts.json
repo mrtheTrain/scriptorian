@@ -1,0 +1,455 @@
+{
+ "volume": "nt",
+ "book": "acts",
+ "summary": {
+  "text": "The Acts of the Apostles opens with Jesus ascending from mount Olivet and the Spirit descending on the disciples at Pentecost in Jerusalem. Peter and the apostles preach, heal, and face the council, while Stephen is stoned and Saul persecutes the church before seeing Jesus near Damascus. Peter preaches to Cornelius in Cæsarea, and Barnabas and Saul preach at Antioch and through Cyprus, Pamphylia and Pisidia. After a council at Jerusalem, Paul journeys with Silas and Timotheus to Philippi, Thessalonica, Athens, Corinth, and Ephesus. Arrested in Jerusalem and tried before Felix, Festus, and Agrippa, Paul sails through shipwreck at Melita to Rome, where he preaches in his hired house.",
+  "chapters": [
+   1,
+   2,
+   4,
+   7,
+   9,
+   10,
+   11,
+   13,
+   15,
+   16,
+   17,
+   18,
+   19,
+   21,
+   24,
+   25,
+   26,
+   27,
+   28
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Jesus appears to his apostles for forty days, promises the Holy Ghost, and is taken up in a cloud from mount Olivet.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "In Jerusalem Peter speaks about Judas, and the disciples cast lots and number Matthias with the eleven apostles.",
+     "from": 15,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "On the day of Pentecost, a rushing mighty wind and cloven tongues as of fire fill the house, and the disciples speak in other tongues.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Peter preaches Jesus's death and resurrection from Joel and David, and about three thousand souls are baptized and continue in fellowship.",
+     "from": 14,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "At the gate Beautiful of the temple, Peter and John heal a man lame from his mother's womb.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "In Solomon's porch, Peter preaches to the wondering people, calling them to repent and turn to Jesus.",
+     "from": 12,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Priests and Sadducees arrest Peter and John, who speak boldly of Jesus before Annas, Caiaphas, and the rulers and are threatened and let go.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Returning to their own company, they pray together, the place is shaken, and believers share all things in common, including Barnabas.",
+     "from": 23,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Ananias and his wife Sapphira keep back part of the price of their land, lie to Peter, and fall down dead.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The apostles work many signs, an angel frees them from prison, and Gamaliel counsels the council to let them alone, and they are beaten and let go.",
+     "from": 12,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The twelve appoint seven men, including Stephen and Philip, to serve tables while the apostles give themselves to prayer and the word.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Stephen does great wonders among the people, and false witnesses accuse him before the council.",
+     "from": 8,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Before the high priest, Stephen recounts Israel's history from Abraham, Joseph, and Moses to Solomon, and charges the council with resisting the Holy Ghost.",
+     "from": 1,
+     "to": 53
+    },
+    {
+     "text": "Seeing heaven opened and Jesus standing at God's right hand, Stephen is cast out of the city and stoned, the witnesses laying their clothes at Saul's feet.",
+     "from": 54,
+     "to": 60
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Saul makes havoc of the church, Philip preaches in Samaria where Peter and John lay hands on believers, and Simon the sorcerer is rebuked.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "An angel sends Philip toward Gaza, where he meets a eunuch of Ethiopia reading Esaias, preaches Jesus, and baptizes him before going to Azotus.",
+     "from": 26,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Near Damascus a light from heaven shines around Saul, Jesus speaks to him, and Ananias restores his sight and baptizes him.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Saul preaches in Damascus, escapes a plot in a basket, and is brought by Barnabas to the apostles in Jerusalem before going to Tarsus.",
+     "from": 20,
+     "to": 31
+    },
+    {
+     "text": "At Lydda Peter heals Æneas of the palsy, and at Joppa he raises Tabitha, also called Dorcas, from the dead.",
+     "from": 32,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "In Cæsarea an angel tells Cornelius a centurion to send for Peter, while in Joppa Peter sees a sheet of unclean beasts in a vision.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "Peter enters Cornelius's house and preaches Jesus; the Holy Ghost falls on all who hear, and Peter commands them to be baptized.",
+     "from": 24,
+     "to": 48
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "In Jerusalem Peter explains his vision and visit to Cornelius, and the church glorifies God.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Disciples scattered after Stephen preach in Antioch, where Barnabas and Saul teach a whole year and disciples are first called Christians.",
+     "from": 19,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Herod kills James the brother of John and imprisons Peter, whom an angel leads out by night to the house of Mary, mother of John Mark.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "In Cæsarea Herod accepts the people's shout that he speaks as a god, is smitten by an angel, and dies.",
+     "from": 20,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The church at Antioch sends out Barnabas and Saul; in Cyprus they meet Sergius Paulus and Paul strikes Elymas the sorcerer blind.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "In Antioch in Pisidia, Paul preaches Jesus in the synagogue, and when Jews contradict him, Paul and Barnabas turn to the Gentiles.",
+     "from": 13,
+     "to": 52
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Paul and Barnabas preach in Iconium, flee to Lystra where Paul heals a cripple and the people call them gods before stoning Paul.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "They preach in Derbe, revisit the churches to ordain elders, and return to Antioch to report what God has done.",
+     "from": 21,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Paul and Barnabas go to Jerusalem over circumcision, where Peter, James, and the elders agree to write a letter to the Gentile brethren.",
+     "from": 1,
+     "to": 29
+    },
+    {
+     "text": "Judas and Silas deliver the letter in Antioch, and later Paul and Barnabas part over John Mark, Paul choosing Silas.",
+     "from": 30,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Paul takes Timotheus at Lystra, sees a vision of a man of Macedonia at Troas, and sails to Philippi, where Lydia believes and is baptized.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "After Paul casts a spirit of divination out of a damsel, he and Silas are beaten and jailed, an earthquake opens the prison, and the jailor believes.",
+     "from": 16,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Paul and Silas preach in Thessalonica and Berea, where many search the scriptures daily, before Paul is brought to Athens.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "In Athens Paul disputes in the synagogue and market, speaks on Mars' hill of the unknown God, and Dionysius and Damaris believe.",
+     "from": 16,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "In Corinth Paul lodges with Aquila and Priscilla, preaches in the synagogue and next door, and is brought before Gallio.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Sailing to Ephesus and back to Antioch, Paul revisits Galatia and Phrygia while Aquila and Priscilla instruct Apollos in Ephesus.",
+     "from": 18,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "In Ephesus Paul baptizes about twelve disciples, teaches two years in the school of Tyrannus, and works special miracles while seven sons of Sceva fail.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Demetrius a silversmith stirs up a tumult for Diana of the Ephesians, which the townclerk appeases in the theatre.",
+     "from": 21,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Paul journeys through Macedonia and Greece, raises Eutychus after he falls from a window in Troas, and sails to Miletus.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "At Miletus Paul sends for the elders of Ephesus, charges them to feed the church, prays with them, and departs to the ship.",
+     "from": 17,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "After stopping at Tyre and Ptolemais, Paul comes to Cæsarea, where Agabus binds his own hands and feet with Paul's girdle, and then goes up to Jerusalem.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "In the temple Jews from Asia stir up the people to seize Paul, and the chief captain rescues him and lets him speak from the stairs.",
+     "from": 18,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Speaking in Hebrew from the stairs, Paul tells of his birth in Tarsus, his persecution of this way, and Jesus appearing to him near Damascus.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "When the crowd cries against him, the chief captain orders him scourged until Paul asks if it is lawful to scourge a Roman.",
+     "from": 22,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Before the council Paul divides Pharisees and Sadducees over the resurrection, and the Lord stands by him at night saying he must bear witness at Rome.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "When more than forty Jews bind themselves to kill Paul, his sister's son warns the chief captain, who sends Paul by night to Felix at Cæsarea.",
+     "from": 12,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "In Cæsarea the orator Tertullus accuses Paul before Felix, and Paul answers, denying any tumult in the temple.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Felix defers the case, hears Paul with Drusilla concerning faith in Christ, and leaves Paul bound two years until Festus succeeds him.",
+     "from": 22,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "When Festus proposes trying Paul in Jerusalem, Paul appeals unto Cæsar.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "King Agrippa and Bernice visit Festus, who brings Paul before them to examine his case.",
+     "from": 13,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Before Agrippa, Paul recounts his early life as a Pharisee, his persecution of the saints, and his vision on the road to Damascus.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "Festus calls Paul mad, Agrippa says Paul almost persuades him to be a Christian, and they agree Paul might be set free had he not appealed to Cæsar.",
+     "from": 24,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Delivered to Julius a centurion, Paul sails toward Italy; despite Paul's warning, the ship meets a tempest called Euroclydon.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "An angel assures Paul all lives will be saved, and after fourteen days the ship runs aground on an island and all two hundred seventy-six reach land.",
+     "from": 21,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "On the island of Melita, Paul shakes a viper from his hand unharmed and heals the father of Publius before sailing on to Rome.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "In Rome Paul speaks to the chief of the Jews and dwells two whole years in his own hired house, preaching the kingdom of God.",
+     "from": 17,
+     "to": 31
+    }
+   ]
+  }
+ ]
+}

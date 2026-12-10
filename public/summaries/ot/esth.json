@@ -1,0 +1,169 @@
+{
+ "volume": "ot",
+ "book": "esth",
+ "summary": {
+  "text": "The book of Esther takes place in Shushan, where king Ahasuerus puts away queen Vashti and makes Esther, Mordecai's cousin, queen. When Haman obtains a royal decree to destroy all the Jews, Mordecai urges Esther to go before the king. Esther invites the king and Haman to two banquets, Haman is hanged on his own gallows, a new decree lets the Jews defend themselves, and the days of Purim are established.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "King Ahasuerus makes a great feast at Shushan for his princes and servants, while queen Vashti makes a feast for the women.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "When Vashti refuses the king's command to appear, Ahasuerus consults his wise men, Memucan counsels that she come no more before the king, and letters go out that every man bear rule in his house.",
+     "from": 10,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The king's servants gather fair young virgins to Shushan, including Esther, whom Mordecai had brought up and charged not to show her people.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Ahasuerus loves Esther above all the women, sets the royal crown upon her head, and Mordecai uncovers a plot by Bigthan and Teresh against the king.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Ahasuerus promotes Haman, and when Mordecai refuses to bow to him, Haman seeks to destroy all the Jews throughout the kingdom.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Lots are cast for the twelfth month, and Haman obtains the king's ring to send letters commanding all Jews to be slain in one day.",
+     "from": 7,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Mordecai rends his clothes and cries at the king's gate, and Esther sends Hatach to learn the cause of his grief.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Mordecai warns Esther not to hold her peace, and Esther asks the Jews in Shushan to fast three days before she goes in unto the king.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Esther puts on her royal apparel, finds favour in the king's sight, and invites Ahasuerus and Haman to a banquet, and then to a second banquet the next day.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Haman goes out joyful until he sees Mordecai at the gate, and on the advice of Zeresh and his friends he builds a gallows fifty cubits high.",
+     "from": 9,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "On a sleepless night, Ahasuerus has the chronicles read, learns Mordecai was never rewarded for saving him, and asks Haman how to honour the man the king delights in.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Haman is commanded to array Mordecai in royal apparel and lead him through the city, and then hastens home mourning.",
+     "from": 10,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "At the second banquet, Esther petitions the king for her life and her people's life and names Haman as the adversary.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Ahasuerus rises in wrath, Harbonah points out the gallows Haman made for Mordecai, and Haman is hanged thereon.",
+     "from": 7,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The king gives Haman's house to Esther, sets Mordecai over it, and lets them write a new decree sealed with the king's ring.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Letters are sent to every province allowing the Jews to gather and stand for their life, and the Jews have light, gladness, and joy.",
+     "from": 9,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "On the thirteenth day of the twelfth month, the Jews smite their enemies in Shushan and the provinces, slaying Haman's ten sons without laying hand on the spoil.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Mordecai and Esther write letters establishing the fourteenth and fifteenth days of Adar as the days of Purim for feasting, joy, and gifts to the poor.",
+     "from": 17,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "King Ahasuerus lays a tribute upon the land and the isles of the sea, and his mighty acts are written in the chronicles.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Mordecai the Jew is next unto king Ahasuerus, great among the Jews, and seeking the wealth of his people.",
+     "from": 3,
+     "to": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "volume": "ot",
+ "book": "amos",
+ "summary": {
+  "text": "Amos, a herdman of Tekoa, speaks the words he saw concerning Israel before the earthquake. He pronounces the LORD's judgments upon Damascus, Gaza, Tyrus, Edom, Ammon, Moab, Judah, and Israel for their transgressions. Across sermons and lamentations, the Lord rebukes oppression of the poor, false worship at Beth-el and Gilgal, and complacency in Zion and Samaria. Amos then sees five visions—grasshoppers, fire, a plumbline, a basket of summer fruit, and the Lord standing upon the altar—ending with the LORD's promise to raise up the tabernacle of David and plant Israel in their land.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Amos of Tekoa speaks the words he saw concerning Israel two years before the earthquake, declaring that the LORD will roar from Zion.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The LORD pronounces fire and destruction upon Damascus, Gaza, Tyrus, Edom, and the children of Ammon for their transgressions.",
+     "from": 3,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The LORD pronounces judgment upon Moab for burning the bones of the king of Edom, and upon Judah for despising the law of the LORD.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD rebukes Israel for selling the righteous for silver, oppressing the poor, and silencing the prophets, warning that the swift and mighty shall not escape.",
+     "from": 6,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD speaks against the whole family brought up from Egypt, stating that the Lord GOD does nothing without revealing his secret to his servants the prophets.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Palaces in Ashdod and Egypt are called to witness the tumult in Samaria, whose altars of Beth-el and winter and summer houses shall be smitten.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The Lord addresses the kine of Bashan on the mountain of Samaria who oppress the poor, and mocks the transgressions brought to Beth-el and Gilgal.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD recounts sending famine, drought, blasting, pestilence, and overthrow, yet Israel did not return, so he warns Israel to prepare to meet God.",
+     "from": 6,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Amos takes up a lamentation over the house of Israel, calling them to seek the LORD and live rather than seeking Beth-el, Gilgal, or Beer-sheba.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The Lord rebukes those who tread upon the poor and hate justice in the gate, urging them to seek good and let judgment run down as waters.",
+     "from": 10,
+     "to": 24
+    },
+    {
+     "text": "The LORD asks if Israel offered sacrifices in the wilderness and declares he will carry them into captivity beyond Damascus.",
+     "from": 25,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Woe is pronounced upon those at ease in Zion and Samaria who lie upon beds of ivory and are not grieved for the affliction of Joseph.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The Lord swears he abhors the excellency of Jacob and will raise up a nation to afflict Israel from Hemath unto the river of the wilderness.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Amos sees visions of grasshoppers and fire, both stayed when he pleads for Jacob, followed by a plumbline set in the midst of Israel.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Amaziah the priest of Beth-el reports Amos to Jeroboam and tells him to flee to Judah, and Amos answers that the LORD took him from following the flock to prophesy.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The Lord shows Amos a basket of summer fruit and declares the end is come upon Israel, rebuking those who falsify balances and buy the poor.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The Lord declares the sun shall go down at noon, feasts shall turn into mourning, and a famine of hearing the words of the LORD shall come upon the land.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Amos sees the Lord standing upon the altar and declaring that none of the sinners of his people shall escape, though they dig into hell or climb to heaven.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD promises to raise up the tabernacle of David, bring again the captivity of Israel, and plant them upon their land never to be pulled up.",
+     "from": 11,
+     "to": 15
+    }
+   ]
+  }
+ ]
+}

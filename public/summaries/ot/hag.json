@@ -1,0 +1,48 @@
+{
+ "volume": "ot",
+ "book": "hag",
+ "summary": {
+  "text": "In the second year of Darius the king, the word of the LORD comes by Haggai to Zerubbabel, governor of Judah, and Joshua the high priest, rebuking the people for dwelling in ceiled houses while the LORD's house lies waste. Zerubbabel, Joshua, and the remnant obey and begin work on the temple. Haggai later encourages the builders, promises that the glory of this latter house shall be greater than the former, asks the priests about the law of clean and unclean, and tells Zerubbabel that the LORD will overthrow kingdoms and make him as a signet.",
+  "chapters": [
+   1,
+   2
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the second year of Darius, Haggai tells Zerubbabel and Joshua that the people dwell in ceiled houses while the LORD's house lies waste, causing drought and scant harvests.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Zerubbabel, Joshua, and all the remnant obey the voice of the LORD, who stirs their spirit to come and work in the house of the LORD of hosts.",
+     "from": 12,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "In the seventh month, Haggai tells Zerubbabel, Joshua, and the people to be strong and work, promising the LORD will shake all nations and fill this house with glory.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "In the ninth month, Haggai questions the priests on holy flesh and uncleanness, declares the people's works unclean, and promises blessing from the day the temple's foundation was laid.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "The LORD speaks again to Zerubbabel, promising to shake heaven and earth, overthrow the kingdoms of the heathen, and make Zerubbabel as a signet.",
+     "from": 20,
+     "to": 23
+    }
+   ]
+  }
+ ]
+}

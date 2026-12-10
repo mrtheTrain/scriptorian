@@ -1,0 +1,74 @@
+{
+ "volume": "nt",
+ "book": "2-pet",
+ "summary": {
+  "text": "Simon Peter writes to those who have obtained precious faith, urging them to add virtue, knowledge, temperance, patience, godliness, brotherly kindness, and charity, and recalling the voice heard on the holy mount. He warns against false teachers who bring in damnable heresies, citing the fallen angels, Noah, Sodom and Gomorrha, Lot, and Balaam the son of Bosor. In closing, Peter reminds readers of the prophets and apostles, answers scoffers who question the Lord's coming, describes the day of the Lord when the heavens and earth shall pass away, mentions Paul's epistles, and exhorts them to grow in grace.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Simon Peter greets believers and urges them to add to their faith virtue, knowledge, temperance, patience, godliness, brotherly kindness, and charity to make their calling and election sure.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Knowing he must shortly put off his tabernacle, he stirs up their remembrance and recalls witnessing Christ's majesty and the voice from heaven on the holy mount.",
+     "from": 12,
+     "to": 18
+    },
+    {
+     "text": "He commends the more sure word of prophecy as a light in a dark place, noting that holy men spake as moved by the Holy Ghost.",
+     "from": 19,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Peter warns that false teachers shall bring in damnable heresies, and cites God sparing not the angels, saving Noah, and turning Sodom and Gomorrha into ashes while delivering Lot.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He describes presumptuous men who walk after the flesh, despise government, speak evil of things they understand not, and follow the way of Balaam the son of Bosor.",
+     "from": 10,
+     "to": 16
+    },
+    {
+     "text": "He calls them wells without water who promise liberty while being servants of corruption, saying it had been better not to know the way of righteousness than to turn back.",
+     "from": 17,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Peter writes this second epistle to stir up pure minds, warning that scoffers in the last days will ask where the promise of his coming is.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He writes that one day is with the Lord as a thousand years, the Lord is longsuffering, and the day of the Lord will come as a thief.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "He urges diligence to be found in peace, notes that Paul wrote of these things in his epistles, and closes by exhorting readers to grow in grace.",
+     "from": 14,
+     "to": 18
+    }
+   ]
+  }
+ ]
+}

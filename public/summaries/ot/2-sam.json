@@ -1,0 +1,418 @@
+{
+ "volume": "ot",
+ "book": "2-sam",
+ "summary": {
+  "text": "David laments Saul and Jonathan and is anointed king over Judah at Hebron, while Abner sets up Ish-bosheth over Israel. After Abner and Ish-bosheth are slain, all Israel anoints David king, and he takes Jerusalem and brings the ark there. The LORD promises David an everlasting house and kingdom through Nathan. David conquers surrounding nations and shows kindness to Mephibosheth, yet sins with Bath-sheba and has Uriah slain. Troubles follow in David's house: Amnon wrongs Tamar, Absalom slays Amnon and rebels until Joab kills him, and Sheba revolts. The book closes with David's song, mighty men, and altar at Araunah's threshingfloor.",
+  "chapters": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   15,
+   18,
+   20,
+   22,
+   23,
+   24
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "An Amalekite brings Saul's crown and bracelet to David at Ziklag, claiming he slew Saul, and David commands a young man to slay him.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "David laments over Saul and Jonathan in a song, saying, \"how are the mighty fallen!\"",
+     "from": 17,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "David goes up to Hebron, where the men of Judah anoint him king over the house of Judah.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Abner makes Saul's son Ish-bosheth king over Israel, and Abner's men and Joab's men fight at the pool of Gibeon.",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "text": "Asahel pursues Abner and is slain by Abner's spear, and at Abner's plea Joab blows a trumpet and stops the pursuit.",
+     "from": 18,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "War continues long between the house of Saul and the house of David, while David waxes stronger and sons are born to him in Hebron.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Abner quarrels with Ish-bosheth and makes a league with David to bring all Israel unto him.",
+     "from": 6,
+     "to": 21
+    },
+    {
+     "text": "Joab calls Abner aside at the gate of Hebron and smites him for Asahel's blood, and David mourns Abner.",
+     "from": 22,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Two captains, Rechab and Baanah, slay Ish-bosheth upon his bed and bring his head to David at Hebron.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "David commands his young men to slay Rechab and Baanah and buries Ish-bosheth's head in Abner's sepulchre.",
+     "from": 9,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "All the tribes of Israel come to Hebron and anoint David king over Israel.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "David takes the strong hold of Zion from the Jebusites, calls it the city of David, and receives cedar trees and workmen from Hiram king of Tyre.",
+     "from": 6,
+     "to": 16
+    },
+    {
+     "text": "Twice the Philistines come up to the valley of Rephaim, and David inquires of the LORD and smites them.",
+     "from": 17,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "David brings the ark of God from Gibeah on a new cart, and the LORD smites Uzzah for putting forth his hand to hold it.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "David brings the ark with shouting and trumpets into the city of David, dancing before the LORD, while Michal despises him in her heart.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "David desires to build a house for the ark, and the LORD sends Nathan to tell David that his seed shall build a house for His name.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "David sits before the LORD and prays, praising God's greatness and asking Him to establish his house for ever.",
+     "from": 18,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "David smites the Philistines, Moab, Hadadezer king of Zobah, the Syrians of Damascus, and Edom, dedicating the silver and gold to the LORD.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "David reigns over all Israel with judgment and justice, with Joab over the host and Zadok and Ahimelech as priests.",
+     "from": 15,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "David asks if any is left of Saul's house to whom he may shew kindness for Jonathan's sake, and Ziba tells him of Mephibosheth.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "David restores all Saul's land to Mephibosheth and appoints him to eat bread at the king's table continually.",
+     "from": 6,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Hanun king of Ammon shames David's servants and hires Syrians to fight Israel.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Joab and Abishai defeat the Ammonites and Syrians, and David crosses Jordan and smites the Syrians at Helam.",
+     "from": 9,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "While Joab besieges Rabbah, David sees Bath-sheba washing herself, sends for her, and she conceives.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "David calls her husband Uriah from the war, fails to send him to his house, and writes to Joab to set Uriah in the forefront of the battle, where Uriah dies.",
+     "from": 6,
+     "to": 17
+    },
+    {
+     "text": "Joab sends word of Uriah's death, David takes Bath-sheba to wife, and the thing that David had done displeases the LORD.",
+     "from": 18,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Nathan tells David a parable of a rich man taking a poor man's ewe lamb, and declares, \"Thou art the man.\"",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "David confesses he hath sinned against the LORD, his first child by Bath-sheba dies, and she later bears Solomon.",
+     "from": 13,
+     "to": 25
+    },
+    {
+     "text": "Joab takes the royal city of Rabbah and sends for David, who takes the city and the king's crown.",
+     "from": 26,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "David's son Amnon feigns sickness and forces his sister Tamar, then hates her and thrusts her out.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Two years later Absalom invites the king's sons to a sheepshearing, commands his servants to slay Amnon, and flees to Geshur.",
+     "from": 23,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Joab sends a wise woman of Tekoah to speak to David, and David sends Joab to bring Absalom back to Jerusalem.",
+     "from": 1,
+     "to": 24
+    },
+    {
+     "text": "Absalom dwells two years without seeing the king's face until he sets Joab's barley field on fire and Joab brings him to David.",
+     "from": 25,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Absalom steals the hearts of the men of Israel at the gate and goes to Hebron to proclaim himself king.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "David flees Jerusalem with his household and servants, sends Zadok and the ark back to the city, and sends Hushai to defeat Ahithophel's counsel.",
+     "from": 13,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Ziba brings provisions to David, and Shimei of Bahurim casts stones and curses David as he flees.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Absalom enters Jerusalem with Ahithophel and Hushai and follows Ahithophel's counsel.",
+     "from": 15,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Hushai's counsel prevails over Ahithophel's, David passes over Jordan, and Ahithophel returns home and hangs himself.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "David comes to Mahanaim, where Shobi, Machir, and Barzillai bring beds and food for him and his people.",
+     "from": 24,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "David sends out his army under Joab, Abishai, and Ittai, charging them to deal gently with Absalom, and Israel is smitten in the wood of Ephraim.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Absalom's head catches in a great oak, Joab thrusts three darts through his heart, and David weeps bitterly for his son.",
+     "from": 9,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Joab reproves David for mourning Absalom, so David sits in the gate and returns across Jordan.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "David pardons Shimei, divides the land between Mephibosheth and Ziba, and blesses Barzillai, while Judah and Israel strive over bringing back the king.",
+     "from": 16,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Sheba a Benjamite blows a trumpet to rebel against David, and Joab slays Amasa at Gibeon.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Joab besieges Abel of Beth-maachah until a wise woman persuades the city to cast Sheba's head over the wall.",
+     "from": 14,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "During a three-year famine, David delivers seven of Saul's sons to the Gibeonites to be hanged, and Rizpah watches over their bodies.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "In four battles with the Philistines, David's servants slay four giants of Gath.",
+     "from": 15,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "David speaks a song unto the LORD, calling Him his rock, fortress, and deliverer from all his enemies and from Saul.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "He praises the LORD's righteousness, strength in battle, and mercy to His anointed for evermore.",
+     "from": 21,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "David speaks his last words, declaring that the Spirit of the LORD spake by him and that God hath made with him an everlasting covenant.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The chapter names David's mighty men and tells how three broke through the Philistine host to fetch water from Beth-lehem's well.",
+     "from": 8,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "David commands Joab to number Israel and Judah, and after nine months and twenty days Joab delivers the sum.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "David's heart smites him, Gad offers him three things, and David asks to fall into the hand of the LORD, who sends a pestilence that slays seventy thousand.",
+     "from": 10,
+     "to": 17
+    },
+    {
+     "text": "At Gad's word, David buys Araunah's threshingfloor and oxen, builds an altar, and offers sacrifices until the plague is stayed.",
+     "from": 18,
+     "to": 25
+    }
+   ]
+  }
+ ]
+}

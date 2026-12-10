@@ -1,0 +1,809 @@
+{
+ "volume": "ot",
+ "book": "jer",
+ "summary": {
+  "text": "The word of the LORD comes to Jeremiah the son of Hilkiah from the days of Josiah until Jerusalem is carried away captive in the eleventh year of Zedekiah. Jeremiah calls Judah to return from idolatry, weeps over the coming desolation, and faces opposition from Pashur, priests, prophets, and Jehoiakim, who burns the roll that Baruch writes. He foretells seventy years of captivity in Babylon, a new covenant with Israel and Judah, and the fall of Jerusalem. After Nebuchadrezzar takes the city, Jeremiah remains with Gedaliah, is carried into Egypt by Johanan, and pronounces words against Egypt, Moab, Ammon, Edom, and Babylon before Jehoiachin is released in Babylon.",
+  "chapters": [
+   1,
+   2,
+   7,
+   20,
+   25,
+   26,
+   29,
+   31,
+   36,
+   39,
+   40,
+   43,
+   46,
+   48,
+   49,
+   50,
+   51,
+   52
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The word of the LORD comes to Jeremiah the son of Hilkiah in the thirteenth year of Josiah; the LORD touches his mouth and ordains him a prophet unto the nations.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD shows Jeremiah a rod of an almond tree and a seething pot toward the north, promising to make him a defenced city against the kings of Judah.",
+     "from": 11,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The LORD sends Jeremiah to remind Jerusalem of her former kindness, asking why Israel walked after vanity and forsook him, the fountain of living waters.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The LORD compares Israel to a degenerate plant and a swift dromedary, saying they have turned their back to him and trusted in Egypt and Assyria.",
+     "from": 20,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD asks if a divorced wife may return, yet invites backsliding Israel to return because he is merciful and will give them pastors according to his heart.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "The LORD calls the backsliding children to return so he may heal their backslidings, and they confess that salvation is in the LORD their God.",
+     "from": 19,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The LORD calls Israel and Judah to circumcise themselves to him and warns that a lion and destroyer of the Gentiles are coming from the north.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Jeremiah cries out in anguish over the sound of the trumpet and sees the earth without form and void as Jerusalem's destruction approaches.",
+     "from": 19,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Jerusalem's streets are searched for one man who executes judgment, and Jeremiah finds that the poor are foolish and the great have broken the yoke.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Because the people have a revolting and rebellious heart and prophets prophesy falsely, the LORD brings a mighty nation from afar against Israel.",
+     "from": 14,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The children of Benjamin are told to flee out of Jerusalem as shepherds pitch tents around Zion, for their ears are uncircumcised and they have no delight in the LORD's word.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD tells them to ask for the old paths, yet they refuse to walk therein, so a cruel people from the north comes against them.",
+     "from": 16,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Jeremiah stands in the gate of the LORD's house, warning Judah not to trust in lying words while they steal and serve other gods, or the house will become like Shiloh.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD forbids Jeremiah to pray for this people who bake cakes to the queen of heaven and burn their children in Tophet, declaring the valley of slaughter.",
+     "from": 16,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The LORD declares that the bones of Judah's kings and people will be brought out of their graves, and asks why the people hold fast deceit.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Jeremiah mourns that the harvest is past and the summer is ended while they are not saved, asking if there is no balm in Gilead.",
+     "from": 14,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Jeremiah wishes his head were waters to weep day and night for the slain of his people, because they bend their tongues like bows for lies.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD scatters them among the heathen and calls mourning women to wail, declaring that he who glories should glory in knowing the LORD.",
+     "from": 12,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The LORD warns Israel not to learn the way of the heathen or fear idols carved from a tree, for the LORD is the true and living God.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Jerusalem is told to gather up her wares out of the land, and Jeremiah asks the LORD to correct him with judgment, not in anger.",
+     "from": 17,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The LORD tells Jeremiah to proclaim the words of the covenant to Judah and Jerusalem, declaring evil against them because they returned to their fathers' iniquities.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "The LORD reveals to Jeremiah that the men of Anathoth seek his life, and promises to bring evil upon them.",
+     "from": 18,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Jeremiah asks the LORD why the way of the wicked prospers, and the LORD answers that if footmen have wearied him, how can he contend with horses.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD says he has forsaken his house and given his heritage to enemies, yet afterward he will have compassion on his evil neighbours if they learn his ways.",
+     "from": 7,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The LORD commands Jeremiah to get a linen girdle, hide it in a hole of a rock by Euphrates, and later find it marred and profitable for nothing.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD compares Judah to bottles filled with wine, warns the king and queen to humble themselves, and asks if the Ethiopian can change his skin.",
+     "from": 12,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Judah mourns under a great dearth with no rain, and Jeremiah prays to the LORD, who tells him not to pray for this people's good.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Jeremiah notes that prophets promise peace, the LORD replies he did not send them, and the people confess their wickedness and wait upon the LORD.",
+     "from": 13,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The LORD says though Moses and Samuel stood before him, his mind could not be toward this people because of what Manasseh did in Jerusalem.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Jeremiah laments his strife with the whole earth, saying he ate the LORD's words with joy, and the LORD promises to make him a fenced brasen wall.",
+     "from": 10,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The LORD forbids Jeremiah to take a wife, enter the house of mourning, or go to the house of feasting in this place.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD declares he will cast them out of the land, yet afterward bring Israel again from the north and send fishers and hunters.",
+     "from": 10,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Judah's sin is written with a pen of iron, and the LORD contrasts the cursed man who trusts in man with the blessed man who trusts in the LORD.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Jeremiah prays for healing, and the LORD sends him to Jerusalem's gates to command the people to hallow the sabbath day.",
+     "from": 14,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Jeremiah goes down to the potter's house and sees a marred vessel made again, as the LORD declares his power over the house of Israel.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Israel has forgotten the LORD and stumbled from the ancient paths, while enemies devise devices against Jeremiah, who asks the LORD to hear him.",
+     "from": 13,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "The LORD sends Jeremiah with elders and priests to the valley of the son of Hinnom, where he breaks a potter's earthen bottle as a sign.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Jeremiah returns from Tophet, stands in the court of the LORD's house, and declares the LORD will bring evil upon the city.",
+     "from": 14,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Pashur the priest smites Jeremiah and puts him in the stocks, and when released, Jeremiah calls him Magor-missabib and foretells captivity in Babylon.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Jeremiah cries that the LORD's word is a burning fire shut up in his bones, praises the LORD, and then curses the day he was born.",
+     "from": 7,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "King Zedekiah sends Pashur and Zephaniah to inquire of Jeremiah as Nebuchadrezzar wars against Jerusalem, and the LORD says he will fight against the city.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD sets before the people the way of life and the way of death, promising life to whoever goes out to the Chaldeans.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Jeremiah goes to the king of Judah's house to command justice, declaring that Shallum will die in captivity and Jehoiakim will have the burial of an ass.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The LORD swears that Coniah the son of Jehoiakim will be cast into a strange land and written childless, with no seed prospering on David's throne.",
+     "from": 20,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "The LORD pronounces woe on pastors who scatter his flock and promises to raise unto David a righteous Branch named \"THE LORD OUR RIGHTEOUSNESS.\"",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Jeremiah's heart breaks because of lying prophets in Samaria and Jerusalem who steal the LORD's words and run without being sent.",
+     "from": 9,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "After Nebuchadrezzar carries Jeconiah captive, the LORD shows Jeremiah two baskets of figs before the temple: one very good, the other very naughty.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD says the good figs are the captives sent to Chaldea for good, while the evil figs are Zedekiah and those remaining in Jerusalem and Egypt.",
+     "from": 4,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "In the fourth year of Jehoiakim, Jeremiah reminds Judah of twenty-three years of warnings and declares they will serve the king of Babylon seventy years.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD gives Jeremiah a wine cup of fury to make Jerusalem and all nations drink, declaring that the LORD roars from on high against all flesh.",
+     "from": 15,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "When Jeremiah speaks in the court of the LORD's house that Jerusalem will become like Shiloh, the priests, prophets, and people seize him to put him to death.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jeremiah defends himself, the princes find him not worthy to die, elders recall Micah, Jehoiakim slays the prophet Urijah, and Ahikam the son of Shaphan protects Jeremiah.",
+     "from": 12,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "The LORD tells Jeremiah to make bonds and yokes for himself and send them to surrounding kings, declaring he has given these lands to Nebuchadnezzar.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jeremiah warns Zedekiah and the priests not to hearken to false prophets, saying the remaining temple vessels will also be carried to Babylon.",
+     "from": 12,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "In Zedekiah's fourth year, the prophet Hananiah breaks the yoke from Jeremiah's neck in the temple and says Babylon's yoke will break within two years.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD sends Jeremiah to tell Hananiah that he has put a yoke of iron upon the nations and that Hananiah will die that year, and Hananiah dies in the seventh month.",
+     "from": 12,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "Jeremiah sends a letter from Jerusalem to the elders and captives in Babylon, bidding them build houses, seek the city's peace, and await seventy years.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD warns against false prophets Ahab, Zedekiah, and Shemaiah the Nehelamite, promising to punish Shemaiah for teaching rebellion against the LORD.",
+     "from": 15,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "The LORD commands Jeremiah to write all his words in a book, promising to bring again the captivity of Israel and Judah and save Jacob from afar.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Though Zion's wound seemed incurable, the LORD promises to restore her health, rebuild the city upon her own heap, and make them his people.",
+     "from": 12,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The LORD declares he has loved Israel with an everlasting love, promising to gather them with weeping and turn their mourning into joy while Rahel weeps.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "The LORD promises a new covenant with the house of Israel and Judah, writing his law in their hearts and remembering their sin no more.",
+     "from": 23,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "While shut up in the court of the prison during Zedekiah's tenth year, Jeremiah buys his cousin Hanameel's field in Anathoth and seals the evidences.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Jeremiah prays to the LORD, who replies that though the Chaldeans will burn Jerusalem, houses and fields will again be bought in this land.",
+     "from": 16,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "The word of the LORD comes to Jeremiah a second time in the prison court, promising to cleanse Judah and restore the voice of gladness.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD promises to perform the good thing concerning Israel and Judah, raising a righteous Branch to David and keeping his covenant with the Levites.",
+     "from": 14,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "While Babylon fights against Jerusalem, Jeremiah tells Zedekiah the city will be burned and he will go to Babylon, yet he will die in peace and not by the sword.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Zedekiah and the people proclaim liberty to their Hebrew servants and then take them back, so the LORD proclaims liberty to the sword, pestilence, and famine.",
+     "from": 8,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "The LORD sends Jeremiah to bring the Rechabites into a temple chamber and set wine before them, but they refuse it, obeying Jonadab's command.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD contrasts the Rechabites' obedience to their father with Judah's disobedience, promising Jonadab will never want a man to stand before him.",
+     "from": 12,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "In Jehoiakim's fourth year, Jeremiah dictates his words to Baruch, who reads the roll in the LORD's house and before the princes.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "When Jehudi reads the roll to Jehoiakim, the king cuts it with a penknife and burns it, so the LORD tells Jeremiah to write another roll.",
+     "from": 20,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "Zedekiah asks Jeremiah to pray for them when Pharaoh's army marches from Egypt, and Jeremiah warns that the Chaldeans will return and burn the city.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Irijah arrests Jeremiah at the gate of Benjamin, and the princes beat and imprison him until Zedekiah secretly asks for a word and moves him to the prison court.",
+     "from": 11,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "Princes cast Jeremiah into Malchiah's miry dungeon for weakening the soldiers, until Ebed-melech the Ethiopian persuades Zedekiah to draw him out with cords.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Zedekiah privately consults Jeremiah, who urges him to surrender to the king of Babylon's princes to save his life and the city.",
+     "from": 14,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "In Zedekiah's eleventh year, Nebuchadrezzar breaks up Jerusalem, slays Zedekiah's sons before him, puts out his eyes, and burns the city.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Nebuzar-adan releases Jeremiah and commits him to Gedaliah, while the LORD promises to deliver Ebed-melech because he put his trust in him.",
+     "from": 11,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "Nebuzar-adan looses Jeremiah's chains at Ramah, and Jeremiah goes to Gedaliah the son of Ahikam at Mizpah.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Captains of the forces gather to Gedaliah, and Johanan warns him that Ishmael plans to slay him, though Gedaliah does not believe it.",
+     "from": 7,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "s": [
+    {
+     "text": "Ishmael the son of Nethaniah slays Gedaliah and those with him at Mizpah, slays the men coming with offerings except ten, and carries the remnant toward the Ammonites.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Johanan and the captains overtake Ishmael at Gibeon, recover the captives while Ishmael escapes, and dwell near Beth-lehem to go into Egypt.",
+     "from": 11,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "s": [
+    {
+     "text": "Johanan and all the people ask Jeremiah to pray for direction, promising to obey whatever the LORD answers.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "After ten days, Jeremiah declares the LORD's word: abide safely in Judah and fear not Babylon, for going to Egypt will bring sword, famine, and death.",
+     "from": 7,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "s": [
+    {
+     "text": "Azariah, Johanan, and the proud men accuse Jeremiah of speaking falsely, and take the remnant, Jeremiah, and Baruch to Tahpanhes in Egypt.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "At Tahpanhes, the LORD tells Jeremiah to hide great stones in the clay before Pharaoh's house, foretelling Nebuchadrezzar will set his throne there.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "s": [
+    {
+     "text": "Jeremiah rebukes the Jews dwelling in Migdol, Tahpanhes, Noph, and Pathros for burning incense to other gods, warning that a remnant will scarcely return.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The men and women refuse to listen and vow to burn incense to the queen of heaven, so the LORD promises to give Pharaoh-hophra into his enemies' hand.",
+     "from": 15,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "s": [
+    {
+     "text": "In the fourth year of Jehoiakim, after Baruch writes Jeremiah's words, the LORD answers Baruch's lament that grief is added to his sorrow.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD will break down what he has built and bring evil upon all flesh; Baruch is not to seek great things, but his life is given him for a prey.",
+     "from": 4,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "s": [
+    {
+     "text": "The word of the LORD against the Gentiles describes Egypt's defeat at Carchemish by the river Euphrates in Jehoiakim's fourth year.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "The LORD foretells Nebuchadrezzar will smite Egypt and Noph, yet tells Jacob not to fear because he will save them from afar.",
+     "from": 13,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "s": [
+    {
+     "text": "Before Pharaoh smites Gaza, the LORD declares waters will rise out of the north to overflow the Philistines.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Baldness comes upon Gaza and Ashkelon is cut off, as the sword of the LORD is charged against the sea shore.",
+     "from": 4,
+     "to": 7
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "s": [
+    {
+     "text": "Against Moab, the LORD declares Nebo, Kiriathaim, and Dibon are spoiled because Moab trusted in her works and treasures and was at ease from her youth.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "Moab is made drunken and broken like a vessel, her pride is mourned, yet the LORD promises to bring again the captivity of Moab in the latter days.",
+     "from": 26,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "s": [
+    {
+     "text": "The LORD speaks judgments against the Ammonites, Edom at Teman and Bozrah, Damascus, and Kedar and Hazor, while promising to bring again Ammon's captivity.",
+     "from": 1,
+     "to": 33
+    },
+    {
+     "text": "Against Elam in the beginning of Zedekiah's reign, the LORD promises to break Elam's bow and scatter them, yet bring again their captivity in the latter days.",
+     "from": 34,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "s": [
+    {
+     "text": "The LORD declares Babylon is taken, Bel is confounded, and a nation out of the north lays her waste while Israel and Judah return weeping to seek the LORD.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "The LORD calls armies against Babylon because she was proud against the Holy One of Israel, declaring that the Redeemer of Israel is strong.",
+     "from": 21,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "s": [
+    {
+     "text": "The LORD raises up a destroying wind against Babylon and calls his people to flee out of her midst, for Babylon has been a golden cup in his hand.",
+     "from": 1,
+     "to": 26
+    },
+    {
+     "text": "The LORD stirs up the kings of the Medes against Babylon's broad walls until she becomes heaps, and Jeremiah charges Seraiah to read his book in Babylon and cast it into Euphrates.",
+     "from": 27,
+     "to": 64
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "s": [
+    {
+     "text": "Nebuchadrezzar besieges Jerusalem, captures Zedekiah, slays his sons, puts out his eyes, and Nebuzar-adan burns the temple and carries the brass and captives to Babylon.",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "text": "In the thirty-seventh year of Jehoiachin's captivity, Evil-merodach king of Babylon brings Jehoiachin out of prison, speaks kindly to him, and gives him a daily allowance.",
+     "from": 31,
+     "to": 34
+    }
+   ]
+  }
+ ]
+}

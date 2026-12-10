@@ -1,0 +1,116 @@
+{
+ "volume": "nt",
+ "book": "1-thes",
+ "summary": {
+  "text": "Paul, Silvanus, and Timotheus write to the church of the Thessalonians, thanking God for their faith and recalling how the gospel came to them after Paul suffered at Philippi. Paul reminds them of his labour among them and explains that he sent Timotheus from Athens to comfort them, rejoicing at his return with good tidings. He urges them to walk in holiness, work with their own hands, and take comfort concerning them which are asleep at the Lord's coming. Paul closes by exhorting them to watchfulness, peace, prayer, and thanksgiving, asking that the epistle be read to all the brethren.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul, Silvanus, and Timotheus greet the church of the Thessalonians, giving thanks for their faith, love, and patience, and recalling how the gospel came to them in power.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Paul writes that they became followers of the Lord and examples throughout Macedonia and Achaia, turning from idols to serve the living God and wait for his Son from heaven.",
+     "from": 6,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul reminds them how he and his companions spoke boldly at Thessalonica after suffering shamefully at Philippi, caring for them gently as a nurse cherisheth her children.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He recalls labouring night and day so he would not be chargeable to them, exhorting each one as a father doth his children to walk worthy of God.",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "text": "Paul thanks God that they received his word as the word of God and endured suffering from their own countrymen, even as the churches in Judæa suffered.",
+     "from": 13,
+     "to": 16
+    },
+    {
+     "text": "Taken from them for a short time in presence, Paul says he endeavoured more abundantly to see their face, though Satan hindered him, calling them his glory and joy.",
+     "from": 17,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Unable to forbear longer, Paul and his companions remained at Athens alone and sent Timotheus to establish and comfort the Thessalonians concerning their faith amid afflictions.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Timotheus returned with good tidings of their faith and love, comforting Paul in his distress, and Paul prays night and day to see them again.",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "text": "Paul prays that God and the Lord Jesus Christ will direct their way to the Thessalonians, increase their love, and establish their hearts unblameable in holiness.",
+     "from": 11,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul beseeches them to abound more and more in walking as they were taught, abstaining from fornication and possessing their vessel in sanctification and honour.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Concerning brotherly love, he exhorts them to study to be quiet, do their own business, and work with their own hands, walking honestly toward them that are without.",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "text": "Paul writes that the Lord himself shall descend from heaven with a shout, the dead in Christ shall rise first, and the living shall be caught up to meet him.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Paul writes that the day of the Lord cometh as a thief in the night, urging them to watch and be sober, putting on faith, love, and hope of salvation.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He beseeches them to know them which labour among them, be at peace, rejoice evermore, pray without ceasing, give thanks in everything, and abstain from all appearance of evil.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "Paul prays that God will sanctify them wholly, asks them to pray for him and greet all the brethren with an holy kiss, and charges that this epistle be read.",
+     "from": 23,
+     "to": 28
+    }
+   ]
+  }
+ ]
+}

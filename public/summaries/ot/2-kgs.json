@@ -1,0 +1,521 @@
+{
+ "volume": "ot",
+ "book": "2-kgs",
+ "summary": {
+  "text": "The book of 2 Kings records Elijah being taken up into heaven and Elisha receiving a double portion of his spirit. Elisha performs miracles in Israel, while Jehu destroys the house of Ahab and Baal worship. After the king of Assyria carries Israel away captive from Samaria, Hezekiah and Josiah reign in Judah and turn to the LORD. At last Nebuchadnezzar king of Babylon besieges Jerusalem, burns the house of the LORD, and carries Judah away into Babylon.",
+  "chapters": [
+   2,
+   4,
+   9,
+   10,
+   17,
+   18,
+   22,
+   23,
+   24,
+   25
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Ahaziah king of Israel falls through a lattice in Samaria and sends to inquire of Baal-zebub the god of Ekron, but the angel of the LORD sends Elijah to say he will surely die.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The messengers return with the word, and from their description Ahaziah knows the man was Elijah the Tishbite.",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "text": "Fire comes down from heaven and consumes two captains with their fifties, but Elijah spares the third captain and goes to the king.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "Elijah declares the word of the LORD to Ahaziah, who dies and is succeeded by Jehoram.",
+     "from": 16,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Elijah and Elisha travel from Gilgal to Beth-el, Jericho, and Jordan, where Elijah divides the waters with his mantle.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Elisha asks for a double portion of Elijah's spirit, and a chariot of fire parts them as Elijah goes up by a whirlwind into heaven.",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "text": "Elisha takes up Elijah's mantle, parts Jordan, and heals the bad water at Jericho with salt.",
+     "from": 13,
+     "to": 22
+    },
+    {
+     "text": "As Elisha goes up to Beth-el, little children mock him, and two she bears tear forty and two of them.",
+     "from": 23,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Jehoram king of Israel removes the image of Baal, yet cleaves to the sins of Jeroboam.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "When Mesha king of Moab rebels, Jehoram joins Jehoshaphat king of Judah and the king of Edom to march against Moab.",
+     "from": 4,
+     "to": 9
+    },
+    {
+     "text": "Running short of water, the kings inquire of Elisha, who calls for a minstrel and promises water and victory from the LORD.",
+     "from": 10,
+     "to": 19
+    },
+    {
+     "text": "Water fills the valley, Moab mistakes it for blood, and Israel smites Moab until the king of Moab offers his eldest son on the wall.",
+     "from": 20,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Elisha helps a widow of the sons of the prophets by multiplying her pot of oil to pay her creditor.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "A great woman of Shunem prepares a chamber for Elisha, and he promises her a son, who later dies and is raised to life by Elisha.",
+     "from": 8,
+     "to": 37
+    },
+    {
+     "text": "At Gilgal Elisha heals a pot of pottage with meal and feeds a hundred men with twenty loaves of barley and full ears of corn.",
+     "from": 38,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Naaman, captain of the host of Syria and a leper, is directed by an Israelite maid and sent by his king to Israel.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Elisha bids Naaman wash in Jordan seven times, and after his servants persuade him, Naaman washes and his flesh is made clean.",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "text": "Naaman returns to confess the God of Israel, and Elisha refuses his gift, though Gehazi runs after Naaman to take silver and garments.",
+     "from": 15,
+     "to": 24
+    },
+    {
+     "text": "Elisha questions Gehazi about his deceit, and the leprosy of Naaman cleaves to Gehazi and his seed.",
+     "from": 25,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Elisha causes an iron axe head to swim in Jordan for one of the sons of the prophets.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Because Elisha warns the king of Israel of Syrian ambushes, the king of Syria sends horses and chariots to Dothan, where the LORD smites them with blindness.",
+     "from": 8,
+     "to": 23
+    },
+    {
+     "text": "Ben-hadad king of Syria besieges Samaria, bringing great famine, and the king of Israel blames Elisha.",
+     "from": 24,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Elisha prophesies that fine flour and barley will be sold cheaply in Samaria the next day, though a lord doubts his word.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Four leprous men enter the Syrian camp and find it empty, for the Lord made the Syrians hear a noise of chariots and flee.",
+     "from": 3,
+     "to": 11
+    },
+    {
+     "text": "The people of Samaria spoil the Syrian tents, food is sold as Elisha said, and the doubting lord is trodden to death in the gate.",
+     "from": 12,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Elisha warns the Shunammite woman of a seven-year famine, and upon her return the king restores her house and land.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "In Damascus, Elisha tells Hazael that Ben-hadad will die and Hazael will be king over Syria, and Hazael smothers Ben-hadad.",
+     "from": 7,
+     "to": 15
+    },
+    {
+     "text": "Jehoram reigns wickedly in Judah, Edom revolts, and his son Ahaziah succeeds him and joins Joram of Israel against Hazael.",
+     "from": 16,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Elisha sends a young prophet to Ramoth-gilead to anoint Jehu king over Israel to smite the house of Ahab.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Jehu's captains proclaim him king, and he rides furiously to Jezreel, where he slays Joram in the portion of Naboth.",
+     "from": 11,
+     "to": 26
+    },
+    {
+     "text": "Jehu mortally wounds Ahaziah king of Judah, and at Jezreel eunuchs cast Jezebel down from a window to her death.",
+     "from": 27,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Jehu writes to Samaria and has the seventy sons of Ahab slain, along with all remaining kin of Ahab and the brethren of Ahaziah.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Meeting Jehonadab the son of Rechab, Jehu slays the rest of Ahab's house in Samaria and gathers all the worshippers of Baal into Baal's house.",
+     "from": 15,
+     "to": 24
+    },
+    {
+     "text": "Jehu's guard slays the worshippers of Baal and destroys the house of Baal, yet Jehu turns not from the golden calves.",
+     "from": 25,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Athaliah destroys the seed royal of Judah, but Jehosheba hides young Joash in the house of the LORD for six years.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Jehoiada the priest brings out Joash, crowns him king in the temple, and commands Athaliah to be slain outside the house.",
+     "from": 4,
+     "to": 16
+    },
+    {
+     "text": "Jehoiada makes a covenant between the LORD, the king, and the people, breaks down the house of Baal, and sets Jehoash on the throne at seven years old.",
+     "from": 17,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Jehoash does right in the sight of the LORD while Jehoiada instructs him, and he gathers money to repair the breaches of the house of the LORD.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Hazael king of Syria takes Gath and turns toward Jerusalem, so Jehoash sends him the hallowed things and gold of the temple.",
+     "from": 17,
+     "to": 18
+    },
+    {
+     "text": "Jehoash's servants conspire and slay him in the house of Millo, and Amaziah his son reigns in his stead.",
+     "from": 19,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Jehoahaz reigns in Israel under Syrian oppression until he beseeches the LORD, and his son Joash succeeds him.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Before dying, Elisha tells Joash to shoot an arrow and smite the ground, promising three victories over Syria.",
+     "from": 14,
+     "to": 19
+    },
+    {
+     "text": "A dead man cast into Elisha's sepulchre revives upon touching Elisha's bones, and Joash recovers cities from Ben-hadad.",
+     "from": 20,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Amaziah reigns in Judah, slays his father's murderers, defeats Edom, and challenges Jehoash king of Israel, who defeats Judah and breaks down Jerusalem's wall.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Amaziah is slain in a conspiracy at Lachish, and the people make his son Azariah king.",
+     "from": 15,
+     "to": 22
+    },
+    {
+     "text": "Jeroboam the son of Joash reigns forty-one years in Israel and restores the coast of Israel according to the word spoken by Jonah.",
+     "from": 23,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Azariah reigns in Judah until the LORD smites him with leprosy, and his son Jotham judges the people and succeeds him.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "In Israel, Zachariah, Shallum, Menahem, Pekahiah, and Pekah reign in succession amid conspiracies and tribute to Assyria.",
+     "from": 8,
+     "to": 31
+    },
+    {
+     "text": "Jotham reigns in Judah, builds the higher gate of the house of the LORD, and leaves the throne to his son Ahaz.",
+     "from": 32,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Ahaz king of Judah walks in the way of the kings of Israel and calls on Tiglath-pileser king of Assyria against Rezin and Pekah.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Seeing an altar at Damascus, Ahaz has Urijah the priest build one like it in Jerusalem and alters the furnishings of the house of the LORD.",
+     "from": 10,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Hoshea king of Israel rebels against Shalmaneser king of Assyria, who besieges Samaria for three years and carries Israel away into Assyria.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Israel is removed out of the LORD's sight because they sinned against the LORD, served idols, and refused the warnings of the prophets.",
+     "from": 7,
+     "to": 23
+    },
+    {
+     "text": "The king of Assyria places nations from Babylon and other cities in Samaria, where they fear the LORD yet serve their own gods.",
+     "from": 24,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Hezekiah king of Judah trusts in the LORD, removes the high places, breaks the brasen serpent, and rebels against the king of Assyria.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "After Assyria carries Israel captive, Sennacherib takes the fenced cities of Judah, and Hezekiah pays him silver and gold from the temple.",
+     "from": 9,
+     "to": 16
+    },
+    {
+     "text": "Sennacherib sends Rab-shakeh to Jerusalem, where he speaks aloud in the Jews' language to persuade the people not to trust Hezekiah or the LORD.",
+     "from": 17,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Hezekiah rends his clothes and sends to Isaiah the prophet, who promises that the king of Assyria will hear a rumour and return to his land.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "When Sennacherib sends a threatening letter, Hezekiah spreads it before the LORD in the house of the LORD and prays for deliverance.",
+     "from": 8,
+     "to": 19
+    },
+    {
+     "text": "Isaiah sends word that the LORD will defend Jerusalem, and the angel of the LORD smites a hundred fourscore and five thousand in the Assyrian camp.",
+     "from": 20,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Hezekiah falls sick unto death, prays to the LORD, and Isaiah promises fifteen more years of life and brings the shadow ten degrees backward on Ahaz's dial.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Hezekiah shows all his treasures to messengers from Babylon, and Isaiah foretells that Babylon will carry all away, though peace will remain in Hezekiah's days.",
+     "from": 12,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Manasseh reigns fifty-five years in Judah, builds altars for Baal, sheds innocent blood, and provokes the LORD, who declares judgment upon Jerusalem.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Amon his son follows his father's idolatry for two years until his servants slay him, and the people make Josiah king.",
+     "from": 19,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Josiah walks in the way of David and orders the repair of the house of the LORD, where Hilkiah the high priest finds the book of the law.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Hearing the book read, Josiah rends his clothes and sends to Huldah the prophetess, who says evil will come on Jerusalem after Josiah's peaceful death.",
+     "from": 11,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Josiah reads the book of the covenant to the people, renews the covenant, removes idolatrous vessels, and defiles high places from Geba to Beer-sheba.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Josiah keeps a great passover to the LORD and puts away familiar spirits, yet Pharaoh-nechoh slays him at Megiddo.",
+     "from": 21,
+     "to": 30
+    },
+    {
+     "text": "Pharaoh-nechoh binds Jehoahaz and sets Eliakim, renamed Jehoiakim, on the throne of Judah under tribute.",
+     "from": 31,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Jehoiakim serves Nebuchadnezzar king of Babylon for three years and rebels, and bands of Chaldees and others come against Judah.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Jehoiachin succeeds his father, and Nebuchadnezzar besieges Jerusalem and carries away the king, princes, mighty men, and temple treasures to Babylon, making Mattaniah king and naming him Zedekiah.",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "text": "Zedekiah reigns eleven years in Jerusalem, does evil in the sight of the LORD, and rebels against the king of Babylon.",
+     "from": 18,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Nebuchadnezzar besieges Jerusalem until famine prevails, captures Zedekiah, slays his sons before his eyes, and carries him to Babylon.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Nebuzar-adan burns the house of the LORD and Jerusalem, breaks down the walls, takes the brass pillars, and carries Judah away captive.",
+     "from": 8,
+     "to": 21
+    },
+    {
+     "text": "Gedaliah is made governor over the remnant until Ishmael slays him and the people flee to Egypt, while in Babylon Evil-merodach releases Jehoiachin from prison.",
+     "from": 22,
+     "to": 30
+    }
+   ]
+  }
+ ]
+}

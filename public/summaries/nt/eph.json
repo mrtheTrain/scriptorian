@@ -1,0 +1,107 @@
+{
+ "volume": "nt",
+ "book": "eph",
+ "summary": {
+  "text": "Paul writes to the saints at Ephesus, blessing God for spiritual blessings, redemption through Christ's blood, and the sealing of the Holy Spirit. He reminds Gentiles that though once dead in sins and strangers to the covenants, they are now brought nigh by Christ's blood and built together with Jews into one household. Paul describes his calling as a prisoner of Jesus Christ to preach the mystery among the Gentiles, and prays for their strength and love. He then exhorts them to walk in unity, put off the old man, live as children of light, honor family and household duties, and put on the whole armour of God, sending Tychicus to them.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul greets the saints at Ephesus and blesses God for choosing them, adopting them as children, and redeeming them through Christ's blood.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Hearing of their faith and love, Paul prays that God may enlighten their understanding to know his hope, inheritance, and mighty power in raising Christ above all things.",
+     "from": 15,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul writes that God quickened them from trespasses and sins, saving them by grace through faith, not of works.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He reminds the Gentiles that they are brought nigh by Christ's blood, who broke down the middle wall of partition to make Jews and Gentiles one household.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul, a prisoner of Jesus Christ for the Gentiles, writes that the mystery of Gentiles being fellowheirs in Christ was revealed to him by revelation.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "He bows his knees to the Father, praying that they may be strengthened by his Spirit and know the love of Christ.",
+     "from": 14,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul beseeches them to walk worthy of their vocation in unity of the Spirit, noting one body, one Spirit, one Lord, one faith, and one baptism.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "He urges them to put off the old man, put on the new man, speak truth, put away anger and stealing, and forgive one another.",
+     "from": 17,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Paul urges them to walk in love, avoid fornication, covetousness, and foolish talking, and walk as children of light, singing psalms and giving thanks.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "He instructs wives to submit to their husbands as unto the Lord, and husbands to love their wives even as Christ loved the church.",
+     "from": 22,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Paul instructs children to obey their parents, fathers not to provoke their children, and servants and masters to serve as unto Christ.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He urges them to put on the whole armour of God against spiritual wickedness, pray always, and notes he is sending Tychicus to comfort their hearts.",
+     "from": 10,
+     "to": 24
+    }
+   ]
+  }
+ ]
+}

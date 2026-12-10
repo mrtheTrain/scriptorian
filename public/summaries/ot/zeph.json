@@ -1,0 +1,59 @@
+{
+ "volume": "ot",
+ "book": "zeph",
+ "summary": {
+  "text": "The word of the LORD comes to Zephaniah in the days of Josiah king of Judah, announcing that the LORD will consume all things from the land and cut off idolaters from Judah and Jerusalem on the great day of the LORD. Zephaniah urges the meek to seek the LORD, and the LORD pronounces judgment on Gaza, Ashkelon, Ashdod, Ekron, Moab, Ammon, the Ethiopians, and Nineveh. The final chapter rebukes Jerusalem's rebelliousness, yet promises a pure language for the peoples, a humble remnant in Israel, and the LORD rejoicing over Zion with singing.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the days of Josiah king of Judah, the word of the LORD comes to Zephaniah, declaring that he will consume man, beast, and the remnant of Baal from Jerusalem.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD prepares a sacrifice on his day to punish princes and merchants in Jerusalem, declaring the great day of the LORD is near and full of wrath.",
+     "from": 7,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The nation is called to gather and the meek of the earth to seek the LORD, righteousness, and meekness before the day of the LORD's anger.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Judgment is pronounced upon the sea coast of the Cherethites, Moab, Ammon, the Ethiopians, and Assyria, leaving Nineveh a desolation for beasts and birds.",
+     "from": 4,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Woe is spoken to the filthy and polluted city whose princes, judges, prophets, and priests have done violence to the law.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD promises to turn to the people a pure language, leave an afflicted and poor people in Israel, and rejoice over Zion with singing as their captivity is turned back.",
+     "from": 8,
+     "to": 20
+    }
+   ]
+  }
+ ]
+}

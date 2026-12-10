@@ -1,0 +1,139 @@
+{
+ "volume": "ot",
+ "book": "song",
+ "summary": {
+  "text": "The song of songs, which is Solomon's, records the spoken love between a bride and her beloved alongside the daughters of Jerusalem. Early chapters follow their mutual praise in vineyards, chambers, and the clefts of the rock, and a night search through the city streets until she finds him and brings him to her mother's house. The middle chapters describe Solomon's bed and chariot, the beloved praising her beauty from Lebanon to Gilead, and a second night search when the watchmen smite her and she describes him to the daughters of Jerusalem. In the closing chapters, the Shulamite and her beloved walk in the field and vineyard, declaring that love is strong as death.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The song of songs, which is Solomon's, opens with a woman asking for kisses and telling the daughters of Jerusalem that the sun looked upon her while she kept the vineyards for her mother's children.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Her beloved calls her \"O thou fairest among women\", compares her to a company of horses in Pharaoh's chariots, and they praise each other in a bed of green beneath beams of cedar.",
+     "from": 8,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "She calls herself the rose of Sharon and the lily of the valleys, and he brings her to the banqueting house, and she charges the daughters of Jerusalem not to stir up nor awake her love.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Her beloved leaps upon the mountains, looks in at the windows, and calls her to rise up because the winter is past, the flowers appear, and the vines give a good smell.",
+     "from": 8,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "By night on her bed she seeks him whom her soul loveth, rises to go about the city streets and broad ways, and asks the watchmen if they saw him before she finds him.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "King Solomon's bed and chariot of wood of Lebanon are described with threescore valiant men of Israel, and the daughters of Zion are called to behold king Solomon wearing his crown.",
+     "from": 6,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Her beloved praises her eyes, hair like a flock of goats from mount Gilead, teeth, lips, temples, neck like the tower of David, and breasts, calling her from Lebanon, Amana, Shenir, and Hermon.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He calls her his sister, his spouse, and \"a garden inclosed\", and she invites the north wind and south wind to blow upon her garden so her beloved may eat his pleasant fruits.",
+     "from": 9,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "He comes into his garden to gather myrrh and spice, and she sleeps while her heart waketh, hearing him knock at the door before he withdraws and she rises to seek him.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The watchmen smite her and take her veil, and she charges the daughters of Jerusalem to tell her beloved she is sick of love, praising his head, locks, eyes, cheeks, and mouth.",
+     "from": 7,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The daughters of Jerusalem ask whither her beloved is gone, and she replies that he is gone down into his garden to feed in the gardens and gather lilies.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Her beloved calls her beautiful as Tirzah and comely as Jerusalem, praises her above threescore queens and fourscore concubines, and tells how the Shulamite is called to return.",
+     "from": 4,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Her feet in shoes, joints, navel, belly, breasts, neck like a tower of ivory, eyes like the fishpools in Heshbon, nose like the tower of Lebanon, and head like Carmel are praised.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "She says she is her beloved's and invites him to go forth into the field, lodge in the villages, and see if the vines flourish and the pomegranates bud.",
+     "from": 10,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "She wishes he were as her brother to bring him to her mother's house, leans on her beloved from the wilderness, and declares that \"love is strong as death\".",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Speakers ask what to do for their little sister, Solomon's vineyard at Baal-hamon is named, and she bids her beloved make haste like a roe upon the mountains of spices.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  }
+ ]
+}

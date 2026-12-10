@@ -1,0 +1,116 @@
+{
+ "volume": "nt",
+ "book": "1-pet",
+ "summary": {
+  "text": "Peter writes to strangers scattered across Pontus, Galatia, Cappadocia, Asia, and Bithynia, blessing God for a lively hope through the resurrection of Jesus Christ and calling them to holy living. He describes Christ as a living stone and urges believers to submit to every ordinance of man, including servants to masters. He instructs wives, citing Sara, and husbands, and calls all to suffer for righteousness' sake as Christ suffered. Peter exhorts them to arm themselves against sin, love one another, and rejoice in partaking of Christ's sufferings. He closes by charging elders to feed the flock, mentioning Silvanus and Marcus, and sending greetings from Babylon.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Peter greets the strangers scattered through Pontus, Galatia, Cappadocia, Asia, and Bithynia, blessing God for a lively hope through the resurrection of Jesus Christ.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He writes that their faith is tried by fire and that the prophets searched out this salvation, which angels desire to look into.",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "text": "He urges them to be holy, remembering they were redeemed with the precious blood of Christ, and to love one another because the Lord's word endures forever.",
+     "from": 13,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Peter exhorts readers to lay aside malice and guile, desire sincere milk of the word, and come to Christ, a chosen and precious corner stone.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He beseeches them as strangers and pilgrims to abstain from fleshly lusts and submit to the king and governors for the Lord's sake.",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "text": "He directs servants to be subject to their masters and suffer patiently, following Christ, who bare our sins in his own body on the tree.",
+     "from": 18,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Peter counsels wives to be in subjection to their husbands, citing Sara obeying Abraham, and bids husbands honour their wives as heirs together of grace.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He calls all to be of one mind, return blessing for railing, and be ready to give an answer for their hope with meekness and fear.",
+     "from": 8,
+     "to": 17
+    },
+    {
+     "text": "He writes that Christ suffered once for sins, preached unto the spirits in prison that were disobedient in the days of Noah, and is gone into heaven.",
+     "from": 18,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Peter urges readers to arm themselves with the mind of Christ and cease from sin, because the end of all things is at hand.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He exhorts them to have fervent charity, use hospitality without grudging, and minister as good stewards so that God may be glorified through Jesus Christ.",
+     "from": 8,
+     "to": 11
+    },
+    {
+     "text": "He tells them not to think the fiery trial strange, but to rejoice when reproached for Christ and commit their souls to a faithful Creator.",
+     "from": 12,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Peter exhorts the elders to feed the flock of God willingly, and tells the younger to submit to the elder and be clothed with humility.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He counsels them to humble themselves under God's hand, cast all their care upon him, and resist their adversary the devil steadfast in the faith.",
+     "from": 6,
+     "to": 11
+    },
+    {
+     "text": "He notes that he wrote briefly by Silvanus, sends salutations from the church at Babylon and Marcus his son, and bids them greet with a kiss of charity.",
+     "from": 12,
+     "to": 14
+    }
+   ]
+  }
+ ]
+}
