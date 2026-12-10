@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../lib/auth";
 import { askErrorMessage, askQuestion, blocks, citeExists, gatherPassages, MAX_QUESTION, normalize, segments, verifyQuotes, type AskScope, type Cite } from "../lib/ask";
@@ -6,6 +6,7 @@ import { countQuestion, DailyLimitReached, DAILY_LIMIT, saveAskSettings, useAskA
 import { saveAsk } from "../lib/askHistory";
 import { formatRef, loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
+import Sheet from "./Sheet";
 
 export type Exchange = { id: number; question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
 
@@ -93,23 +94,15 @@ export function Answer({ ex, index }: { ex: Exchange; index: VerseIndex }) {
 }
 
 /** Ask questions about the open chapter or a verse. Same sheet layout as the other reader panels. */
-export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose: () => void }) {
+export default function AskPanel({ scope, onClose, onClickCapture }: { scope: AskScope; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
   const { user, signIn } = useAuth();
   const { settings, remaining } = useAskAccount(user?.uid);
   const index = useAsync(loadVerseIndex, []);
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<Exchange[]>([]);
   const busy = history.some((h) => !h.done);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const title = scope.verse ? `${scope.heading}:${scope.verse}` : scope.heading;
-
-  useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
 
   // Block bodies: an effect must return nothing or a cleanup function (scrollIntoView returns a
   // Promise in current browsers, which React would try to call as the cleanup).
@@ -218,22 +211,16 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
   const ready = user && settings?.acknowledged && index.data;
 
   return (
-    <aside
-      role="dialog"
-      aria-label={`Ask about ${title}`}
-      className="fixed inset-x-0 bottom-0 z-20 flex max-h-[75dvh] flex-col rounded-t-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900 lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-h-[calc(100dvh-7rem)] lg:w-[30rem] lg:rounded-2xl"
-    >
-      <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5 dark:border-stone-800">
-        <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Ask about {title}</p>
-        <button ref={closeRef} onClick={onClose} className="rounded-md px-2 py-1 text-sm text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="Close">
-          ✕
-        </button>
-      </header>
-      <div className="overflow-y-auto px-4" aria-live="polite">
-        {body}
-      </div>
-      {ready && (
-        <form onSubmit={onSubmit} className="space-y-1.5 border-t border-stone-200 px-4 py-2.5 dark:border-stone-800">
+    <Sheet
+      label={`Ask about ${title}`}
+      title={`Ask about ${title}`}
+      onClose={onClose}
+      onClickCapture={onClickCapture}
+      bodyClassName="px-4"
+      live
+      footer={
+        ready ? (
+        <form onSubmit={onSubmit} className="space-y-1.5 py-0.5">
           <div className="flex gap-2">
             <textarea
               value={question}
@@ -273,7 +260,10 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
             </span>
           </p>
         </form>
-      )}
-    </aside>
+        ) : undefined
+      }
+    >
+      {body}
+    </Sheet>
   );
 }

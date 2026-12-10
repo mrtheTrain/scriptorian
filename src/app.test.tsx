@@ -48,12 +48,15 @@ describe("the reader", () => {
     await waitFor(() => expect(document.querySelector("main")?.textContent?.length).toBeGreaterThan(0), { timeout: 15000 });
   });
 
-  it("opens Webster 1828 when a word is tapped, and related verses for a verse number", async () => {
+  it("opens Webster 1828 when a word is tapped, and a verse's actions and related verses from its number", async () => {
     renderAt("/bofm/alma/32");
     await waitFor(() => expect(document.querySelector('[data-word="faith"]')).not.toBeNull(), { timeout: 15000 });
     fireEvent.click(document.querySelector('[data-word="faith"]')!);
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Webster 1828: faith/ })).toBeTruthy());
-    fireEvent.click(screen.getByRole("button", { name: "Verses related to verse 21" }));
+    fireEvent.click(screen.getByRole("button", { name: "Verse 21" }));
+    await waitFor(() => expect(screen.getByRole("toolbar", { name: /Verse Alma 32:21/ })).toBeTruthy());
+    expect(screen.queryByRole("dialog", { name: /Webster 1828/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Related" }));
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ })).toBeTruthy());
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ }).textContent).toMatch(/similar/), { timeout: 15000 });
   });

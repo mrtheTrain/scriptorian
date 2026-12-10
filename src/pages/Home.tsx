@@ -1,10 +1,14 @@
+import { useCallback, useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { BookA, Bookmark, ChevronRight, Compass, Lightbulb, type LucideIcon } from "lucide-react";
 import { loadBook, loadLibrary } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
 import { getLastRead, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
 import { VolumeSummary } from "../components/Summaries";
 import ShareVerse from "../components/ShareVerse";
+import BookPicker from "../components/BookPicker";
+import { useSheetHistory } from "../lib/useSheetHistory";
 
 function TodaysVerse() {
   const [volume, book, chapter, verse] = todaysVerse();
@@ -13,9 +17,9 @@ function TodaysVerse() {
   if (!data || !text) return <div className="h-40 animate-pulse rounded-3xl bg-amber-100/50 dark:bg-stone-900" />;
   const ref = `${data.title} ${chapter}:${verse}`;
   return (
-    <figure className="relative overflow-hidden rounded-3xl border border-amber-200/70 bg-gradient-to-br from-amber-50 via-white to-amber-100/60 p-6 shadow-sm sm:p-8 dark:border-amber-900/40 dark:from-stone-900 dark:via-stone-900 dark:to-amber-950/40">
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">Today's verse</p>
-      <blockquote className="font-scripture text-xl leading-relaxed text-stone-800 sm:text-2xl sm:leading-relaxed dark:text-stone-100">{text}</blockquote>
+    <figure className="relative overflow-hidden rounded-3xl border border-amber-200/70 bg-gradient-to-br from-amber-50 via-white to-amber-100/60 p-5 shadow-sm sm:p-8 dark:border-amber-900/40 dark:from-stone-900 dark:via-stone-900 dark:to-amber-950/40">
+      <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-700 sm:mb-3 dark:text-amber-400">Today's verse</p>
+      <blockquote className="font-scripture text-lg leading-relaxed text-stone-800 sm:text-2xl sm:leading-relaxed dark:text-stone-100">{text}</blockquote>
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span className="font-display text-lg font-semibold text-stone-700 dark:text-stone-300">{ref}</span>
         <Link
@@ -32,19 +36,24 @@ function TodaysVerse() {
   );
 }
 
-function Card({ to, title, children, icon }: { to: string; title: string; children: string; icon: string }) {
+function Card({ to, title, children, icon: Icon, accent }: { to: string; title: string; children: ReactNode; icon: LucideIcon; accent?: boolean }) {
   return (
     <Link
       to={to}
-      className="group flex gap-3 rounded-2xl border border-stone-200 bg-white/80 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md dark:border-stone-800 dark:bg-stone-900/80 dark:hover:border-amber-700"
+      className={`group flex items-center gap-3 rounded-2xl border p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:items-start sm:p-4 ${
+        accent
+          ? "border-amber-300 bg-amber-50/90 hover:border-amber-400 dark:border-amber-800/70 dark:bg-amber-950/40"
+          : "border-stone-200 bg-white/80 hover:border-amber-300 dark:border-stone-800 dark:bg-stone-900/80 dark:hover:border-amber-700"
+      }`}
     >
-      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-xl dark:bg-amber-900/40">
-        {icon}
+      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+        <Icon className="size-5" />
       </span>
-      <span>
+      <span className="min-w-0 flex-1">
         <span className="block font-display text-lg font-semibold group-hover:text-amber-800 dark:group-hover:text-amber-300">{title}</span>
         <span className="block text-sm text-stone-600 dark:text-stone-400">{children}</span>
       </span>
+      <ChevronRight aria-hidden className="size-5 shrink-0 text-stone-400 sm:hidden" />
     </Link>
   );
 }
@@ -52,34 +61,65 @@ function Card({ to, title, children, icon }: { to: string; title: string; childr
 export default function Home() {
   const { data, error, loading } = useAsync(loadLibrary, []);
   const last = getLastRead();
+  const [picking, setPicking] = useState<string | null>(null);
+  const close = useCallback(() => setPicking(null), []);
+  const sheetLink = useSheetHistory(picking !== null, close);
 
   return (
-    <div className="space-y-10">
-      <section className="space-y-5 pt-2">
+    <div className="space-y-8 sm:space-y-10">
+      <section className="space-y-4 sm:space-y-5 sm:pt-2">
         <div>
-          <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{greeting()}.</h1>
-          <p className="mt-2 max-w-xl text-lg text-stone-600 dark:text-stone-400">
+          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{greeting()}.</h1>
+          <p className="mt-1.5 max-w-xl text-stone-600 sm:mt-2 sm:text-lg dark:text-stone-400">
             Welcome. Take a quiet moment, open the scriptures, and see what you discover today.
           </p>
         </div>
-        <TodaysVerse />
-      </section>
-
-      <section className="grid gap-3 sm:grid-cols-2">
         {last && (
-          <Card to={`/${last.volume}/${last.book}/${last.chapter}`} title="Continue reading" icon="🔖">
+          <Card to={`/${last.volume}/${last.book}/${last.chapter}`} title="Continue reading" icon={Bookmark} accent>
             {`Pick up where you left off in ${last.title}.`}
           </Card>
         )}
-        <Card to="/explore" title="Explore" icon="✨">
-          Word clouds, themes and connections across every book and chapter.
+        <TodaysVerse />
+      </section>
+
+      {/* Phones: one tile per volume, opening the book picker. */}
+      {data && (
+        <section className="md:hidden">
+          <h2 className="mb-1 font-display text-2xl font-semibold">The Standard Works</h2>
+          <p className="mb-3 text-sm text-stone-500">Choose a volume, then a book.</p>
+          <ul className="space-y-2">
+            {data.volumes.map((vol) => (
+              <li key={vol.id}>
+                <button
+                  onClick={() => setPicking(vol.id)}
+                  className="flex w-full items-center gap-3 rounded-2xl border border-stone-200 bg-white/80 px-4 py-3 text-left shadow-sm hover:border-amber-300 dark:border-stone-800 dark:bg-stone-900/80"
+                >
+                  <span aria-hidden className="h-9 w-1.5 shrink-0 rounded-full" style={{ background: `var(--vol-${vol.id})` }} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-lg font-semibold">{vol.title}</span>
+                    <span className="block text-sm text-stone-500">{vol.books.length > 1 ? `${vol.books.length} books` : `${vol.books[0].chapters} sections`}</span>
+                  </span>
+                  <ChevronRight aria-hidden className="size-5 shrink-0 text-stone-400" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        <Card to="/explore" title="Explore" icon={Compass}>
+          Word clouds and word counts for any book or chapter.
         </Card>
-        <Card to="/dictionary" title="1828 Dictionary" icon="📖">
-          What words meant in Joseph Smith's day, from Webster's 1828 dictionary.
+        <Card to="/insights" title="Insights" icon={Lightbulb}>
+          Patterns across the scriptures: people, phrases, themes.
+        </Card>
+        <Card to="/dictionary" title="1828 Dictionary" icon={BookA}>
+          What words meant in Joseph Smith's day.
         </Card>
       </section>
 
-      <section>
+      <section className="max-md:hidden">
         <h2 className="mb-1 font-display text-2xl font-semibold">The Standard Works</h2>
         <p className="mb-5 text-sm text-stone-500">Choose a book to begin reading.</p>
         {loading && <Loading />}
@@ -118,6 +158,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      {picking && <BookPicker volume={picking} onClose={close} onClickCapture={sheetLink} />}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
+import { Table } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { useAskAccount } from "../lib/askAccount";
 import { clearAskHistory, deleteAsk, HISTORY_SHOWN, refPath, savedTitle, useAskHistory, type SavedAsk } from "../lib/askHistory";
@@ -91,7 +92,7 @@ export default function AskHistoryPage() {
               className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-1.5 text-sm focus:border-amber-500 focus:outline-none sm:max-w-xs dark:border-stone-700 dark:bg-stone-900"
             />
             <button onClick={saveCsv} className={button}>
-              <span aria-hidden>📊</span> Download spreadsheet
+              <Table aria-hidden className="size-4 text-amber-700 dark:text-amber-400" /> Download spreadsheet
             </button>
             {clearing === "confirm" ? (
               <span className="flex flex-wrap items-center gap-2 text-sm">

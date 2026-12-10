@@ -113,8 +113,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   Cloud console. Finished answers are saved to `users/{uid}/asks` (`src/lib/askAccount.ts`'s
   `history` setting, on by default; `src/lib/askHistory.ts`) and listed at `/my-questions`
   (search, delete, CSV). Free-tier questions may be used by Google, so never send notes or highlights.
-- In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number opens
-  `VersePanel` (related verses). Webster's scripture citations
+- In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number selects the
+  verse and shows `VerseActions` (Related → `VersePanel`, Ask, Share, Copy). The title opens
+  `BookPicker` (volume → book → chapter); "Aa" opens `ReadingSettings` (`src/lib/readingPrefs.ts`, this
+  device only). Sideways swipes and the floating ‹ › turn the chapter, running on into the next book. Webster's scripture citations
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
@@ -124,6 +126,21 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no
   `.env.local` the app still reads; sign-in and personal features hide themselves.
 - Emulators: `npm run emulators` (auth 9099, firestore 8085) + `VITE_USE_EMULATORS=true`.
+
+## Navigation and motion
+- Phones (below `md`) get a bottom `TabBar` (Read · Explore · Insights · Dictionary · Me) and a slim
+  header; both slide away while scrolling down (`src/lib/chrome.ts`). Wide screens keep the header links.
+  Leave room for the tab bar and `env(safe-area-inset-*)` in anything fixed to the bottom.
+- Every panel is a `components/Sheet.tsx` (bottom sheet on phones with handle, drag and dimmed page;
+  side card from `lg`). The page that shows sheets calls `useSheetHistory(open, close)` once, so Back
+  closes the sheet, and passes its click handler to the sheet so links inside replace that history entry.
+- `useScrollMemory` (`src/lib/nav.ts`): new pages open at the top, Back restores the old position.
+  Pages fade in (`.page-in`); keep motion behind `prefers-reduced-motion`.
+- Icons are `lucide-react` (ISC), not emoji. Insight pages: `InsightHeader` folds a long intro on phones,
+  `Filters` folds a page's options, `Exportable` puts downloads in one Share menu and has Full screen.
+- Installable and offline: `public/manifest.webmanifest`, icons in `public/icons/` (drawn from the
+  favicon), `public/sw.js` registered in production only. Bump `VERSION` in `sw.js` when its caching
+  rules change; data folders it caches are listed in `DATA_PATHS`.
 
 ## Look and feel
 - **Warm, inviting, compassionate, friendly**: opening the app should feel like opening the

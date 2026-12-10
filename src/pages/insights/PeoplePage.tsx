@@ -6,7 +6,7 @@ import { useAsync } from "../../lib/useAsync";
 import ForceGraph, { type GraphLink, type GraphNode } from "../../components/ForceGraph";
 import VerseList from "../../components/VerseList";
 import { Loading, Problem } from "../../ui";
-import { Connections, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
+import { Connections, Filters, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
 import { nodePath } from "../../lib/names";
 import { pairsCsv, peopleCsv, type PeopleRow } from "../../lib/peopleCsv";
@@ -164,7 +164,8 @@ export default function PeoplePage() {
         </p>
       </InsightHeader>
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <Filters summary={`${scope} · ${Math.min(size, view.total)} names`}>
+      <div className="flex flex-wrap items-center gap-2">
         <Segmented
           label="Volume"
           value={vol || "all"}
@@ -182,7 +183,7 @@ export default function PeoplePage() {
           </select>
         )}
       </div>
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         {KINDS.map((k) => (
           <label key={k.id} className="flex items-center gap-1.5">
             <input
@@ -208,6 +209,7 @@ export default function PeoplePage() {
           </span>
         </label>
       </div>
+      </Filters>
 
       {byName && nameIndex === undefined && selected === null && (
         <p className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm dark:border-amber-900/50 dark:bg-amber-950/30">

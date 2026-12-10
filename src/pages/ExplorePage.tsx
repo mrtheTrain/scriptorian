@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Palette } from "lucide-react";
 import { loadBook, loadLibrary } from "../lib/scriptures";
 import { loadCorpus, loadScope, type ScopeStats } from "../lib/stats";
 import { countWords, distinctiveWords, topWords } from "../lib/textstats";
@@ -146,7 +147,7 @@ export default function ExplorePage() {
                 aria-expanded={designing}
                 className="mb-3 inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold hover:border-amber-400 hover:bg-amber-50 dark:border-stone-700 dark:hover:bg-stone-800"
               >
-                <span aria-hidden>🎨</span> {designing ? "Hide design options" : "Design & download"}
+                <Palette aria-hidden className="size-4 text-amber-700 dark:text-amber-400" /> {designing ? "Hide design options" : "Design & download"}
               </button>
               {designing && <CloudDesigner design={design} onChange={changeDesign} layout={layout} caption={caption} available={words.length} />}
             </div>

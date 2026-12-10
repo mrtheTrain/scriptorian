@@ -5,6 +5,7 @@ import { CompanionNotice } from "../components/AskPanel";
 import { Loading } from "../ui";
 import { useState } from "react";
 import { Link } from "react-router";
+import { Map as MapIcon, MessageCircleQuestion } from "lucide-react";
 import { clearStudyMap, saveStudySettings, useStudySettings } from "../lib/study";
 
 export default function SettingsPage() {
@@ -31,6 +32,15 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl font-semibold">Settings</h1>
+
+      <nav aria-label="Your study" className="grid grid-cols-2 gap-3">
+        <Link to="/insights/me" className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 font-semibold hover:border-amber-400 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <MapIcon aria-hidden className="size-5 text-amber-700 dark:text-amber-400" /> Your study map
+        </Link>
+        <Link to="/my-questions" className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 font-semibold hover:border-amber-400 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <MessageCircleQuestion aria-hidden className="size-5 text-amber-700 dark:text-amber-400" /> Your questions
+        </Link>
+      </nav>
 
       <section className={card}>
         <h2 className="mb-2 font-display text-xl font-semibold">Your account</h2>
