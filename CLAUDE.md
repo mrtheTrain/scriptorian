@@ -136,7 +136,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   word cloud's handwritten option.
 - Copy is warm and plain ("Take a quiet moment…"); never preachy, never invent or paraphrase
   scripture. Today's verse (`src/lib/daily.ts`) is a list of references; text always comes from
-  the data. Check new references resolve before adding them.
+  the data. Check new references resolve before adding them. Any verse can be shared
+  (`components/ShareVerse.tsx`: share sheet, a 1080 × 1350 card from `verseCardSheet` in
+  `src/lib/export.ts`, or words + link copied) from the home page and the verse panel.
 - Word clouds (`src/lib/cloud.ts`): themes, shapes (rectangle/circle/heart), lettering, word count,
   sideways words; one layout drawn as SVG and exported as PNG (2x) or SVG with a caption. Every theme
   ink keeps ≥4.5:1 contrast with its background; recheck when adding a theme.
