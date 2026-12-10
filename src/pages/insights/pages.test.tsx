@@ -124,6 +124,11 @@ describe("connections and exports", () => {
     await renderAt(url);
     const exportGroup = document.querySelector('main [aria-label="Export"]');
     expect(exportGroup?.querySelectorAll("button").length ?? 0).toBeGreaterThan(0);
+    // Every chart that downloads as an image also downloads as an Instagram card.
+    for (const group of document.querySelectorAll('main [aria-label="Export"]')) {
+      const labels = [...group.querySelectorAll("button")].map((b) => b.textContent ?? "");
+      expect(labels.some((l) => l.includes("Download for Instagram"))).toBe(labels.some((l) => l.includes("Download image")));
+    }
     const links = document.querySelectorAll('main nav[aria-label="Keep exploring"] a');
     expect(links.length).toBeGreaterThan(0);
     for (const a of links) expect(a.getAttribute("href")).toMatch(/^\/insights\//);

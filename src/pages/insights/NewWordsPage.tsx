@@ -49,6 +49,7 @@ export default function NewWordsPage() {
       <Exportable
         title="Words the Bible never uses"
         subtitle={`${VOLUME_NAMES[vol]} · ${kind}`}
+        note="Words found here that never appear in the King James Bible. Spelling variants (labor and labour) don't count as new."
         csv={() => ({
           header: ["Volume", "Kind", "Word", "Uses", "Books"],
           rows: (["bofm", "dc", "pgp"] as Vol[]).flatMap((v) => (["words", "names"] as const).flatMap((k) => nw[v][k].map(([w, n, bi]) => [VOLUME_NAMES[v], k === "words" ? "word" : "name", w, n, bi.map((i) => layout.books[i].t).join("; ")]))),

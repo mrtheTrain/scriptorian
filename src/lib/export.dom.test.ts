@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** Exported images: printed on paper with a caption, whatever the app's theme. */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_SOURCE, PAPER, SITE, downloadImage, inlineSvgStyles, paperSheet } from "./export";
+import { CARD, CARD_CHART_WIDTH, DEFAULT_SOURCE, PAPER, SITE, cardDescription, cardSheet, downloadCard, downloadImage, fitCard, inlineSvgStyles, paperSheet } from "./export";
 
 const toBlob = vi.fn(async (_node: HTMLElement, _options: object) => new Blob(["png"], { type: "image/png" }));
 vi.mock("html-to-image", () => ({ toBlob: (node: HTMLElement, options: object) => toBlob(node, options) }));
@@ -77,6 +77,68 @@ describe("downloadImage", () => {
     expect(options.style.position).toBe("static");
     expect(document.querySelector(".export-paper")).toBeNull();
     expect(names).toEqual(["scriptorian-mirror-map-alma-36.png"]);
+    click.mockRestore();
+  });
+});
+
+describe("Instagram card", () => {
+  it("is 1080 × 1350 (4:5) once saved", () => {
+    expect(CARD.width * CARD.pixelRatio).toBe(1080);
+    expect(CARD.height * CARD.pixelRatio).toBe(1350);
+  });
+
+  it("shrinks a chart to fit whole when it stays readable, centered", () => {
+    const f = fitCard(484, 600, 484, 500);
+    expect(f.cropped).toBe(false);
+    expect(f.scale).toBeCloseTo(500 / 600);
+    expect(f.left).toBeCloseTo((484 - 484 * f.scale) / 2);
+  });
+
+  it("never enlarges a chart beyond its own size", () => {
+    expect(fitCard(300, 200, 484, 500).scale).toBe(1);
+  });
+
+  it("shows a very tall chart from the top at full width instead of shrinking it to illegibility", () => {
+    const f = fitCard(484, 2700, 484, 500);
+    expect(f).toEqual({ scale: 1, cropped: true, left: 0, top: 0 });
+  });
+
+  it("fits a too-wide chart to the width", () => {
+    const f = fitCard(968, 400, 484, 500);
+    expect(f.scale).toBeCloseTo(0.5);
+    expect(f.cropped).toBe(false);
+  });
+
+  it("describes itself in plain words for alt text, saying when it shows only part", () => {
+    const caption = { title: "Names for Deity", note: "Uses per 10,000 words in each book." };
+    expect(cardDescription(caption)).toBe(
+      `Chart: Names for Deity. Uses per 10,000 words in each book. Source: ${DEFAULT_SOURCE}. Made with Scriptorian (${SITE}).`,
+    );
+    expect(cardDescription({ ...caption, subtitle: "Alma" }, true)).toContain(`Names for Deity, Alma. Uses per 10,000 words in each book. It shows the top of the chart; the whole chart is at ${SITE}.`);
+  });
+
+  it("carries the wordmark, title, scope, note and credit, with the chart laid out narrow", () => {
+    const { sheet } = cardSheet(chart(), { title: "People & places", subtitle: "Book of Mormon", note: "Bigger shapes: more verses." });
+    expect(sheet.classList).toContain("export-paper");
+    expect(sheet.style.width).toBe(`${CARD.width}px`);
+    expect(sheet.style.height).toBe(`${CARD.height}px`);
+    const text = sheet.textContent ?? "";
+    for (const t of ["Scriptorian", "People & places", "Book of Mormon", "Bigger shapes: more verses.", DEFAULT_SOURCE, SITE, "Nephi"]) expect(text).toContain(t);
+    expect(sheet.querySelector<HTMLElement>(`[style*="width: ${CARD_CHART_WIDTH}px"]`)).not.toBeNull();
+  });
+
+  it("downloads at the card size and returns the alt text", async () => {
+    Object.assign(URL, { createObjectURL: vi.fn(() => "blob:png"), revokeObjectURL: vi.fn() });
+    const names: string[] = [];
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      names.push(this.download);
+    });
+    const alt = await downloadCard(chart(), { title: "Word web", subtitle: "faith" });
+    const options = toBlob.mock.calls[0][1] as { width: number; height: number; pixelRatio: number; backgroundColor: string };
+    expect(options).toMatchObject({ width: CARD.width, height: CARD.height, pixelRatio: 2, backgroundColor: PAPER });
+    expect(names).toEqual(["scriptorian-word-web-faith-instagram.png"]);
+    expect(alt).toContain("Chart: Word web, faith.");
+    expect(document.querySelector(".export-paper")).toBeNull();
     click.mockRestore();
   });
 });

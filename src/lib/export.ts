@@ -47,7 +47,15 @@ export function downloadCsv(title: string, csv: Csv) {
   download(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }), `${fileSlug(title)}.csv`);
 }
 
-export type ImageCaption = { title: string; subtitle?: string; source?: string };
+/** `note` is a short line saying what the numbers measure, so a shared image can't be misread. */
+export type ImageCaption = { title: string; subtitle?: string; note?: string; source?: string };
+
+const el = (tag: string, className: string, text?: string) => {
+  const e = document.createElement(tag);
+  e.className = className;
+  if (text) e.textContent = text;
+  return e;
+};
 
 /**
  * A printable copy of `node`: the chart on paper with a title, subtitle and a credit line. It is
@@ -55,12 +63,6 @@ export type ImageCaption = { title: string; subtitle?: string; source?: string }
  * image reads the same from either theme. Scrolling boxes are opened up so nothing is cut off.
  */
 export function paperSheet(node: HTMLElement, caption: ImageCaption): HTMLElement {
-  const el = (tag: string, className: string, text?: string) => {
-    const e = document.createElement(tag);
-    e.className = className;
-    if (text) e.textContent = text;
-    return e;
-  };
   const sheet = el("div", "export-paper bg-stone-50 p-8 font-sans text-stone-900");
   sheet.style.width = "max-content";
   sheet.style.minWidth = `${Math.max(node.offsetWidth, 420) + 64}px`;
@@ -69,6 +71,7 @@ export function paperSheet(node: HTMLElement, caption: ImageCaption): HTMLElemen
   const head = el("div", "mb-4");
   head.append(el("div", "font-display text-2xl font-semibold leading-tight text-stone-900", caption.title));
   if (caption.subtitle) head.append(el("div", "mt-0.5 text-sm font-semibold text-stone-600", caption.subtitle));
+  if (caption.note) head.append(el("div", "mt-1.5 max-w-2xl text-sm text-stone-700", caption.note));
 
   const body = el("div", "[&_.overflow-x-auto]:overflow-visible");
   body.append(copyWithState(node));
@@ -151,6 +154,104 @@ export async function downloadImage(node: HTMLElement, caption: ImageCaption) {
     });
     const name = caption.subtitle ? `${caption.title} ${caption.subtitle}` : caption.title;
     if (blob) download(blob, `${fileSlug(name)}.png`);
+  } finally {
+    sheet.remove();
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Instagram card: a 4:5 portrait post, laid out at 540 × 675 and saved at 2x (1080 × 1350).
+
+export const CARD = { width: 540, height: 675, pixelRatio: 2 };
+const CARD_PAD = 28;
+/** The width the chart is laid out at: narrow, so its type is large once the card is on a phone. */
+export const CARD_CHART_WIDTH = CARD.width - 2 * CARD_PAD;
+/** A chart taller than this share of its width-fitted size is shown from the top, not shrunk to illegibility. */
+const MIN_SHRINK = 0.7;
+
+export type CardFit = { scale: number; cropped: boolean; left: number; top: number };
+
+/**
+ * How a chart of natural size `w` × `h` sits in a box: shrunk to fit whole when that keeps it
+ * readable, otherwise fitted to the width and shown from the top (the card then says it continues).
+ */
+export function fitCard(w: number, h: number, boxW: number, boxH: number): CardFit {
+  const byWidth = Math.min(1, boxW / w);
+  const whole = Math.min(byWidth, boxH / h);
+  const cropped = whole < MIN_SHRINK * byWidth;
+  const scale = cropped ? byWidth : whole;
+  return { scale, cropped, left: Math.max(0, (boxW - w * scale) / 2), top: cropped ? 0 : Math.max(0, (boxH - h * scale) / 2) };
+}
+
+/** A plain-language description of a card, for the post's alt text. */
+export function cardDescription(caption: ImageCaption, cropped = false) {
+  return [
+    `Chart: ${caption.title}${caption.subtitle ? `, ${caption.subtitle}` : ""}.`,
+    caption.note,
+    cropped && `It shows the top of the chart; the whole chart is at ${SITE}.`,
+    `Source: ${caption.source ?? DEFAULT_SOURCE}. Made with Scriptorian (${SITE}).`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+/** The card: wordmark, title, scope and note, the chart fitted below, and the credit. Call `fit` once it is in the page. */
+export function cardSheet(node: HTMLElement, caption: ImageCaption) {
+  const sheet = el("div", "export-paper flex flex-col bg-stone-50 font-sans text-stone-900");
+  Object.assign(sheet.style, { width: `${CARD.width}px`, height: `${CARD.height}px`, padding: `${CARD_PAD}px`, boxSizing: "border-box", backgroundColor: PAPER });
+
+  const head = el("div", "shrink-0");
+  head.append(el("div", "text-[11px] font-bold tracking-[0.18em] text-amber-700 uppercase", "Scriptorian"));
+  head.append(el("div", "mt-1 font-display text-[28px] font-semibold leading-tight text-stone-900", caption.title));
+  if (caption.subtitle) head.append(el("div", "mt-0.5 text-[15px] font-semibold text-stone-600", caption.subtitle));
+  if (caption.note) head.append(el("div", "mt-2 text-[13px] leading-snug text-stone-700", caption.note));
+
+  const box = el("div", "relative mt-4 min-h-0 flex-1 overflow-hidden");
+  const inner = el("div", "absolute [&_.overflow-x-auto]:overflow-visible");
+  Object.assign(inner.style, { width: `${CARD_CHART_WIDTH}px`, left: "0", top: "0", transformOrigin: "top left" });
+  inner.append(copyWithState(node));
+  box.append(inner);
+
+  const foot = el("div", "mt-3 flex shrink-0 items-baseline justify-between gap-4 border-t border-stone-300 pt-2 text-[10.5px] text-stone-600");
+  foot.append(el("span", "", caption.source ?? DEFAULT_SOURCE), el("span", "font-semibold whitespace-nowrap", SITE));
+  sheet.append(head, box, foot);
+
+  const fit = (): CardFit => {
+    const w = Math.max(CARD_CHART_WIDTH, inner.scrollWidth), h = inner.scrollHeight;
+    const f = fitCard(w, h, box.clientWidth, box.clientHeight);
+    Object.assign(inner.style, { width: `${w}px`, transform: `scale(${f.scale})`, left: `${f.left}px`, top: `${f.top}px` });
+    if (f.cropped) {
+      const fade = el("div", "absolute inset-x-0 bottom-0 flex h-24 items-end justify-center pb-1 text-[12px] font-semibold text-stone-700");
+      fade.style.backgroundImage = `linear-gradient(to bottom, transparent, ${PAPER} 70%)`;
+      fade.textContent = `The whole chart: ${SITE}`;
+      box.append(fade);
+    }
+    return f;
+  };
+  return { sheet, fit };
+}
+
+/** Downloads the 1080 × 1350 card and returns its description, for alt text. */
+export async function downloadCard(node: HTMLElement, caption: ImageCaption): Promise<string> {
+  const { toBlob } = await import("html-to-image");
+  const { sheet, fit } = cardSheet(node, caption);
+  Object.assign(sheet.style, { position: "fixed", left: "-100000px", top: "0", zIndex: "-1" });
+  document.body.append(sheet);
+  try {
+    await document.fonts?.ready;
+    inlineSvgStyles(sheet);
+    const { cropped } = fit();
+    const blob = await toBlob(sheet, {
+      width: CARD.width,
+      height: CARD.height,
+      pixelRatio: CARD.pixelRatio,
+      backgroundColor: PAPER,
+      cacheBust: true,
+      style: { position: "static", left: "0", top: "0", zIndex: "auto", margin: "0" },
+    });
+    const name = caption.subtitle ? `${caption.title} ${caption.subtitle}` : caption.title;
+    if (blob) download(blob, `${fileSlug(name)}-instagram.png`);
+    return cardDescription(caption, cropped);
   } finally {
     sheet.remove();
   }

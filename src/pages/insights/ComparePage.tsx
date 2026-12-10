@@ -105,6 +105,7 @@ export default function ComparePage() {
           <Exportable
             title="Compare two books"
             subtitle={`${view.A.title} and ${view.B.title}`}
+            note="Words one book uses far more than the other (by log-likelihood), and words both use alike. Numbers are uses in each book."
             csv={() => ({
               header: ["Word", "Leans toward", `Uses in ${view.A.title}`, `Uses in ${view.B.title}`, "Log-likelihood (higher = more distinctive)"],
               rows: [

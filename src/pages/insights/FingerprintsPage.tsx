@@ -51,6 +51,7 @@ export default function FingerprintsPage() {
       <Exportable
         title="Book fingerprints"
         subtitle={m.label}
+        note={`${m.text} Each dot is a book.`}
         csv={() => ({
           header: ["Volume", "Book", "Verses", "Words", ...MEASURES.map((x) => (x.unit === "%" ? `${x.label} (% different words in 500)` : `${x.label} (average ${x.unit})`)), "Longest verse", "Longest verse words"],
           rows: rows.map((r) => [VOLUME_NAMES[r.book.v], r.book.t, r.verses, r.words, ...MEASURES.map((x) => r[x.id]), formatRef(index.ref(r.longest[0])), r.longest[1]]),

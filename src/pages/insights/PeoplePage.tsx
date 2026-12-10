@@ -217,6 +217,7 @@ export default function PeoplePage() {
       <Exportable
         title="People & places"
         subtitle={scope}
+        note="Bigger shapes: more verses name them. Lines join names found in the same verse; thicker lines, more verses together."
         csv={() => peopleCsv(rows(), view.weights, scope)}
         more={[{ label: "Download pairs spreadsheet", title: "People & places pairs", csv: () => pairsCsv(rows(), view.weights, scope) }]}
       >

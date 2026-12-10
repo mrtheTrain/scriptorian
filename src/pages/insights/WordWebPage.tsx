@@ -99,6 +99,7 @@ export default function WordWebPage() {
       <Exportable
         title="Word web"
         subtitle={words.join(", ")}
+        note="Lines join words that share verses more often than chance would explain; thicker lines, a closer bond."
         csv={() => ({
           header: ["Word", "Companion", "Verses with both", "Strength (logDice, up to 14)"],
           rows: (infos.data ?? []).flatMap(([w, info]) => info.c.slice(0, per).map(([o, n, d]) => [w, o, n, d])),

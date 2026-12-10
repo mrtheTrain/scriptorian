@@ -120,6 +120,7 @@ export default function ThemeTrailPage() {
       <Exportable
         title="A theme across a book"
         subtitle={`${series?.map((x) => x.label).join(", ") ?? ""} · ${book.data?.title ?? ""}`}
+        note="Uses of each theme's words per 1,000 words, chapter by chapter."
         csv={() => ({
           header: [label, ...(series ?? []).map((x) => `${x.label} per 1,000 words`)],
           rows: Array.from({ length: n }, (_, i) => [i + 1, ...(series ?? []).map((x) => Math.round(x.values[i] * 100) / 100)]),

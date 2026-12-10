@@ -92,6 +92,7 @@ export default function ConversationsPage() {
         <Exportable
           title="Who speaks most"
           subtitle={vol === "all" ? "All the scriptures" : VOLUME_NAMES[vol]}
+          note="Verses where the text says this speaker said, spake, answered, cried, saith or commanded."
           csv={() => ({ header: ["Speaker", "Verses where they speak"], rows: view.speakers.map((s) => [s.label, s.ids.length]) })}
         >
           <ul className="grid gap-x-6 gap-y-0.5 rounded-2xl border border-stone-200 bg-white p-4 sm:grid-cols-2 dark:border-stone-800 dark:bg-stone-900">
@@ -122,6 +123,7 @@ export default function ConversationsPage() {
           <Exportable
             title="Who speaks to whom"
             subtitle={vol === "all" ? "All the scriptures" : VOLUME_NAMES[vol]}
+            note="Lines join a speaker and a listener when the text names both (“X said unto Y”); thicker lines, more verses."
             csv={() => ({
               header: ["Speaker", "Listener", "Volume", "Verses", "Where"],
               rows: view.pairs.map((p) => [p.speaker, p.listener, p.vol === "all" ? "All" : VOLUME_NAMES[p.vol], p.ids.length, p.ids.map((id) => formatRef(index.ref(id))).join("; ")]),

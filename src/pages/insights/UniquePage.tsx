@@ -65,6 +65,7 @@ export default function UniquePage() {
       <Exportable
         title="Words of one book"
         subtitle={current.book.t}
+        note="Words used at least three times in this book and in no other book of the scriptures."
         csvScope="all books"
         csv={() => ({ header: ["Book", "Word", "Uses (all in this book)"], rows: view.rows.flatMap((r) => r.only.map(([w, n]) => [r.book.t, w, n])) })}
       >

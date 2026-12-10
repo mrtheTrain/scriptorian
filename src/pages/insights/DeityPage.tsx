@@ -79,6 +79,7 @@ export function BookHeatmap({
       </div>
       <Exportable
         title={title}
+        note={`Uses per 10,000 words in each book; darker means more, ${scale === "name" ? `compared within each ${columnLabel}` : `compared across all ${columnLabel}s`}.`}
         csv={() => ({
           header: ["Volume", "Book", ...table.names.flatMap((n) => [`${n.label} (uses)`, `${n.label} (per 10,000 words)`])],
           rows: table.byVol.flatMap(([vol, rows]) => rows.map((r) => [VOLUME_NAMES[vol], r.book.t, ...r.counts.flatMap((c, k) => [c, Math.round(r.rates[k] * 10) / 10])])),
