@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { OUT_DIR as SCRIPTURE_DIR, RAW_DIR } from "./volumes.mjs";
 import { lemmaCandidates, words } from "./lib/words.mjs";
 import { makeRepairer } from "./lib/ocr-repair.mjs";
+import { DICT_FIXES, applyDictFixes } from "./lib/dict-fixes.mjs";
 
 const SRC = join(RAW_DIR, "webster1828");
 const OUT = "public/dictionary";
@@ -48,7 +49,7 @@ function fixHeadword(w) {
     .replace(/[\^■|]/g, "")
     .replace(/€/g, "C")
     .replace(/VV|\\V/g, "W")
-    .replace(/([CSTGW])(?:II|lI|Il|ll|1I|11|1l)(?=[A-Z'])/g, "$1H") // CH, SH, TH, GH, WH read as "CII", "Sll"…
+    .replace(/([CSTGW])(?:II|lI|Il|ll|1I|11|1l)(?=[A-Z']|$)/g, "$1H") // CH, SH, TH, GH, WH read as "CII", "Sll"…
     .replace(/\.?\\/g, "A")
     .replace(/(?<=[A-Z'])(?:ii|1I|1i|li|Ii)(?=[A-Z'])/g, "H")
     .replace(/[1l!i]/g, "I")
@@ -138,7 +139,13 @@ async function rawEntries() {
       .flatMap((l) => {
         const m = l.match(/^(.*?[.;\]]\s+)([A-Z][A-Z'\-]{2,},\s+(?:n|a|v|adv|71|7i|ppr|pp)\.\s+.*)$/);
         return m ? [m[1], m[2]] : [l];
-      });
+      })
+      // A headword whose first capital the scan set apart ("F  ARTHING, n.", "B  ALM, v.t."): join
+      // it back on; a lone "I" there is the column rule read as a letter ("I  HEADER, n."), so it
+      // goes. A wrong join falls out of the alphabetical-order check like any other false start.
+      .map((l) =>
+        l.replace(/^([A-Z])\s{1,3}(?=[A-Z]{2}[A-Z'\-]*,\s+(?:n|a|v|adv|ppr|pp)\.)/, (_, c) => (c === "I" ? "" : c)),
+      );
     const found = body.map(headword);
     const candidates = found.flatMap((h, i) => (h ? [i] : []));
     const keep = longestOrderedRun(candidates.map((i) => order(found[i].key)));
@@ -836,8 +843,12 @@ const { repair, fixes, stats, sample } = makeRepairer({
 });
 
 const byKey = new Map();
+const fixed = new Map(); // key -> finds of scripts/lib/dict-fixes.mjs that matched nothing yet
 for (const e of raw) {
-  const p = paragraphs(e.lines).map((para) => repair(para, e.key));
+  const result = applyDictFixes(e.key, paragraphs(e.lines).map((para) => repair(para, e.key)));
+  const p = result.paras;
+  const before = fixed.get(e.key);
+  fixed.set(e.key, before ? before.filter((f) => result.stale.includes(f)) : result.stale);
   if (!p.length && !e.pos) continue;
   const entry = { h: e.word, ...(e.pos ? { pos: e.pos } : {}), p };
   const list = byKey.get(e.key) ?? [];
@@ -846,6 +857,11 @@ for (const e of raw) {
   list.push(entry);
   byKey.set(e.key, list);
 }
+
+// A hand correction that matched nothing means the entry changed under it: fix the table.
+const stale = [...fixed].flatMap(([k, finds]) => finds.map((f) => `${k}: ${f}`));
+const unknownKeys = Object.keys(DICT_FIXES).filter((k) => !byKey.has(k));
+if (stale.length || unknownKeys.length) throw new Error(`Stale fixes in scripts/lib/dict-fixes.mjs:\n  ${[...stale, ...unknownKeys.map((k) => `${k}: no such entry`)].join("\n  ")}`);
 
 // Scripture word -> headword. Only words whose headword differs from the word are stored.
 const forms = {};

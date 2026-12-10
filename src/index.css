@@ -29,7 +29,7 @@
   --color-stone-200: #eadfcf;
   --color-stone-300: #d9c8b2;
   --color-stone-400: #b29b84;
-  --color-stone-500: #866f5d;
+  --color-stone-500: #7a6453; /* muted small text: ≥4.5:1 on stone-50, amber-50 and amber-100 */
   --color-stone-600: #6b5747;
   --color-stone-700: #523f33;
   --color-stone-800: #3b2e26;
@@ -57,6 +57,7 @@
    even when the page around it is dark: vars that use var() are resolved where they're declared. */
 :root,
 .export-paper {
+  --color-stone-500: #7a6453; /* repeated from @theme so exported paper keeps the daylight value */
   /* One color per volume (categorical slots 1-5, validated for colorblind separation in both modes).
      Never the only cue: volume names always label the marks. */
   --vol-ot: #2a78d6;
@@ -87,6 +88,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Muted text by candlelight: the daylight stone-500 was 3.3:1 on stone-900; this is ≥4.8:1. */
+    --color-stone-500: #a08a77;
     --vol-ot: #3987e5;
     --vol-nt: #d95926;
     --vol-bofm: #199e70;

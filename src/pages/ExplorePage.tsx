@@ -67,7 +67,7 @@ export default function ExplorePage() {
       ? s.distinctive.map(([word, count, score]) => ({ word, value: score, detail: `${fmt(count)} uses · ${per1000(count)} per 1,000 words · keyness ${fmt(score)}` }))
       : s.top.map(([word, count]) => ({ word, value: count, detail: `${fmt(count)} uses · ${per1000(count)} per 1,000 words` }));
   }, [s, view]);
-  const rows = view === "distinctive" ? (s?.distinctive ?? []) : (s?.top ?? []);
+  const allRows = view === "distinctive" ? (s?.distinctive ?? []) : (s?.top ?? []);
 
   // The cloud's look: remembered in this browser, laid out once its font has loaded.
   const [design, setDesign] = useState<CloudDesign>(loadDesign);
@@ -81,6 +81,8 @@ export default function ExplorePage() {
     };
   }, [design.font]);
   const layout = useMemo(() => (fontTick && words.length ? layoutCloud(words, design) : null), [words, design, fontTick]);
+  // The table lists exactly the words in the cloud, so its count matches the slider's.
+  const rows = allRows.slice(0, Math.min(design.count, words.length));
   const changeDesign = (d: CloudDesign) => {
     setDesign(d);
     saveDesign(d);
@@ -155,7 +157,7 @@ export default function ExplorePage() {
 
           <details className="mb-8">
             <summary className="cursor-pointer text-sm font-medium text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100">
-              Table of the top {Math.min(rows.length, 50)} words
+              Table of the top {rows.length} words (the words in the cloud)
             </summary>
             <table className="mt-3 w-full text-sm">
               <thead className="text-left text-xs text-stone-500">
@@ -168,7 +170,7 @@ export default function ExplorePage() {
                 </tr>
               </thead>
               <tbody className="tabular-nums">
-                {rows.slice(0, 50).map((r, i) => (
+                {rows.map((r, i) => (
                   <tr key={r[0]} className="border-t border-stone-100 dark:border-stone-800">
                     <td className="py-1 pr-2 text-stone-400">{i + 1}</td>
                     <td className="py-1 pr-2">

@@ -13,7 +13,7 @@ const NOT_NAMES = new Set(
     "Endless Man Son's Jehovah JEHOVAH Saints Lamanitish Nephitish Testament Revelation Section Words Mormon's Hosts HOSTS Sanctuary Shepherd " +
     "Wonderful Counsellor Prince Peace Everlasting Light Word Truth Bridegroom Rock Stone Branch Rabbi Rabboni Master Tetrarch Governor Caesar's " +
     "Mammon Beelzebub Nicolaitanes Abba Ammonihahites Messias Christ's Jesus' Gods Monday Sunday Saturday January February March April May June " +
-    "July August September October November December Paradise Hades Hell Tartarus Zenock Cherubim Seraphims Seraphim Chief Justice Judge Judges Second Coming Day").split(/\s+/),
+    "Jun Sen July August September October November December Paradise Hades Hell Tartarus Zenock Cherubim Seraphims Seraphim Chief Justice Judge Judges Second Coming Day").split(/\s+/),
 );
 
 /** Names that refer to the same person wherever they appear. */

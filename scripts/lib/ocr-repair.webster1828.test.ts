@@ -278,3 +278,23 @@ describe("recurring capitalized misreadings", () => {
     expect(r("Locke. Slight. Sliuk.")).toBe("Locke. Slight. Sliuk.");
   });
 });
+
+// The money words of the Money insight (review of Dec 10, 2026).
+describe("FARTHING, MITE, PENNY, SYNAGOGUE", () => {
+  const fa = load("fa.json"), mi = load("mi.json"), pe = load("pe.json"), sy = load("sy.json");
+  it("finds FARTHING, whose first letter the scan set apart ('F  ARTHING')", () => {
+    expect(fa.farthing?.[0].p[1]).toMatch(/^1\. The fourth of a penny/);
+    expect(fa.farthingsworth).toBeDefined();
+    expect(fa.farthingswortii).toBeUndefined();
+  });
+  it("reads the printed words, not the scan's misreadings", () => {
+    const t = [mi.mite, pe.penny, sy.synagogue, fa.farthing].map(textOf).join("\n");
+    expect(t).toContain("a small piece of money");
+    expect(t).toContain("pence the amount of pennies in value");
+    expect(t).toContain("twelve of which are equal to a shilling");
+    expect(t).toContain("Be sure to turn the penny.");
+    expect(t).toContain("religious worship of the Jews");
+    for (const bad of ["niece", "vahie", "e(|ual", "Ihe pamy", "the.Tews", "Ci/c.", "Acarns", "Arhuthnot", "difierent"]) expect(t).not.toContain(bad);
+    expect(senseNumbers(mi.mite[0])).toEqual([1, 2, 3, 4]);
+  });
+});
