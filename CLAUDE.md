@@ -110,13 +110,15 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   that aren't word for word in the text. App Check and the AI SDK load lazily on first question.
   Per-user settings and a daily courtesy limit (`DAILY_LIMIT`, mirrored in `firestore.rules`)
   are in `src/lib/askAccount.ts`; the hard limit is the AI Logic API's per-user quota in the
-  Cloud console. Free-tier questions may be used by Google, so never send notes or highlights.
+  Cloud console. Finished answers are saved to `users/{uid}/asks` (`src/lib/askAccount.ts`'s
+  `history` setting, on by default; `src/lib/askHistory.ts`) and listed at `/my-questions`
+  (search, delete, CSV). Free-tier questions may be used by Google, so never send notes or highlights.
 - In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number opens
   `VersePanel` (related verses). Webster's scripture citations
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** Exported images: printed on paper with a caption, whatever the app's theme. */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CARD, CARD_CHART_WIDTH, DEFAULT_SOURCE, PAPER, SITE, cardDescription, cardSheet, downloadCard, downloadImage, fitCard, inlineSvgStyles, paperSheet } from "./export";
+import { CARD, CARD_CHART_WIDTH, DEFAULT_SOURCE, PAPER, SITE, cardDescription, cardSheet, downloadCard, downloadImage, fitCard, inlineSvgStyles, paperSheet, verseAltText, verseCardBlob, verseCardSheet, verseFileName, verseShareText } from "./export";
 
 const toBlob = vi.fn(async (_node: HTMLElement, _options: object) => new Blob(["png"], { type: "image/png" }));
 vi.mock("html-to-image", () => ({ toBlob: (node: HTMLElement, options: object) => toBlob(node, options) }));
@@ -157,5 +157,33 @@ describe("index.css", async () => {
   it("gives exported images the light chart tokens", () => {
     const light = css.match(/:root,\s*\.export-paper\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
     for (const token of ["--vol-ot", "--kind-person", "--chart-surface", "--heat-strong", "--heat-none", "--heat-ink"]) expect(light).toContain(token);
+  });
+});
+
+describe("verse card", () => {
+  const verse = { text: "And now as I said concerning faith—faith is not to have a perfect knowledge of things.", reference: "Alma 32:21", label: "Today's verse", path: "/bofm/alma/32#v21" };
+
+  it("prints the verse word for word with its reference and the site", () => {
+    const { sheet } = verseCardSheet(verse);
+    expect(sheet.textContent).toContain(verse.text);
+    expect(sheet.textContent).toContain("Alma 32:21");
+    expect(sheet.textContent).toContain(SITE);
+    expect(sheet.textContent).toContain("Today's verse");
+    expect(sheet.style.width).toBe(`${CARD.width}px`);
+  });
+
+  it("shares the words in quotation marks, with the reference and a link to the verse", () => {
+    expect(verseShareText(verse)).toBe(`“${verse.text}” (Alma 32:21)\nhttps://${SITE}/bofm/alma/32#v21`);
+    expect(verseAltText(verse)).toContain(verse.text);
+    expect(verseFileName(verse)).toBe("scriptorian-alma-32-21.png");
+  });
+
+  it("draws a 1080 × 1350 picture and removes its copy from the page", async () => {
+    const blob = await verseCardBlob(verse);
+    expect(blob).not.toBeNull();
+    const [node, options] = toBlob.mock.calls[0] as [HTMLElement, Record<string, unknown>];
+    expect(node.textContent).toContain(verse.text);
+    expect(options).toMatchObject({ width: CARD.width, height: CARD.height, pixelRatio: 2 });
+    expect(document.querySelector(".export-card")).toBeNull();
   });
 });

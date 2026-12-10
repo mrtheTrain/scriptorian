@@ -4,6 +4,7 @@ import { useAsync } from "../lib/useAsync";
 import { getLastRead, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
 import { VolumeSummary } from "../components/Summaries";
+import ShareVerse from "../components/ShareVerse";
 
 function TodaysVerse() {
   const [volume, book, chapter, verse] = todaysVerse();
@@ -24,6 +25,9 @@ function TodaysVerse() {
           Read it in context
         </Link>
       </figcaption>
+      <div className="mt-4">
+        <ShareVerse tone="warm" verse={{ text, reference: ref, label: "Today's verse", path: `/${volume}/${book}/${chapter}#v${verse}` }} />
+      </div>
     </figure>
   );
 }

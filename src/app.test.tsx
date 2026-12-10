@@ -28,6 +28,7 @@ describe("the reader", () => {
     ["/word/faith", /faith/],
     ["/dictionary/faith", /faith/i],
     ["/settings", /Sign-in isn't set up|Settings/],
+    ["/my-questions", /Sign-in isn't set up|Your questions/],
   ])("%s renders", async (url, text) => {
     const errors: unknown[] = [];
     const spy = vi.spyOn(console, "error").mockImplementation((...a) => errors.push(a));

@@ -38,6 +38,7 @@ const ThemeTrailPage = lazy(() => import("./pages/insights/ThemeTrailPage"));
 const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
 const ConversationsPage = lazy(() => import("./pages/insights/ConversationsPage"));
 const NamePage = lazy(() => import("./pages/NamePage"));
+const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
 
 const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
 
@@ -100,6 +101,7 @@ export default function App() {
           <Route path="/names" element={<NamePage />} />
           <Route path="/names/:name" element={<NamePage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/my-questions" element={<AskHistoryPage />} />
           <Route path="/insights" element={<InsightsHub />} />
           <Route path="/insights/web" element={<WordWebPage />} />
           <Route path="/insights/people" element={<PeoplePage />} />

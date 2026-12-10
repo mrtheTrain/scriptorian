@@ -111,6 +111,20 @@ export default function SettingsPage() {
                   />
                   Show “Ask” in the reader
                 </label>
+                <label className="flex items-center gap-3 text-base">
+                  <input
+                    type="checkbox"
+                    checked={settings.history}
+                    onChange={(e) => saveAskSettings(user.uid, { ...settings, history: e.target.checked })}
+                    className="size-4 accent-amber-600"
+                  />
+                  Keep my questions and answers
+                </label>
+                <p>
+                  <Link to="/my-questions" className="font-semibold text-amber-700 hover:underline dark:text-amber-400">
+                    See your questions
+                  </Link>
+                </p>
                 <p className="text-stone-500">
                   {remaining} of {DAILY_LIMIT} questions left today.
                 </p>

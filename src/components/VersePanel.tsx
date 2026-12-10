@@ -4,6 +4,7 @@ import { loadRelated, loadVerseIndex } from "../lib/stats";
 import { isContentWord, tokenize } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "./VerseList";
+import ShareVerse from "./ShareVerse";
 
 /**
  * Verses related to one verse, found by shared distinctive words and phrases (built by
@@ -60,6 +61,9 @@ export default function VersePanel({
         </button>
       </header>
       <div className="overflow-y-auto px-4 py-1">
+        <div className="border-b border-stone-100 py-2.5 dark:border-stone-800">
+          <ShareVerse verse={{ text, reference: `${title}:${verse}`, path: `/${volume}/${book}/${chapter}#v${verse}` }} />
+        </div>
         {data.loading && <p className="py-3 text-stone-500">Finding related verses…</p>}
         {data.error && <p className="py-3 text-red-700 dark:text-red-400">Related verses couldn't be loaded.</p>}
         {data.data && data.data.list.length === 0 && <p className="py-3 text-stone-600 dark:text-stone-400">No closely related verses found.</p>}

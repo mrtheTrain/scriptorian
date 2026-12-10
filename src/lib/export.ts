@@ -256,3 +256,82 @@ export async function downloadCard(node: HTMLElement, caption: ImageCaption): Pr
     sheet.remove();
   }
 }
+
+// ---------------------------------------------------------------------------------------------
+// A verse to share: the same 4:5 card, with the verse set in the scripture type.
+
+export type VerseShare = {
+  /** The verse, exactly as in the data. */
+  text: string;
+  /** "Alma 32:21". */
+  reference: string;
+  /** A small label above the verse ("Today's verse"). */
+  label?: string;
+  /** The verse's place in the app, "/bofm/alma/32#v21". */
+  path: string;
+};
+
+/** The address of a verse on the site. */
+export const verseUrl = (v: VerseShare) => `https://${SITE}${v.path}`;
+
+/** What a shared post or message says: the verse in quotation marks, its reference, and the link. */
+export const verseShareText = (v: VerseShare) => `“${v.text}” (${v.reference})\n${verseUrl(v)}`;
+
+/** The card's alt text: what it shows, word for word. */
+export const verseAltText = (v: VerseShare) => `${v.label ? `${v.label}: ` : ""}${v.reference}. “${v.text}” From Scriptorian (${SITE}).`;
+
+/** Type sizes the verse is tried at, largest first, until it fits the card. */
+export const VERSE_SIZES = [34, 31, 28, 26, 24, 22, 20, 18, 17, 16];
+
+/** The verse card; call `fit` once it is in the page to settle the type size. */
+export function verseCardSheet(v: VerseShare) {
+  const sheet = el("div", "export-paper export-card flex flex-col bg-stone-50 font-sans text-stone-900");
+  Object.assign(sheet.style, { width: `${CARD.width}px`, height: `${CARD.height}px`, padding: `${CARD_PAD + 8}px`, boxSizing: "border-box", backgroundColor: PAPER });
+
+  const head = el("div", "shrink-0 text-[11px] font-bold tracking-[0.18em] text-amber-700 uppercase", v.label ? `Scriptorian · ${v.label}` : "Scriptorian");
+  const box = el("div", "flex min-h-0 flex-1 flex-col justify-center overflow-hidden");
+  const mark = el("div", "font-display leading-none text-amber-600", "“");
+  Object.assign(mark.style, { fontSize: "72px", height: "40px" });
+  const quote = el("p", "font-scripture text-stone-800");
+  quote.textContent = v.text;
+  const ref = el("p", "mt-5 font-display text-[22px] font-semibold text-stone-700", `— ${v.reference}`);
+  box.append(mark, quote, ref);
+
+  const foot = el("div", "mt-3 flex shrink-0 items-baseline justify-between gap-4 border-t border-stone-300 pt-2 text-[10.5px] text-stone-600");
+  foot.append(el("span", "", "Scripture text is in the public domain"), el("span", "font-semibold whitespace-nowrap", SITE));
+  sheet.append(head, box, foot);
+
+  const fit = () => {
+    for (const size of VERSE_SIZES) {
+      Object.assign(quote.style, { fontSize: `${size}px`, lineHeight: "1.5" });
+      if (box.scrollHeight <= box.clientHeight) return size;
+    }
+    return VERSE_SIZES[VERSE_SIZES.length - 1];
+  };
+  return { sheet, fit };
+}
+
+/** The verse card as a 1080 × 1350 PNG. */
+export async function verseCardBlob(v: VerseShare): Promise<Blob | null> {
+  const { toBlob } = await import("html-to-image");
+  const { sheet, fit } = verseCardSheet(v);
+  Object.assign(sheet.style, { position: "fixed", left: "-100000px", top: "0", zIndex: "-1" });
+  document.body.append(sheet);
+  try {
+    await document.fonts?.ready;
+    fit();
+    return await toBlob(sheet, {
+      width: CARD.width,
+      height: CARD.height,
+      pixelRatio: CARD.pixelRatio,
+      backgroundColor: PAPER,
+      cacheBust: true,
+      style: { position: "static", left: "0", top: "0", zIndex: "auto", margin: "0" },
+    });
+  } finally {
+    sheet.remove();
+  }
+}
+
+/** The card's file name: "scriptorian-alma-32-21.png". */
+export const verseFileName = (v: VerseShare) => `${fileSlug(v.reference)}.png`;

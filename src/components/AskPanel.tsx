@@ -3,10 +3,11 @@ import { Link } from "react-router";
 import { useAuth } from "../lib/auth";
 import { askErrorMessage, askQuestion, blocks, citeExists, gatherPassages, MAX_QUESTION, normalize, segments, verifyQuotes, type AskScope, type Cite } from "../lib/ask";
 import { countQuestion, DailyLimitReached, DAILY_LIMIT, saveAskSettings, useAskAccount } from "../lib/askAccount";
+import { saveAsk } from "../lib/askHistory";
 import { formatRef, loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 
-type Exchange = { id: number; question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
+export type Exchange = { id: number; question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
 
 const CHAPTER_STARTERS = ["What is this chapter about?", "Who is speaking here, and to whom?", "Which ideas come back again and again in this chapter?"];
 const VERSE_STARTERS = ["What does this verse mean in its setting?", "Where else do the scriptures say something like this?", "What do the key words in this verse mean?"];
@@ -23,6 +24,7 @@ export function CompanionNotice() {
         The companion runs on Google's free tier, where Google may use questions to improve its products. Please don't include personal details. Your notes
         and highlights are never sent.
       </p>
+      <p>Your questions and their answers are kept privately in your account, so you can come back to them. You can turn this off in Settings.</p>
     </>
   );
 }
@@ -62,7 +64,7 @@ function Rich({ text, index, quotes }: { text: string; index: VerseIndex; quotes
   );
 }
 
-function Answer({ ex, index }: { ex: Exchange; index: VerseIndex }) {
+export function Answer({ ex, index }: { ex: Exchange; index: VerseIndex }) {
   const parts = blocks(ex.answer);
   return (
     <div className="space-y-2 leading-relaxed">
@@ -136,7 +138,10 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
       await countQuestion(user.uid);
       const passages = await gatherPassages(scope, q);
       const answer = await askQuestion(scope, q, passages, (text) => update(i, { answer: text }));
-      update(i, { answer, done: true, quotes: await verifyQuotes(answer, passages, index.data) });
+      const quotes = await verifyQuotes(answer, passages, index.data);
+      update(i, { answer, done: true, quotes });
+      // Kept for the reader's history unless they've turned that off. A failed save never spoils the answer.
+      if (settings?.history !== false && answer.trim()) saveAsk(user.uid, scope, q, answer, quotes).catch((e) => console.warn("Couldn't save the question:", e));
     } catch (e) {
       console.error("Study companion:", e);
       update(i, {
@@ -258,9 +263,14 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
             <span>
               {remaining} of {DAILY_LIMIT} questions left today
             </span>
-            <Link to="/settings" className="hover:underline">
-              Settings
-            </Link>
+            <span className="flex gap-3">
+              <Link to="/my-questions" className="hover:underline">
+                Your questions
+              </Link>
+              <Link to="/settings" className="hover:underline">
+                Settings
+              </Link>
+            </span>
           </p>
         </form>
       )}
