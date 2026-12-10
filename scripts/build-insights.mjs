@@ -7,6 +7,7 @@
 //   chiasmus.json     mirrored-wording candidates, within a verse and across verses
 //   timeline.json     every dated verse in the Book of Mormon, on one axis (years since Lehi left Jerusalem)
 //   names.json        people, places and peoples with the verses they're in, and family links
+//   money.json        weights, coins and the Nephite measures of Alma 11, and the equivalences the text states
 // Verse ids are positions in public/stats/layout.json. Shapes must match src/lib/insights.ts.
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -17,6 +18,7 @@ import { timeline } from "./insights/timeline.mjs";
 import { quotations } from "./insights/quotations.mjs";
 import { chiasmus } from "./insights/chiasmus.mjs";
 import { names } from "./insights/names.mjs";
+import { money } from "./insights/money.mjs";
 import { commandments, conversations, fingerprints, formulas, narrators, nature, newWords, numbers, phrases } from "./insights/more.mjs";
 
 const OUT = "public/insights";
@@ -98,3 +100,9 @@ const conv = conversations(corpus, people);
 await write("conversations.json", conv);
 console.log(`conversations: ${conv.speakers.length} speakers, top ${conv.speakers.slice(0, 10).map((x) => `${x.name} (${x.vol}) ${x.verses.length}`).join(", ")}; ${conv.pairs.length} pairs; top: ${conv.pairs.slice(0, 8).map((c) => `${c.speaker}→${c.listener} (${c.vol}) ${c.verses.length}`).join(", ")}`);
 console.log(`second set done (${time()})`);
+
+const mo = money(corpus);
+await write("money.json", mo);
+console.log(`money: ${mo.categories.flatMap((c) => c.terms).map((t) => `${t.term} ${Object.values(t.byVol).reduce((a, n) => a + n, 0)}`).join(", ")}`);
+for (const e of mo.equivalences.filter((x) => x.result)) console.log(`  ${e.title}: ${JSON.stringify(e.result)}`);
+console.log(`  Alma 11: ${mo.alma11.map((x) => `${x.unit}=${x.senines}`).join(" ")}`);

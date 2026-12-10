@@ -25,6 +25,7 @@ const SECTIONS: { title: string; cards: Card[] }[] = [
       { to: "/insights/unique", icon: "💎", title: "Words of one book", text: "The words each book alone uses: each writer's own vocabulary." },
       { to: "/insights/new-words", icon: "🌱", title: "Words the Bible never uses", text: "Plan, happiness, sacred, partake…: the vocabulary of the Restoration scriptures." },
       { to: "/insights/nature", icon: "🌿", title: "Nature in scripture", text: "Animals, trees, colors, stones, sky and water: the natural world in every volume." },
+      { to: "/insights/money", icon: "🪙", title: "Money in scripture", text: "Shekels, talents, pennies, mites and the Nephite senine: what the text says each is worth, and the stories to read." },
       { to: "/insights/numbers", icon: "🔢", title: "Numbers in scripture", text: "Seven, twelve, forty, seventy: every number written in the text, and where." },
     ],
   },

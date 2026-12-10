@@ -59,7 +59,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   and words the Restoration scriptures use that the Bible never does (spelling variants like
   labor/labour and show/shew excluded; names split off), and conversations (who speaks, from
   "X said unto Y" and its kin, and who speaks to whom when the text names both; listeners can be
-  groups such as "the disciples"). Compare two books and a theme across a book
+  groups such as "the disciples"), and money (`scripts/insights/money.mjs`: KJV weights and coins
+  and the Nephite measures, counted only in their money sense; equivalences only where a verse states
+  them, each checked against its words at build time, e.g. a talent of 3,000 shekels from Exodus 38:25-26;
+  never modern prices or gram weights, and never Webster's MITE definition as fact). Compare two books and a theme across a book
   are computed in the browser from the book text. It prints spot checks; keep Alma
   36 finding its mirror on the chiasmus mirror map, and Isaiah ↔ 2 Nephi at the top of quotations.
   Pages live in `src/pages/insights/` (lazy-loaded) under `/insights/*`; networks use

@@ -46,6 +46,7 @@ const PAGES: [string, RegExp][] = [
   ["/insights/fingerprints", /Book fingerprints/],
   ["/insights/numbers", /Numbers in scripture/],
   ["/insights/nature", /Nature in scripture/],
+  ["/insights/money", /Money in scripture/],
   ["/insights/narrators", /Narrators/],
   ["/insights/commandments", /Thou shalt/],
   ["/insights/formulas", /Signature phrases/],
@@ -73,6 +74,24 @@ describe("nature words counted in one sense", () => {
     await waitFor(() => expect(document.querySelector("main")?.textContent).toMatch(/1 Samuel 17:34/), { timeout: 15000 });
     expect(document.querySelector("main")?.textContent).not.toMatch(/bear record/i);
     expect(errors).toEqual([]);
+  });
+});
+
+describe("money in scripture", () => {
+  it("opens a term's verses from the link, and states the text's own equivalences", async () => {
+    const errors = await renderAt("/insights/money?group=coins&term=mite");
+    await waitFor(() => expect(screen.getByRole("heading", { name: /“mite” \(3 verses\)/ })).toBeTruthy());
+    const main = () => document.querySelector("main")?.textContent ?? "";
+    await waitFor(() => expect(main()).toMatch(/Mark 12:42/), { timeout: 15000 });
+    expect(main()).toMatch(/Two mites make a farthing/);
+    expect(main()).toMatch(/3,000 shekels to a talent/);
+    expect(main()).toMatch(/Alma 11:19/);
+    expect(main()).not.toMatch(/\$\d|\bgrams?\b/);
+    expect(errors).toEqual([]);
+  });
+  it("counts “leah” only as the Nephite measure", async () => {
+    await renderAt("/insights/money?term=leah");
+    await waitFor(() => expect(screen.getByRole("heading", { name: /“leah” \(1 verse\)/ })).toBeTruthy());
   });
 });
 
@@ -112,6 +131,7 @@ describe("malformed links don't crash", () => {
     "/insights/unique?book=nope",
     "/insights/conversations?vol=zz&s=Nobody",
     "/insights/conversations?s=a→b→c",
+    "/insights/money?group=nonsense&term=doubloon",
   ])("%s", async (url) => {
     await renderAt(url);
     expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
