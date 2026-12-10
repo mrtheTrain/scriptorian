@@ -29,6 +29,7 @@ const ComparePage = lazy(() => import("./pages/insights/ComparePage"));
 const FingerprintsPage = lazy(() => import("./pages/insights/FingerprintsPage"));
 const NumbersPage = lazy(() => import("./pages/insights/NumbersPage"));
 const NaturePage = lazy(() => import("./pages/insights/NaturePage"));
+const MoneyPage = lazy(() => import("./pages/insights/MoneyPage"));
 const NarratorsPage = lazy(() => import("./pages/insights/NarratorsPage"));
 const CommandmentsPage = lazy(() => import("./pages/insights/CommandmentsPage"));
 const FormulasPage = lazy(() => import("./pages/insights/FormulasPage"));
@@ -114,6 +115,7 @@ export default function App() {
           <Route path="/insights/fingerprints" element={<FingerprintsPage />} />
           <Route path="/insights/numbers" element={<NumbersPage />} />
           <Route path="/insights/nature" element={<NaturePage />} />
+          <Route path="/insights/money" element={<MoneyPage />} />
           <Route path="/insights/narrators" element={<NarratorsPage />} />
           <Route path="/insights/commandments" element={<CommandmentsPage />} />
           <Route path="/insights/formulas" element={<FormulasPage />} />
