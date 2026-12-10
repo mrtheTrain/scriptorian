@@ -1,38 +1,39 @@
 import { useRef, useState, type ReactNode } from "react";
-import { downloadCsv, downloadPng, type Csv } from "../lib/export";
+import { downloadCsv, downloadImage, type Csv } from "../lib/export";
 
 /**
- * Wraps an insight's main chart so it can be shared: "Download image" saves a PNG of the chart with a
- * title, subtitle and credit (shown only in the image), and "Download spreadsheet" saves its data as
- * CSV. Pass `image={false}` for list-only insights, or omit `csv` for image-only ones.
+ * Wraps an insight's main chart so it can be shared: "Download image" saves a PNG of the chart printed
+ * on paper (light, whatever the app's theme) with a title, subtitle (the scope: a book, a word) and a
+ * credit line naming the source; "Download spreadsheet" saves its data as CSV. Pass `image={false}`
+ * for list-only insights, or omit `csv` for image-only ones. `source` overrides the default credit.
  */
 export default function Exportable({
   title,
   subtitle,
+  source,
+  csvScope,
   csv,
   image = true,
   children,
 }: {
   title: string;
   subtitle?: string;
+  source?: string;
+  /** What the spreadsheet covers, when that's more than the subtitle (e.g. "all books"); names the file. */
+  csvScope?: string;
   csv?: () => Csv;
   image?: boolean;
   children?: ReactNode;
 }) {
   const frame = useRef<HTMLDivElement>(null);
-  const [exporting, setExporting] = useState(false);
   const [busy, setBusy] = useState<"png" | "csv" | null>(null);
 
   const savePng = async () => {
     if (!frame.current) return;
     setBusy("png");
-    setExporting(true);
-    // Let the caption render before the picture is taken.
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     try {
-      await downloadPng(subtitle ? `${title} ${subtitle}` : title, frame.current);
+      await downloadImage(frame.current, { title, subtitle, source });
     } finally {
-      setExporting(false);
       setBusy(null);
     }
   };
@@ -40,7 +41,8 @@ export default function Exportable({
     if (!csv) return;
     setBusy("csv");
     try {
-      downloadCsv(subtitle ? `${title} ${subtitle}` : title, csv());
+      const scope = csvScope ?? subtitle;
+      downloadCsv(scope ? `${title} ${scope}` : title, csv());
     } finally {
       setBusy(null);
     }
@@ -52,15 +54,8 @@ export default function Exportable({
   return (
     <div>
       {children && (
-        <div ref={frame} className={exporting ? "w-max min-w-full space-y-2 p-4 [&_.overflow-x-auto]:overflow-visible" : undefined}>
-          {exporting && (
-            <div>
-              <div className="font-display text-xl font-semibold">{title}</div>
-              {subtitle && <div className="text-sm text-stone-500">{subtitle}</div>}
-            </div>
-          )}
+        <div ref={frame}>
           {children}
-          {exporting && <div className="text-right text-xs text-stone-500">Scriptorian · counted from the text of the scriptures</div>}
         </div>
       )}
       <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="Export">

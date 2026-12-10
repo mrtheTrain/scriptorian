@@ -4,6 +4,8 @@
  * is exactly what you see.
  */
 
+import { SITE, download, fileSlug } from "./export";
+
 export type ThemeId = "parchment" | "candlelight" | "olive" | "sky" | "rose" | "ink";
 export type ShapeId = "rectangle" | "circle" | "heart";
 export type FontId = "serif" | "display" | "sans" | "hand";
@@ -158,19 +160,9 @@ export function layoutCloud(words: CloudWord[], design: CloudDesign): Layout {
 
 export type Caption = { title: string; subtitle: string };
 const CAPTION_H = 110;
-const SITE = "scriptorian.web.app";
 
-function download(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export const fileName = (caption: Caption, ext: string) =>
-  `scriptorian-${caption.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.${ext}`;
+/** File names match the other exports: "scriptorian-<title>.png". */
+export const fileName = (caption: Caption, ext: string) => `${fileSlug(caption.title)}.${ext}`;
 
 /** A PNG at twice the design size, with the title and a small credit underneath. */
 export async function exportPng(layout: Layout, design: CloudDesign, caption: Caption) {

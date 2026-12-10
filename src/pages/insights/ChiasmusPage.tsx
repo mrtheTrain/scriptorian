@@ -110,7 +110,7 @@ function MirrorMap({ index, volume, book, chapter }: { index: VerseIndex; volume
     <Exportable
       title="Mirror map"
       subtitle={title}
-      csv={() => ({ header: ["Level", "Verse", "Mirrors verse", "Shared words"], rows: view.pairs.map(([i, j], k) => [LETTERS[k] ?? k + 1, i + 1, j + 1, view.shared(i, j).join(" ")]) })}
+      csv={() => ({ header: ["Level", "Verse", "Mirrors verse", "Shared words"], rows: view.pairs.map(([i, j], k) => [LETTERS[k] ?? k + 1, `${title}:${i + 1}`, `${title}:${j + 1}`, view.shared(i, j).join(" ")]) })}
     >
     <div className="grid items-start gap-5 lg:grid-cols-[auto_1fr]">
       <div>

@@ -65,6 +65,7 @@ export default function UniquePage() {
       <Exportable
         title="Words of one book"
         subtitle={current.book.t}
+        csvScope="all books"
         csv={() => ({ header: ["Book", "Word", "Uses (all in this book)"], rows: view.rows.flatMap((r) => r.only.map(([w, n]) => [r.book.t, w, n])) })}
       >
       <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">

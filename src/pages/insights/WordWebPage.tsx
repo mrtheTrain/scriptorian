@@ -100,7 +100,7 @@ export default function WordWebPage() {
         title="Word web"
         subtitle={words.join(", ")}
         csv={() => ({
-          header: ["Word", "Companion", "Verses with both", "Strength (logDice)"],
+          header: ["Word", "Companion", "Verses with both", "Strength (logDice, up to 14)"],
           rows: (infos.data ?? []).flatMap(([w, info]) => info.c.slice(0, per).map(([o, n, d]) => [w, o, n, d])),
         })}
       >
