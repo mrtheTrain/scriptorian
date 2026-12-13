@@ -30,7 +30,6 @@ export const DICT_FIXES = {
   farthing: [
     ["The fouiih of a penny", "The fourth of a penny"],
     ["is of difierent value", "is of different value"],
-    ["and difl'erent in", "and different in"],
     ["[Not note used.]", "[Not now used.]"],
     ["make a farthingAaaA; nine^arthings a Cornish acre; and fom- Cornish acres", "make a farthing-deal; nine farthings a Cornish acre; and four Cornish acres"],
   ],

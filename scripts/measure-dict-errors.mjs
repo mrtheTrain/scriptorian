@@ -16,6 +16,8 @@ import { lemmaCandidates, words } from "./lib/words.mjs";
 const DICT_DIR = "public/dictionary";
 const SCRIPTURE_DIR = "public/scriptures";
 const JSON_OUT = process.argv.includes("--json");
+// `--sample N`: print N random unknown words with their context (for hunting error patterns).
+const SAMPLE = Number(process.argv[process.argv.indexOf("--sample") + 1]) || 0;
 
 // ---------------------------------------------------------------------------------------------
 // Load the dictionary and the scripture vocabulary
@@ -38,6 +40,23 @@ for (const vol of await readdir(SCRIPTURE_DIR, { withFileTypes: true })) {
     for (const ch of book.chapters)
       for (const v of ch.verses) for (const w of words(v)) scripture.set(w, (scripture.get(w) ?? 0) + 1);
   }
+}
+
+// Reader weight of each headword: how many scripture word uses open it (the reader's lookup:
+// the first lemma candidate with an entry, as in build-webster1828.mjs).
+const lowercaseScripture = new Set();
+for (const vol of await readdir(SCRIPTURE_DIR, { withFileTypes: true })) {
+  if (!vol.isDirectory()) continue;
+  for (const f of await readdir(join(SCRIPTURE_DIR, vol.name))) {
+    const book = JSON.parse(await readFile(join(SCRIPTURE_DIR, vol.name, f), "utf8"));
+    for (const ch of book.chapters) for (const v of ch.verses) for (const w of v.match(/\b[a-z][a-z'’-]*/g) ?? []) lowercaseScripture.add(w.replace(/’/g, "'"));
+  }
+}
+const readerWeight = new Map();
+for (const [w, n] of scripture) {
+  if (!lowercaseScripture.has(w)) continue; // names
+  const hit = lemmaCandidates(w).find((c) => headwords.has(c));
+  if (hit) readerWeight.set(hit, (readerWeight.get(hit) ?? 0) + n);
 }
 
 // Output frequency of every lowercase word outside brackets, plus capitalized-word frequency.
@@ -97,6 +116,14 @@ const oneAlikeSub = (a, b) => {
   return diffs === 1;
 };
 
+let readerWeighted = 0; // unknown tokens x scripture uses that open their entry
+const sampleBag = [];
+let bracketWords = 0;
+const bracketUnknown = new Map();
+// English inside etymology brackets: a lowercase word that is not right after a language
+// abbreviation ("Sax. treowth" is an etymon) and that one classic misreading turns into a
+// common English word ("diflerent", "tlie", "olthe"). Readers open the etymology too.
+const BRACKET_CONFUSIONS = [["li", "h"], ["tl", "th"], ["fl", "ff"], ["rn", "m"], ["ii", "u"], ["ii", "n"], ["cl", "d"], ["l", "f"], ["c", "e"], ["e", "c"]];
 const AUTHORITIES = new Set(["shak", "dryden", "milton", "pope", "locke", "bailey", "spenser", "boyle", "addison", "swift", "bacon", "newton", "watts", "south", "tillitson", "arbuthnot", "temple", "knolles", "clarendon", "howell", "denham", "waller", "prior", "gay", "thomson", "young", "cowley", "butler", "hamond"]);
 
 for (const e of entries) {
@@ -126,6 +153,25 @@ for (const e of entries) {
     const dupes = senseNumbers.filter((n, i) => senseNumbers.indexOf(n) !== i);
     for (const d of new Set(dupes)) record("senseNumberDuplicates", `${e.key}: senses ${senseNumbers.join(",")} (duplicated ${d})`);
   }
+
+  // English misreadings inside brackets -----------------------------------
+  for (const p of e.p)
+    for (const br of p.match(/\[[^\]]*\]?/g) ?? [])
+      for (const m of br.matchAll(/(?<![A-Z][a-z]{0,4}\.\s)\b[a-z]{3,}\b/g)) {
+        bracketWords++;
+        const w = m[0];
+        if (known(w)) continue;
+        for (const [from, to] of BRACKET_CONFUSIONS) {
+          const i = w.indexOf(from);
+          if (i < 0) continue;
+          const c = w.slice(0, i) + to + w.slice(i + from.length);
+          if (common2(c)) {
+            record("bracketEnglishMisreadings", `${e.key}: ${w} -> ${c}`);
+            bracketUnknown.set(w, (bracketUnknown.get(w) ?? 0) + 1);
+            break;
+          }
+        }
+      }
 
   // Word-level classes (outside brackets) --------------------------------
   for (const p of e.p) {
@@ -160,6 +206,12 @@ for (const e of entries) {
         u.n++;
         unknownWords.set(w, u);
         record("unknownWordTokens", null);
+        const rw = readerWeight.get(e.key) ?? 0;
+        if (rw) {
+          record("unknownWordTokensInScriptureEntries", null);
+          readerWeighted += rw;
+        }
+        if (SAMPLE) sampleBag.push(`${e.key}: ${raw} ${ctx(text, m.index, raw.length)}`);
         // Joined word: exactly one split into two common words.
         const splits = [];
         for (let s = 2; s < w.length - 1; s++) {
@@ -225,6 +277,8 @@ const report = {
   topUnknown: top(unknownWords, (w, v) => `${w} x${v.n} (e.g. in ${v.key})`),
   topSplits: top(splitPairs, (k, v) => `${k} -> ${v.joined} x${v.n} (e.g. in ${v.key})`),
   topJoined: top(joinedWords, (k, v) => `${k} -> ${v.split} x${v.n} (e.g. in ${v.key})`),
+  readerWeightedUnknown: readerWeighted,
+  topBracket: [...bracketUnknown.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, n]) => `${k} x${n}`),
   topEchoes: [...echoCandidates.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 25).map(([k, n]) => `${k} x${n}`),
 };
 
@@ -241,4 +295,13 @@ if (JSON_OUT) {
   console.log(`top splits: ${report.topSplits.join(" | ")}`);
   console.log(`top joined: ${report.topJoined.join(" | ")}`);
   console.log(`top headword echoes: ${report.topEchoes.join(" | ")}`);
+  console.log(`top bracket misreadings: ${report.topBracket.join(" | ")}`);
+  console.log(`\nreader-weighted unknown words (unknown tokens x scripture uses opening the entry): ${report.readerWeightedUnknown.toLocaleString()}`);
+  if (SAMPLE) {
+    for (let i = sampleBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [sampleBag[i], sampleBag[j]] = [sampleBag[j], sampleBag[i]];
+    }
+    console.log(`\nrandom unknown words:\n  ${sampleBag.slice(0, SAMPLE).join("\n  ")}`);
+  }
 }
