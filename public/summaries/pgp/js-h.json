@@ -1,0 +1,37 @@
+{
+ "volume": "pgp",
+ "book": "js-h",
+ "summary": {
+  "text": "Born in Sharon, Vermont, and raised in Manchester, New York, young Joseph Smith seeks which church to join amid religious excitement. Reading James 1:5, he prays in the woods and beholds two Personages in a pillar of light, who tell him to join none of the churches. Facing persecution afterward, Joseph prays three years later and receives visits from Moroni, who reveals gold plates buried in a nearby hill. After four yearly visits, Joseph receives the plates, Urim and Thummim, and breastplate, sends characters to New York by Martin Harris, translates with Oliver Cowdery, and receives the Aaronic Priesthood from John the Baptist before baptizing Oliver.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Born in Sharon, Vermont, and raised in Manchester, New York, Joseph Smith reads James 1:5, prays in the woods, and sees two Personages in a pillar of light.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Facing persecution for his vision, Joseph prays three years later, receives three night visits from Moroni telling of gold plates and Elijah, and sees in vision where the plates lie.",
+     "from": 21,
+     "to": 49
+    },
+    {
+     "text": "Joseph finds the plates in the hill, returns yearly for four years, marries Emma Hale, receives the plates in 1827, and Martin Harris takes characters to Professor Anthon before Oliver Cowdery begins to write.",
+     "from": 50,
+     "to": 67
+    },
+    {
+     "text": "John the Baptist confers the Priesthood of Aaron on Joseph and Oliver, who baptize each other, are filled with the Holy Ghost, and are promised the Melchizedek Priesthood while continuing the translation.",
+     "from": 68,
+     "to": 75
+    }
+   ]
+  }
+ ]
+}

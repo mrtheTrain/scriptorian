@@ -1,0 +1,122 @@
+{
+ "volume": "nt",
+ "book": "gal",
+ "summary": {
+  "text": "Paul writes to the churches of Galatia, marveling that they are soon removed to another gospel and recounting how he received his gospel by revelation of Jesus Christ. He tells of visiting Jerusalem with Barnabas and Titus, and of withstanding Peter at Antioch over eating with Gentiles. Paul argues from Abraham's faith and the law that believers are justified by faith in Christ, not by the works of the law, and are sons and heirs of God. He urges them to stand fast in their liberty, walk in the Spirit rather than the flesh, bear one another's burdens, and do good unto all men.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul and the brethren greet the churches of Galatia, marveling that they are turning to another gospel and pronouncing a curse on any who pervert Christ's gospel.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He testifies that he received his gospel by revelation of Jesus Christ, went into Arabia, returned to Damascus, and after three years visited Peter and James in Jerusalem.",
+     "from": 11,
+     "to": 19
+    },
+    {
+     "text": "Paul notes he then went into Syria and Cilicia, unknown by face to the churches of Judæa, who glorified God in him.",
+     "from": 20,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul recounts going to Jerusalem after fourteen years with Barnabas and Titus, where James, Cephas, and John gave them the right hands of fellowship.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He tells of withstanding Peter at Antioch for withdrawing from Gentiles, and declares that a man is justified by the faith of Jesus Christ, not by works of the law.",
+     "from": 11,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul asks the Galatians whether they received the Spirit by works of the law or by the hearing of faith, citing Abraham's faith.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He explains that the law given four hundred and thirty years later could not disannul God's covenant with Abraham, and calls the law a schoolmaster to bring them to Christ.",
+     "from": 15,
+     "to": 25
+    },
+    {
+     "text": "Paul writes that all baptized into Christ are one in Christ Jesus and heirs according to the promise.",
+     "from": 26,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul states that God sent his Son to redeem those under the law so they might receive the adoption of sons and call him \"Abba, Father\".",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He reminds them how they received him in his infirmity of the flesh, and asks if he has become their enemy by telling them the truth.",
+     "from": 12,
+     "to": 20
+    },
+    {
+     "text": "Paul compares Abraham's two sons by Agar at mount Sinai and by the freewoman, Jerusalem above, stating believers are children of the free.",
+     "from": 21,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Paul urges them to stand fast in Christ's liberty and not be entangled in circumcision, because in Christ faith working by love avails.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He instructs them to serve one another by love and walk in the Spirit, contrasting the works of the flesh with the fruit of the Spirit.",
+     "from": 13,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Paul instructs them to restore anyone overtaken in a fault in meekness and to bear one another's burdens.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He writes that whatsoever a man sows he shall also reap, urges them to do good unto all men, and closes by glorying only in the cross of Christ.",
+     "from": 6,
+     "to": 18
+    }
+   ]
+  }
+ ]
+}

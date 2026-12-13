@@ -1,0 +1,245 @@
+{
+ "volume": "ot",
+ "book": "hosea",
+ "summary": {
+  "text": "The word of the LORD comes to Hosea in the days of kings of Judah and Israel, commanding him to take Gomer as a wife and name their three children as signs. Across the following chapters, the LORD pleads with Israel and Ephraim against whoredoms, idolatry, and turning to Egypt and Assyria. The LORD declares coming judgment and desolation upon Samaria and the house of Israel, yet also speaks of mercy, betrothal, and gathering Judah and Israel together. The book closes with a call for Israel to return unto the LORD, who promises to heal their backsliding and love them freely.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The word of the LORD comes to Hosea, and the LORD commands him to take a wife of whoredoms and children of whoredoms.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Hosea takes Gomer, who bears Jezreel, Lo-ruhamah, and Lo-ammi, through whose names the LORD declares judgment on Israel and mercy on Judah.",
+     "from": 3,
+     "to": 9
+    },
+    {
+     "text": "The LORD promises that the children of Israel will become innumerable, be called sons of the living God, and gather with Judah under one head.",
+     "from": 10,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The LORD calls the children to plead with their mother, warning that he will strip her, hedge up her way, and take away her corn, wine, and feasts.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD declares he will allure her into the wilderness, give her vineyards and the valley of Achor, and remove the names of Baalim from her mouth.",
+     "from": 14,
+     "to": 17
+    },
+    {
+     "text": "The LORD promises a covenant for them with the beasts of the field, to betroth her unto him for ever in righteousness and mercies, and to call them which were not his people his people.",
+     "from": 18,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD commands Hosea to love a woman beloved of her friend yet an adulteress, so he buys her for fifteen pieces of silver and barley.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Hosea tells her she shall abide for him many days, and declares the children of Israel shall abide many days without king, prince, or sacrifice before seeking the LORD.",
+     "from": 3,
+     "to": 5
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The LORD has a controversy with the inhabitants of the land because there is no truth, mercy, or knowledge of God, and he rejects the priests who forgot his law.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD rebukes whoredom, wine, and sacrificing on mountains and hills, warning Judah not to offend as Israel has done.",
+     "from": 11,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The LORD calls the priests, the house of Israel, and the house of the king to judgment because they have been a snare on Mizpah and Tabor.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The cornet is blown in Gibeah and the trumpet in Ramah, and the LORD will pour out his wrath on the princes of Judah and be as a lion to Ephraim until they seek his face.",
+     "from": 8,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "A call is spoken to return to the LORD, who has torn and will heal, and to follow on to know him.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD laments that the goodness of Ephraim and Judah is like a morning cloud, stating he desired mercy and the knowledge of God more than burnt offerings.",
+     "from": 4,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "When the LORD would have healed Israel, the iniquity of Ephraim and the wickedness of Samaria are discovered, with kings and princes inflamed by wine and deceit.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Ephraim mixes among the people and calls to Egypt and Assyria rather than returning to the LORD, so the LORD declares woe unto them.",
+     "from": 8,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "A trumpet is sounded because Israel has transgressed the LORD's covenant, set up kings without him, and made the calf of Samaria.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Israel is swallowed up among the Gentiles and goes to Assyria, and the LORD remembers their iniquity and sends fire upon the cities of Judah.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Israel is warned not to rejoice because they shall not dwell in the LORD's land, but Ephraim shall return to Egypt and eat unclean things in Assyria.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD recalls finding Israel like grapes in the wilderness before they went to Baal-peor, and declares Ephraim shall bring forth children to the murderer.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Israel is called an empty vine that multiplied altars and images, whose king and high places of Aven shall be destroyed.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD recalls Israel's sin from the days of Gibeah and calls them to sow in righteousness and break up their fallow ground before judgment falls.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The LORD recounts loving Israel as a child and calling his son out of Egypt, though they sacrificed to Baalim and refused to return.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD declares he will not give up Ephraim like Admah and Zeboim, and promises his children will return from Egypt and Assyria.",
+     "from": 8,
+     "to": 12
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The LORD has a controversy with Judah and Jacob, recalling how Jacob had power with the angel and wept at Beth-el.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Ephraim boasts of wealth while the LORD recalls bringing Israel out of Egypt by a prophet, and warns that Ephraim's blood shall remain upon him.",
+     "from": 7,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Ephraim offended in Baal and made molten images, so the LORD declares he will meet them like a bear bereaved of her whelps and devour them like a lion.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD tells Israel he will ransom them from the grave, yet warns that Samaria shall become desolate and fall by the sword.",
+     "from": 9,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Israel is called to return unto the LORD their God with words of repentance, forsaking Asshur, horses, and idols.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD promises to heal their backsliding, love them freely, and make Israel grow as the lily and the olive tree, while the wise walk in his ways.",
+     "from": 4,
+     "to": 9
+    }
+   ]
+  }
+ ]
+}

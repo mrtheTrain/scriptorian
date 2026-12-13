@@ -84,6 +84,7 @@ export default function ThemesPage() {
       <Exportable
         title="Theme profiles"
         subtitle={view.series.map((x) => x.book.t).join(", ")}
+        note="Each spoke is a theme: how often the book uses that theme's words, per 10,000 words."
         csv={() => ({ header: ["Theme", "Words counted", ...view.series.map((x) => `${x.book.t} (per 10,000 words)`)], rows: view.themes.map((th, k) => [th.label, THEMES[k].words.join(" "), ...view.series.map((x) => x.rates[k])]) })}
       >
       <div className="grid items-start gap-6 md:grid-cols-[1fr_15rem]">

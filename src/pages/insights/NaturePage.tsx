@@ -81,6 +81,7 @@ export default function NaturePage() {
       <Exportable
         title="Nature in scripture"
         subtitle={c.label}
+        note="Uses of each word across the scriptures, split by volume. Words with other meanings are counted only in their nature sense."
         csv={() => ({
           header: ["Category", "Word", "Total uses", ...VOLS.map((v) => VOLUME_NAMES[v])],
           rows: d.categories.flatMap((cat) => cat.words.map(([w, by]) => [cat.label, w, VOLS.reduce((s, v) => s + (by[v] ?? 0), 0), ...VOLS.map((v) => by[v] ?? 0)])),

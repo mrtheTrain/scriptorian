@@ -1,0 +1,507 @@
+{
+ "volume": "ot",
+ "book": "lev",
+ "summary": {
+  "text": "From the tabernacle of the congregation, the LORD gives Moses laws for burnt, meat, peace, sin, and trespass offerings. Moses consecrates Aaron and his sons as priests, and Nadab and Abihu die by fire from the LORD after offering strange fire. The LORD declares which beasts, fowls, and fishes are clean or unclean, and gives rules for purification, leprosy, and the day of atonement. The LORD commands Israel to be holy, sets laws for priests, feasts, the sabbath year, and the jubilee, states blessings and curses, and regulates vows and tithes.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   10,
+   11,
+   13,
+   16,
+   19,
+   21,
+   23,
+   25,
+   26,
+   27
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The LORD calls to Moses out of the tabernacle of the congregation and gives laws for burnt offerings from the herd.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD instructs how a man shall bring a burnt offering from the flocks of sheep or goats.",
+     "from": 10,
+     "to": 13
+    },
+    {
+     "text": "The LORD specifies how turtledoves or young pigeons are offered as a burnt sacrifice.",
+     "from": 14,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The LORD gives rules for meat offerings of fine flour, oil, and frankincense, and of cakes baken in an oven, pan, or fryingpan.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD forbids leaven and honey in offerings made by fire, and commands seasoning every meat offering with salt.",
+     "from": 11,
+     "to": 13
+    },
+    {
+     "text": "The LORD describes the meat offering of firstfruits made of green ears of corn dried by fire.",
+     "from": 14,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD gives the law for a peace offering from the herd, whether male or female without blemish.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD gives instructions for a peace offering of a lamb or a goat, burning the fat upon the altar.",
+     "from": 6,
+     "to": 16
+    },
+    {
+     "text": "The LORD declares a perpetual statute forbidding Israel to eat either fat or blood.",
+     "from": 17,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The LORD commands sin offerings for sins done through ignorance by an anointed priest or by the whole congregation.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "The LORD sets the sin offering of a kid of the goats for a ruler who sins through ignorance.",
+     "from": 22,
+     "to": 26
+    },
+    {
+     "text": "The LORD gives the sin offering of a female kid or lamb for any one of the common people.",
+     "from": 27,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The LORD appoints sin offerings for concealing witness, touching unclean things, rash oaths, and allows doves or flour for the poor.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD commands a ram and restitution with a fifth part added for a trespass in holy things or against the LORD's commandments.",
+     "from": 14,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The LORD commands restitution and a trespass offering for sins of deceit, robbery, or lost property.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD gives Moses the law of the burnt offering, whose fire shall never go out, and of the meat offering.",
+     "from": 8,
+     "to": 23
+    },
+    {
+     "text": "The LORD gives the law of the sin offering, to be killed where the burnt offering is killed and eaten by the priest.",
+     "from": 24,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The LORD gives Moses the law of the trespass offering and states which parts of offerings belong to the priests.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD gives the law of peace offerings for thanksgiving or vows, and forbids eating unclean things, fat, or blood.",
+     "from": 11,
+     "to": 27
+    },
+    {
+     "text": "The LORD assigns the wave breast and heave shoulder of peace offerings to Aaron and his sons.",
+     "from": 28,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Moses gathers the congregation at the tabernacle door, washes Aaron and his sons, and clothes Aaron in the holy garments.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Moses anoints the tabernacle and Aaron, and offers the sin offering, burnt offering, and ram of consecration.",
+     "from": 10,
+     "to": 29
+    },
+    {
+     "text": "Moses sprinkles anointing oil and blood upon Aaron and his sons, and commands them to stay seven days at the tabernacle door.",
+     "from": 30,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "On the eighth day Moses bids Aaron and Israel bring offerings so the glory of the LORD may appear unto them.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Aaron offers the sin, burnt, meat, and peace offerings for himself and for the people.",
+     "from": 8,
+     "to": 21
+    },
+    {
+     "text": "Aaron and Moses bless the people, the glory of the LORD appears, and fire from the LORD consumes the burnt offering.",
+     "from": 22,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Nadab and Abihu offer strange fire before the LORD, and fire from the LORD devours them, and they die before the LORD.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Moses tells Mishael and Elzaphan to carry their bodies out, and forbids Aaron, Eleazar, and Ithamar to mourn, and the LORD forbids Aaron and his sons wine when they go into the tabernacle.",
+     "from": 4,
+     "to": 11
+    },
+    {
+     "text": "Moses instructs Aaron and his sons concerning their portion of the offerings, and accepts Aaron's answer about the sin offering.",
+     "from": 12,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The LORD tells Moses and Aaron which beasts, fishes, and fowls are clean to eat and which are an abomination.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "The LORD gives laws concerning uncleanness from touching carcasses of unclean beasts or creeping things.",
+     "from": 24,
+     "to": 43
+    },
+    {
+     "text": "The LORD commands Israel to sanctify themselves and be holy, because he brought them out of Egypt to be their God.",
+     "from": 44,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The LORD gives Moses the law of purification for a woman after bearing a man child or a maid child.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "When the days of her purifying are fulfilled, she brings a lamb or two turtledoves to the priest for an atonement.",
+     "from": 6,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The LORD gives Moses and Aaron rules for the priest to examine swellings, scabs, or bright spots for the plague of leprosy.",
+     "from": 1,
+     "to": 44
+    },
+    {
+     "text": "A leper must wear rent clothes, cover his upper lip, cry \"Unclean, unclean\", and dwell alone without the camp.",
+     "from": 45,
+     "to": 46
+    },
+    {
+     "text": "The LORD gives rules for examining leprosy in garments of wool, linen, or skin.",
+     "from": 47,
+     "to": 59
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "The LORD gives Moses the law for cleansing a leper with two birds, cedar wood, scarlet, hyssop, washing, and offerings on the eighth day.",
+     "from": 1,
+     "to": 32
+    },
+    {
+     "text": "The LORD gives Moses and Aaron rules for inspecting and cleansing a plague of leprosy in a house.",
+     "from": 33,
+     "to": 57
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The LORD gives Moses and Aaron laws for uncleanness and cleansing from running issues in men.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "The LORD gives laws for uncleanness and offerings from issues of blood in women.",
+     "from": 19,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "After the death of Aaron's two sons, the LORD tells Moses that Aaron may enter the holy place only with set offerings, casting lots on two goats and covering the mercy seat with incense.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Aaron makes atonement for the holy place with the blood of the goat, confesses Israel's iniquities over the live goat, and sends it into the wilderness.",
+     "from": 15,
+     "to": 28
+    },
+    {
+     "text": "The LORD commands a yearly day of atonement in the seventh month, on the tenth day, for the people to afflict their souls.",
+     "from": 29,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "The LORD forbids slaying oxen, lambs, or goats without bringing them to the tabernacle door as an offering.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD forbids eating blood because the life of the flesh is in the blood, and forbids eating what dies of itself.",
+     "from": 10,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "The LORD warns Israel not to follow the doings of Egypt or Canaan, and forbids uncovering the nakedness of near kin.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "The LORD forbids Molech worship, lying with mankind, and lying with beasts, warning that the land will spue them out.",
+     "from": 19,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "The LORD bids Israel be holy, reverence parents, keep sabbaths, leave gleanings for the poor, and deal justly with neighbours.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "The LORD forbids mingling kinds, eating blood, enchantments, rounding the corners of the head, and using false weights, and commands loving the stranger.",
+     "from": 19,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "The LORD appoints death for giving seed to Molech, turning to wizards, cursing parents, and unlawful marriages.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "The LORD commands Israel to keep his statutes, distinguish clean from unclean beasts, and be holy unto him.",
+     "from": 22,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The LORD gives rules for priests concerning mourning for the dead, marriage, and keeping themselves holy.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD forbids any man of Aaron's seed who has a blemish to offer the bread of his God.",
+     "from": 16,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "The LORD commands priests to keep away from holy things while unclean and forbids strangers from eating holy things.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "The LORD requires every sacrifice brought to him to be perfect and without blemish.",
+     "from": 17,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "The LORD sets forth the feasts of the LORD: the sabbath, the passover, unleavened bread, and firstfruits.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD commands the feast of weeks, the blowing of trumpets, the day of atonement, and the feast of tabernacles.",
+     "from": 15,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "The LORD commands bringing pure olive oil for the lamps and setting twelve cakes of shewbread before him every sabbath.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The son of Shelomith blasphemes the name of the LORD, is put in ward, and the LORD commands that he be stoned without the camp.",
+     "from": 10,
+     "to": 16
+    },
+    {
+     "text": "The LORD states the law of retaliation for killing or maiming a man or beast, alike for stranger and Israelite, and Israel stones the blasphemer.",
+     "from": 17,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "On mount Sinai the LORD commands a sabbath of rest for the land every seventh year.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD commands proclaiming liberty every fiftieth year, the jubilee, when every man returns to his possession and family.",
+     "from": 8,
+     "to": 22
+    },
+    {
+     "text": "The LORD gives laws for redeeming land, houses, poor brethren, and bondmen according to the year of jubilee.",
+     "from": 23,
+     "to": 55
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "The LORD forbids idols and promises rain, peace, and his presence if Israel walks in his statutes.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD warns of terror, famine, wild beasts, sword, and scattering among the heathen if Israel breaks his covenant.",
+     "from": 14,
+     "to": 39
+    },
+    {
+     "text": "The LORD promises to remember his covenant with Jacob, Isaac, and Abraham if they confess their iniquity and humble their hearts.",
+     "from": 40,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "The LORD gives Moses the valuations for persons, beasts, houses, and fields dedicated to the LORD by a singular vow.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "The LORD forbids sanctifying firstlings or redeeming devoted things, and declares that the tithe of the land, herd, and flock is holy.",
+     "from": 26,
+     "to": 34
+    }
+   ]
+  }
+ ]
+}

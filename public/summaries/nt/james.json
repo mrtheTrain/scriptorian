@@ -1,0 +1,116 @@
+{
+ "volume": "nt",
+ "book": "james",
+ "summary": {
+  "text": "James writes to the twelve tribes scattered abroad, opening with counsel to endure temptation, ask God for wisdom, and be doers of the word. He warns against showing respect of persons toward the rich and declares that faith without works is dead, citing Abraham and Rahab. He then describes the untamable power of the tongue and contrasts earthly wisdom with wisdom from above. James reproves wars, lusts, and speaking evil of brethren, urging readers to submit to God and not boast of tomorrow. Finally, he warns the rich, exhorts patience until the coming of the Lord, cites Job and Elias, and commends prayer and confession of faults.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "James greets the twelve tribes scattered abroad and urges them to count temptations joy, ask God for wisdom without wavering, and endure.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He writes that God tempts no man, but lust brings forth sin and death, whereas every good gift comes from the Father of lights.",
+     "from": 13,
+     "to": 18
+    },
+    {
+     "text": "He exhorts readers to be swift to hear, slow to speak, and doers of the word, noting that pure religion visits the fatherless and widows.",
+     "from": 19,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "James warns the brethren not to hold the faith of Jesus Christ with respect of persons by favoring a man in gold and goodly apparel over the poor.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He writes that keeping the royal law means loving one's neighbour as oneself, and whoever offends in one point of the law is guilty of all.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "He asks what profit faith has without works, pointing out that Abraham was justified by works with Isaac and Rahab by receiving the messengers.",
+     "from": 14,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "James writes that we all offend in many things, and compares the tongue to bits in horses' mouths and a helm that turns a great ship.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "He describes the tongue as a fire and an unruly evil that no man can tame, blessing God and cursing men from the same mouth.",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "text": "He contrasts bitter envying and strife with the wisdom from above, which is pure, peaceable, gentle, and full of mercy and good fruits.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "James asks whence wars and fightings come, telling readers they ask amiss for their lusts and that friendship with the world is enmity with God.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He urges them to submit to God, resist the devil, cleanse their hands, and humble themselves in the sight of the Lord.",
+     "from": 7,
+     "to": 10
+    },
+    {
+     "text": "He forbids speaking evil of one another or boasting about tomorrow, reminding them that life is a vapour and they ought to say, \"If the Lord will\".",
+     "from": 11,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "James warns rich men to weep and howl for coming miseries, because their gold is cankered and they kept back the hire of labourers.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He exhorts the brethren to be patient unto the coming of the Lord, citing the prophets and the patience of Job, and forbids swearing.",
+     "from": 7,
+     "to": 12
+    },
+    {
+     "text": "He instructs the afflicted to pray, the sick to call the elders to anoint them, and mentions Elias praying that it might not rain and then praying again, before closing on converting erring sinners.",
+     "from": 13,
+     "to": 20
+    }
+   ]
+  }
+ ]
+}

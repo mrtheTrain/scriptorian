@@ -1,0 +1,37 @@
+{
+ "volume": "nt",
+ "book": "jude",
+ "summary": {
+  "text": "Jude, the servant of Jesus Christ and brother of James, writes to exhort the sanctified and called to earnestly contend for the faith once delivered unto the saints. He warns of ungodly men who crept in unawares, reminding readers of unbelievers destroyed after leaving Egypt, angels kept in chains, Sodom and Gomorrha, Michael contending with the devil over Moses' body, and the ways of Cain, Balaam, and Core. He quotes Enoch's prophecy about the Lord coming with ten thousands of his saints and recalls the apostles' warning of mockers. Jude closes by urging readers to build up their faith, pray, save others with fear, and praise God.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Jude, brother of James, exhorts readers to contend for the faith, warning of ungodly men who crept in unawares and turned grace into lasciviousness.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "He reminds them of unbelievers destroyed after Egypt, fallen angels, Sodom and Gomorrha, Michael disputing with the devil over Moses' body, and Cain, Balaam, and Core.",
+     "from": 5,
+     "to": 13
+    },
+    {
+     "text": "He cites Enoch prophesying of the Lord coming with ten thousands of his saints, and recalls the apostles' words about mockers in the last time.",
+     "from": 14,
+     "to": 19
+    },
+    {
+     "text": "He urges readers to build themselves up on their most holy faith, save some with fear, and praises the only wise God our Saviour.",
+     "from": 20,
+     "to": 25
+    }
+   ]
+  }
+ ]
+}

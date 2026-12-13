@@ -1,0 +1,37 @@
+{
+ "volume": "nt",
+ "book": "philem",
+ "summary": {
+  "text": "Paul, a prisoner of Jesus Christ, and Timothy write to Philemon, Apphia, Archippus, and the church in Philemon's house, giving thanks for Philemon's love toward all saints. Paul appeals to Philemon on behalf of Onesimus, whom Paul begot in his bonds and now sends back not merely as a servant, but as a beloved brother. Paul offers with his own hand to repay any debt Onesimus owes and asks Philemon to prepare him a lodging. He closes with greetings from Epaphras, Marcus, Aristarchus, Demas, and Lucas.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul, a prisoner of Jesus Christ, and Timothy greet Philemon, Apphia, Archippus, and the church in his house, thanking God for Philemon's love and faith.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Paul beseeches Philemon for his son Onesimus, whom he hath begotten in his bonds, sending him back no longer as a servant only, but above a servant, a brother beloved.",
+     "from": 8,
+     "to": 16
+    },
+    {
+     "text": "He asks Philemon to receive Onesimus as himself, promising with his own hand to repay whatever Onesimus oweth, and expressing confidence that Philemon will do even more than he says.",
+     "from": 17,
+     "to": 21
+    },
+    {
+     "text": "Paul asks Philemon to prepare him a lodging, sends greetings from Epaphras, Marcus, Aristarchus, Demas, and Lucas, and closes with the grace of the Lord Jesus Christ.",
+     "from": 22,
+     "to": 25
+    }
+   ]
+  }
+ ]
+}

@@ -69,6 +69,8 @@ describe("askErrorMessage", () => {
   it("explains common failures plainly", () => {
     expect(askErrorMessage(new Error("[AI/fetch-error] 404 models/x not found"))).toMatch(/model isn't available/);
     expect(askErrorMessage(new Error("429 RESOURCE_EXHAUSTED"))).toMatch(/free allowance/);
+    // Gemini's free tier answers 429 when it is busy for everyone; that isn't our allowance.
+    expect(askErrorMessage(new Error('[429 ] Gemini Developer API is overloaded. [{"reason":"GEMINI_DEVELOPER_OVERLOADED"}]'))).toMatch(/very busy/);
     expect(askErrorMessage(new Error("AppCheck token invalid"))).toMatch(/identity/);
     expect(askErrorMessage(new TypeError("Failed to fetch"))).toMatch(/couldn't be reached/);
     expect(askErrorMessage("weird")).toMatch(/Something went wrong/);

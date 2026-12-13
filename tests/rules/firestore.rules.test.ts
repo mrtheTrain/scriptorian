@@ -1,11 +1,11 @@
 /**
  * firestore.rules: owner-only study data with exact fields. Each write the app makes (src/lib/study.ts,
- * src/lib/askAccount.ts) must pass, and anything else must fail.
+ * src/lib/askAccount.ts, src/lib/askHistory.ts) must pass, and anything else must fail.
  */
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
-import { arrayUnion, deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { addDoc, arrayUnion, collection, deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 
 let env: RulesTestEnvironment;
 
@@ -67,6 +67,22 @@ describe("study companion", () => {
     await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: true, acknowledged: true, updatedAt: serverTimestamp() }));
     await assertFails(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: "yes", acknowledged: true, updatedAt: serverTimestamp() }));
     await assertFails(setDoc(doc(alice(), "users/alice/settings/other"), { enabled: true, acknowledged: true, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: true, acknowledged: true, history: false, updatedAt: serverTimestamp() }));
+    await assertFails(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: true, acknowledged: true, history: "no", updatedAt: serverTimestamp() }));
+  });
+  it("keeps the owner's questions, unchanged, and lets the owner delete them", async () => {
+    const ask = (over: object = {}) => ({ ref: "bofm.alma.32", heading: "Alma 32", question: "What is faith?", answer: "Faith is… [bofm.alma.32.21]", paraphrased: [], createdAt: serverTimestamp(), ...over });
+    const saved = await assertSucceeds(addDoc(collection(alice(), "users/alice/asks"), ask()));
+    await assertSucceeds(addDoc(collection(alice(), "users/alice/asks"), ask({ ref: "bofm.alma.32.21", paraphrased: ["a seed"] })));
+    await assertSucceeds(getDoc(doc(alice(), `users/alice/asks/${saved.id}`)));
+    await assertFails(getDoc(doc(bob(), `users/alice/asks/${saved.id}`)));
+    await assertFails(addDoc(collection(bob(), "users/alice/asks"), ask()));
+    await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ ref: "Alma 32" })));
+    await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ question: "x".repeat(501) })));
+    await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ notes: "private" })));
+    await assertFails(updateDoc(doc(alice(), `users/alice/asks/${saved.id}`), { answer: "changed" }));
+    await assertFails(deleteDoc(doc(bob(), `users/alice/asks/${saved.id}`)));
+    await assertSucceeds(deleteDoc(doc(alice(), `users/alice/asks/${saved.id}`)));
   });
   it("counts questions up by one, to the daily limit of 20", async () => {
     const ref = doc(alice(), "users/alice/usage/2026-12-07");

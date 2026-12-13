@@ -39,6 +39,7 @@ export default function CloudDesigner({
 }) {
   const [busy, setBusy] = useState(false);
   const set = <K extends keyof CloudDesign>(k: K, v: CloudDesign[K]) => onChange({ ...design, [k]: v });
+  const shown = Math.min(design.count, available);
 
   return (
     <div className="space-y-4 rounded-2xl border border-stone-200 bg-white/70 p-4 dark:border-stone-800 dark:bg-stone-900/70">
@@ -75,14 +76,18 @@ export default function CloudDesigner({
       <div className="grid items-end gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-stone-500">
-            Words: {Math.min(design.count, available)}
+            Words: {shown}
           </span>
+          {/* Step 1 so the slider can reach every count up to what the chapter has (a step of 5
+              snapped 27 to 25); below 20 words there is nothing to choose. */}
           <input
             type="range"
-            min={20}
-            max={Math.max(20, Math.min(150, available))}
-            step={5}
-            value={Math.min(design.count, Math.max(20, available))}
+            min={Math.min(20, available)}
+            max={Math.min(150, available)}
+            step={1}
+            value={shown}
+            disabled={available <= 20}
+            aria-valuetext={`${shown} words`}
             onChange={(e) => set("count", Number(e.target.value))}
             className="w-full accent-amber-600"
           />

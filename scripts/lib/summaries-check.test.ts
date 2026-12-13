@@ -20,12 +20,18 @@ describe("namesIn / quotesIn", () => {
   });
 });
 
-describe("the Book of Mormon summaries", () => {
-  it("pass every check", async () => {
-    const { problems, books, sentences } = await checkVolume(process.cwd(), "bofm");
+describe("the real summaries", () => {
+  it.each([
+    ["ot", 39, 2000],
+    ["nt", 27, 600],
+    ["bofm", 15, 500],
+    ["dc", 1, 250],
+    ["pgp", 5, 30],
+  ])("%s passes every check", async (volume, bookCount, minSentences) => {
+    const { problems, books, sentences } = await checkVolume(process.cwd(), volume);
     expect(problems).toEqual([]);
-    expect(books).toBe(15);
-    expect(sentences).toBeGreaterThan(500);
+    expect(books).toBe(bookCount);
+    expect(sentences).toBeGreaterThan(minSentences);
   });
 });
 
@@ -56,6 +62,11 @@ describe("mistakes are caught", () => {
   it("a word the text never uses as a name", async () => {
     const problems = await breakAlma((s) => (s.chapters[36].s[1].text = "Alma tells Helaman about Philistia."));
     expect(problems.join("\n")).toMatch(/"Philistia" is not a name/);
+  });
+
+  it("words of book and volume titles are not stray names", async () => {
+    const problems = await breakAlma((s) => (s.chapters[36].s[1].text = "Alma gives Helaman the records, like the Old Testament prophets."));
+    expect(problems).toEqual([]);
   });
 
   it("skipped or missing verses", async () => {

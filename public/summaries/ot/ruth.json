@@ -1,0 +1,100 @@
+{
+ "volume": "ot",
+ "book": "ruth",
+ "summary": {
+  "text": "During the days of the judges, Elimelech of Beth-lehem-judah goes to Moab with his wife Naomi and two sons, who marry Orpah and Ruth before all three men die. Naomi returns to Beth-lehem with Ruth, who refuses to leave her. Ruth gleans in the field of Boaz, a kinsman of Elimelech, who shows her kindness and provides for her. Following Naomi's counsel, Ruth lies at Boaz's feet on the threshingfloor, and Boaz redeems Elimelech's land and marries Ruth at the city gate. Ruth bears Obed, the grandfather of David.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Because of a famine in the days of the judges, Elimelech of Beth-lehem-judah goes to Moab with his wife Naomi and two sons, Mahlon and Chilion.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Elimelech dies, his sons take Moabite wives named Orpah and Ruth, and after ten years both sons die.",
+     "from": 3,
+     "to": 5
+    },
+    {
+     "text": "Naomi sets out to return to Judah, Orpah kisses her and goes back, but Ruth cleaves unto her and says, \"thy people shall be my people.\"",
+     "from": 6,
+     "to": 18
+    },
+    {
+     "text": "Naomi and Ruth come to Beth-lehem at the beginning of barley harvest, and Naomi bids the city call her Mara.",
+     "from": 19,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Ruth goes to glean ears of corn in the field of Boaz, a mighty man of wealth of the kindred of Elimelech.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Boaz speaks kindly to Ruth, bids her stay by his maidens and drink from the vessels, and invites her to eat with his reapers.",
+     "from": 8,
+     "to": 16
+    },
+    {
+     "text": "Ruth gleans an ephah of barley and returns to Naomi, who tells her Boaz is one of their next kinsmen.",
+     "from": 17,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Naomi counsels Ruth to wash, anoint herself, and lie down at the feet of Boaz after he winnows barley on the threshingfloor.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "At midnight Boaz awakes, finds Ruth at his feet, and promises to do the part of a kinsman if a nearer kinsman will not.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "Before morning Boaz gives Ruth six measures of barley, and she returns to tell Naomi all that Boaz has done.",
+     "from": 14,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Boaz goes up to the gate with ten elders, where the nearer kinsman refuses to redeem Elimelech's parcel of land and plucks off his shoe.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Boaz buys all that was Elimelech's before the elders and people and takes Ruth to be his wife.",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "text": "Ruth bears a son whom the women name Obed, and the book traces his lineage from Pharez down to David.",
+     "from": 13,
+     "to": 22
+    }
+   ]
+  }
+ ]
+}

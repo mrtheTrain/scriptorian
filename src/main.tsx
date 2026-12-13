@@ -17,3 +17,10 @@ createRoot(document.getElementById("root")!).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+// Offline reading and "Add to Home Screen" (production only: the dev server serves fresh files).
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((e) => console.warn("Offline support unavailable:", e));
+  });
+}

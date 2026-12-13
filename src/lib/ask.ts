@@ -47,7 +47,9 @@ function getModel(): Promise<GenerativeModel> {
       provider: new ReCaptchaEnterpriseProvider(import.meta.env.VITE_RECAPTCHA_SITE_KEY),
       isTokenAutoRefreshEnabled: true,
     });
-    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    // Replay protection is enforced for AI Logic in the console, so each request needs a fresh
+    // single-use App Check token; an ordinary (reusable) token is rejected with a 401.
+    const ai = getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
     return getGenerativeModel(ai, {
       model: MODEL,
       systemInstruction: SYSTEM,
@@ -117,7 +119,17 @@ export async function askQuestion(scope: AskScope, question: string, passages: P
   const model = await getModel();
   const where = scope.verse ? `${scope.heading}, verse ${scope.verse}` : scope.heading;
   const prompt = `Passages:\n${passages.map((p) => `[${p.ref}] (${p.label}) ${p.text}`).join("\n")}\n\nThe reader is studying ${where}.\nQuestion: ${question}`;
-  const result = await model.generateContentStream(prompt);
+  // The free tier sometimes turns requests away as overloaded; try twice more before giving up.
+  let result;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      result = await model.generateContentStream(prompt);
+      break;
+    } catch (e) {
+      if (attempt >= 2 || !isOverloaded(e)) throw e;
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    }
+  }
   let text = "";
   for await (const chunk of result.stream) {
     text += chunk.text();
@@ -126,9 +138,13 @@ export async function askQuestion(scope: AskScope, question: string, passages: P
   return text;
 }
 
+/** Gemini busy for everyone (not our quota): worth a retry. */
+export const isOverloaded = (e: unknown) => /OVERLOADED|overloaded|\b503\b|UNAVAILABLE/.test(String((e as Error)?.message ?? e));
+
 /** A friendly message for a failed request. */
 export function askErrorMessage(e: unknown): string {
   const msg = String((e as Error)?.message ?? e);
+  if (isOverloaded(e)) return "The companion is very busy right now. Please try again in a few minutes.";
   if (/\b404\b|NOT_FOUND|not found for API version|is not supported/i.test(msg)) return "The companion's model isn't available right now. Please try again later.";
   if (/429|RESOURCE_EXHAUSTED|quota/i.test(msg)) return "The companion has used up its free allowance for now. Please try again later or tomorrow.";
   if (/app.?check|recaptcha|attestation/i.test(msg)) return "The companion couldn't confirm this app's identity. Reloading the page may help.";

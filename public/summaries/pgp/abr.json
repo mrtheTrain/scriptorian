@@ -1,0 +1,91 @@
+{
+ "volume": "pgp",
+ "book": "abr",
+ "summary": {
+  "text": "In Ur of the Chaldees, Abraham seeks the blessings of the fathers while his fathers worship false gods, and the angel of the Lord delivers him from an idolatrous priest's altar. Abraham marries Sarai, journeys with Terah and Lot to Haran, and receives the Lord's covenant making his seed a great nation as he travels to Canaan and toward Egypt. Through the Urim and Thummim, Abraham beholds the stars—including Kolob—and sees the premortal spirits, where noble and great ones are chosen and one like unto the Son of Man volunteers to come to earth. The book closes with the Gods organizing the heavens, earth, and man and woman.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In Ur of the Chaldees, Abraham seeks the blessings of the fathers while his fathers worship false gods, and a priest attempts to sacrifice him upon an altar.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The angel of the Lord's presence unlooses Abraham's bands, the Lord breaks down the altar and smites the priest, and Abraham records Egypt's origins and a famine that turns his father from seeking his life.",
+     "from": 15,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Haran dies in the famine, Abraham marries Sarai and leaves Ur with Lot, Terah follows to Haran and returns to idolatry, and the Lord covenants to make Abraham a great nation.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Driven by famine from Canaan toward Egypt, Abraham is warned by the Lord to have Sarai say she is his sister so the Egyptians will spare his life.",
+     "from": 14,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Through the Urim and Thummim, the Lord shows Abraham the stars—including Kolob, nearest unto God's throne—and teaches that one intelligence is greater than another.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Abraham sees spirits organized before the world was made, including noble and great rulers, and sees one like the Son of Man offer to be sent while another is angry and keeps not his first estate.",
+     "from": 19,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The Gods organize the heavens and the earth, divide the light from the darkness, and order the expanse, dry land, plants, two great lights, and stars.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The Gods bring forth sea creatures, fowl, beasts, and finally form man and woman in their own image, blessing them to multiply and have dominion.",
+     "from": 20,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The Gods finish their work on the seventh time, form man from dust, plant a garden eastward in Eden with the tree of life and tree of knowledge, and forbid the man to eat of it.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The Gods form a woman from Adam's rib, the man and his wife are naked and not ashamed, and Adam names the beasts and fowl the Gods bring to him.",
+     "from": 14,
+     "to": 21
+    }
+   ]
+  }
+ ]
+}

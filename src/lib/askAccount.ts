@@ -1,6 +1,6 @@
 /**
  * Per-user state for the study companion, in Firestore under users/{uid}:
- *   settings/ask        { enabled, acknowledged, updatedAt }
+ *   settings/ask        { enabled, acknowledged, history, updatedAt }   history: keep questions (askHistory.ts)
  *   usage/{yyyy-mm-dd}  { count, updatedAt }   questions asked that day (local date)
  * firestore.rules allows exactly these fields, and counts that go up by one to DAILY_LIMIT.
  * The daily count is a courtesy limit; the hard limit is the per-user quota on the
@@ -13,8 +13,8 @@ import { db } from "./firebase";
 /** Keep in step with firestore.rules. */
 export const DAILY_LIMIT = 20;
 
-export type AskSettings = { enabled: boolean; acknowledged: boolean };
-const DEFAULTS: AskSettings = { enabled: true, acknowledged: false };
+export type AskSettings = { enabled: boolean; acknowledged: boolean; history: boolean };
+const DEFAULTS: AskSettings = { enabled: true, acknowledged: false, history: true };
 
 const today = () => {
   const d = new Date();

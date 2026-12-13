@@ -59,7 +59,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   and words the Restoration scriptures use that the Bible never does (spelling variants like
   labor/labour and show/shew excluded; names split off), and conversations (who speaks, from
   "X said unto Y" and its kin, and who speaks to whom when the text names both; listeners can be
-  groups such as "the disciples"). Compare two books and a theme across a book
+  groups such as "the disciples"), and money (`scripts/insights/money.mjs`: KJV weights and coins
+  and the Nephite measures, counted only in their money sense; equivalences only where a verse states
+  them, each checked against its words at build time, e.g. a talent of 3,000 shekels from Exodus 38:25-26;
+  never modern prices or gram weights, and never Webster's MITE definition as fact). Compare two books and a theme across a book
   are computed in the browser from the book text. It prints spot checks; keep Alma
   36 finding its mirror on the chiasmus mirror map, and Isaiah ↔ 2 Nephi at the top of quotations.
   Pages live in `src/pages/insights/` (lazy-loaded) under `/insights/*`; networks use
@@ -94,7 +97,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (`scripts/lib/summaries-check.mjs`, tested) catches bad or skipped ranges, names the volume's
   text never capitalizes, and quotations that aren't word for word; it can't tell whether a sentence
   says what its verses say, so every new summary must still be read against its verses. Descriptive
-  only: no doctrine or application, never the Church's chapter headings. Book of Mormon done.
+  only: no doctrine or application, never the Church's chapter headings. All five volumes done (D&C sections 1-138; the Official Declarations are not in our text).
+  Names in summaries follow the text's spelling (KJV hyphens and æ: Beth-el, Cæsar); words of book
+  and volume titles count as names.
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).
@@ -105,18 +110,37 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   that aren't word for word in the text. App Check and the AI SDK load lazily on first question.
   Per-user settings and a daily courtesy limit (`DAILY_LIMIT`, mirrored in `firestore.rules`)
   are in `src/lib/askAccount.ts`; the hard limit is the AI Logic API's per-user quota in the
-  Cloud console. Free-tier questions may be used by Google, so never send notes or highlights.
-- In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number opens
-  `VersePanel` (related verses). Webster's scripture citations
+  Cloud console. Finished answers are saved to `users/{uid}/asks` (`src/lib/askAccount.ts`'s
+  `history` setting, on by default; `src/lib/askHistory.ts`) and listed at `/my-questions`
+  (search, delete, CSV). Free-tier questions may be used by Google, so never send notes or highlights.
+- In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number selects the
+  verse and shows `VerseActions` (Related → `VersePanel`, Ask, Share, Copy). The title opens
+  `BookPicker` (volume → book → chapter); "Aa" opens `ReadingSettings` (`src/lib/readingPrefs.ts`, this
+  device only). Sideways swipes and the floating ‹ › turn the chapter, running on into the next book. Webster's scripture citations
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no
   `.env.local` the app still reads; sign-in and personal features hide themselves.
 - Emulators: `npm run emulators` (auth 9099, firestore 8085) + `VITE_USE_EMULATORS=true`.
+
+## Navigation and motion
+- Phones (below `md`) get a bottom `TabBar` (Read · Explore · Insights · Dictionary · Me) and a slim
+  header; both slide away while scrolling down (`src/lib/chrome.ts`). Wide screens keep the header links.
+  Leave room for the tab bar and `env(safe-area-inset-*)` in anything fixed to the bottom.
+- Every panel is a `components/Sheet.tsx` (bottom sheet on phones with handle, drag and dimmed page;
+  side card from `lg`). The page that shows sheets calls `useSheetHistory(open, close)` once, so Back
+  closes the sheet, and passes its click handler to the sheet so links inside replace that history entry.
+- `useScrollMemory` (`src/lib/nav.ts`): new pages open at the top, Back restores the old position.
+  Pages fade in (`.page-in`); keep motion behind `prefers-reduced-motion`.
+- Icons are `lucide-react` (ISC), not emoji. Insight pages: `InsightHeader` folds a long intro on phones,
+  `Filters` folds a page's options, `Exportable` puts downloads in one Share menu and has Full screen.
+- Installable and offline: `public/manifest.webmanifest`, icons in `public/icons/` (drawn from the
+  favicon), `public/sw.js` registered in production only. Bump `VERSION` in `sw.js` when its caching
+  rules change; data folders it caches are listed in `DATA_PATHS`.
 
 ## Look and feel
 - **Warm, inviting, compassionate, friendly**: opening the app should feel like opening the
@@ -129,7 +153,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   word cloud's handwritten option.
 - Copy is warm and plain ("Take a quiet moment…"); never preachy, never invent or paraphrase
   scripture. Today's verse (`src/lib/daily.ts`) is a list of references; text always comes from
-  the data. Check new references resolve before adding them.
+  the data. Check new references resolve before adding them. Any verse can be shared
+  (`components/ShareVerse.tsx`: share sheet, a 1080 × 1350 card from `verseCardSheet` in
+  `src/lib/export.ts`, or words + link copied) from the home page and the verse panel.
 - Word clouds (`src/lib/cloud.ts`): themes, shapes (rectangle/circle/heart), lettering, word count,
   sideways words; one layout drawn as SVG and exported as PNG (2x) or SVG with a caption. Every theme
   ink keeps ≥4.5:1 contrast with its background; recheck when adding a theme.

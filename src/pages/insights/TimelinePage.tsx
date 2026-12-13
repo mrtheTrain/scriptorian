@@ -65,6 +65,7 @@ export default function TimelinePage() {
       <Exportable
         title="Book of Mormon timeline"
         subtitle={RANGES[range][2]}
+        note="Each dot is a verse that tells its year, placed in years since Lehi left Jerusalem, using the record's own conversions (3 Nephi 1:1; 2:6-8)."
         csv={() => ({
           header: ["Verse", "Book", "Counted from", "Year in that count", "Years since Lehi left Jerusalem", "Foretold"],
           rows: view.t.events.map((e) => [formatRef(index.ref(e[0])), index.ref(e[0]).title, ERA_SOURCE[e[1]], e[2], e[3], e[4] ? "yes" : ""]),

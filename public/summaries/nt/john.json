@@ -1,0 +1,339 @@
+{
+ "volume": "nt",
+ "book": "john",
+ "summary": {
+  "text": "The Gospel of John begins with the Word made flesh, John's witness at Bethabara, and Jesus turning water into wine at Cana of Galilee. Jesus speaks with Nicodemus, meets a woman of Samaria, heals the sick, feeds five thousand, walks on the sea, and teaches in Jerusalem at the feasts. After raising Lazarus at Bethany, he enters Jerusalem, washes his disciples' feet at supper, and prays for them before Judas betrays him. Delivered by Annas and Caiaphas to Pilate, Jesus is crucified at Golgotha and laid in a garden sepulchre. On the first day of the week he appears to Mary Magdalene and his disciples, and later meets seven of them at the sea of Tiberias.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   11,
+   12,
+   13,
+   17,
+   18,
+   19,
+   20,
+   21
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The Word was in the beginning with God and was made flesh, and John bears witness of him at Bethabara beyond Jordan.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "John sees the Spirit descend on Jesus and calls him the Lamb of God, and Andrew, Simon Peter, Philip, and Nathanael follow Jesus.",
+     "from": 29,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "At a marriage in Cana of Galilee, Jesus turns six waterpots of water into wine and goes down to Capernaum.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "At the Jews' passover in Jerusalem, he drives moneychangers and sellers out of the temple and speaks of raising the temple in three days.",
+     "from": 13,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Nicodemus, a ruler of the Jews, comes to Jesus by night, and Jesus speaks to him of being born again and of God's love for the world.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Jesus baptizes in Judæa while John baptizes at Ænon, and John calls himself the friend of the bridegroom, saying Jesus must increase while he decreases.",
+     "from": 22,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "At Jacob's well near Sychar in Samaria, Jesus speaks with a Samaritan woman about living water, and many Samaritans believe on him.",
+     "from": 1,
+     "to": 42
+    },
+    {
+     "text": "Returning to Cana of Galilee, Jesus heals a nobleman's dying son who is at Capernaum.",
+     "from": 43,
+     "to": 54
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "At the pool of Bethesda in Jerusalem on the sabbath, Jesus heals a man infirm for thirty-eight years, and the Jews seek to kill him.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Jesus answers the Jews concerning the Son doing what the Father does, the witnesses of John and his works, and Moses's writings.",
+     "from": 19,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Across the sea of Galilee, Jesus feeds five thousand men with five barley loaves and two small fishes, and later walks on the sea to his disciples' ship.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "In the synagogue at Capernaum, he calls himself the bread of life come down from heaven, and many disciples walk no more with him while Peter confesses him.",
+     "from": 22,
+     "to": 71
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Going up secretly to Jerusalem at the feast of tabernacles, Jesus teaches in the temple while the people and rulers debate who he is.",
+     "from": 1,
+     "to": 31
+    },
+    {
+     "text": "Officers sent by the Pharisees and chief priests return without taking him, and Nicodemus speaks up among the Pharisees.",
+     "from": 32,
+     "to": 53
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "In the temple, scribes and Pharisees bring a woman taken in adultery, and Jesus writes on the ground until her accusers leave one by one.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jesus calls himself the light of the world and disputes with the Jews about his Father, Abraham, and being before Abraham, until they take up stones.",
+     "from": 12,
+     "to": 59
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Jesus makes clay, anoints the eyes of a man blind from birth, and sends him to wash in the pool of Siloam, where he receives sight.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Pharisees question the man and his parents and cast him out, and Jesus finds him and receives his worship.",
+     "from": 13,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Jesus speaks of the door of the sheep and the good shepherd who lays down his life for the sheep.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "At the feast of the dedication in Solomon's porch, he answers the Jews, escapes their stones, and goes beyond Jordan where many believe.",
+     "from": 22,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Hearing that Lazarus is sick, Jesus comes to Bethany after Lazarus has been four days in the grave, speaks with Martha and Mary, and raises Lazarus.",
+     "from": 1,
+     "to": 44
+    },
+    {
+     "text": "Many Jews believe, Caiaphas and the council take counsel to put Jesus to death, and Jesus walks to a city called Ephraim.",
+     "from": 45,
+     "to": 57
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "In Bethany Mary anoints Jesus's feet with spikenard, and the next day Jesus sits on a young ass as people come out with palm branches to meet him.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Certain Greeks ask to see Jesus, a voice from heaven answers his prayer, and Jesus speaks of light and darkness before hiding himself.",
+     "from": 20,
+     "to": 50
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Before the passover feast, Jesus washes his disciples' feet and gives a sop to Judas Iscariot, who goes out into the night.",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "text": "Jesus gives his disciples a new commandment to love one another and tells Simon Peter he will deny him thrice.",
+     "from": 31,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Jesus comforts his disciples, saying he goes to prepare a place in his Father's house and answering Thomas and Philip.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He promises the Father will send another Comforter, the Spirit of truth, and leaves his peace with them.",
+     "from": 15,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Jesus calls himself the true vine and his disciples the branches, bidding them abide in him and love one another.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "He tells them the world will hate and persecute them as it hated him, and speaks of the Comforter testifying of him.",
+     "from": 18,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Jesus tells his disciples it is expedient for him to go away so the Comforter will come and guide them into all truth.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "He speaks of their sorrow turning to joy, asks them to pray in his name, and says he has overcome the world.",
+     "from": 16,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Lifting his eyes to heaven, Jesus prays that the Father glorify him and keep the disciples he has given him.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "He also prays for all who will believe through their word, that they all may be one.",
+     "from": 20,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "In a garden over the brook Cedron, Judas brings soldiers to take Jesus, who is led to Annas and Caiaphas while Peter denies him three times.",
+     "from": 1,
+     "to": 27
+    },
+    {
+     "text": "Brought before Pilate in the judgment hall, Jesus speaks of his kingdom, and the Jews choose Barabbas to be released instead.",
+     "from": 28,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Pilate scourges Jesus, soldiers crown him with thorns, and Pilate delivers him to be crucified at Golgotha with a title in Hebrew, Greek, and Latin.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Soldiers cast lots for his coat, Jesus commits his mother to his beloved disciple, gives up the ghost, and is buried by Joseph of Arimathæa and Nicodemus.",
+     "from": 23,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "On the first day of the week, Mary Magdalene, Peter, and the other disciple find the sepulchre empty, and Jesus appears to Mary.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Jesus appears to his disciples behind shut doors, and eight days later shows his hands and side to Thomas.",
+     "from": 19,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "At the sea of Tiberias, Jesus directs seven disciples to a great draught of fishes and dines with them on bread and fish.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Three times Jesus asks Simon Peter if he loves him and bids him feed his sheep, and the disciple whom Jesus loved writes these things.",
+     "from": 15,
+     "to": 25
+    }
+   ]
+  }
+ ]
+}

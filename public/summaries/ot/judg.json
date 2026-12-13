@@ -1,0 +1,466 @@
+{
+ "volume": "ot",
+ "book": "judg",
+ "summary": {
+  "text": "After Joshua dies, Israel fails to drive out all the inhabitants of Canaan and turns to serve other gods. Time and again, the LORD delivers them into the hands of enemies and raises up judges—including Othniel, Ehud, Deborah and Barak, Gideon, Jephthah, and Samson—to save them. Between judges, Abimelech slays his brethren at Shechem and rules until a woman casts a millstone upon him. Later chapters record Micah's graven image and the tribe of Dan taking it, followed by the wickedness at Gibeah and Israel's war against Benjamin. The book closes with Israel finding wives for the surviving men of Benjamin.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   11,
+   13,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "After Joshua dies, Judah and Simeon go up against the Canaanites and Perizzites, smite Bezek, and cut off Adoni-bezek's thumbs and great toes.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Judah fights against Jerusalem and Hebron, and Othniel takes Kirjath-sepher and marries Caleb's daughter Achsah.",
+     "from": 8,
+     "to": 15
+    },
+    {
+     "text": "The house of Joseph takes Beth-el, while Manasseh, Ephraim, Zebulun, Asher, Naphtali, and Dan do not drive out all the inhabitants of the land.",
+     "from": 16,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "An angel of the LORD comes from Gilgal to Bochim and tells Israel they have not obeyed His voice, and the people weep.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "After Joshua and that generation die, another generation arises that knows not the LORD and serves Baalim.",
+     "from": 6,
+     "to": 13
+    },
+    {
+     "text": "The LORD delivers Israel into the hands of spoilers, raises up judges to deliver them, and yet the people turn back when each judge dies.",
+     "from": 14,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Israel dwells among the nations left in Canaan and serves their gods, so the LORD sells them into the hand of Chushan-rishathaim until Othniel delivers them.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Israel serves Eglon king of Moab eighteen years until Ehud, a lefthanded Benjamite, thrusts a dagger into Eglon's belly and leads Israel to smite Moab.",
+     "from": 12,
+     "to": 30
+    },
+    {
+     "text": "After Ehud, Shamgar slays six hundred Philistines with an ox goad and delivers Israel.",
+     "from": 31,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Israel does evil after Ehud dies, and the LORD sells them into the hand of Jabin king of Canaan, whose captain Sisera has nine hundred chariots of iron.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Deborah, a prophetess who judges Israel, calls Barak to gather ten thousand men to mount Tabor against Sisera.",
+     "from": 4,
+     "to": 10
+    },
+    {
+     "text": "The LORD discomfits Sisera's host before Barak, and Sisera flees on foot to the tent of Jael, the wife of Heber the Kenite.",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "text": "Jael covers Sisera with a mantle, gives him milk, and smites a nail of the tent into his temples while he sleeps.",
+     "from": 18,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Deborah and Barak sing a song praising the LORD when the people willingly offered themselves.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Their song names the tribes that came to the battle and reproaches those that stayed behind.",
+     "from": 12,
+     "to": 23
+    },
+    {
+     "text": "They bless Jael above women in the tent for striking Sisera, contrast his mother's waiting at the window, and pray that the LORD's enemies perish.",
+     "from": 24,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The LORD delivers Israel into the hand of Midian seven years, and when Israel cries unto Him, He sends a prophet to reprove them.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The angel of the LORD appears to Gideon by the winepress in Ophrah, calls him a mighty man of valour, and consumes his offering with fire from the rock.",
+     "from": 11,
+     "to": 24
+    },
+    {
+     "text": "Gideon throws down his father's altar of Baal by night, builds an altar unto the LORD, and is called Jerubbaal.",
+     "from": 25,
+     "to": 32
+    },
+    {
+     "text": "The Spirit of the LORD comes upon Gideon, and God confirms His word by making a fleece of wool wet with dew and then dry.",
+     "from": 33,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The LORD reduces Gideon's army from thirty-two thousand to three hundred men who lapped water with their hands.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "At night Gideon goes down to the camp of Midian and hears a man tell a dream of a cake of barley bread tumbling into the host.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "Gideon's three hundred men blow trumpets, break pitchers, and hold lamps around the camp, and the LORD sets every Midianite's sword against his fellow.",
+     "from": 16,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Gideon pacifies the men of Ephraim, pursues Zebah and Zalmunna across Jordan, and punishes the men of Succoth and Penuel for refusing bread.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Gideon slays Zebah and Zalmunna for killing his brethren at Tabor.",
+     "from": 18,
+     "to": 21
+    },
+    {
+     "text": "Israel asks Gideon to rule over them, but he refuses and makes a golden ephod from their earrings, which becomes a snare in Ophrah before he dies.",
+     "from": 22,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Abimelech conspires with the men of Shechem, hires vain and light persons, and slays his seventy brethren upon one stone, leaving only Jotham.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Jotham speaks a parable of the trees from mount Gerizim and flees, and after three years God sends an evil spirit between Abimelech and Shechem.",
+     "from": 7,
+     "to": 25
+    },
+    {
+     "text": "Gaal stirs up Shechem against Abimelech, but Abimelech defeats Gaal, destroys Shechem, and burns the men and women in the hold of the house of Berith.",
+     "from": 26,
+     "to": 49
+    },
+    {
+     "text": "At Thebez, a woman casts a piece of a millstone upon Abimelech's head, and his armourbearer thrusts him through.",
+     "from": 50,
+     "to": 57
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "After Abimelech, Tola judges Israel twenty and three years, and Jair judges Israel twenty and two years.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Israel serves Baalim and Ashtaroth, so the LORD sells them into the hands of the Philistines and the Ammonites.",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "text": "Israel puts away the strange gods and cries unto the LORD, and the princes of Gilead seek someone to fight the children of Ammon.",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Jephthah, a mighty man of valour whom his brethren thrust out, agrees to lead the elders of Gilead against Ammon if he becomes their head.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jephthah sends messengers to the king of Ammon recounting how the LORD gave Israel the land, but the king hearkens not.",
+     "from": 12,
+     "to": 28
+    },
+    {
+     "text": "Jephthah vows to offer whatsoever comes forth from his house if he returns in peace, defeats Ammon, and is met by his only daughter, with whom he does according to his vow after two months.",
+     "from": 29,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The men of Ephraim quarrel with Jephthah, and the Gileadites defeat them at the passages of Jordan when they cannot pronounce Shibboleth.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "After Jephthah dies, Ibzan, Elon, and Abdon judge Israel in turn.",
+     "from": 8,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Israel does evil and the LORD delivers them into the hand of the Philistines forty years.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "The angel of the LORD appears to Manoah's barren wife and tells her she shall bear a son who shall be a Nazarite from the womb.",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "text": "Manoah prays for the man of God to return, offers a kid upon a rock, and watches the angel ascend in the flame.",
+     "from": 8,
+     "to": 23
+    },
+    {
+     "text": "The woman bears a son and calls his name Samson, and the Spirit of the LORD begins to move him.",
+     "from": 24,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Samson sees a woman in Timnath of the daughters of the Philistines and asks his father and mother to get her for him to wife.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "On the way to Timnath he rends a young lion with his bare hands, and later finds a swarm of bees and honey in the carcase.",
+     "from": 5,
+     "to": 9
+    },
+    {
+     "text": "At his wedding feast Samson puts forth a riddle to thirty companions, and his wife weeps before him until he tells her the answer.",
+     "from": 10,
+     "to": 18
+    },
+    {
+     "text": "Samson slays thirty men of Ashkelon to pay his forfeit, and his wife is given to his companion.",
+     "from": 19,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "When Samson finds his wife given to another, he catches three hundred foxes, ties firebrands to their tails, and burns the Philistines' corn.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Three thousand men of Judah bind Samson with new cords and deliver him to the Philistines at Lehi.",
+     "from": 9,
+     "to": 13
+    },
+    {
+     "text": "The cords break off his hands, he slays a thousand Philistines with the jawbone of an ass, and God cleaves a hollow place in the jaw to give him water.",
+     "from": 14,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "At Gaza, Samson rises at midnight and carries the doors of the gate of the city to the top of an hill before Hebron.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Samson loves Delilah, whom the lords of the Philistines bribe to learn the secret of his strength, until he tells her his head hath never been shaved.",
+     "from": 4,
+     "to": 17
+    },
+    {
+     "text": "Delilah has his seven locks shaved while he sleeps, and the Philistines take him, put out his eyes, and set him to grind in Gaza.",
+     "from": 18,
+     "to": 22
+    },
+    {
+     "text": "Called out to make sport at a sacrifice to Dagon, Samson prays to the LORD, bows himself between the two middle pillars, and the house falls upon the Philistines and him.",
+     "from": 23,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Micah of mount Ephraim restores eleven hundred shekels of silver to his mother, and she gives two hundred shekels to a founder to make a graven image.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "A young Levite from Beth-lehem-judah comes to Micah's house, and Micah hires him to be his father and a priest.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Five men of the tribe of Dan go to spy out a land to dwell in and lodge at Micah's house, where they recognize the Levite.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Six hundred armed Danites return to Micah's house, take the graven image, ephod, and teraphim, and persuade the Levite to go with them.",
+     "from": 11,
+     "to": 21
+    },
+    {
+     "text": "Micah pursues them in vain, and the Danites smite Laish, call the city Dan, and set up Micah's graven image there.",
+     "from": 22,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "A Levite sojourning on the side of mount Ephraim goes to Beth-lehem-judah to bring back his concubine from her father's house.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Turning aside to lodge in Gibeah of Benjamin, an old man takes them into his house, where certain sons of Belial beset the door.",
+     "from": 11,
+     "to": 24
+    },
+    {
+     "text": "The men abuse the concubine all night and she falls down at the door, and the Levite divides her body into twelve pieces and sends them throughout Israel.",
+     "from": 25,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "All the children of Israel gather at Mizpeh, hear the Levite's account, and demand that Benjamin deliver up the wicked men of Gibeah.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Benjamin gathers to fight Israel and defeats them on the first two days of battle.",
+     "from": 14,
+     "to": 25
+    },
+    {
+     "text": "Israel fasts and inquires of the LORD at the house of God, sets an ambush around Gibeah on the third day, and smites Benjamin until six hundred men flee to the rock Rimmon.",
+     "from": 26,
+     "to": 48
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Israel weeps before God because a tribe is lacking, having sworn not to give their daughters to Benjamin.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "They smite Jabesh-gilead for not coming to Mizpeh and give four hundred of its virgins to the Benjamites called back from the rock Rimmon.",
+     "from": 8,
+     "to": 15
+    },
+    {
+     "text": "The elders instruct the remaining men of Benjamin to catch wives from the daughters of Shiloh dancing at the feast, and every man returns to his inheritance.",
+     "from": 16,
+     "to": 25
+    }
+   ]
+  }
+ ]
+}

@@ -12,6 +12,9 @@ import SettingsPage from "./pages/SettingsPage";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { lazy, Suspense } from "react";
 import { Loading } from "./ui";
+import TabBar from "./components/TabBar";
+import { exploreTarget, useScrollMemory } from "./lib/nav";
+import { useChromeHidden } from "./lib/chrome";
 
 // Insights pages load on demand, so the reader stays light.
 const InsightsHub = lazy(() => import("./pages/insights/InsightsHub"));
@@ -29,6 +32,7 @@ const ComparePage = lazy(() => import("./pages/insights/ComparePage"));
 const FingerprintsPage = lazy(() => import("./pages/insights/FingerprintsPage"));
 const NumbersPage = lazy(() => import("./pages/insights/NumbersPage"));
 const NaturePage = lazy(() => import("./pages/insights/NaturePage"));
+const MoneyPage = lazy(() => import("./pages/insights/MoneyPage"));
 const NarratorsPage = lazy(() => import("./pages/insights/NarratorsPage"));
 const CommandmentsPage = lazy(() => import("./pages/insights/CommandmentsPage"));
 const FormulasPage = lazy(() => import("./pages/insights/FormulasPage"));
@@ -37,23 +41,7 @@ const ThemeTrailPage = lazy(() => import("./pages/insights/ThemeTrailPage"));
 const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
 const ConversationsPage = lazy(() => import("./pages/insights/ConversationsPage"));
 const NamePage = lazy(() => import("./pages/NamePage"));
-
-const VOLUMES = new Set(["ot", "nt", "bofm", "dc", "pgp"]);
-
-/**
- * Where "Explore" should take you from here: the chapter, book or volume you are reading
- * (or the scope a word page is filtered to), so exploring starts from where you are.
- */
-function exploreTarget(pathname: string, search: string): string {
-  const parts = pathname.split("/").filter(Boolean);
-  if (parts[0] === "explore") return pathname; // already exploring: stay
-  if (VOLUMES.has(parts[0])) return `/explore/${parts.slice(0, 3).join("/")}`;
-  if (parts[0] === "word") {
-    const scope = new URLSearchParams(search).get("in");
-    if (scope && /^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(scope)) return `/explore/${scope}`;
-  }
-  return "/explore";
-}
+const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
   `rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3.5 ${
@@ -62,15 +50,21 @@ const navLink = ({ isActive }: { isActive: boolean }) =>
 
 export default function App() {
   const { pathname, search } = useLocation();
+  const hidden = useChromeHidden();
+  useScrollMemory();
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-10 border-b border-stone-200/80 bg-stone-50/85 backdrop-blur-md dark:border-stone-800 dark:bg-stone-950/85">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2.5">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="" className="size-8" />
-            <span className="font-display text-xl font-semibold tracking-tight max-sm:sr-only">{APP_NAME}</span>
+      <header
+        className={`sticky top-0 z-20 border-b border-stone-200/80 bg-stone-50/85 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-transform duration-300 dark:border-stone-800 dark:bg-stone-950/85 ${
+          hidden ? "max-md:-translate-y-full" : ""
+        }`}
+      >
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-2 md:py-2.5">
+          <Link to="/" className="flex items-center gap-2">
+            <img src="/favicon.svg" alt="" className="size-7 md:size-8" />
+            <span className="font-display text-lg font-semibold tracking-tight md:text-xl">{APP_NAME}</span>
           </Link>
-          <nav className="flex items-center gap-0.5 sm:gap-1">
+          <nav aria-label="Main" className="flex items-center gap-1 max-md:hidden">
             <NavLink to={exploreTarget(pathname, search)} className={() => navLink({ isActive: pathname.startsWith("/explore") || pathname.startsWith("/word") })}>
               Explore
             </NavLink>
@@ -78,14 +72,15 @@ export default function App() {
               Insights
             </NavLink>
             <NavLink to="/dictionary" className={navLink}>
-              <span className="max-sm:hidden">1828 </span>Dictionary
+              1828 Dictionary
             </NavLink>
             <AccountButton />
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-6">
+      <main className="mx-auto max-w-3xl px-4 pt-5 pb-28 md:pt-6 md:pb-10">
         <ErrorBoundary key={pathname}>
+        <div className="page-in">
         <Suspense fallback={<Loading />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -99,6 +94,7 @@ export default function App() {
           <Route path="/names" element={<NamePage />} />
           <Route path="/names/:name" element={<NamePage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/my-questions" element={<AskHistoryPage />} />
           <Route path="/insights" element={<InsightsHub />} />
           <Route path="/insights/web" element={<WordWebPage />} />
           <Route path="/insights/people" element={<PeoplePage />} />
@@ -114,6 +110,7 @@ export default function App() {
           <Route path="/insights/fingerprints" element={<FingerprintsPage />} />
           <Route path="/insights/numbers" element={<NumbersPage />} />
           <Route path="/insights/nature" element={<NaturePage />} />
+          <Route path="/insights/money" element={<MoneyPage />} />
           <Route path="/insights/narrators" element={<NarratorsPage />} />
           <Route path="/insights/commandments" element={<CommandmentsPage />} />
           <Route path="/insights/formulas" element={<FormulasPage />} />
@@ -126,8 +123,10 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </div>
         </ErrorBoundary>
       </main>
+      <TabBar />
     </div>
   );
 }

@@ -137,6 +137,7 @@ export default function QuotationsPage() {
 
       <Exportable
         title="Shared passages"
+        note="Arcs join books that share a passage of at least 12 words, word for word or nearly; thicker arcs share more."
         subtitle={pair ? `${books[Number(pair.split(":")[0])].t} and ${books[Number(pair.split(":")[1])].t}` : focus ? books.find((b) => `${b.v}/${b.b}` === focus)?.t : undefined}
         csv={() => ({
           header: ["Passage", "Shared with", "Shared words", "Opening words"],

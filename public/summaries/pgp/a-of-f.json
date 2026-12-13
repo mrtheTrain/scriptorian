@@ -1,0 +1,32 @@
+{
+ "volume": "pgp",
+ "book": "a-of-f",
+ "summary": {
+  "text": "The thirteen Articles of Faith each state a belief, beginning “We believe.” The opening articles declare faith in God the Eternal Father, his Son Jesus Christ, and the Holy Ghost, individual accountability for sin, salvation through Christ's Atonement, the first principles and ordinances of the gospel, and being called of God by prophecy and the laying on of hands. Later articles affirm the primitive Church organization, spiritual gifts, the Bible and Book of Mormon, continuing revelation, Israel's gathering and Zion on the American continent, freedom of worship, obedience to civil laws, and pursuing honest, virtuous, and lovely things.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The first five articles state belief in God, Jesus Christ, and the Holy Ghost, personal accountability, Christ's Atonement, faith, repentance, baptism, the Holy Ghost, and calling by prophecy.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Articles six through nine affirm the primitive Church organization, spiritual gifts, the Bible and Book of Mormon as God's word, and continuing revelation.",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "text": "Articles ten through thirteen express belief in Israel's gathering and Zion on the American continent, freedom of worship, obeying laws, and seeking honest, virtuous, and lovely things.",
+     "from": 10,
+     "to": 13
+    }
+   ]
+  }
+ ]
+}

@@ -48,7 +48,7 @@ export default function CommandmentsPage() {
       </InsightHeader>
 
       <div className="mb-6">
-      <Exportable title="Thou shalt… the books that speak this way most" csv={() => ({ header: ["Book", "Shalt not", "Shalt", "Per 10,000 words"], rows: view.top.map((t) => [t.book.t, t.neg, t.pos, Math.round((100000 * (t.pos + t.neg)) / t.book.words) / 10]) })}>
+      <Exportable title="Thou shalt… the books that speak this way most" note="“Thou shalt” and “thou shalt not” clauses per 10,000 words; the darker part of each bar is “shalt not”." csv={() => ({ header: ["Book", "Shalt not", "Shalt", "Per 10,000 words"], rows: view.top.map((t) => [t.book.t, t.neg, t.pos, Math.round((100000 * (t.pos + t.neg)) / t.book.words) / 10]) })}>
       <section className="rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
         <h2 className="mb-2 font-semibold">The books that speak this way most</h2>
         <p className="mb-2 text-xs text-stone-500">Per 10,000 words; the darker part of each bar is “shalt not”.</p>

@@ -4,6 +4,8 @@
  * is exactly what you see.
  */
 
+import { SITE, download, fileSlug } from "./export";
+
 export type ThemeId = "parchment" | "candlelight" | "olive" | "sky" | "rose" | "ink";
 export type ShapeId = "rectangle" | "circle" | "heart";
 export type FontId = "serif" | "display" | "sans" | "hand";
@@ -72,7 +74,7 @@ export type Layout = { width: number; height: number; placed: Placed[] };
 
 let ctx: CanvasRenderingContext2D | null = null;
 function measure(text: string, size: number, font: FontId) {
-  ctx ??= document.createElement("canvas").getContext("2d");
+  if (typeof document !== "undefined") ctx ??= document.createElement("canvas").getContext("2d");
   const f = FONTS[font];
   if (!ctx) return text.length * size * 0.55;
   ctx.font = `${f.weight} ${size}px ${f.family}`;
@@ -114,17 +116,28 @@ export function layoutCloud(words: CloudWord[], design: CloudDesign): Layout {
     const maxSize = (width / 13) * scale;
     const minSize = (width / 80) * Math.sqrt(scale);
     const placed: Placed[] = [];
+    // Words keep a small margin from the outline, checked all along each edge (not only at the
+    // corners), so no letter runs past a curve such as the heart's lobes or cleft.
+    const inset = width * 0.012;
     const fits = (x: number, y: number, w: number, h: number) => {
-      if (x < 0 || y < 0 || x + w > width || y + h > height) return false;
-      for (const [px, py] of [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0], [0.5, 1], [0, 0.5], [1, 0.5]])
-        if (!shape.inside((x + px * w) / width, (y + py * h) / height)) return false;
+      if (x < inset || y < inset || x + w > width - inset || y + h > height - inset) return false;
+      if (design.shape !== "rectangle") {
+        const x0 = x - inset, y0 = y - inset, W = w + 2 * inset, H = h + 2 * inset;
+        const nx = Math.max(2, Math.ceil(W / 24)), ny = Math.max(2, Math.ceil(H / 24));
+        for (let i = 0; i <= nx; i++)
+          for (const py of [0, 1]) if (!shape.inside((x0 + (i / nx) * W) / width, (y0 + py * H) / height)) return false;
+        for (let j = 1; j < ny; j++)
+          for (const px of [0, 1]) if (!shape.inside((x0 + px * W) / width, (y0 + (j / ny) * H) / height)) return false;
+      }
       return !placed.some((p) => x < p.x + p.w && x + w > p.x && y < p.y + p.h && y + h > p.y);
     };
     list.forEach((word, rank) => {
       const size = minSize + (maxSize - minSize) * Math.sqrt(word.value / max);
       const vertical = design.vertical && rank > 0 && turned(word.word);
       const tw = (widths.get(word.word)! * size) / 100 + size * 0.25;
-      const th = size * (design.font === "hand" ? 1.0 : 1.12);
+      // A sideways word's box gets a little more breadth: drawn turned, its ascenders and
+      // descenders reach further than a level word's line box, and touched its neighbors.
+      const th = size * (design.font === "hand" ? 1.0 : vertical ? 1.24 : 1.12);
       const [w, h] = vertical ? [th, tw] : [tw, th];
       const ink = theme.inks[Math.min(3, Math.floor((4 * rank) / list.length))];
       // Step a fixed ~6 units along the spiral, so the outer turns are searched as finely as the center.
@@ -142,13 +155,24 @@ export function layoutCloud(words: CloudWord[], design: CloudDesign): Layout {
     return placed;
   };
 
-  // Grow the words until the shape is full: keep the largest scale at which nearly every word
-  // still fits, so hearts and circles fill out to their outline whatever the font or word count.
-  let best = pass(0.7);
-  for (const scale of [0.9, 1.15, 1.45, 1.8, 2.2]) {
-    const placed = pass(scale);
-    if (placed.length < list.length * 0.92) break;
-    best = placed;
+  // Grow the words until the shape is full: keep the largest scale at which every word still
+  // fits, so hearts and circles fill out to their outline whatever the font or word count, and
+  // the cloud always shows as many words as the slider and the table say. If even the smallest
+  // scale can't fit them all, keep the pass that placed the most.
+  let placed = pass(0.7);
+  let best = placed;
+  if (placed.length === list.length) {
+    for (const scale of [0.9, 1.15, 1.45, 1.8, 2.2]) {
+      placed = pass(scale);
+      if (placed.length < list.length) break;
+      best = placed;
+    }
+  } else {
+    for (const scale of [0.55, 0.42, 0.32, 0.25]) {
+      placed = pass(scale);
+      if (placed.length > best.length) best = placed;
+      if (placed.length === list.length) break;
+    }
   }
   return { width, height, placed: best };
 }
@@ -158,19 +182,9 @@ export function layoutCloud(words: CloudWord[], design: CloudDesign): Layout {
 
 export type Caption = { title: string; subtitle: string };
 const CAPTION_H = 110;
-const SITE = "scriptorian.web.app";
 
-function download(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export const fileName = (caption: Caption, ext: string) =>
-  `scriptorian-${caption.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.${ext}`;
+/** File names match the other exports: "scriptorian-<title>.png". */
+export const fileName = (caption: Caption, ext: string) => `${fileSlug(caption.title)}.${ext}`;
 
 /** A PNG at twice the design size, with the title and a small credit underneath. */
 export async function exportPng(layout: Layout, design: CloudDesign, caption: Caption) {

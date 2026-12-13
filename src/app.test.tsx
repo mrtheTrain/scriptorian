@@ -28,6 +28,7 @@ describe("the reader", () => {
     ["/word/faith", /faith/],
     ["/dictionary/faith", /faith/i],
     ["/settings", /Sign-in isn't set up|Settings/],
+    ["/my-questions", /Sign-in isn't set up|Your questions/],
   ])("%s renders", async (url, text) => {
     const errors: unknown[] = [];
     const spy = vi.spyOn(console, "error").mockImplementation((...a) => errors.push(a));
@@ -47,12 +48,15 @@ describe("the reader", () => {
     await waitFor(() => expect(document.querySelector("main")?.textContent?.length).toBeGreaterThan(0), { timeout: 15000 });
   });
 
-  it("opens Webster 1828 when a word is tapped, and related verses for a verse number", async () => {
+  it("opens Webster 1828 when a word is tapped, and a verse's actions and related verses from its number", async () => {
     renderAt("/bofm/alma/32");
     await waitFor(() => expect(document.querySelector('[data-word="faith"]')).not.toBeNull(), { timeout: 15000 });
     fireEvent.click(document.querySelector('[data-word="faith"]')!);
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Webster 1828: faith/ })).toBeTruthy());
-    fireEvent.click(screen.getByRole("button", { name: "Verses related to verse 21" }));
+    fireEvent.click(screen.getByRole("button", { name: "Verse 21" }));
+    await waitFor(() => expect(screen.getByRole("toolbar", { name: /Verse Alma 32:21/ })).toBeTruthy());
+    expect(screen.queryByRole("dialog", { name: /Webster 1828/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Related" }));
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ })).toBeTruthy());
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ }).textContent).toMatch(/similar/), { timeout: 15000 });
   });
@@ -75,14 +79,20 @@ describe("summaries", () => {
     expect(document.querySelector('main a[href="/bofm/1-ne/22#v23"]')).not.toBeNull();
   });
 
-  it("shows the volume summary on the home page, and nothing for books without summaries", async () => {
+  it("shows a Doctrine and Covenants section's summary", async () => {
+    renderAt("/dc/dc/4");
+    await waitFor(() => expect(mainText()).toMatch(/Section summary/), { timeout: 15000 });
+    expect(mainText()).toMatch(/eye single to God's glory/);
+    expect(document.querySelector('main a[href="/dc/dc/4#v4"]')).not.toBeNull();
+  });
+
+  it("shows the volume summary on the home page, and Bible chapters have summaries too", async () => {
     renderAt("/");
     await waitFor(() => expect(mainText()).toMatch(/About .*Book of Mormon/), { timeout: 15000 });
+    expect(mainText()).toMatch(/About .*Old Testament/);
     cleanup();
     renderAt("/ot/gen/1");
-    await waitFor(() => expect(mainText()).toMatch(/Genesis 1/), { timeout: 15000 });
-    await new Promise((r) => setTimeout(r, 200));
-    expect(mainText()).not.toMatch(/Chapter summary/);
+    await waitFor(() => expect(mainText()).toMatch(/Chapter summary/), { timeout: 15000 });
   });
 });
 

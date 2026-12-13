@@ -1,0 +1,473 @@
+{
+ "volume": "ot",
+ "book": "1-chr",
+ "summary": {
+  "text": "The book of 1 Chronicles traces genealogies from Adam through the sons of Israel, Levi, and the house of David, and records the death of Saul. David is anointed king at Hebron, brings the ark of God to Jerusalem, and subdues the surrounding nations. After numbering Israel and buying the threshingfloor of Ornan, David prepares materials and courses of Levites, priests, and captains, charges Solomon to build the house of the LORD, and dies in a good old age.",
+  "chapters": [
+   1,
+   3,
+   6,
+   10,
+   11,
+   15,
+   18,
+   21,
+   22,
+   23,
+   28,
+   29
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The generations are listed from Adam through Noah, Shem, Ham, and Japheth down to Abraham.",
+     "from": 1,
+     "to": 27
+    },
+    {
+     "text": "The descendants of Abraham through Ishmael, Keturah, and Isaac are named, including Esau and the kings and dukes of Edom.",
+     "from": 28,
+     "to": 54
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The twelve sons of Israel are named, followed by the descendants of Judah through Pharez, Hezron, and Jesse to David.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "The families of Caleb, Hur, Jerahmeel, and other houses of Judah are recorded.",
+     "from": 18,
+     "to": 55
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The sons of David born in Hebron and in Jerusalem are named, including Solomon.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The royal line of Solomon is traced through the kings of Judah down to Jeconiah and his descendants.",
+     "from": 10,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Additional families of Judah are listed, including Jabez, who calls on the God of Israel to bless and enlarge his coast.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "The sons of Simeon and their cities are named, along with their journeys to Gedor and mount Seir.",
+     "from": 24,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The sons of Reuben, Gad, and the half tribe of Manasseh are numbered east of Jordan, where they war against the Hagarites and cry to God.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Because they trespass against God and serve other gods, Pul and Tilgath-pilneser kings of Assyria carry them away captive.",
+     "from": 23,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The sons of Levi—Gershon, Kohath, and Merari—and the line of Aaron's priesthood down to the captivity are recorded.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The families of Levi and the singers appointed by David over the service of song in the house of the LORD are listed.",
+     "from": 16,
+     "to": 53
+    },
+    {
+     "text": "The dwelling places and cities of refuge allotted to the sons of Aaron and the Levites among the tribes are named.",
+     "from": 54,
+     "to": 81
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The sons and mighty men of valour of Issachar, Benjamin, Naphtali, Manasseh, and Ephraim are numbered.",
+     "from": 1,
+     "to": 29
+    },
+    {
+     "text": "The descendants of Asher and their chief princes and men apt to the war are recorded.",
+     "from": 30,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The generations of Benjamin are listed, including Ehud and the heads of fathers dwelling in Jerusalem.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "The family of Gibeon and the line of Saul through Jonathan down to the sons of Azel are named.",
+     "from": 29,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Israel is reckoned by genealogies, and the first inhabitants, priests, Levites, and porters who dwell in Jerusalem are listed.",
+     "from": 1,
+     "to": 34
+    },
+    {
+     "text": "The genealogy of Saul from Jehiel the father of Gibeon to Jonathan and his descendants is repeated.",
+     "from": 35,
+     "to": 44
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The Philistines fight against Israel on mount Gilboa, slay Saul's sons, and wound Saul, who falls upon his own sword.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The Philistines fasten Saul's head in the temple of Dagon, the men of Jabesh-gilead bury his bones, and the kingdom is turned to David.",
+     "from": 8,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "All Israel gathers to David at Hebron, anoints him king, and he takes Zion, the castle of the Jebusites, with Joab.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The mighty men of David are listed, among them Jashobeam, Eleazar, the three who break through the Philistine host for water from Beth-lehem, Abishai, and Benaiah.",
+     "from": 10,
+     "to": 25
+    },
+    {
+     "text": "The valiant men of David's armies are named, from Asahel the brother of Joab to Jasiel the Mesobaite.",
+     "from": 26,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Mighty men from Benjamin, Gad, and Manasseh come to David at Ziklag and in the hold.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Armed bands from every tribe of Israel gather to David at Hebron with one heart to make him king, and they feast for three days.",
+     "from": 23,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "David consults with the captains and all Israel to bring the ark of God from Kirjath-jearim on a new cart.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "At Chidon's threshingfloor, Uzza puts forth his hand to hold the ark and is smitten, so David leaves it at the house of Obed-edom.",
+     "from": 9,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Hiram king of Tyre sends timber and builders to build David a house, and David takes more wives and has sons and daughters in Jerusalem.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "David inquires of God and twice defeats the Philistines in the valley of Rephaim, so his fame goes out into all lands.",
+     "from": 8,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "David prepares a place for the ark in Jerusalem and commands the Levites to bear it upon their shoulders as Moses commanded.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Singers and musicians lead the procession with joy, David dances before the ark, and Michal despises him in her heart.",
+     "from": 16,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The ark is set inside the tent David pitched, burnt offerings and peace offerings are offered, and David delivers a psalm of thanksgiving.",
+     "from": 1,
+     "to": 36
+    },
+    {
+     "text": "David appoints Asaph and the Levites to minister continually before the ark and Zadok the priest before the tabernacle at Gibeon.",
+     "from": 37,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "David desires to build a house for the ark, and God sends Nathan to say that David's son will build the house and his throne will be established.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "David goes in and sits before the LORD, praying in thanksgiving and asking God to bless his house.",
+     "from": 16,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "David smites the Philistines, Moab, Hadarezer king of Zobah, and the Syrians, dedicating the spoils of gold, silver, and brass to the LORD.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "David reigns over all Israel, executing judgment and justice, with Joab over the host and Zadok and Abimelech as priests.",
+     "from": 14,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Hanun king of Ammon shames David's servants who come to comfort him, and Ammon hires Syrians for battle.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Joab and Abishai defeat the Ammonites and Syrians, and David crosses Jordan and smites Shophach and the Syrians.",
+     "from": 8,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Joab wastes Ammon and takes Rabbah, where David receives the king's crown.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "In battles at Gezer and Gath, David's servants slay giants of the Philistines.",
+     "from": 4,
+     "to": 8
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Satan provokes David to number Israel, Joab reports the count, and God offers David three choices through Gad the seer.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD sends a pestilence until he commands the destroying angel to stay his hand at the threshingfloor of Ornan the Jebusite.",
+     "from": 14,
+     "to": 17
+    },
+    {
+     "text": "David buys Ornan's threshingfloor, builds an altar, and offers burnt offerings, which the LORD answers with fire from heaven.",
+     "from": 18,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "David gathers masons, iron, brass, and cedar trees in abundance for the house of the LORD.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "David charges Solomon his son and the princes of Israel to arise and build the sanctuary of the LORD God.",
+     "from": 6,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "When David is old, he makes Solomon king and numbers the Levites from thirty years old and upward.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The sons of Gershon, Kohath, and Merari are listed by their houses and appointed to assist the sons of Aaron in the house of the LORD.",
+     "from": 7,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "David divides the sons of Aaron—Eleazar and Ithamar—into twenty-four courses by lot for service in the sanctuary.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The remaining sons of Levi also cast lots in order alongside their brethren.",
+     "from": 20,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "David and the captains separate the sons of Asaph, Heman, and Jeduthun to prophesy with harps, psalteries, and cymbals.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The musicians cast lots for their twenty-four wards of service, teacher and scholar alike.",
+     "from": 8,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "The divisions of the porters are assigned by lot to the gates of the house of the LORD.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Levites are appointed over the treasures of the house of God, the dedicated things, and as officers and judges in Israel.",
+     "from": 20,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "The twelve monthly courses of twenty-four thousand captains and soldiers who serve the king are listed.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The rulers of the tribes of Israel, the overseers of David's substance, and the king's counsellors are named.",
+     "from": 16,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "David assembles the princes of Israel in Jerusalem, declares that God chose Solomon to build the temple, and charges Solomon to serve God.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "David gives Solomon the pattern of the porch, houses, treasuries, and vessels, and encourages him not to fear.",
+     "from": 11,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "David and the chief fathers offer willingly in gold, silver, brass, iron, and precious stones for the house of the LORD, and David blesses God.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The congregation worships, offers sacrifices, makes Solomon king a second time, and David dies in a good old age full of days, riches, and honour.",
+     "from": 20,
+     "to": 30
+    }
+   ]
+  }
+ ]
+}

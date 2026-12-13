@@ -1,0 +1,583 @@
+{
+ "volume": "nt",
+ "book": "matt",
+ "summary": {
+  "text": "The Gospel of Matthew begins with the generation and birth of Jesus Christ in Bethlehem of Judæa, his flight into Egypt, and his return to Nazareth. After John the Baptist baptizes him at Jordan, Jesus preaches in Galilee, calls twelve apostles, heals the sick, and teaches the multitudes in parables and on a mountain. He journeys to Jerusalem, cleanses the temple, and keeps the passover with his disciples before Judas betrays him. Condemned by the chief priests and elders and delivered to Pilate, Jesus is crucified at Golgotha and laid in a sepulchre. On the first day of the week he rises from the dead and sends his eleven disciples to teach all nations.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   10,
+   13,
+   21,
+   26,
+   27,
+   28
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The generations from Abraham to David and from David to Christ are listed through Joseph, the husband of Mary.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "An angel of the Lord appears to Joseph in a dream, telling him not to fear taking Mary to wife because her child is of the Holy Ghost.",
+     "from": 18,
+     "to": 21
+    },
+    {
+     "text": "Joseph does as the angel commands, takes Mary, and names the newborn son Jesus.",
+     "from": 22,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Wise men from the east come to Jerusalem seeking the newborn King of the Jews and follow a star to Bethlehem, where they worship Jesus and offer gifts.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Warned in a dream, Joseph takes the young child and Mary into Egypt while Herod slays the children in Bethlehem and its coasts.",
+     "from": 13,
+     "to": 18
+    },
+    {
+     "text": "After Herod dies, an angel directs Joseph back to Israel, and he settles in a city called Nazareth.",
+     "from": 19,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "John the Baptist preaches repentance in the wilderness of Judæa and baptizes people from Jerusalem and Judæa in Jordan.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He rebukes the Pharisees and Sadducees who come to his baptism and tells of one mightier coming after him.",
+     "from": 7,
+     "to": 12
+    },
+    {
+     "text": "Jesus comes from Galilee to Jordan, where John baptizes him, the Spirit of God descends like a dove, and a voice from heaven speaks.",
+     "from": 13,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Led by the Spirit into the wilderness, Jesus fasts forty days and forty nights and resists three temptations from the devil.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jesus departs into Galilee, dwells in Capernaum, begins preaching repentance, and calls Simon Peter, Andrew, James, and John to follow him.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "He goes about all Galilee teaching in synagogues, preaching the gospel of the kingdom, and healing great multitudes.",
+     "from": 23,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Seeing the multitudes, Jesus goes up into a mountain, sits down, and blesses the poor in spirit, the meek, the merciful, and the peacemakers.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He calls his disciples the salt of the earth and the light of the world, and says he came to fulfil the law and the prophets.",
+     "from": 13,
+     "to": 20
+    },
+    {
+     "text": "Jesus teaches his hearers about anger, adultery, swearing, resisting evil, and loving their enemies.",
+     "from": 21,
+     "to": 48
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Jesus instructs his disciples to give alms, pray, and fast in secret rather than to be seen of men, and gives them a pattern for prayer.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "He tells them to lay up treasures in heaven rather than on earth, saying no man can serve both God and mammon.",
+     "from": 19,
+     "to": 24
+    },
+    {
+     "text": "He bids them take no thought for food or raiment, pointing to the fowls of the air and the lilies of the field.",
+     "from": 25,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Jesus warns his hearers not to judge others, tells them to ask, seek, and knock, and speaks of the strait gate and narrow way.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He warns against false prophets known by their fruits and compares hearers who obey his sayings to a wise man who built on a rock.",
+     "from": 15,
+     "to": 27
+    },
+    {
+     "text": "When he finishes these sayings, the people are astonished at his doctrine.",
+     "from": 28,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Coming down from the mountain, Jesus cleanses a leper, heals a centurion's servant in Capernaum, cures Peter's wife's mother, and heals many others.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "He speaks to a scribe and a disciple about following him, then enters a ship and rebukes the winds and the sea during a tempest.",
+     "from": 18,
+     "to": 27
+    },
+    {
+     "text": "In the country of the Gergesenes, Jesus casts devils out of two men into a herd of swine, and the city asks him to depart.",
+     "from": 28,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "In his own city, Jesus heals a man sick of the palsy, calls Matthew from the receipt of custom, and eats with publicans and sinners.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "After answering John's disciples about fasting, he heals a woman with an issue of blood and raises the ruler's daughter.",
+     "from": 14,
+     "to": 26
+    },
+    {
+     "text": "Jesus gives sight to two blind men, casts a devil out of a dumb man, and teaches and heals through all the cities and villages.",
+     "from": 27,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Jesus calls his twelve disciples, names them, gives them power over unclean spirits and sickness, and sends them to the lost sheep of Israel.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "He warns them of councils, governors, and persecution, telling them not to fear those who kill only the body.",
+     "from": 16,
+     "to": 31
+    },
+    {
+     "text": "Jesus speaks of confessing him before men, taking up one's cross, and receiving a reward for giving a cup of cold water.",
+     "from": 32,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "John sends two disciples from prison to ask if Jesus is he that should come, and Jesus points to his works and speaks to the multitudes about John.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "He upbraids Chorazin, Bethsaida, and Capernaum for not repenting despite his mighty works.",
+     "from": 20,
+     "to": 24
+    },
+    {
+     "text": "Jesus prays to the Father and invites all that labour and are heavy laden to come unto him and take his yoke.",
+     "from": 25,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "When the Pharisees criticize his disciples for plucking corn on the sabbath, Jesus defends them and heals a man with a withered hand.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "After healing a blind and dumb man, Jesus answers the Pharisees who accuse him of casting out devils by Beelzebub.",
+     "from": 15,
+     "to": 37
+    },
+    {
+     "text": "He answers scribes and Pharisees seeking a sign, and identifies those who do his Father's will as his brother, sister, and mother.",
+     "from": 38,
+     "to": 50
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Sitting in a ship by the sea, Jesus speaks the parable of the sower and explains why he teaches in parables.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "He tells parables of the tares, the mustard seed, leaven, hidden treasure, a pearl of great price, and a net cast into the sea.",
+     "from": 24,
+     "to": 52
+    },
+    {
+     "text": "In his own country he teaches in their synagogue, where the people are offended in him.",
+     "from": 53,
+     "to": 58
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Herod hears of Jesus and recalls how he beheaded John the Baptist in prison at the request of Herodias's daughter.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Jesus departs to a desert place, heals the sick, and feeds five thousand men besides women and children with five loaves and two fishes.",
+     "from": 13,
+     "to": 21
+    },
+    {
+     "text": "Sending the disciples ahead by ship, Jesus walks on the sea, catches Peter when he begins to sink, and heals many in Gennesaret.",
+     "from": 22,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Jesus reproves scribes and Pharisees from Jerusalem for transgressing God's commandment by their tradition and teaches what defiles a man.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "In the coasts of Tyre and Sidon he heals the daughter of a woman of Canaan, then heals many near the sea of Galilee.",
+     "from": 21,
+     "to": 31
+    },
+    {
+     "text": "He feeds four thousand men besides women and children with seven loaves and a few little fishes, then sails to the coasts of Magdala.",
+     "from": 32,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Pharisees and Sadducees ask for a sign from heaven, and Jesus later warns his disciples against their leaven.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "In the coasts of Cæsarea Philippi, Simon Peter confesses Jesus as the Christ, and Jesus blesses him and speaks of his church.",
+     "from": 13,
+     "to": 20
+    },
+    {
+     "text": "Jesus tells his disciples he must suffer and be killed at Jerusalem and rise again, rebukes Peter, and speaks of taking up the cross.",
+     "from": 21,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "On a high mountain before Peter, James, and John, Jesus is transfigured, Moses and Elias appear, and a voice speaks from a bright cloud.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Descending, Jesus casts a devil out of a lunatic boy whom the disciples could not cure, noting this kind goes out only by prayer and fasting.",
+     "from": 14,
+     "to": 21
+    },
+    {
+     "text": "In Galilee he foretells his death and resurrection, and in Capernaum tells Peter to find tribute money in a fish's mouth.",
+     "from": 22,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "When the disciples ask who is greatest in the kingdom of heaven, Jesus sets a little child in the midst and warns against offending little ones.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He gives steps for dealing with a trespassing brother and speaks of two or three gathered in his name.",
+     "from": 15,
+     "to": 20
+    },
+    {
+     "text": "Answering Peter about forgiving seventy times seven, Jesus tells the parable of a king and an unmerciful servant.",
+     "from": 21,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Across Jordan in the coasts of Judæa, Jesus heals multitudes, answers the Pharisees about divorce, and blesses little children.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "A young man with great possessions asks how to have eternal life and goes away sorrowful when told to sell all and follow Jesus.",
+     "from": 16,
+     "to": 22
+    },
+    {
+     "text": "Jesus speaks of how hard it is for a rich man to enter heaven and promises rewards to those who forsake all for him.",
+     "from": 23,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Jesus tells a parable of labourers hired at different hours into a vineyard who all receive a penny.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Going up to Jerusalem, he foretells his betrayal and crucifixion, and answers the mother of Zebedee's children about seats in his kingdom.",
+     "from": 17,
+     "to": 28
+    },
+    {
+     "text": "Departing from Jericho with a great multitude, Jesus touches the eyes of two blind men, and they receive sight and follow him.",
+     "from": 29,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Approaching Jerusalem from Bethphage, Jesus rides an ass into the city while multitudes spread garments and branches and cry Hosanna.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He casts buyers and sellers out of the temple, heals the blind and lame there, and curses a barren fig tree on the way from Bethany.",
+     "from": 12,
+     "to": 22
+    },
+    {
+     "text": "In the temple, chief priests and elders question his authority, and Jesus tells parables of two sons and of wicked husbandmen.",
+     "from": 23,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Jesus speaks the parable of a king who made a marriage for his son and gathered guests from the highways.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He answers Pharisees and Herodians about tribute to Cæsar, Sadducees about the resurrection, and a lawyer about the great commandment.",
+     "from": 15,
+     "to": 40
+    },
+    {
+     "text": "Jesus asks the Pharisees whose son Christ is, and from that day no man dares ask him any more questions.",
+     "from": 41,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Speaking to the multitude and his disciples, Jesus tells them not to follow the works of the scribes and Pharisees.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He pronounces woes upon the scribes and Pharisees for hypocrisy, devouring widows' houses, blind guides, and tithing while omitting weightier matters.",
+     "from": 13,
+     "to": 33
+    },
+    {
+     "text": "Jesus foretells judgment upon that generation and laments over Jerusalem.",
+     "from": 34,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Sitting upon the mount of Olives, Jesus answers his disciples' questions about the temple's destruction, wars, famines, false prophets, and the end.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "He describes the darkening of sun and moon, the coming of the Son of man in the clouds, and the parable of the fig tree.",
+     "from": 29,
+     "to": 36
+    },
+    {
+     "text": "Comparing his coming to the days of Noe, Jesus charges his disciples to watch and be ready.",
+     "from": 37,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Jesus tells the parable of ten virgins who went forth to meet the bridegroom, five wise and five foolish.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "He speaks the parable of a man travelling into a far country who delivered talents to his servants.",
+     "from": 14,
+     "to": 30
+    },
+    {
+     "text": "He describes the Son of man coming in glory to separate all nations as a shepherd divides sheep from goats.",
+     "from": 31,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Chief priests and scribes plot against Jesus while a woman anoints his head in Bethany and Judas Iscariot covenants to betray him for thirty pieces of silver.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "At the passover supper, Jesus foretells his betrayal, gives bread and the cup to his disciples, and goes to Gethsemane to pray.",
+     "from": 17,
+     "to": 46
+    },
+    {
+     "text": "Judas betrays him with a kiss; Jesus is led to Caiaphas, questioned, smitten, and denied three times by Peter.",
+     "from": 47,
+     "to": 75
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Jesus is delivered to Pilate, Judas returns the thirty pieces of silver and hangs himself, and the crowd chooses Barabbas and demands Jesus's crucifixion.",
+     "from": 1,
+     "to": 26
+    },
+    {
+     "text": "Soldiers mock Jesus, Simon of Cyrene bears his cross to Golgotha, and Jesus is crucified between two thieves and yields up the ghost.",
+     "from": 27,
+     "to": 56
+    },
+    {
+     "text": "Joseph of Arimathæa lays Jesus's body in his own new tomb, and Pilate grants a watch to seal and guard the sepulchre.",
+     "from": 57,
+     "to": 66
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "At dawn on the first day of the week, Mary Magdalene and the other Mary find the stone rolled back by an angel and meet the risen Jesus.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The chief priests and elders bribe the soldiers to say the disciples stole the body by night.",
+     "from": 11,
+     "to": 15
+    },
+    {
+     "text": "The eleven disciples meet Jesus on a mountain in Galilee, where he commands them to teach and baptize all nations.",
+     "from": 16,
+     "to": 20
+    }
+   ]
+  }
+ ]
+}

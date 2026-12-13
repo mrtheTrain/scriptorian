@@ -1,0 +1,391 @@
+{
+ "volume": "ot",
+ "book": "1-kgs",
+ "summary": {
+  "text": "When David grows old, Solomon is anointed king and establishes his kingdom. Solomon asks the LORD for an understanding heart, builds and dedicates the temple and his house in Jerusalem, and receives the queen of Sheba, yet turns to strange gods in his old age. After Solomon dies, the kingdom divides between Rehoboam in Judah and Jeroboam over Israel, who sets up golden calves at Beth-el and Dan. Later kings follow, and Elijah the Tishbite prophesies drought, challenges Baal's prophets on mount Carmel, and hears a still small voice at Horeb. The book closes with Ahab's wars with Syria, Naboth's vineyard, and Ahab's death.",
+  "chapters": [
+   1,
+   2,
+   3,
+   6,
+   8,
+   10,
+   11,
+   12,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "King David is old, and Adonijah exalts himself to be king with Joab and Abiathar.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Nathan and Bath-sheba inform David, who swears that Solomon shall sit upon his throne.",
+     "from": 11,
+     "to": 31
+    },
+    {
+     "text": "Zadok the priest and Nathan anoint Solomon at Gihon, and Adonijah fears and catches hold on the horns of the altar.",
+     "from": 32,
+     "to": 53
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "David charges Solomon to keep the LORD's statutes and deal with Joab, Barzillai's sons, and Shimei, then David dies and is buried.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Solomon puts Adonijah to death for asking for Abishag, thrusts out Abiathar, and has Benaiah slay Joab and Shimei.",
+     "from": 13,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Solomon marries Pharaoh's daughter, and at Gibeon the LORD appears to him in a dream and grants him a wise and understanding heart, riches, and honour.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Two harlots bring a living child before Solomon, who calls for a sword to divide it and discerns the true mother.",
+     "from": 16,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Solomon's princes and twelve officers provide victuals for his household month by month.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Judah and Israel dwell safely, and Solomon's wisdom excels all the wisdom of the east and Egypt, with three thousand proverbs and a thousand and five songs.",
+     "from": 20,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Hiram king of Tyre agrees to send cedar and fir trees by sea to Solomon in exchange for wheat and oil.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Solomon raises a levy of thirty thousand men and hewers to prepare timber and great stones for the house of the LORD.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "In the fourth year of his reign, Solomon begins to build the house of the LORD, and the LORD promises to dwell among Israel if he obeys.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Solomon lines the house with cedar, builds the oracle and two cherubims overlaid with gold, and finishes the house in seven years.",
+     "from": 14,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Solomon builds his own house in thirteen years, along with the house of the forest of Lebanon and a house for Pharaoh's daughter.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Hiram of Tyre casts two pillars of brass, Jachin and Boaz, a molten sea, and ten bases, and Solomon makes the vessels of gold for the house of the LORD.",
+     "from": 13,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Solomon assembles the elders of Israel, the priests bring the ark into the oracle, and the glory of the LORD fills the house.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Solomon blesses Israel and kneels before the altar, praying that the LORD will hear when His people pray toward this house.",
+     "from": 12,
+     "to": 53
+    },
+    {
+     "text": "Solomon blesses the congregation, dedicates the house with peace offerings, and holds a feast with all Israel for fourteen days.",
+     "from": 54,
+     "to": 66
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The LORD appears to Solomon a second time, promising to establish his throne if he walks uprightly, or cast off the house if Israel forsakes Him.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Solomon gives Hiram twenty cities in Galilee, builds cities, raises a levy of bondservants, and sends a navy of ships from Ezion-geber.",
+     "from": 10,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The queen of Sheba comes to Jerusalem with hard questions, sees Solomon's wisdom and house, and gives him gold and spices.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Solomon receives six hundred threescore and six talents of gold yearly, makes a great throne of ivory, and gathers chariots and horsemen.",
+     "from": 14,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Solomon loves many strange women who turn away his heart after other gods, and the LORD says He will rend the kingdom from his son.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD stirs up Hadad the Edomite, Rezon of Damascus, and Jeroboam, to whom Ahijah the prophet gives ten pieces of a rent garment.",
+     "from": 14,
+     "to": 40
+    },
+    {
+     "text": "Solomon reigns forty years in Jerusalem, dies, and Rehoboam his son reigns in his stead.",
+     "from": 41,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "At Shechem, Israel asks Rehoboam to lighten their yoke, and he follows the young men's counsel and answers roughly.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Ten tribes rebel and make Jeroboam king over Israel, leaving only Judah and Benjamin with Rehoboam.",
+     "from": 16,
+     "to": 24
+    },
+    {
+     "text": "Jeroboam builds Shechem and Penuel and sets up two calves of gold in Beth-el and Dan.",
+     "from": 25,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "A man of God from Judah cries against Jeroboam's altar at Beth-el, the altar rends, and Jeroboam's withered hand is restored.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "An old prophet of Beth-el deceives the man of God into eating bread there, so a lion slays him on the way home.",
+     "from": 11,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Jeroboam's wife goes disguised to Ahijah at Shiloh, who foretells the death of her child and the rooting up of Israel.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Rehoboam reigns in Judah, where Shishak king of Egypt comes up against Jerusalem and takes the treasures of the LORD's house.",
+     "from": 21,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Abijam reigns wickedly in Judah, and Asa his son removes the idols and his mother Maachah from being queen.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Asa makes a league with Ben-hadad of Syria against Baasha king of Israel, and Nadab and Baasha reign over Israel.",
+     "from": 16,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Jehu prophesies against Baasha, and Zimri slays Elah and burns the king's house over himself when Omri besieges Tirzah.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Omri buys the hill of Samaria and builds Samaria, and his son Ahab marries Jezebel and serves Baal.",
+     "from": 21,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Elijah the Tishbite tells Ahab there shall be no dew nor rain, hides by the brook Cherith, and is fed by ravens.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "At Zarephath, a widow's barrel of meal and cruse of oil fail not, and Elijah raises her dead son to life.",
+     "from": 8,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "In the third year of famine, Elijah meets Obadiah and Ahab and gathers Israel and Baal's prophets to mount Carmel.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "Baal's prophets cry in vain until evening, then Elijah repairs the LORD's altar, pours water on it, and fire from the LORD consumes the sacrifice.",
+     "from": 21,
+     "to": 40
+    },
+    {
+     "text": "Elijah prays on Carmel until a little cloud rises from the sea and a great rain falls, and he runs before Ahab to Jezreel.",
+     "from": 41,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Jezebel threatens Elijah's life, so he flees to Beer-sheba and goes forty days to Horeb, the mount of God.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "After wind, earthquake, and fire, the LORD speaks to Elijah in a still small voice, sending him to anoint Hazael, Jehu, and Elisha.",
+     "from": 9,
+     "to": 18
+    },
+    {
+     "text": "Elijah casts his mantle upon Elisha, who leaves his oxen and follows him.",
+     "from": 19,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Ben-hadad king of Syria besieges Samaria, and a prophet tells Ahab the LORD will deliver the Syrians into his hand.",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "text": "Israel smites the Syrians again at Aphek, yet Ahab spares Ben-hadad and makes a covenant with him, which a prophet rebukes.",
+     "from": 23,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Naboth refuses to sell his vineyard to Ahab, so Jezebel writes letters in Ahab's name to have Naboth stoned.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Elijah meets Ahab in Naboth's vineyard and foretells evil upon Ahab's house, yet the LORD defers it when Ahab humbles himself.",
+     "from": 17,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Jehoshaphat king of Judah joins Ahab to fight for Ramoth-gilead, and Micaiah foretells Israel's defeat despite four hundred prophets.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "Ahab goes disguised into battle, is smitten by a bow drawn at a venture, and dies, and dogs lick his blood in Samaria.",
+     "from": 29,
+     "to": 40
+    },
+    {
+     "text": "Jehoshaphat reigns righteously in Judah, and Ahaziah succeeds Ahab in Israel and serves Baal.",
+     "from": 41,
+     "to": 53
+    }
+   ]
+  }
+ ]
+}

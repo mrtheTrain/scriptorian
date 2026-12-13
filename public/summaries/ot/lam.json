@@ -1,0 +1,106 @@
+{
+ "volume": "ot",
+ "book": "lam",
+ "summary": {
+  "text": "A mourner weeps over Jerusalem after Judah goes into captivity, describing a solitary city sitting like a widow while her adversaries triumph. He portrays the Lord covering the daughter of Zion in his anger, throwing down her strong holds, and bringing famine upon her children. Amid deep affliction, he remembers that the LORD's compassions fail not and are new every morning, urging the people to search their ways and turn again to him. The book closes with a prayer asking the LORD to remember their reproach, behold their fallen crown, and renew their days as of old.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The city sits solitary like a widow as Judah goes into captivity, and she weeps sore in the night with no comforter among her lovers.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Jerusalem calls on passersby to behold her sorrow from the LORD, confesses that she rebelled against his commandment, and asks him to look upon her distress.",
+     "from": 12,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The Lord in his anger covers the daughter of Zion with a cloud, throws down the strong holds of Judah, and swallows up all her palaces.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The speaker's eyes fail with tears for the destruction of his people, as young children swoon in the streets and the LORD fulfills his word.",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "text": "The wall of the daughter of Zion is urged to cry out to the Lord day and night and lift up hands for the children's lives.",
+     "from": 18,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "A man describes seeing affliction by the rod of God's wrath, shut in darkness, hedged about, and brought low in bitterness and gall.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "He recalls that the LORD's compassions fail not and are new every morning, saying it is good to wait quietly for the salvation of the LORD.",
+     "from": 21,
+     "to": 39
+    },
+    {
+     "text": "He urges the people to search their ways and turn again to the LORD, lamenting how enemies hunted him like a bird.",
+     "from": 40,
+     "to": 54
+    },
+    {
+     "text": "He tells how he called upon the LORD's name out of the low dungeon and was heard, asking the LORD to render a recompence to his enemies.",
+     "from": 55,
+     "to": 66
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The gold is become dim, the precious sons of Zion are esteemed as earthen pitchers, and her Nazarites, once purer than snow, are blacker than a coal in the streets.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Her prophets and priests, who shed the blood of the just, wander polluted with blood, yet Zion's punishment is accomplished while the iniquity of Edom will be visited.",
+     "from": 13,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The people ask the LORD to remember their reproach, telling how strangers possess their inheritance and they get their bread with peril of their lives.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Princes are hanged up, joy is ceased from their heart, the crown is fallen, and they ask the LORD to turn them and renew their days.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  }
+ ]
+}

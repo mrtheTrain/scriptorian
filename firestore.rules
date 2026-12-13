@@ -50,9 +50,10 @@ service cloud.firestore {
         allow create, update: if isOwner(userId)
           && request.resource.data.updatedAt == request.time
           && ((docId == 'ask'
-                && request.resource.data.keys().hasOnly(['enabled', 'acknowledged', 'updatedAt'])
+                && request.resource.data.keys().hasOnly(['enabled', 'acknowledged', 'history', 'updatedAt'])
                 && request.resource.data.enabled is bool
-                && request.resource.data.acknowledged is bool)
+                && request.resource.data.acknowledged is bool
+                && (!('history' in request.resource.data) || request.resource.data.history is bool))
               || (docId == 'study'
                 && request.resource.data.keys().hasOnly(['track', 'updatedAt'])
                 && request.resource.data.track is bool));
@@ -79,6 +80,23 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['count', 'updatedAt'])
           && request.resource.data.count == resource.data.count + 1
           && request.resource.data.updatedAt == request.time;
+      }
+
+      // A question asked of the companion and its answer (src/lib/askHistory.ts). The ref is a
+      // chapter ("bofm.alma.32") or a verse. Never changed once saved; the owner may delete it.
+      match /asks/{askId} {
+        allow read, delete: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && askId.matches('^[A-Za-z0-9]{1,40}$')
+          && request.resource.data.keys().hasOnly(['ref', 'heading', 'question', 'answer', 'paraphrased', 'createdAt'])
+          && request.resource.data.ref is string
+          && request.resource.data.ref.matches('^[a-z0-9-]{1,12}\\.[a-z0-9-]{1,20}\\.[0-9]{1,3}(\\.[0-9]{1,3})?$')
+          && shortString(request.resource.data.heading, 200)
+          && shortString(request.resource.data.question, 500)
+          && shortString(request.resource.data.answer, 20000)
+          && request.resource.data.paraphrased is list
+          && request.resource.data.paraphrased.size() <= 50
+          && request.resource.data.createdAt == request.time;
       }
 
       // Questions asked of the companion per day (local date). A courtesy limit: counts only

@@ -1,0 +1,556 @@
+{
+ "volume": "ot",
+ "book": "deut",
+ "summary": {
+  "text": "In the plains of Moab east of Jordan, Moses recounts Israel's journey from Horeb, their rebellion at Kadesh-barnea, and their victories over Sihon and Og. He rehearses the ten commandments, commands Israel to love the LORD with all their heart, and sets forth statutes for worship, judges, kings, warfare, and daily life in Canaan. Moses sets blessings and curses before them on mount Gerizim and mount Ebal, renews the covenant, and appoints Joshua to lead Israel across Jordan. After teaching Israel a song and blessing the twelve tribes, Moses ascends mount Nebo, views the land, and dies in Moab.",
+  "chapters": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   12,
+   16,
+   17,
+   27,
+   28,
+   29,
+   31,
+   32,
+   33,
+   34
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "On this side Jordan in the fortieth year, Moses speaks to Israel, recalling the LORD's command to leave Horeb and how Moses appointed judges over the tribes.",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "text": "Moses reminds them of sending spies from Kadesh-barnea, the people's rebellion, and the LORD's oath that none of that generation but Caleb would see the land, and that Joshua would lead Israel in.",
+     "from": 19,
+     "to": 40
+    },
+    {
+     "text": "Moses recalls how Israel presumed to fight the Amorites without the LORD and was chased from Seir to Hormah.",
+     "from": 41,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Moses recounts passing by the children of Esau and Moab without meddling with them, and crossing the brook Zered after thirty-eight years.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Moses tells how the LORD forbade contending with Ammon, and delivered Sihon king of Heshbon into Israel's hand.",
+     "from": 16,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Moses recalls defeating Og king of Bashan, taking sixty fenced cities, and giving the land east of Jordan to Reuben, Gad, and half Manasseh.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Moses charges those tribes to go armed before their brethren, and tells how the LORD forbade Moses to cross Jordan, bidding him view it from Pisgah.",
+     "from": 18,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Moses exhorts Israel to keep the statutes of the LORD without adding or diminishing, remembering what they saw at Baal-peor and Horeb.",
+     "from": 1,
+     "to": 24
+    },
+    {
+     "text": "Moses warns that making graven images will bring scattering among the nations, yet promises the LORD will be merciful if they seek him.",
+     "from": 25,
+     "to": 40
+    },
+    {
+     "text": "Moses severs three cities of refuge on the east side of Jordan and introduces the law set before Israel.",
+     "from": 41,
+     "to": 49
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Moses calls all Israel, reminds them of the covenant made in Horeb, and repeats the ten commandments spoken by the LORD out of the fire.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Moses recalls the people's fear at hearing God's voice and their request that Moses hear all the LORD says and speak it to them.",
+     "from": 22,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Moses declares that the LORD our God is one LORD, and commands Israel to love him with all their heart and teach his words to their children.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Moses warns Israel not to forget the LORD when they enjoy cities, houses, and vineyards they did not build, and bids them tell their sons how God brought them from Egypt.",
+     "from": 10,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Moses commands Israel to destroy the seven nations in Canaan, break down their altars, and make no marriages or covenants with them.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Moses promises the LORD will bless and multiply Israel and drive out the nations little by little so beasts do not increase.",
+     "from": 12,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Moses reminds Israel that the LORD humbled them forty years in the wilderness with manna so they might know man lives by the LORD's word.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Moses describes the good land they are entering and warns them not to forget the LORD when they are full and rich.",
+     "from": 7,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Moses tells Israel they are crossing Jordan not for their own righteousness, and recalls how they provoked the LORD at Horeb with the molten calf.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Moses reminds them of their rebellions at Taberah, Massah, Kibroth-hattaavah, and Kadesh-barnea, and how he fell down before the LORD forty days and prayed for them.",
+     "from": 22,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Moses tells how the LORD wrote the ten commandments on two new tables of stone, and how Aaron died and Eleazar ministered in his stead.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Moses asks Israel to fear the LORD, walk in his ways, love him, and love the stranger.",
+     "from": 12,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Moses recalls what the LORD did to Pharaoh and to Dathan and Abiram, and contrasts the land watered by the rain of heaven with Egypt.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Moses bids them lay up God's words in their heart, and sets before them a blessing on mount Gerizim and a curse on mount Ebal.",
+     "from": 18,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Moses commands destroying Canaanite altars and bringing burnt offerings and tithes only to the place the LORD chooses.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Moses permits eating flesh in all their gates while forbidding eating blood, and warns against inquiring after the gods of the nations.",
+     "from": 15,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Moses commands putting to death any prophet, dreamer, brother, son, daughter, wife, or friend who entices Israel to serve other gods.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Moses commands inquiring diligently and destroying any Israelite city that turns aside to serve other gods.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Moses forbids cutting themselves for the dead and lists which beasts, fishes, and fowls are clean or unclean to eat.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Moses commands tithing the increase yearly and bringing a tithe every third year for the Levite, stranger, fatherless, and widow.",
+     "from": 22,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Moses commands releasing debts every seventh year and lending freely to the poor brother.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Moses commands freeing Hebrew servants in the seventh year with gifts, and sanctifying firstling males of herd and flock.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Moses commands keeping the passover, the feast of weeks, and the feast of tabernacles at the place the LORD chooses.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Moses commands appointing judges and officers in all gates to judge justly without bribes, and forbids planting groves or setting up images.",
+     "from": 18,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "Moses commands stoning any man or woman who worships other gods, upon the testimony of two or three witnesses.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Moses directs hard controversies to the priests and judge at the chosen place, and gives laws for a future king to write and read the law.",
+     "from": 8,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Moses states the portion of the priests and Levites, who have no inheritance among Israel.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Moses forbids divination, witchcraft, and necromancy, and promises the LORD will raise up a Prophet like unto Moses.",
+     "from": 9,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "Moses commands setting apart three cities of refuge for accidental manslayers, and delivering wilful murderers to the avenger of blood.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Moses forbids moving a neighbour's landmark and requires two or three witnesses to establish any matter.",
+     "from": 14,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "Moses gives rules for war, exempting men with new houses, vineyards, betrothed wives, or fearful hearts.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Moses instructs Israel to offer peace to distant cities before besieging them, and to spare fruit trees during a siege.",
+     "from": 10,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Moses gives the ceremony for an unsolved murder found in a field, and laws for captive wives and the firstborn's double portion.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "Moses gives the law for a stubborn and rebellious son, and commands burying anyone hanged on a tree before night.",
+     "from": 18,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Moses commands returning a brother's stray beast, wearing distinct men's and women's garments, sparing a mother bird, and making battlements on roofs.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Moses gives laws concerning accusations against a wife, adultery, betrothed damsels, and marriage with a father's wife.",
+     "from": 13,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Moses states who may not enter the congregation of the LORD, and commands keeping the camp clean.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Moses forbids delivering up escaped servants, forbids usury to a brother, requires keeping vows, and allows eating grapes or corn in a neighbour's field.",
+     "from": 15,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Moses gives laws for divorce, exempts a newly married man from war for one year, and forbids taking millstones in pledge.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Moses commands justice for hired servants, strangers, fatherless, and widows, and bids Israel leave forgotten sheaves, olives, and grapes for them.",
+     "from": 8,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "Moses limits judicial stripes to forty, forbids muzzling the ox treading corn, and gives the law for raising up seed to a dead brother.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Moses forbids diverse weights and measures, and commands blotting out the remembrance of Amalek.",
+     "from": 11,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "Moses commands bringing a basket of firstfruits to the priest and confessing how the LORD brought Israel out of Egypt.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Moses gives the prayer after the third-year tithe and declares that the LORD has avouched Israel to be his peculiar people.",
+     "from": 12,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "Moses and the elders command Israel to set up plastered stones on mount Ebal and write all the words of the law upon them.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Moses appoints six tribes on mount Gerizim to bless and six on mount Ebal to curse, with twelve curses spoken by the Levites.",
+     "from": 11,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "Moses promises blessings in city, field, basket, and battle if Israel hearkens diligently to the voice of the LORD.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Moses warns of curses, pestilence, drought, defeat, madness, and siege if Israel does not obey.",
+     "from": 15,
+     "to": 57
+    },
+    {
+     "text": "Moses warns that the LORD will scatter them among all people and bring them back into Egypt in ships.",
+     "from": 58,
+     "to": 68
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "Moses calls all Israel in Moab, recalls their forty years in the wilderness without worn clothes or shoes, and renews the covenant.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Moses warns against turning to idols, saying the LORD will root them out in anger, and declares that the secret things belong unto the LORD our God.",
+     "from": 16,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "Moses promises that when Israel returns to the LORD from captivity, he will gather them and circumcise their heart.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Moses tells them the commandment is not hidden or far off, and sets before them life and death, urging them to choose life.",
+     "from": 11,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "Moses, now an hundred and twenty years old, encourages Israel and Joshua, and delivers the written law to the priests to read every seven years.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD tells Moses his death is near, commissions Joshua, and bids Moses write a song as a witness against Israel.",
+     "from": 14,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "Moses speaks his song before the congregation, declaring the LORD's perfection, Israel's forgetfulness, and the LORD's judgment and mercy.",
+     "from": 1,
+     "to": 43
+    },
+    {
+     "text": "Moses finishes speaking all these words to Israel, and the LORD bids him ascend mount Nebo to view Canaan and die as Aaron did.",
+     "from": 44,
+     "to": 52
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Before his death, Moses blesses the children of Israel tribe by tribe, naming Reuben, Judah, Levi, Benjamin, Joseph, Zebulun, and Issachar.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Moses continues blessing Gad, Dan, Naphtali, and Asher, and praises the God of Jeshurun who rides upon the heaven.",
+     "from": 20,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "Moses goes up from the plains of Moab unto mount Nebo, where the LORD shows him all the land of promise.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Moses dies in Moab at an hundred and twenty years old, and is buried in a valley over against Beth-peor; no man knows his sepulchre, and Israel weeps for him thirty days.",
+     "from": 5,
+     "to": 8
+    },
+    {
+     "text": "Joshua is full of the spirit of wisdom, and there arose not a prophet since in Israel like unto Moses.",
+     "from": 9,
+     "to": 12
+    }
+   ]
+  }
+ ]
+}

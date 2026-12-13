@@ -1,0 +1,854 @@
+{
+ "volume": "ot",
+ "book": "ex",
+ "summary": {
+  "text": "The children of Israel multiply in Egypt and are put to hard bondage until Moses is drawn from the river and flees to Midian. God speaks to Moses from a burning bush, sends ten plagues upon Egypt through Moses and Aaron, and institutes the passover before Israel departs. The LORD parts the Red sea for Israel, sustains them with manna and water in the wilderness, and gives the ten commandments and laws at mount Sinai. After the people make a golden calf and Moses intercedes, Israel builds the tabernacle and ark as the LORD commanded, and his glory fills the tabernacle.",
+  "chapters": [
+   1,
+   2,
+   3,
+   7,
+   12,
+   14,
+   16,
+   19,
+   20,
+   25,
+   32,
+   35,
+   40
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The sons of Israel come into Egypt and multiply exceedingly after Joseph and all his generation die.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "A new king arises over Egypt who fears Israel's numbers and sets taskmasters over them to afflict them.",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "text": "The king commands the Hebrew midwives Shiphrah and Puah to kill every newborn son, but they fear God and save the men children.",
+     "from": 15,
+     "to": 21
+    },
+    {
+     "text": "Pharaoh charges all his people to cast every newborn Hebrew son into the river.",
+     "from": 22,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "A Levite woman hides her son three months, lays him in an ark of bulrushes by the river, and Pharaoh's daughter adopts and names him Moses.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "When grown, Moses slays an Egyptian smiting a Hebrew, flees from Pharaoh into Midian, and helps the seven daughters of a priest at a well.",
+     "from": 11,
+     "to": 20
+    },
+    {
+     "text": "Moses dwells with Reuel, marries Zipporah, and has a son named Gershom.",
+     "from": 21,
+     "to": 22
+    },
+    {
+     "text": "The king of Egypt dies, the children of Israel sigh under bondage, and God hears their groaning and remembers his covenant.",
+     "from": 23,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Moses keeps Jethro's flock at Horeb, where the angel of the LORD appears to him in a flame of fire out of a bush.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD tells Moses he has seen Israel's affliction and sends him to Pharaoh to bring the people out of Egypt.",
+     "from": 7,
+     "to": 12
+    },
+    {
+     "text": "God reveals his name \"I AM THAT I AM\" to Moses and tells him what to say to the elders of Israel.",
+     "from": 13,
+     "to": 18
+    },
+    {
+     "text": "God promises to smite Egypt with wonders so Pharaoh will let Israel go, and says the Israelites shall spoil the Egyptians.",
+     "from": 19,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The LORD gives Moses signs with his rod turning into a serpent, his leprous hand, and water turning to blood.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Moses says he is slow of speech, and the LORD appoints his brother Aaron to be his spokesman.",
+     "from": 10,
+     "to": 17
+    },
+    {
+     "text": "Moses takes Zipporah and his sons toward Egypt, and Zipporah circumcises her son at an inn.",
+     "from": 18,
+     "to": 26
+    },
+    {
+     "text": "Aaron meets Moses at the mount of God, and together they gather the elders of Israel, who believe and worship.",
+     "from": 27,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Moses and Aaron ask Pharaoh to let Israel hold a feast in the wilderness, and Pharaoh refuses and increases their labour.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Pharaoh commands the taskmasters to withhold straw while demanding the same daily tale of bricks.",
+     "from": 10,
+     "to": 18
+    },
+    {
+     "text": "The Hebrew officers complain to Moses and Aaron, and Moses asks the LORD why he has not delivered his people.",
+     "from": 19,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The LORD promises Moses he will bring Israel out of Egypt with a stretched out arm, though the people hearken not for anguish.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD commands Moses to speak to Pharaoh again, and Moses objects that he is of uncircumcised lips.",
+     "from": 10,
+     "to": 13
+    },
+    {
+     "text": "The heads of the fathers' houses of Reuben, Simeon, and Levi are recorded down to Moses and Aaron.",
+     "from": 14,
+     "to": 27
+    },
+    {
+     "text": "The LORD repeats his charge to Moses to speak all that he tells him unto Pharaoh.",
+     "from": 28,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The LORD tells Moses he will harden Pharaoh's heart and multiply signs in Egypt, and Moses is eighty years old.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Aaron casts down his rod before Pharaoh and it becomes a serpent, swallowing the magicians' rods, yet Pharaoh's heart is hardened.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "At the LORD's command Aaron smites the waters of the river, turning them to blood so the fish die and Egyptians dig for water.",
+     "from": 14,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Aaron stretches his hand over the waters and brings frogs over Egypt; Pharaoh asks Moses to entreat the LORD, then hardens his heart.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Aaron smites the dust, turning it into lice throughout Egypt, and the magicians say it is the finger of God.",
+     "from": 16,
+     "to": 19
+    },
+    {
+     "text": "The LORD sends swarms of flies upon Egypt while severing the land of Goshen, and Pharaoh again refuses to let Israel go.",
+     "from": 20,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The LORD sends a grievous murrain upon the cattle of Egypt while sparing Israel's cattle, yet Pharaoh hardens his heart.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Moses sprinkles handfuls of ashes toward heaven, bringing boils upon man and beast throughout Egypt.",
+     "from": 8,
+     "to": 12
+    },
+    {
+     "text": "Moses stretches his rod toward heaven, and the LORD sends thunder, hail, and fire, sparing only the land of Goshen.",
+     "from": 13,
+     "to": 26
+    },
+    {
+     "text": "Pharaoh confesses he has sinned, Moses spreads his hands to stop the hail, and Pharaoh hardens his heart again.",
+     "from": 27,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Moses stretches his rod over Egypt, and an east wind brings locusts that eat every herb and tree left by the hail.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Pharaoh asks forgiveness, the LORD drives the locusts into the Red sea with a west wind, and Pharaoh's heart remains hard.",
+     "from": 16,
+     "to": 20
+    },
+    {
+     "text": "Moses stretches his hand toward heaven, bringing thick darkness over Egypt for three days while Israel has light.",
+     "from": 21,
+     "to": 23
+    },
+    {
+     "text": "Pharaoh offers to let the people go without their flocks, Moses refuses, and Pharaoh warns Moses not to see his face again.",
+     "from": 24,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The LORD tells Moses he will bring one more plague upon Pharaoh, and bids the people borrow jewels of silver and gold.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Moses warns Pharaoh that all the firstborn in Egypt shall die at midnight while Israel is spared, and goes out in great anger.",
+     "from": 4,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The LORD institutes the passover lamb and the feast of unleavened bread, commanding Israel to put blood on their door posts.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "At midnight the LORD smites all the firstborn of Egypt, and Pharaoh calls Moses and Aaron by night to send Israel out.",
+     "from": 29,
+     "to": 36
+    },
+    {
+     "text": "The children of Israel journey from Rameses to Succoth, six hundred thousand men beside children, after four hundred and thirty years.",
+     "from": 37,
+     "to": 42
+    },
+    {
+     "text": "The LORD gives Moses and Aaron the ordinance of the passover, forbidding any uncircumcised person to eat thereof.",
+     "from": 43,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The LORD commands Moses to sanctify all the firstborn of man and beast and keep the feast of unleavened bread.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "God leads the people by the way of the wilderness of the Red sea, and Moses takes the bones of Joseph with him.",
+     "from": 17,
+     "to": 19
+    },
+    {
+     "text": "The LORD goes before them by day in a pillar of a cloud and by night in a pillar of fire.",
+     "from": 20,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Pharaoh pursues Israel with his chariots to the Red sea, and the people cry out in fear to Moses.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD bids Moses stretch out his hand over the sea, divides the waters, and Israel walks through on dry ground.",
+     "from": 15,
+     "to": 22
+    },
+    {
+     "text": "The Egyptians follow into the sea, the LORD troubles their host, and Moses stretches his hand so the waters return and drown them.",
+     "from": 23,
+     "to": 28
+    },
+    {
+     "text": "Israel walks on dry land in the midst of the sea, sees the dead Egyptians, and fears and believes the LORD and Moses.",
+     "from": 29,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Moses and the children of Israel sing a song unto the LORD for his triumph over Pharaoh's chariots and host in the sea.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Miriam the prophetess takes a timbrel, and all the women go out after her with timbrels and dances.",
+     "from": 20,
+     "to": 21
+    },
+    {
+     "text": "In the wilderness of Shur the people find bitter water at Marah, and the LORD shows Moses a tree that makes it sweet, then brings them to Elim.",
+     "from": 22,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "In the wilderness of Sin the congregation murmurs for bread, and the LORD promises quails at even and bread from heaven in the morning.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Quails cover the camp at even, and in the morning a small round thing called manna lies on the ground for each man to gather.",
+     "from": 13,
+     "to": 21
+    },
+    {
+     "text": "Moses instructs them to gather double on the sixth day for the sabbath, and commands Aaron to lay up an omer of manna before the LORD.",
+     "from": 22,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "At Rephidim the people chide Moses for water, and Moses smites the rock in Horeb with his rod so water comes out.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Amalek fights with Israel at Rephidim, and Joshua leads the men while Aaron and Hur hold up Moses' hands until Amalek is discomfited.",
+     "from": 8,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "Jethro priest of Midian brings Zipporah, Gershom, and Eliezer to Moses in the wilderness, rejoices at what the LORD did, and offers sacrifices.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Seeing Moses judge the people alone from morning to evening, Jethro counsels him to appoint able men as rulers over smaller groups.",
+     "from": 13,
+     "to": 23
+    },
+    {
+     "text": "Moses hearkens to Jethro, chooses able men to judge the smaller matters, and Jethro departs to his own land.",
+     "from": 24,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "In the third month Israel camps before mount Sinai, and the LORD promises they shall be a peculiar treasure if they keep his covenant.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD bids Moses sanctify the people and set bounds around the mount before he comes down on the third day.",
+     "from": 9,
+     "to": 15
+    },
+    {
+     "text": "On the third day thunders, lightnings, a thick cloud, and a trumpet sound on mount Sinai, and the LORD calls Moses to the top.",
+     "from": 16,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "God speaks all these words, commanding Israel to have no other gods, make no graven images, not take his name in vain, and keep the sabbath.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "God commands them to honour father and mother, and not to kill, commit adultery, steal, bear false witness, or covet.",
+     "from": 12,
+     "to": 17
+    },
+    {
+     "text": "The people stand afar off from the thunderings and ask Moses to speak with them instead of God, and the LORD gives laws for altars.",
+     "from": 18,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The LORD sets judgments before Moses concerning Hebrew servants, manslayers, and those who smite or curse their parents.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "The LORD gives laws for injuries in strife, masters smiting servants, and an ox that gores a man or woman.",
+     "from": 18,
+     "to": 32
+    },
+    {
+     "text": "The LORD states the restitution required when a pit is left open or one ox hurts another.",
+     "from": 33,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "The LORD gives judgments for theft of oxen, sheep, or goods, and for damage by grazing beasts or fire.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD sets rules for goods or beasts kept in trust, borrowing, seducing a maid, witchcraft, and sacrificing to false gods.",
+     "from": 7,
+     "to": 20
+    },
+    {
+     "text": "The LORD forbids vexing strangers, widows, or orphans, forbids taking usury, and commands giving the firstborn and avoiding torn flesh.",
+     "from": 21,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "The LORD forbids false reports, bribes, and oppressing strangers, and commands letting the land rest every seventh year and keeping the sabbath.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "The LORD commands keeping three yearly feasts: unleavened bread, harvest, and ingathering.",
+     "from": 14,
+     "to": 19
+    },
+    {
+     "text": "The LORD promises to send an Angel before Israel to bring them into the land of the Canaanites and drive out their enemies.",
+     "from": 20,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Moses tells the people the LORD's words, builds an altar with twelve pillars, and sprinkles blood on the altar and the people.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Moses, Aaron, Nadab, Abihu, and seventy elders go up and see the God of Israel, and eat and drink.",
+     "from": 9,
+     "to": 11
+    },
+    {
+     "text": "Moses leaves Aaron and Hur in charge, ascends into the cloud on mount Sinai, and remains there forty days and forty nights.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "The LORD bids Moses take a willing offering of gold, silver, brass, cloth, skins, wood, oil, spices, and stones to make a sanctuary.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD gives the pattern for the ark of shittim wood overlaid with gold, the mercy seat, and two cherubims.",
+     "from": 10,
+     "to": 22
+    },
+    {
+     "text": "The LORD describes the table of shewbread with its vessels and the golden candlestick with seven lamps.",
+     "from": 23,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "The LORD instructs Moses how to make the ten curtains of the tabernacle and the curtains of goats' hair.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The LORD gives dimensions for the boards of shittim wood, silver sockets, and bars for the tabernacle.",
+     "from": 15,
+     "to": 30
+    },
+    {
+     "text": "The LORD describes the veil separating the holy place from the most holy, and the hanging for the tent door.",
+     "from": 31,
+     "to": 37
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "The LORD gives the pattern for the altar of burnt offering made of shittim wood overlaid with brass.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD describes the court of the tabernacle with its hangings of fine twined linen and pillars.",
+     "from": 9,
+     "to": 19
+    },
+    {
+     "text": "The LORD commands the people to bring pure olive oil for Aaron and his sons to burn the lamps continually.",
+     "from": 20,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "The LORD tells Moses to set apart Aaron and his sons Nadab, Abihu, Eleazar, and Ithamar for the priest's office, and make holy garments.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD describes the ephod with onyx stones and the breastplate of judgment set with twelve precious stones and the Urim and Thummim.",
+     "from": 6,
+     "to": 30
+    },
+    {
+     "text": "The LORD gives instructions for the robe of the ephod, the golden plate upon the mitre, and garments for Aaron's sons.",
+     "from": 31,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "The LORD tells Moses how to consecrate Aaron and his sons with washing, garments, anointing oil, a bullock, and two rams.",
+     "from": 1,
+     "to": 28
+    },
+    {
+     "text": "The LORD commands seven days of consecration for the priests and the altar.",
+     "from": 29,
+     "to": 37
+    },
+    {
+     "text": "The LORD commands two lambs to be offered every day continually, and promises to dwell among Israel and be their God.",
+     "from": 38,
+     "to": 46
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "The LORD describes the golden altar of incense to stand before the veil and commands Aaron to burn sweet incense morning and evening.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD appoints a half shekel ransom for every numbered Israelite and describes the laver of brass for washing.",
+     "from": 11,
+     "to": 21
+    },
+    {
+     "text": "The LORD gives the recipes for the holy anointing oil and the pure perfume incense, forbidding common use.",
+     "from": 22,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "The LORD fills Bezaleel of Judah and Aholiab of Dan with wisdom to make the tabernacle, ark, and holy garments.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD commands Israel to keep his sabbaths as a sign forever, and gives Moses two tables of testimony written with the finger of God.",
+     "from": 12,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "When Moses delays on the mount, the people gather to Aaron, who makes a molten calf from their golden earrings and proclaims a feast.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD tells Moses what the people have done, and Moses entreats the LORD to turn from his fierce wrath.",
+     "from": 7,
+     "to": 14
+    },
+    {
+     "text": "Moses comes down with Joshua, sees the calf and dancing, breaks the two tables, burns the calf, and the Levites slay about three thousand men at his word.",
+     "from": 15,
+     "to": 29
+    },
+    {
+     "text": "Moses returns to the LORD to make an atonement for the people's sin, and the LORD plagues the people.",
+     "from": 30,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "The LORD tells Moses to depart toward Canaan with his angel, refusing to go in the midst of the stiffnecked people, and the people mourn.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Moses pitches the tabernacle of the congregation outside the camp, where the LORD speaks to him face to face as a man to his friend.",
+     "from": 7,
+     "to": 11
+    },
+    {
+     "text": "Moses asks the LORD to go with them and show him his glory, and the LORD promises to place Moses in a clift of the rock.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "Moses hews two new tables of stone and goes up mount Sinai, where the LORD proclaims his name and mercy.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD makes a covenant with Israel, forbidding covenants with the inhabitants of the land and repeating laws of feasts and offerings.",
+     "from": 10,
+     "to": 26
+    },
+    {
+     "text": "Moses stays forty days without bread or water, writes the ten commandments on the tables, and his face shines when he descends.",
+     "from": 27,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "Moses gathers the congregation, repeats the sabbath law, and invites every willing heart to bring offerings for the tabernacle.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Men and women with willing hearts bring jewels of gold, linen, skins, wood, spices, and stones, and wise hearted women spin.",
+     "from": 20,
+     "to": 29
+    },
+    {
+     "text": "Moses tells the people that the LORD has called Bezaleel and Aholiab to lead the work and teach others.",
+     "from": 30,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "Bezaleel, Aholiab, and every wise hearted man begin the work, and the people bring more than enough so Moses restrains them.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The workmen make the ten curtains of fine twined linen, the curtains of goats' hair, and the coverings of rams' and badgers' skins.",
+     "from": 8,
+     "to": 19
+    },
+    {
+     "text": "They make the boards of shittim wood, the silver sockets, the bars, the veil, and the hanging for the tent door.",
+     "from": 20,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "s": [
+    {
+     "text": "Bezaleel makes the ark of shittim wood overlaid with gold, the mercy seat, and the two cherubims.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He makes the table of shewbread with its dishes and spoons, and the pure gold candlestick with its seven lamps.",
+     "from": 10,
+     "to": 24
+    },
+    {
+     "text": "He makes the golden altar of incense, the holy anointing oil, and the pure incense of sweet spices.",
+     "from": 25,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "s": [
+    {
+     "text": "Bezaleel makes the altar of burnt offering of shittim wood and brass, and the laver of brass from the women's lookingglasses.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He makes the court of the tabernacle with its hangings of fine twined linen, pillars, and brass sockets.",
+     "from": 9,
+     "to": 20
+    },
+    {
+     "text": "The sum of the tabernacle is counted by the hand of Ithamar, and the gold, silver, and brass of the offering are reckoned, the silver from the half shekel of the numbered men.",
+     "from": 21,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "s": [
+    {
+     "text": "The workmen make the holy garments for Aaron: the ephod, the breastplate with twelve stones, the robe, the coats, and the golden plate.",
+     "from": 1,
+     "to": 31
+    },
+    {
+     "text": "All the work of the tabernacle is finished and brought to Moses, who sees they have done as the LORD commanded and blesses them.",
+     "from": 32,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "s": [
+    {
+     "text": "The LORD commands Moses to set up the tabernacle on the first day of the first month, and anoint it and Aaron and his sons.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Moses sets up the tabernacle, places the ark, table, candlestick, altars, and laver in order, and finishes the work.",
+     "from": 16,
+     "to": 33
+    },
+    {
+     "text": "A cloud covers the tent of the congregation and the glory of the LORD fills the tabernacle, and Israel journeys only when the cloud is taken up.",
+     "from": 34,
+     "to": 38
+    }
+   ]
+  }
+ ]
+}

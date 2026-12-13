@@ -1,0 +1,542 @@
+{
+ "volume": "ot",
+ "book": "josh",
+ "summary": {
+  "text": "After Moses dies, the LORD commands Joshua to lead Israel across Jordan into Canaan. Joshua sends spies to Jericho, where Rahab hides them, and Israel crosses Jordan on dry ground. They compass Jericho until its walls fall, overcome Ai after Achan is judged, make peace with Gibeon, and defeat kings in the south and north. Joshua divides the land among the tribes of Israel, sets apart cities of refuge and cities for the Levites, and sends the eastern tribes home. Before he dies, Joshua gathers Israel at Shechem, recounts the LORD's works, and renews the covenant with the people.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   13,
+   14,
+   20,
+   21,
+   22,
+   24
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "After Moses dies, the LORD commands Joshua to arise and go over Jordan with all Israel into the land He gives them.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Joshua commands the officers to prepare victuals, and he reminds the Reubenites, the Gadites, and half the tribe of Manasseh to help their brethren.",
+     "from": 10,
+     "to": 15
+    },
+    {
+     "text": "The people answer Joshua, promising to obey him as they obeyed Moses.",
+     "from": 16,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Joshua sends two men from Shittim to view the land and Jericho, and they lodge in the house of Rahab.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "On the roof, Rahab tells the spies she knows the LORD hath given them the land, and asks them to spare her father's house when the LORD gives them the land.",
+     "from": 8,
+     "to": 14
+    },
+    {
+     "text": "She lets them down by a cord through the window and binds a scarlet line in the window as a token.",
+     "from": 15,
+     "to": 21
+    },
+    {
+     "text": "The two men hide in the mountain three days and return to tell Joshua that the LORD hath delivered all the land into their hands.",
+     "from": 22,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Joshua and all the children of Israel come to Jordan, and the officers command the people to follow the ark of the covenant.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD tells Joshua He will magnify him in the sight of all Israel, and Joshua tells the people the waters of Jordan shall be cut off.",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "text": "When the priests bearing the ark dip their feet in the brim of Jordan, the waters stand up upon an heap and Israel passes over on dry ground.",
+     "from": 14,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "After all the people pass over Jordan, the LORD commands Joshua to take twelve men, one of every tribe, to carry twelve stones from Jordan.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Joshua also sets up twelve stones in the midst of Jordan where the priests stood with the ark.",
+     "from": 9,
+     "to": 14
+    },
+    {
+     "text": "The LORD commands the priests to come up out of Jordan, and the waters return unto their place.",
+     "from": 15,
+     "to": 18
+    },
+    {
+     "text": "Israel comes up out of Jordan on the tenth day of the first month and encamps in Gilgal, where Joshua pitches the twelve stones.",
+     "from": 19,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "When the kings of the Amorites and the Canaanites hear that the LORD dried up Jordan, their heart melts.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "The LORD commands Joshua to circumcise the children of Israel at Gilgal, because those born in the wilderness had not been circumcised.",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "text": "Israel keeps the passover in the plains of Jericho and eats the old corn of the land, and the manna ceases.",
+     "from": 10,
+     "to": 12
+    },
+    {
+     "text": "Near Jericho, a man with a drawn sword appears to Joshua as captain of the host of the LORD, and Joshua falls on his face to worship.",
+     "from": 13,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Jericho is straitly shut up, and the LORD tells Joshua that the armed men and seven priests with trumpets shall compass the city.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Joshua commands the priests and people to compass Jericho once a day for six days without shouting.",
+     "from": 6,
+     "to": 14
+    },
+    {
+     "text": "On the seventh day they compass the city seven times, the priests blow the trumpets, the people shout, and the wall falls down flat.",
+     "from": 15,
+     "to": 21
+    },
+    {
+     "text": "Joshua sends the two spies to bring out Rahab and her kindred, and Israel burns Jericho while putting the silver, gold, brass, and iron into the treasury.",
+     "from": 22,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Achan takes of the accursed thing, so when Joshua sends men to Ai, the men of Ai smite them and Israel flees.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Joshua rends his clothes and falls before the ark, and the LORD tells him Israel hath sinned and taken of the accursed thing.",
+     "from": 6,
+     "to": 15
+    },
+    {
+     "text": "Joshua brings Israel by tribes, households, and men until Achan is taken and confesses he took a Babylonish garment, silver, and a wedge of gold.",
+     "from": 16,
+     "to": 21
+    },
+    {
+     "text": "Israel brings Achan, his sons and daughters, and all he has to the valley of Achor, where they stone him and burn them with fire.",
+     "from": 22,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The LORD tells Joshua not to fear and to set an ambush behind Ai.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Joshua and his people draw the men of Ai out of the city while the ambush enters and sets Ai on fire.",
+     "from": 9,
+     "to": 22
+    },
+    {
+     "text": "Israel smites the inhabitants of Ai, hangs the king of Ai on a tree until eventide, and raises a great heap of stones over his body at the gate.",
+     "from": 23,
+     "to": 29
+    },
+    {
+     "text": "Joshua builds an altar in mount Ebal, writes a copy of the law of Moses upon stones, and reads all the words of the law before Israel.",
+     "from": 30,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The kings on this side Jordan gather together to fight with Joshua and Israel.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "The inhabitants of Gibeon work wilily by taking old sacks, old wine bottles, and mouldy bread, and they tell Joshua they come from a far country.",
+     "from": 3,
+     "to": 13
+    },
+    {
+     "text": "Joshua and the princes of the congregation make peace with them without asking counsel at the mouth of the LORD.",
+     "from": 14,
+     "to": 15
+    },
+    {
+     "text": "Three days later Israel learns they are neighbours, yet spares their lives because of the oath and makes them hewers of wood and drawers of water.",
+     "from": 16,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Adoni-zedek king of Jerusalem gathers four other Amorite kings to fight against Gibeon, and Gibeon sends to Joshua for help.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Joshua comes up from Gilgal, the LORD casts down great hailstones from heaven upon the enemies, and the sun and moon stand still at Joshua's word.",
+     "from": 8,
+     "to": 15
+    },
+    {
+     "text": "The five kings hide in a cave at Makkedah, where Joshua shuts them in until the battle ends, then brings them out and hangs them on five trees.",
+     "from": 16,
+     "to": 27
+    },
+    {
+     "text": "Joshua takes Makkedah, Libnah, Lachish, Eglon, Hebron, and Debir, smiting all the southern country before returning to Gilgal.",
+     "from": 28,
+     "to": 43
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Jabin king of Hazor gathers many northern kings with horses and chariots at the waters of Merom to fight against Israel.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD delivers them into the hand of Israel, and Joshua houghs their horses and burns their chariots with fire.",
+     "from": 6,
+     "to": 9
+    },
+    {
+     "text": "Joshua takes Hazor and burns it, and he smites the cities of those kings and the Anakims, until the land rests from war.",
+     "from": 10,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "These are the kings beyond Jordan eastward whom Moses and the children of Israel smote: Sihon king of the Amorites and Og king of Bashan.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "These are the thirty and one kings on this side Jordan westward whom Joshua and the children of Israel smote.",
+     "from": 7,
+     "to": 24
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "When Joshua is old, the LORD tells him much land remains to be possessed and commands him to divide the land by lot.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Reuben, Gad, and half the tribe of Manasseh receive their inheritance eastward beyond Jordan as Moses gave them.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "The tribe of Levi receives no inheritance, and the borders and cities Moses gave to Reuben, Gad, and half the tribe of Manasseh are listed.",
+     "from": 14,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Eleazar the priest, Joshua, and the heads of the fathers distribute the inheritances in Canaan by lot unto the nine tribes and the half tribe.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Caleb comes unto Joshua in Gilgal, reminding him that Moses promised him the land whereon his feet trod.",
+     "from": 6,
+     "to": 12
+    },
+    {
+     "text": "Joshua blesses Caleb and gives him Hebron for an inheritance.",
+     "from": 13,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The lot of the tribe of the children of Judah by their families is described by its south, east, north, and west borders.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Caleb drives out the three sons of Anak from Hebron, and Othniel takes Kirjath-sepher and marries Caleb's daughter Achsah.",
+     "from": 13,
+     "to": 19
+    },
+    {
+     "text": "The cities of Judah are listed in the south, the valley, the mountains, and the wilderness, though Judah could not drive out the Jebusites from Jerusalem.",
+     "from": 20,
+     "to": 63
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "The lot of the children of Joseph goes out from Jordan by Jericho unto the sea.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The border of the inheritance of the children of Ephraim is described, and they do not drive out the Canaanites that dwell in Gezer.",
+     "from": 5,
+     "to": 10
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "A lot falls for the tribe of Manasseh, and the daughters of Zelophehad come before Eleazar and Joshua to receive an inheritance among their brethren.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The coast of Manasseh is described, and the Canaanites dwell in the land as tributaries.",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "text": "The children of Joseph ask Joshua for a larger portion, and he tells them to cut down the wood in the mountain.",
+     "from": 14,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "The congregation of Israel assembles at Shiloh and sets up the tabernacle of the congregation there.",
+     "from": 1,
+     "to": 1
+    },
+    {
+     "text": "Seven tribes have not yet received their inheritance, so Joshua sends men to walk through the land and describe it in a book.",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "text": "The lot of the tribe of Benjamin comes up between Judah and Joseph, and its borders and cities are listed.",
+     "from": 11,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "The second lot comes forth to Simeon out of the inheritance of Judah, followed by the third lot for Zebulun and the fourth lot for Issachar.",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "text": "The fifth lot comes out for Asher, the sixth lot for Naphtali, and the seventh lot for Dan.",
+     "from": 24,
+     "to": 48
+    },
+    {
+     "text": "After dividing the land, the children of Israel give Timnath-serah in mount Ephraim to Joshua for an inheritance.",
+     "from": 49,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "The LORD speaks to Joshua to appoint cities of refuge where the slayer who kills any person unawares may flee.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Israel appoints Kedesh, Shechem, Kirjath-arba, Bezer, Ramoth, and Golan as cities of refuge.",
+     "from": 7,
+     "to": 9
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "The heads of the fathers of the Levites come to Eleazar and Joshua at Shiloh to ask for cities and suburbs to dwell in.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Forty and eight cities with their suburbs are given by lot out of the tribes of Israel to the children of Aaron, Kohath, Gershon, and Merari.",
+     "from": 4,
+     "to": 42
+    },
+    {
+     "text": "The LORD gives Israel all the land He sware to give their fathers, and every good thing He spake comes to pass.",
+     "from": 43,
+     "to": 45
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Joshua calls the Reubenites, the Gadites, and the half tribe of Manasseh, commends their obedience, and blesses them to return to their tents.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "By Jordan they build a great altar, and the children of Israel gather at Shiloh to go up to war against them.",
+     "from": 10,
+     "to": 12
+    },
+    {
+     "text": "Phinehas and ten princes come to ask why they built the altar, and the eastern tribes answer that it is a witness between them and Israel.",
+     "from": 13,
+     "to": 29
+    },
+    {
+     "text": "Phinehas and the princes are pleased with their answer, and the eastern tribes call the altar Ed.",
+     "from": 30,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "When Joshua is old and stricken in age, he calls all Israel and reminds them of all the LORD their God hath done for them.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Joshua charges them to be courageous, keep the law of Moses, cleave unto the LORD, and not mingle with the nations.",
+     "from": 6,
+     "to": 13
+    },
+    {
+     "text": "He tells them that as every good thing the LORD promised has come to pass, so He will bring evil things if they transgress His covenant.",
+     "from": 14,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Joshua gathers all the tribes of Israel to Shechem and recounts how the LORD led Abraham, Isaac, Jacob, Moses, and Israel into the land.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "Joshua bids the people choose whom they will serve, saying that he and his house will serve the LORD.",
+     "from": 14,
+     "to": 15
+    },
+    {
+     "text": "The people answer that they will serve the LORD, so Joshua makes a covenant with them and sets a great stone under an oak at Shechem.",
+     "from": 16,
+     "to": 28
+    },
+    {
+     "text": "Joshua dies at an hundred and ten years old and is buried in Timnath-serah, Joseph's bones are buried in Shechem, and Eleazar dies.",
+     "from": 29,
+     "to": 33
+    }
+   ]
+  }
+ ]
+}

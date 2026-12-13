@@ -74,6 +74,25 @@ export type NewWordsData = Record<"bofm" | "dc" | "pgp", { vocabulary: number; n
 export const loadFingerprints = () => getJson<Fingerprint[]>("/insights/fingerprints.json");
 export const loadNumbers = () => getJson<NumberEntry[]>("/insights/numbers.json");
 export const loadNature = () => getJson<NatureData>("/insights/nature.json");
+/** A money word or phrase, counted by volume (in its money sense only when `sense` is set). */
+export type MoneyTerm = { term: string; forms: string[]; byVol: Record<string, number>; verses: number[]; sense?: string };
+export type MoneyData = {
+  volWords: Record<string, number>;
+  categories: { id: string; label: string; terms: MoneyTerm[] }[];
+  /** What the text itself says one measure is worth in another; `result` is arithmetic on its own numbers. */
+  equivalences: {
+    id: string;
+    title: string;
+    says: string;
+    verses: number[];
+    result?: { parts?: number[]; total?: number; unit?: string; men?: number; perHead?: number; totalShekels?: number; talents?: number; shekelsOver?: number; perTalent?: number };
+  }[];
+  /** Alma 11's ladder, each measure in senines (a senum of silver is equal to a senine of gold). */
+  alma11: { unit: string; metal: "gold" | "silver" | null; verse: number; says: string; senines: number; reading?: boolean }[];
+  /** Passages to read: [first verse id, last verse id] ranges. */
+  stories: { title: string; text: string; passages: [number, number][] }[];
+};
+export const loadMoney = () => getJson<MoneyData>("/insights/money.json");
 export const loadNarrators = () => getJson<Narrator[]>("/insights/narrators.json");
 export const loadCommandments = () => getJson<CommandmentsData>("/insights/commandments.json");
 export const loadFormulas = () => getJson<DeityData>("/insights/formulas.json");

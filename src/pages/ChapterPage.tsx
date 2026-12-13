@@ -1,17 +1,25 @@
-import { useCallback, useEffect, useState, type MouseEvent } from "react";
-import { Link, useLocation, useParams } from "react-router";
-import { loadBook, loadLibrary } from "../lib/scriptures";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Compass, MessageCircleQuestion, X } from "lucide-react";
+import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { setLastRead } from "../lib/daily";
 import { useAsync } from "../lib/useAsync";
-import { Breadcrumbs, Loading, Problem } from "../ui";
+import { Breadcrumbs, Problem, ReaderSkeleton } from "../ui";
 import WordPanel from "../components/WordPanel";
 import VersePanel from "../components/VersePanel";
 import AskPanel from "../components/AskPanel";
+import BookPicker from "../components/BookPicker";
+import ReadingSettings from "../components/ReadingSettings";
+import VerseActions from "../components/VerseActions";
 import { ChapterSummaryBox } from "../components/Summaries";
 import { useAuth } from "../lib/auth";
 import { useAskAccount } from "../lib/askAccount";
 import { isAskConfigured } from "../lib/firebase";
 import { recordChapter, useStudySettings } from "../lib/study";
+import { SIZES, SPACINGS, useReadingPrefs } from "../lib/readingPrefs";
+import { useSheetHistory } from "../lib/useSheetHistory";
+import { useChromeHidden } from "../lib/chrome";
+import { loadRelated } from "../lib/stats";
 
 /** A verse split into words (tappable) and the spaces and punctuation between them. */
 function VerseText({ text, verse, selected }: { text: string; verse: number; selected?: number }) {
@@ -36,29 +44,68 @@ function VerseText({ text, verse, selected }: { text: string; verse: number; sel
   );
 }
 
+type Step = { to: string; label: string };
+
+/** The chapter before and after this one, running on into the next or previous book. */
+function neighbors(lib: Library | undefined, volume: string, book: string, n: number, count: number, label: string): { prev?: Step; next?: Step } {
+  const prev: Step | undefined = n > 1 ? { to: `/${volume}/${book}/${n - 1}`, label: `${label} ${n - 1}` } : undefined;
+  const next: Step | undefined = n < count ? { to: `/${volume}/${book}/${n + 1}`, label: `${label} ${n + 1}` } : undefined;
+  if ((prev && next) || !lib) return { prev, next };
+  const all = lib.volumes.flatMap((v) => v.books.map((b) => ({ v, b })));
+  const i = all.findIndex((x) => x.v.id === volume && x.b.id === book);
+  const before = all[i - 1];
+  const after = all[i + 1];
+  return {
+    prev: prev ?? (before && { to: `/${before.v.id}/${before.b.id}/${before.b.chapters}`, label: before.b.chapters === 1 ? before.b.title : `${before.b.title} ${before.b.chapters}` }),
+    next: next ?? (after && { to: `/${after.v.id}/${after.b.id}/1`, label: after.b.chapters === 1 ? after.b.title : `${after.b.title} 1` }),
+  };
+}
+
+const TIP_KEY = "scriptorian.readerTip";
+
+type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number } | { kind: "picker" } | { kind: "settings" } | null;
+
 export default function ChapterPage() {
   const { volume = "", book = "", chapter = "" } = useParams();
   const { hash } = useLocation();
+  const navigate = useNavigate();
   const n = Number(chapter);
   const lib = useAsync(loadLibrary, []);
   const { data, error, loading } = useAsync(() => loadBook(volume, book), [volume, book]);
   const vol = lib.data?.volumes.find((v) => v.id === volume);
   const ch = data?.chapters.find((c) => c.n === n);
-  const [picked, setPicked] = useState<{ word: string; at: string } | null>(null);
-  const [relatedTo, setRelatedTo] = useState<number | null>(null);
-  /** The Ask panel: about the chapter (0) or one verse. */
-  const [askAbout, setAskAbout] = useState<number | null>(null);
+  const [panel, setPanel] = useState<Panel>(null);
+  /** The verse whose actions are showing. */
+  const [selected, setSelected] = useState<number | null>(null);
+  const [tip, setTip] = useState(() => {
+    try {
+      return localStorage.getItem(TIP_KEY) !== "1";
+    } catch {
+      return true;
+    }
+  });
   const { user } = useAuth();
   const { settings } = useAskAccount(user?.uid);
   const canAsk = isAskConfigured && (!user || settings?.enabled === true);
   const study = useStudySettings(user?.uid);
-  const close = useCallback(() => {
-    setPicked(null);
-    setRelatedTo(null);
-    setAskAbout(null);
-  }, []);
+  const prefs = useReadingPrefs();
+  const chromeHidden = useChromeHidden();
+  const close = useCallback(() => setPanel(null), []);
+  const sheetLink = useSheetHistory(panel !== null, close);
 
-  useEffect(close, [volume, book, chapter, close]);
+  const doneWithTip = () => {
+    setTip(false);
+    try {
+      localStorage.setItem(TIP_KEY, "1");
+    } catch {
+      // fine
+    }
+  };
+
+  useEffect(() => {
+    setPanel(null);
+    setSelected(null);
+  }, [volume, book, chapter, hash]);
 
   // Add this chapter to the reader's study map (signed in, map not paused).
   useEffect(() => {
@@ -70,94 +117,217 @@ export default function ChapterPage() {
     if (data && ch) setLastRead({ volume, book, chapter: n, title: data.chapters.length === 1 ? data.title : `${data.title} ${n}` });
   }, [data, ch, volume, book, n]);
 
+  // Fetch the book's related verses while the reader reads, so the panel opens at once.
+  useEffect(() => {
+    if (!ch) return;
+    const t = setTimeout(() => void loadRelated(volume, book).catch(() => {}), 1500);
+    return () => clearTimeout(t);
+  }, [ch, volume, book]);
+
+  // Jump to a linked verse (#v7) once the text is on the page.
+  useEffect(() => {
+    if (!ch || !hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
+  }, [ch, hash]);
+
+  // On a phone, keep the verse a sheet is about above the sheet.
+  const panelVerse = panel?.kind === "word" ? Number(panel.at.split(":")[0]) : panel?.kind === "related" || panel?.kind === "ask" ? panel.verse : 0;
+  useEffect(() => {
+    if (!panelVerse || !window.matchMedia || window.matchMedia("(min-width: 64rem)").matches) return;
+    const el = document.getElementById(`v${panelVerse}`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const room = window.innerHeight * 0.36;
+    if (r.top < 8 || r.top > room - 24) window.scrollBy({ top: r.top - Math.min(24, room / 4), behavior: "smooth" });
+  }, [panelVerse]);
+
   const onTextClick = (e: MouseEvent) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-word]");
     if (el && !window.getSelection()?.toString()) {
-      setRelatedTo(null);
-      setAskAbout(null);
-      setPicked({ word: el.dataset.word!, at: el.dataset.at! });
+      setSelected(null);
+      setPanel({ kind: "word", word: el.dataset.word!, at: el.dataset.at! });
+      if (tip) doneWithTip();
     }
   };
-  const openAsk = (verse: number) => {
-    setPicked(null);
-    setRelatedTo(null);
-    setAskAbout(verse);
-  };
-  const openRelated = (verse: number) => {
-    setPicked(null);
-    setAskAbout(null);
-    setRelatedTo(verse);
-    history.replaceState(null, "", `#v${verse}`);
+  const selectVerse = (verse: number) => {
+    setPanel(null);
+    setSelected((s) => (s === verse ? null : verse));
+    history.replaceState(history.state, "", `#v${verse}`);
+    if (tip) doneWithTip();
   };
 
-  // Jump to a linked verse (#v7) once the text is on the page, otherwise start at the top.
-  useEffect(() => {
-    if (!ch) return;
-    const target = hash ? document.getElementById(hash.slice(1)) : null;
-    if (target) target.scrollIntoView({ block: "center" });
-    else window.scrollTo(0, 0);
-  }, [ch, hash]);
+  // Swipe sideways across the text to turn the page.
+  const swipe = useRef<{ x: number; y: number; t: number } | null>(null);
+  const steps = data ? neighbors(lib.data, volume, book, n, data.chapters.length, vol?.chapterLabel ?? "Chapter") : {};
+  const onTouchStart = (e: TouchEvent) => {
+    const t = e.touches[0];
+    swipe.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, t: Date.now() } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const s = swipe.current;
+    swipe.current = null;
+    if (!s || panel) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - s.x;
+    const dy = t.clientY - s.y;
+    if (Math.abs(dx) < 80 || Math.abs(dy) > Math.abs(dx) * 0.5 || Date.now() - s.t > 600 || window.getSelection()?.toString()) return;
+    const to = dx < 0 ? steps.next : steps.prev;
+    if (to) navigate(to.to);
+  };
 
-  if (loading) return <Loading />;
+  if (loading) return <ReaderSkeleton />;
   if (error || !data || !ch) return <Problem>That chapter wasn't found.</Problem>;
 
   const label = vol?.chapterLabel ?? "Chapter";
-  const heading = data.chapters.length === 1 ? data.title : `${data.title} ${n}`;
-  const prev = data.chapters.find((c) => c.n === n - 1);
-  const next = data.chapters.find((c) => c.n === n + 1);
+  const single = data.chapters.length === 1;
+  const heading = single ? data.title : `${data.title} ${n}`;
+  const refTitle = single ? `${data.title} 1` : heading;
+  const paragraphs = prefs.layout === "paragraphs";
+  const [pv, pi] = panel?.kind === "word" ? panel.at.split(":").map(Number) : [];
+  const toolButton =
+    "inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/70 sm:px-3 dark:text-stone-300 dark:hover:bg-stone-800";
+  const toolIcon = "size-5 text-amber-700 dark:text-amber-400";
+  const { prev, next } = steps;
 
   return (
-    <article>
-      <Breadcrumbs
-        items={[
-          { label: vol?.title ?? volume, to: "/" },
-          { label: data.title, to: `/${volume}/${book}` },
-          { label: `${label} ${n}` },
-        ]}
-      />
-      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-display text-3xl font-semibold">{heading}</h1>
-        <div className="flex items-baseline gap-4 text-sm font-medium">
+    <article className={panel ? "max-lg:pb-[60dvh]" : selected ? "pb-28" : undefined}>
+      <div className="max-sm:hidden">
+        <Breadcrumbs
+          items={[
+            { label: vol?.title ?? volume, to: "/" },
+            { label: data.title, to: `/${volume}/${book}` },
+            { label: `${label} ${n}` },
+          ]}
+        />
+      </div>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <button
+          onClick={() => setPanel({ kind: "picker" })}
+          aria-label={`${heading}: choose another book or ${label.toLowerCase()}`}
+          className="-ml-2 flex min-w-0 items-center gap-1 rounded-xl px-2 py-1 text-left hover:bg-stone-200/60 dark:hover:bg-stone-800"
+        >
+          <h1 className="truncate font-display text-3xl font-semibold">{heading}</h1>
+          <ChevronDown aria-hidden className="mt-1 size-6 shrink-0 text-amber-700 dark:text-amber-400" />
+        </button>
+        <div className="flex shrink-0 items-center" role="toolbar" aria-label="Reader tools">
+          <button onClick={() => setPanel({ kind: "settings" })} className={toolButton} aria-label="Reading settings" title="Reading settings">
+            <ALargeSmall aria-hidden className={toolIcon} />
+          </button>
+          <Link to={`/explore/${volume}/${book}/${n}`} className={toolButton} aria-label={`Explore this ${label.toLowerCase()}`} title={`Explore this ${label.toLowerCase()}: word cloud`}>
+            <Compass aria-hidden className={toolIcon} />
+            <span className="max-sm:hidden">Explore</span>
+          </Link>
           {canAsk && (
-            <button onClick={() => openAsk(0)} className="text-amber-700 hover:underline dark:text-amber-400">
-              Ask about this {label.toLowerCase()}
+            <button onClick={() => setPanel({ kind: "ask", verse: 0 })} className={toolButton} aria-label={`Ask about this ${label.toLowerCase()}`} title={`Ask about this ${label.toLowerCase()}`}>
+              <MessageCircleQuestion aria-hidden className={toolIcon} />
+              <span className="max-sm:hidden">Ask</span>
             </button>
           )}
-          <Link to={`/explore/${volume}/${book}/${n}`} className="text-amber-700 hover:underline dark:text-amber-400">
-            Word cloud
-          </Link>
         </div>
       </div>
-      <p className="mb-4 text-sm text-stone-500">Tap a word for its 1828 meaning, or a verse number for related verses.</p>
+      {tip && (
+        <p className="mb-4 flex items-start justify-between gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm text-stone-600 dark:bg-stone-900 dark:text-stone-400">
+          <span>Tap a word for its 1828 meaning, or a verse number to share it or find related verses.</span>
+          <button onClick={doneWithTip} aria-label="Hide this tip" className="-mr-1 grid size-6 shrink-0 place-items-center rounded-full hover:bg-stone-200 dark:hover:bg-stone-800">
+            <X aria-hidden className="size-4" />
+          </button>
+        </p>
+      )}
       <ChapterSummaryBox volume={volume} book={book} chapter={n} label={label} />
-      <ol className="space-y-3 font-scripture text-lg leading-relaxed" onClick={onTextClick}>
+      <ol
+        className={`font-scripture ${SIZES[prefs.size]} ${SPACINGS[prefs.spacing]} ${paragraphs ? "" : "space-y-3"}`}
+        onClick={onTextClick}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
         {ch.verses.map((text, i) => {
-          const [pv, pi] = picked?.at.split(":").map(Number) ?? [];
+          const v = i + 1;
+          const on = selected === v || panelVerse === v;
           return (
-            <li key={i} id={`v${i + 1}`} className="verse -mx-2 scroll-mt-20 px-2 py-0.5">
+            <li
+              key={i}
+              id={`v${v}`}
+              className={`verse scroll-mt-20 transition-colors ${paragraphs ? "inline" : "-mx-2 rounded-lg px-2 py-0.5"} ${on ? "bg-amber-100/80 dark:bg-amber-900/30" : ""}`}
+            >
               <button
-                onClick={(e) => (e.stopPropagation(), openRelated(i + 1))}
-                aria-label={`Verses related to verse ${i + 1}`}
-                className={`mr-1.5 rounded align-super font-sans text-xs font-semibold text-amber-700 hover:bg-amber-100 dark:text-amber-400 dark:hover:bg-amber-900/40 ${relatedTo === i + 1 ? "bg-amber-200 dark:bg-amber-800/60" : ""}`}
+                onClick={(e) => (e.stopPropagation(), selectVerse(v))}
+                aria-label={`Verse ${v}`}
+                aria-pressed={selected === v}
+                className={`relative mr-1 rounded px-0.5 align-super font-sans text-xs font-bold text-amber-700 after:absolute after:-inset-x-2.5 after:-inset-y-3 after:content-[''] hover:bg-amber-100 dark:text-amber-400 dark:hover:bg-amber-900/40 ${
+                  selected === v ? "bg-amber-200 dark:bg-amber-800/60" : ""
+                }`}
               >
-                {i + 1}
+                {v}
               </button>
-              <VerseText text={text} verse={i + 1} selected={pv === i + 1 ? pi : undefined} />
+              <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} />
+              {paragraphs && " "}
             </li>
           );
         })}
       </ol>
-      {picked && <WordPanel word={picked.word} at={{ volume, book, chapter: n, verse: Number(picked.at.split(":")[0]) }} onClose={close} />}
-      {relatedTo && (
-        <VersePanel volume={volume} book={book} chapter={n} verse={relatedTo} text={ch.verses[relatedTo - 1]} title={data.chapters.length === 1 ? `${data.title} 1` : heading} onClose={close} onAsk={canAsk ? () => openAsk(relatedTo) : undefined} />
-      )}
-      {askAbout !== null && (
-        <AskPanel scope={{ volume, book, chapter: n, verse: askAbout || undefined, heading: data.chapters.length === 1 ? `${data.title} 1` : heading }} onClose={close} />
-      )}
-      <nav className="mt-10 flex justify-between border-t border-stone-200 pt-4 text-sm dark:border-stone-800">
-        {prev ? <Link to={`/${volume}/${book}/${prev.n}`} className="hover:underline">← {label} {prev.n}</Link> : <span />}
-        {next ? <Link to={`/${volume}/${book}/${next.n}`} className="hover:underline">{label} {next.n} →</Link> : <span />}
+
+      <nav aria-label={`${label}s`} className="mt-10 flex items-stretch justify-between gap-3 border-t border-stone-200 pt-5 dark:border-stone-800">
+        {prev ? (
+          <Link to={prev.to} className="flex min-h-12 items-center gap-1 rounded-2xl border border-stone-200 bg-white/70 py-2 pr-4 pl-2.5 text-sm font-semibold hover:border-amber-300 hover:bg-amber-50 dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-amber-700">
+            <ChevronLeft aria-hidden className="size-5 text-amber-700 dark:text-amber-400" />
+            {prev.label}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link to={next.to} className="flex min-h-12 items-center gap-1 rounded-2xl border border-stone-200 bg-white/70 py-2 pr-2.5 pl-4 text-right text-sm font-semibold hover:border-amber-300 hover:bg-amber-50 dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-amber-700">
+            {next.label}
+            <ChevronRight aria-hidden className="size-5 text-amber-700 dark:text-amber-400" />
+          </Link>
+        ) : (
+          <span />
+        )}
       </nav>
+
+      {/* On phones, previous and next float just above the tab bar whenever it shows. */}
+      {!panel && !selected && !chromeHidden && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 flex justify-between px-3 md:hidden">
+          {prev ? (
+            <Link to={prev.to} aria-label={`Previous: ${prev.label}`} className="pointer-events-auto grid size-11 place-items-center rounded-full border border-stone-200 bg-white/90 shadow-md backdrop-blur dark:border-stone-700 dark:bg-stone-900/90">
+              <ChevronLeft aria-hidden className="size-5 text-amber-700 dark:text-amber-400" />
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link to={next.to} aria-label={`Next: ${next.label}`} className="pointer-events-auto grid size-11 place-items-center rounded-full border border-stone-200 bg-white/90 shadow-md backdrop-blur dark:border-stone-700 dark:bg-stone-900/90">
+              <ChevronRight aria-hidden className="size-5 text-amber-700 dark:text-amber-400" />
+            </Link>
+          )}
+        </div>
+      )}
+
+      {selected && !panel && (
+        <VerseActions
+          verse={{ text: ch.verses[selected - 1], reference: `${refTitle}:${selected}`, path: `/${volume}/${book}/${n}#v${selected}` }}
+          onRelated={() => setPanel({ kind: "related", verse: selected })}
+          onAsk={canAsk ? () => setPanel({ kind: "ask", verse: selected }) : undefined}
+          onClose={() => setSelected(null)}
+        />
+      )}
+      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv }} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "related" && (
+        <VersePanel
+          volume={volume}
+          book={book}
+          chapter={n}
+          verse={panel.verse}
+          text={ch.verses[panel.verse - 1]}
+          title={refTitle}
+          onClose={close}
+          onClickCapture={sheetLink}
+          onAsk={canAsk ? () => setPanel({ kind: "ask", verse: panel.verse }) : undefined}
+        />
+      )}
+      {panel?.kind === "ask" && <AskPanel scope={{ volume, book, chapter: n, verse: panel.verse || undefined, heading: refTitle }} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "picker" && <BookPicker volume={volume} book={book} chapter={n} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "settings" && <ReadingSettings onClose={close} onClickCapture={sheetLink} />}
     </article>
   );
 }

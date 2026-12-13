@@ -13,8 +13,11 @@ import { join } from "node:path";
 /** Limits. A few long chapters were summarized in one sentence; that's allowed. */
 export const LIMITS = { minSentences: 1, maxSentences: 4, sentenceWords: 40, bookWords: 130, volumeWords: 150, quoteWords: 6 };
 
-/** Capitalized words a summary may use though the volume's text never capitalizes them. */
-const ALLOWED = new Set(["Sabbath", "Ten", "Commandments", "Lamanite", "Nephite", "Gentile", "Jesus's", "Christ's"]);
+/**
+ * Capitalized words a summary may use though the volume's text never capitalizes them. Words in
+ * volume and book titles ("Old Testament", "Chronicles") are allowed too.
+ */
+const ALLOWED = new Set(["Sabbath", "Ten", "Commandments", "Lamanite", "Nephite", "Gentile", "Jesus's", "Christ's", "Gospel", "Apostles", "Creation", "Fall"]);
 
 const words = (t) => t.trim().split(/\s+/).filter(Boolean);
 const norm = (t) => t.toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
@@ -55,6 +58,7 @@ export async function checkVolume(root, volume) {
   for (const b of vol.books) books[b.id] = await read(`scriptures/${volume}/${b.id}.json`);
   // Every capitalized word in the volume's text: names a summary may use.
   const vocab = new Set();
+  for (const v of library.volumes) for (const t of [v.title, ...v.books.map((b) => b.title)]) for (const w of t.split(/[\s—]+/)) vocab.add(w);
   for (const book of Object.values(books))
     for (const ch of book.chapters) for (const v of ch.verses) for (const m of v.matchAll(/\b[A-Z][a-z]+\b/g)) vocab.add(m[0]);
 

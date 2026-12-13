@@ -1,0 +1,686 @@
+{
+ "volume": "ot",
+ "book": "num",
+ "summary": {
+  "text": "At mount Sinai, Moses and Aaron number the men of Israel by tribes and assign the Levites to care for the tabernacle. Israel departs in order, complains in the wilderness, and sends twelve spies into Canaan, where all but Caleb and Joshua bring an evil report and the people murmur. The LORD decrees that generation shall wander forty years and die in the wilderness, save Caleb and Joshua. Along the journey, Korah rebels, Moses strikes the rock at Meribah, Balaam blesses Israel instead of cursing them, and Israel defeats enemies and camps in the plains of Moab near Jordan.",
+  "chapters": [
+   1,
+   3,
+   10,
+   11,
+   13,
+   14,
+   16,
+   20,
+   22,
+   23,
+   24,
+   26,
+   31,
+   33,
+   35
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "In the wilderness of Sinai, the LORD commands Moses and Aaron to number every male twenty years old and upward able to go to war.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "The men of the twelve tribes are numbered from Reuben to Naphtali, totaling six hundred and three thousand five hundred and fifty.",
+     "from": 20,
+     "to": 46
+    },
+    {
+     "text": "The Levites are not numbered with the rest because the LORD appoints them over the tabernacle of testimony.",
+     "from": 47,
+     "to": 54
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The LORD instructs Moses and Aaron how each tribe shall pitch by its own standard around the tabernacle.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Judah, Issachar, and Zebulun camp on the east, and Reuben, Simeon, and Gad camp on the south.",
+     "from": 3,
+     "to": 16
+    },
+    {
+     "text": "The tabernacle and Levites go in the midst, with Ephraim, Manasseh, and Benjamin on the west and Dan, Asher, and Naphtali on the north.",
+     "from": 17,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The generations of Aaron and Moses are recorded, noting the deaths of Nadab and Abihu before the LORD.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD gives the tribe of Levi to Aaron to keep the charge of the tabernacle instead of Israel's firstborn.",
+     "from": 5,
+     "to": 13
+    },
+    {
+     "text": "Moses numbers the Levites by the families of Gershon, Kohath, and Merari, totaling twenty-two thousand males.",
+     "from": 14,
+     "to": 39
+    },
+    {
+     "text": "Moses numbers Israel's firstborn males and takes the Levites and money for the odd number as the LORD commands.",
+     "from": 40,
+     "to": 51
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The LORD commands Moses and Aaron to number the Kohathites from thirty to fifty years old to bear the covered holy things.",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "text": "The LORD appoints the service of the Gershonites to bear the curtains and hangings, and the Merarites to bear the boards and pillars.",
+     "from": 21,
+     "to": 33
+    },
+    {
+     "text": "Moses, Aaron, and the chief of the congregation number all the Levites between thirty and fifty years old for service.",
+     "from": 34,
+     "to": 49
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The LORD commands putting lepers and unclean persons outside the camp, and requires confession and restitution for trespasses.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD gives the law of jealousy for a husband who suspects his wife, using holy water and dust from the tabernacle floor.",
+     "from": 11,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The LORD gives the law of the Nazarite, who separates himself from wine, strong drink, cutting his hair, and dead bodies.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "The LORD commands Aaron and his sons how to bless the children of Israel.",
+     "from": 22,
+     "to": 27
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "When Moses finishes setting up the tabernacle, the princes of Israel bring six covered wagons and twelve oxen.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Over twelve days, each prince of the twelve tribes brings an identical offering of silver, gold, flour, oil, incense, and sacrifices.",
+     "from": 10,
+     "to": 88
+    },
+    {
+     "text": "When Moses enters the tabernacle, he hears the voice of the LORD speaking from off the mercy seat.",
+     "from": 89,
+     "to": 89
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The LORD directs Aaron how to light the seven lamps on the candlestick.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD commands Moses to cleanse the Levites by sprinkling, shaving, washing, and offering sacrifices before Aaron.",
+     "from": 5,
+     "to": 22
+    },
+    {
+     "text": "The LORD sets the age of service for Levites from twenty-five to fifty years old.",
+     "from": 23,
+     "to": 26
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Israel keeps the passover in the wilderness of Sinai, and the LORD allows a second-month passover for those unclean or on a journey.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "The cloud covers the tabernacle by day and appears as fire by night, guiding Israel whenever to abide or journey.",
+     "from": 15,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "The LORD commands Moses to make two silver trumpets to call the assembly and direct the camps.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "In the second year and second month, the cloud lifts and Israel departs from Sinai in order by their standards.",
+     "from": 11,
+     "to": 28
+    },
+    {
+     "text": "Moses asks Hobab to go with them, and as the ark sets forward and rests, Moses speaks words of prayer to the LORD.",
+     "from": 29,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The people complain, fire from the LORD burns among them at Taberah, and they weep for flesh instead of manna.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Moses tells the LORD the burden is too heavy, and the LORD bids him gather seventy elders to share his spirit.",
+     "from": 10,
+     "to": 23
+    },
+    {
+     "text": "The LORD puts his spirit on the seventy elders, Eldad and Medad prophesy in the camp, and quails fall around the camp.",
+     "from": 24,
+     "to": 32
+    },
+    {
+     "text": "While the flesh is yet between their teeth, the LORD smites the people with a great plague at Kibroth-hattaavah.",
+     "from": 33,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Miriam and Aaron speak against Moses because of the Ethiopian woman he married, and the LORD hears it.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The LORD calls Moses, Aaron, and Miriam to the tabernacle door, declares Moses is faithful, and departs in anger.",
+     "from": 4,
+     "to": 9
+    },
+    {
+     "text": "Miriam becomes leprous, Aaron pleads with Moses, Moses cries to the LORD, and Miriam is shut out of the camp seven days.",
+     "from": 10,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The LORD bids Moses send twelve rulers, one from each tribe, to spy out the land of Canaan.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "Moses sends them southward into the mountain, and they search the land forty days and bring back grapes, pomegranates, and figs from Eshcol.",
+     "from": 17,
+     "to": 25
+    },
+    {
+     "text": "The other spies say the cities are walled and giants dwell there, while Caleb says they are well able to overcome it.",
+     "from": 26,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "The congregation weeps and wishes to return to Egypt, while Joshua and Caleb tear their clothes and urge them not to rebel.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD threatens to smite Israel with pestilence, and Moses intercedes, reminding the LORD of his mercy and longsuffering.",
+     "from": 11,
+     "to": 19
+    },
+    {
+     "text": "The LORD pardons them, yet swears that none of the murmurers twenty and upward shall enter the land except Caleb and Joshua.",
+     "from": 20,
+     "to": 38
+    },
+    {
+     "text": "The people mourn, presume to go up the hill without Moses or the ark, and are smitten by the Amalekites and Canaanites.",
+     "from": 39,
+     "to": 45
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "The LORD gives Moses laws for meat offerings and drink offerings to accompany sacrifices in the land of Canaan.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "The LORD sets offerings for sins of ignorance and declares that a presumptuous sinner shall be cut off.",
+     "from": 22,
+     "to": 31
+    },
+    {
+     "text": "A man found gathering sticks on the sabbath is stoned without the camp, and the LORD commands fringes of blue on garments.",
+     "from": 32,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Korah, Dathan, Abiram, and two hundred and fifty princes rise up against Moses and Aaron.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "Moses warns the congregation to depart from their tents, and the earth opens and swallows Korah, Dathan, Abiram, and their households.",
+     "from": 20,
+     "to": 34
+    },
+    {
+     "text": "Fire from the LORD consumes the two hundred and fifty men offering incense, and Eleazar makes their censers into plates for the altar.",
+     "from": 35,
+     "to": 40
+    },
+    {
+     "text": "The congregation murmurs, a plague kills fourteen thousand seven hundred, and Aaron stands with incense between the dead and living until it stops.",
+     "from": 41,
+     "to": 50
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "s": [
+    {
+     "text": "The LORD commands Moses to take twelve rods, write Aaron's name on Levi's rod, and lay them in the tabernacle.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The next day Aaron's rod has budded, bloomed blossoms, and yielded almonds, and the LORD commands keeping it as a token.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "s": [
+    {
+     "text": "The LORD tells Aaron that he, his sons, and the Levites shall bear the service of the tabernacle.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The LORD assigns the holy offerings, firstfruits, and firstborn to Aaron and his sons as their portion.",
+     "from": 8,
+     "to": 19
+    },
+    {
+     "text": "The LORD gives the tithes of Israel to the Levites for an inheritance, and commands the Levites to offer a tenth to Aaron.",
+     "from": 20,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "s": [
+    {
+     "text": "The LORD gives Moses and Aaron the ordinance of the red heifer, whose ashes are mixed with running water for purification.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "The LORD declares that anyone who touches a dead body is unclean seven days and must be purified with the water of separation.",
+     "from": 11,
+     "to": 22
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "s": [
+    {
+     "text": "In Kadesh, Miriam dies and is buried, and the people chide Moses and Aaron for lack of water.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD tells Moses to speak to the rock, but Moses strikes it twice with his rod; water comes out, yet Moses and Aaron forfeit entering Canaan.",
+     "from": 6,
+     "to": 13
+    },
+    {
+     "text": "Edom refuses Israel passage, and Israel comes to mount Hor, where Aaron dies and Eleazar receives his garments.",
+     "from": 14,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "s": [
+    {
+     "text": "Israel defeats king Arad, then complains of bread and water; the LORD sends fiery serpents, and those who look at a brazen serpent live.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Israel journeys around Edom to the brook Arnon and sings a song at the well Beer.",
+     "from": 10,
+     "to": 20
+    },
+    {
+     "text": "Sihon king of the Amorites and Og king of Bashan fight against Israel, and Israel defeats them and possesses their cities.",
+     "from": 21,
+     "to": 35
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "s": [
+    {
+     "text": "Balak king of Moab fears Israel and sends elders to Balaam to come and curse them, which God forbids.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Balak sends more honourable princes, and God permits Balaam to go only if he speaks what God tells him.",
+     "from": 15,
+     "to": 21
+    },
+    {
+     "text": "The angel of the LORD stands in the way, Balaam's ass speaks after being smitten, and Balaam sees the angel and bows.",
+     "from": 22,
+     "to": 35
+    },
+    {
+     "text": "Balak meets Balaam at the border of Moab and brings him to the high places of Baal.",
+     "from": 36,
+     "to": 41
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "s": [
+    {
+     "text": "Balaam has Balak build seven altars, receives a word from the LORD, and blesses Israel instead of cursing them.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Balak brings Balaam to Pisgah, where Balaam again declares that God is not a man that he should lie, and blesses Israel.",
+     "from": 13,
+     "to": 26
+    },
+    {
+     "text": "Balak takes Balaam to the top of Peor and builds seven altars there.",
+     "from": 27,
+     "to": 30
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "s": [
+    {
+     "text": "Seeing that it pleases the LORD to bless Israel, Balaam speaks a parable blessing Israel as the spirit of God comes upon him.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Balak's anger kindles against Balaam, and Balaam prophesies a Star out of Jacob and the fates of Moab, Edom, and Amalek.",
+     "from": 10,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "s": [
+    {
+     "text": "At Shittim the people commit whoredom with the daughters of Moab and bow to Baal-peor, and Phinehas thrusts through a man of Israel and a Midianitish woman, staying a plague that kills twenty-four thousand.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "The LORD gives Phinehas a covenant of an everlasting priesthood, the slain pair are named as Zimri and Cozbi, and the LORD commands Israel to vex the Midianites.",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "s": [
+    {
+     "text": "After the plague, the LORD commands Moses and Eleazar to number the men of Israel twenty years old and upward by their tribes.",
+     "from": 1,
+     "to": 51
+    },
+    {
+     "text": "The LORD commands dividing the land according to the number of names, and the Levites are numbered separately.",
+     "from": 52,
+     "to": 62
+    },
+    {
+     "text": "None of the men numbered at Sinai remain alive except Caleb and Joshua.",
+     "from": 63,
+     "to": 65
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "s": [
+    {
+     "text": "The five daughters of Zelophehad ask Moses for their father's inheritance, and the LORD establishes laws of inheritance for daughters.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD bids Moses view the land from mount Abarim before he dies, and Moses lays his hands on Joshua to lead Israel.",
+     "from": 12,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "s": [
+    {
+     "text": "The LORD commands Moses to observe the daily burnt offerings of two lambs, and the offerings for the sabbath and new moons.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD sets forth the offerings for the passover, unleavened bread, and the day of firstfruits.",
+     "from": 16,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "s": [
+    {
+     "text": "The LORD gives the offerings for the feast of trumpets on the first day and the day of atonement on the tenth day of the seventh month.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "The LORD specifies the decreasing bullocks and offerings for the seven days of the feast of tabernacles and the eighth day.",
+     "from": 12,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "s": [
+    {
+     "text": "Moses tells the heads of the tribes that a man must not break his word when he makes a vow.",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "text": "Moses explains when a father or husband may disallow the vow of a daughter or wife, and when a widow's vow stands.",
+     "from": 3,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "s": [
+    {
+     "text": "At the LORD's command, Moses sends twelve thousand men with Phinehas to avenge Israel on Midian, slaying five kings and Balaam.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Moses is angry that the women were spared, commands purifying the warriors and spoil, and divides the prey between soldiers and congregation.",
+     "from": 13,
+     "to": 54
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "s": [
+    {
+     "text": "Reuben and Gad ask Moses for the pasture lands east of Jordan, and Moses warns them not to discourage Israel.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Reuben and Gad promise to cross Jordan armed until the land is subdued, and Moses gives them and half of Manasseh the land east of Jordan, where they build cities.",
+     "from": 16,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "s": [
+    {
+     "text": "Moses writes the journeys of Israel by their goings out from Rameses to the plains of Moab by Jordan.",
+     "from": 1,
+     "to": 49
+    },
+    {
+     "text": "In the plains of Moab, the LORD commands Israel to drive out all inhabitants of Canaan, destroy their idols, and divide the land by lot.",
+     "from": 50,
+     "to": 56
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "s": [
+    {
+     "text": "The LORD defines the south, west, north, and east borders of the land of Canaan for Israel's inheritance.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "The LORD appoints Eleazar, Joshua, and one prince from each tribe to divide the land.",
+     "from": 16,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "s": [
+    {
+     "text": "The LORD commands Israel to give the Levites forty-eight cities with suburbs, including six cities of refuge.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD distinguishes between accidental manslayers who may flee to a city of refuge and murderers who must be put to death.",
+     "from": 9,
+     "to": 34
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "s": [
+    {
+     "text": "The chiefs of Gilead ask Moses about the inheritance of Zelophehad's daughters if they marry outside their tribe.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "The LORD commands that daughters possessing an inheritance marry within their father's tribe so inheritances do not pass from tribe to tribe.",
+     "from": 5,
+     "to": 13
+    }
+   ]
+  }
+ ]
+}

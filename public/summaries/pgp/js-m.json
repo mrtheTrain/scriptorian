@@ -1,0 +1,32 @@
+{
+ "volume": "pgp",
+ "book": "js-m",
+ "summary": {
+  "text": "Leaving the temple in Jerusalem, Jesus tells his disciples that its stones will be thrown down, and on the Mount of Olives they ask when Jerusalem's destruction and his second coming will occur. Jesus warns of false Christs, wars, famines, and the abomination of desolation, instructing those in Judea to flee while promising that the gospel will be preached in all the world before the end. He then describes the darkening of the sun and moon, the sign of the Son of Man appearing in heaven, the parable of the fig tree, and the faithful servant watching for his Lord's sudden return.",
+  "chapters": [
+   1
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Jesus says the temple's stones will be thrown down; on the Mount of Olives the disciples ask about his coming, and he warns of deceivers, persecution, and the abomination of desolation.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Jesus tells those in Judea to flee, warns of great tribulation, false Christs, wars, and famines, and promises the gospel will be preached in all the world.",
+     "from": 13,
+     "to": 31
+    },
+    {
+     "text": "Jesus describes darkened sun and moon, the sign of the Son of Man in heaven, the fig tree parable, and the faithful servant watching for his Lord's return.",
+     "from": 32,
+     "to": 55
+    }
+   ]
+  }
+ ]
+}

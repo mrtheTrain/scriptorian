@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { lookup, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
@@ -10,6 +10,7 @@ import { loadVerseIndex } from "../lib/stats";
 import { KIND_LABEL, nameAtVerse, nameFacts, nodePath } from "../lib/names";
 import { lookupEaston } from "../lib/easton";
 import NameSwatch from "./NameSwatch";
+import Sheet from "./Sheet";
 
 export type VerseAt = { volume: string; book: string; chapter: number; verse: number };
 type NameCard = { label: string; kind: NameKind; verses: number; path: string; meaning?: string };
@@ -28,11 +29,10 @@ async function nameIn(word: string, at: VerseAt): Promise<NameCard | null> {
 }
 
 /** Webster 1828 definition of a word tapped in the reader: a bottom sheet on phones, a side card on wide screens. */
-export default function WordPanel({ word, at, onClose }: { word: string; at?: VerseAt; onClose: () => void }) {
+export default function WordPanel({ word, at, onClose, onClickCapture }: { word: string; at?: VerseAt; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
   const { data, error, loading } = useAsync(() => lookup(word), [word]);
   const name = useAsync(() => (at ? nameIn(word, at).catch(() => null) : Promise.resolve(null)), [word, at?.volume, at?.book, at?.chapter, at?.verse]);
   const card = name.data;
-  const closeRef = useRef<HTMLButtonElement>(null);
   const { user } = useAuth();
   const study = useStudySettings(user?.uid);
 
@@ -41,26 +41,26 @@ export default function WordPanel({ word, at, onClose }: { word: string; at?: Ve
     if (user && study?.track) void recordLookup(user.uid, word);
   }, [user, study?.track, word]);
 
-  useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
   return (
-    <aside
-      role="dialog"
-      aria-label={`Webster 1828: ${word}`}
-      className="fixed inset-x-0 bottom-0 z-20 flex max-h-[65dvh] flex-col rounded-t-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900 lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-h-[calc(100dvh-7rem)] lg:w-[28rem] lg:rounded-2xl"
+    <Sheet
+      label={`Webster 1828: ${word}`}
+      title={card ? "Name · Webster 1828" : "Webster 1828"}
+      onClose={onClose}
+      onClickCapture={onClickCapture}
+      width="lg:w-[28rem]"
+      footer={
+      <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
+        <span>
+          {SOURCE.author}, {SOURCE.year}. Text from a scan; may contain errors.
+        </span>
+        {data && data.entries.length > 0 && (
+          <Link to={`/dictionary/${encodeURIComponent(data.key)}`} className="shrink-0 font-medium text-amber-700 hover:underline dark:text-amber-400">
+            Open
+          </Link>
+        )}
+      </div>
+      }
     >
-      <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5 dark:border-stone-800">
-        <p className="text-xs font-medium uppercase tracking-wide text-stone-500">{card ? "Name · Webster 1828" : "Webster 1828"}</p>
-        <button ref={closeRef} onClick={onClose} className="rounded-md px-2 py-1 text-sm text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="Close">
-          ✕
-        </button>
-      </header>
-      <div className="overflow-y-auto px-4 py-3">
         {card && (
           <Link to={card.path} className="mb-4 block rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 hover:border-amber-400 dark:border-amber-900/60 dark:bg-amber-950/30">
             <span className="flex items-center gap-2 font-display text-lg font-semibold">
@@ -92,17 +92,6 @@ export default function WordPanel({ word, at, onClose }: { word: string; at?: Ve
             ))}
           </div>
         )}
-      </div>
-      <footer className="flex items-center justify-between gap-3 border-t border-stone-200 px-4 py-2 text-xs text-stone-500 dark:border-stone-800">
-        <span>
-          {SOURCE.author}, {SOURCE.year}. Text from a scan; may contain errors.
-        </span>
-        {data && data.entries.length > 0 && (
-          <Link to={`/dictionary/${encodeURIComponent(data.key)}`} className="shrink-0 font-medium text-amber-700 hover:underline dark:text-amber-400">
-            Open
-          </Link>
-        )}
-      </footer>
-    </aside>
+    </Sheet>
   );
 }

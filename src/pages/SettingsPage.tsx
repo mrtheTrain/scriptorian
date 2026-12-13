@@ -5,6 +5,7 @@ import { CompanionNotice } from "../components/AskPanel";
 import { Loading } from "../ui";
 import { useState } from "react";
 import { Link } from "react-router";
+import { Map as MapIcon, MessageCircleQuestion } from "lucide-react";
 import { clearStudyMap, saveStudySettings, useStudySettings } from "../lib/study";
 
 export default function SettingsPage() {
@@ -31,6 +32,15 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl font-semibold">Settings</h1>
+
+      <nav aria-label="Your study" className="grid grid-cols-2 gap-3">
+        <Link to="/insights/me" className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 font-semibold hover:border-amber-400 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <MapIcon aria-hidden className="size-5 text-amber-700 dark:text-amber-400" /> Your study map
+        </Link>
+        <Link to="/my-questions" className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 font-semibold hover:border-amber-400 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <MessageCircleQuestion aria-hidden className="size-5 text-amber-700 dark:text-amber-400" /> Your questions
+        </Link>
+      </nav>
 
       <section className={card}>
         <h2 className="mb-2 font-display text-xl font-semibold">Your account</h2>
@@ -111,6 +121,20 @@ export default function SettingsPage() {
                   />
                   Show “Ask” in the reader
                 </label>
+                <label className="flex items-center gap-3 text-base">
+                  <input
+                    type="checkbox"
+                    checked={settings.history}
+                    onChange={(e) => saveAskSettings(user.uid, { ...settings, history: e.target.checked })}
+                    className="size-4 accent-amber-600"
+                  />
+                  Keep my questions and answers
+                </label>
+                <p>
+                  <Link to="/my-questions" className="font-semibold text-amber-700 hover:underline dark:text-amber-400">
+                    See your questions
+                  </Link>
+                </p>
                 <p className="text-stone-500">
                   {remaining} of {DAILY_LIMIT} questions left today.
                 </p>

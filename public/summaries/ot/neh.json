@@ -1,0 +1,215 @@
+{
+ "volume": "ot",
+ "book": "neh",
+ "summary": {
+  "text": "The book of Nehemiah follows Nehemiah from Shushan, where he weeps and prays over Jerusalem's broken wall, to Judah as governor sent by Artaxerxes. Despite opposition from Sanballat and Tobiah, the people rebuild the wall in fifty-two days while keeping watch. Ezra reads the book of the law to the gathered congregation, the people confess their sins and seal a covenant, dedicate the wall with joy, and Nehemiah corrects abuses upon his return.",
+  "chapters": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   9,
+   10,
+   12,
+   13
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "At Shushan, Hanani tells Nehemiah that the remnant in Judah are in great affliction and the wall of Jerusalem is broken down.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "Nehemiah weeps, fasts, and prays to the LORD God of heaven, confessing Israel's sins and asking for mercy before the king.",
+     "from": 4,
+     "to": 11
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Artaxerxes asks why Nehemiah's countenance is sad, and grants him letters and timber to rebuild the city of his fathers' sepulchres.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Arriving in Jerusalem, Nehemiah rides out by night to view the broken walls and then calls the rulers and people to rise up and build.",
+     "from": 9,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Eliashib the high priest and his brethren build the sheep gate, and families and rulers repair the fish gate, old gate, and valley gate in order.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Levites, priests, merchants, and rulers continue repairing the wall and gates around to the sheep gate.",
+     "from": 16,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Sanballat and Tobiah mock the builders, and Nehemiah prays as the people build the wall to half its height.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "When adversaries conspire to fight against Jerusalem, Nehemiah sets a watch, and the builders work with one hand while holding a weapon in the other.",
+     "from": 7,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The people cry out that they have mortgaged their lands and borrowed for the king's tribute, and must bring their sons and daughters into bondage.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Nehemiah rebukes the nobles and rulers, persuades them to restore fields and vineyards, and refuses the governor's bread for himself.",
+     "from": 6,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Sanballat and Geshem try to draw Nehemiah into the plain of Ono, and Sanballat sends an open letter accusing him of rebellion.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Shemaiah tries to frighten Nehemiah into hiding in the temple, yet the wall is finished in fifty and two days.",
+     "from": 10,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "After the wall is built, Nehemiah gives Hanani and Hananiah charge over Jerusalem and finds the register of those who came up at the first.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The families, priests, Levites, singers, porters, and Nethinims are listed, totaling forty-two thousand three hundred and threescore, who dwell in their cities.",
+     "from": 8,
+     "to": 73
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "All the people gather before the water gate, where Ezra reads the book of the law of Moses from morning until midday while Levites explain the sense.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Nehemiah and Ezra tell the weeping people not to mourn, and the congregation keeps the feast of tabernacles in booths for seven days with great gladness.",
+     "from": 9,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The children of Israel assemble with fasting and sackcloth, separate from strangers, and confess their sins.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The Levites recount God's works from Abraham, Egypt, and the wilderness through the judges and prophets, acknowledging his mercy and their fathers' disobedience.",
+     "from": 6,
+     "to": 38
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Nehemiah, the princes, Levites, and priests seal a sure covenant, and the rest of the people join with an oath to walk in God's law.",
+     "from": 1,
+     "to": 29
+    },
+    {
+     "text": "They bind themselves not to intermarry, to keep the sabbath, and to bring wood, firstfruits, and tithes for the house of God.",
+     "from": 30,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "The rulers dwell in Jerusalem, and the rest of the people cast lots to bring one of ten to dwell in the holy city.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The chief men of Judah, Benjamin, the priests, Levites, and porters in Jerusalem, along with the cities of Judah, are named.",
+     "from": 4,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "The priests and Levites who went up with Zerubbabel and Jeshua and their successors are listed.",
+     "from": 1,
+     "to": 26
+    },
+    {
+     "text": "At the dedication of the wall of Jerusalem, two great companies of singers walk upon the wall with trumpets and cymbals, and the joy is heard afar off.",
+     "from": 27,
+     "to": 47
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Reading in the book of Moses, the people separate the mixed multitude, and Nehemiah casts out Tobiah's household stuff from the temple chamber.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Nehemiah restores the portions of the Levites, shuts Jerusalem's gates on the sabbath against merchants, and contends with those who married strange wives.",
+     "from": 10,
+     "to": 31
+    }
+   ]
+  }
+ ]
+}

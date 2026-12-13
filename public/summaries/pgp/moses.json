@@ -1,0 +1,164 @@
+{
+ "volume": "pgp",
+ "book": "moses",
+ "summary": {
+  "text": "God appears to Moses on an exceedingly high mountain, shows him the world, and declares that his work and glory is to bring to pass the immortality and eternal life of man. Moses then records the spiritual and physical Creation, the Fall of Adam and Eve in Eden, and their joy upon learning of redemption through the Only Begotten. After Cain slays Abel and secret combinations spread, Enoch preaches repentance and builds Zion, which God receives up into his own bosom after weeping over wicked mankind. The book closes with Noah preaching repentance in vain before God resolves to destroy all flesh.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Moses is caught up to an exceedingly high mountain, sees God face to face, learns he is God's son, and beholds the world and its inhabitants.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "Satan tempts Moses to worship him, and Moses calls upon God in the name of the Only Begotten and commands Satan to depart.",
+     "from": 12,
+     "to": 23
+    },
+    {
+     "text": "Moses sees the earth's inhabitants, learns God's work and glory is to bring to pass the immortality and eternal life of man, and is told to write only of this earth.",
+     "from": 24,
+     "to": 42
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "God tells Moses how he created the heaven, earth, light, firmament, dry land, plants, sun, moon, and stars by his Only Begotten.",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "text": "God creates sea creatures, fowl, beasts, and man and woman in his own image, commanding them to multiply and have dominion.",
+     "from": 20,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "God rests on the seventh day, explains that all things were created spiritually before naturally, and plants the garden of Eden eastward with the tree of life and tree of knowledge.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "God places the man in Eden, warns against the tree of knowledge of good and evil, brings beasts to Adam to name, and creates woman from Adam's rib.",
+     "from": 15,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Satan seeks God's honor and to destroy man's agency, and is cast down to become the devil.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Satan speaks through the serpent to beguile Eve, Eve and Adam eat the forbidden fruit, and they sew fig leaves into aprons.",
+     "from": 5,
+     "to": 13
+    },
+    {
+     "text": "Adam and Eve hide from the Lord God, who curses the serpent, tells Eve of sorrow in conception and Adam of laboring by sweat, makes coats of skins, and drives them out of Eden.",
+     "from": 14,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Adam and Eve till the earth, offer firstlings as commanded, learn from an angel that the sacrifice is a similitude of the Only Begotten, and rejoice in their redemption.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "Cain loves Satan more than God, offers fruit of the ground while Abel offers firstlings, slays Abel, and is cursed as a fugitive and vagabond.",
+     "from": 16,
+     "to": 41
+    },
+    {
+     "text": "Cain's descendants, including Lamech, form secret combinations of murder while the gospel begins to be preached to Adam and his seed.",
+     "from": 42,
+     "to": 59
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Adam's righteous seed—including Seth, Enos, Cainan, Mahalaleel, Jared, and Enoch—keep a book of remembrance in a pure language while Satan rages among men.",
+     "from": 1,
+     "to": 25
+    },
+    {
+     "text": "The Lord calls Enoch, who feels slow of speech, gives him power to see spiritual things, and sends him to call the people to repentance.",
+     "from": 26,
+     "to": 47
+    },
+    {
+     "text": "Enoch recounts how God taught Adam faith, repentance, baptism, and the Holy Ghost, and Adam was baptized, received the Holy Ghost, and was called a son of God.",
+     "from": 48,
+     "to": 68
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Enoch prophesies, defeats enemies of God's people, establishes Zion of one heart and one mind with no poor among them, and sees Zion taken up to heaven.",
+     "from": 1,
+     "to": 21
+    },
+    {
+     "text": "Enoch sees Satan laughing, weeps as he beholds the God of heaven weeping over wicked mankind, and sees the flood and the coming of the Son of Man in the flesh.",
+     "from": 22,
+     "to": 47
+    },
+    {
+     "text": "The earth mourns, Enoch sees the Son of Man lifted up on the cross, the Lord promises to gather his elect to a New Jerusalem, and after 365 years Zion is received into God's bosom.",
+     "from": 48,
+     "to": 69
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Methuselah is not taken, that the Lord's covenant with Enoch may be fulfilled; he fathers Lamech, who fathers Noah, and Noah fathers Japheth, Shem, and Ham.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "Noah and his sons are called the sons of God, their daughters marry the wicked sons of men, Noah preaches repentance in vain, and God resolves to destroy all flesh.",
+     "from": 13,
+     "to": 30
+    }
+   ]
+  }
+ ]
+}

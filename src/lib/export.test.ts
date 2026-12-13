@@ -9,6 +9,9 @@ describe("csvText", () => {
     const text = csvText({ header: ["A"], rows: [["Alma 32:21, 27"], ['said "faith"'], ["two\nlines"]] });
     expect(text.split("\r\n")).toEqual(["A", '"Alma 32:21, 27"', '"said ""faith"""', '"two\nlines"']);
   });
+  it("keeps text a spreadsheet would run as a formula as plain text", () => {
+    expect(csvText({ header: ["A"], rows: [["=SUM(1)"], ["+1"], ["@me"], [-3]] }).split("\r\n")).toEqual(["A", "'=SUM(1)", "'+1", "'@me", "-3"]);
+  });
   it("keeps accents and dashes as text", () => {
     expect(csvText({ header: ["Book"], rows: [["Joseph Smith—History"]] })).toContain("Joseph Smith—History");
   });

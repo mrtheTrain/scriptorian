@@ -10,6 +10,7 @@ import { timeline } from "./timeline.mjs";
 import { quotations } from "./quotations.mjs";
 import { chiasmus } from "./chiasmus.mjs";
 import { names } from "./names.mjs";
+import { money } from "./money.mjs";
 import { commandments, conversations, fingerprints, formulas, narrators, nature, newWords, numbers, phrases } from "./more.mjs";
 
 type Corpus = Awaited<ReturnType<typeof loadCorpus>>;
@@ -269,5 +270,55 @@ describe("conversations", () => {
     expect(c.pairs.some((p: { speaker: string; listener: string }) => p.speaker === "The Lord" && p.listener === "Moses")).toBe(true);
     expect(c.pairs.some((p: { speaker: string; listener: string }) => p.speaker === "Jesus" && p.listener === "the disciples")).toBe(true);
     for (const p of c.pairs) expect(p.speaker).not.toBe(p.listener);
+  });
+});
+
+describe("money", () => {
+  let d: ReturnType<typeof money>;
+  beforeAll(() => {
+    d = money(corpus);
+  });
+  const term = (t: string) => d.categories.flatMap((c) => c.terms).find((x) => x.term === t)!;
+  const refs = (t: string) => term(t).verses.map(ref);
+  it("finds the shekel only in the Old Testament", () => {
+    expect(Object.keys(term("shekel").byVol)).toEqual(["ot"]);
+    expect(term("shekel").byVol.ot).toBeGreaterThan(100);
+  });
+  it("finds the widow's two mites and the farthing they make", () => {
+    expect(refs("mite")).toContain("mark 12:42");
+    expect(refs("farthing")).toContain("mark 12:42");
+    expect(d.equivalences.find((e) => e.id === "mites")!.verses.map(ref)).toEqual(["mark 12:42"]);
+  });
+  it("finds every Nephite measure in Alma 11, and the names they share only as names elsewhere", () => {
+    for (const t of d.categories.find((c) => c.id === "nephite")!.terms) expect(refs(t.term).some((r) => r.startsWith("alma 11:"))).toBe(true);
+    expect(refs("shiblon").every((r) => r.startsWith("alma 11:"))).toBe(true); // not Alma's son
+    expect(refs("leah")).toEqual(["alma 11:17"]); // not Jacob's wife
+    expect(refs("amnor")).not.toContain("alma 2:22");
+    expect(refs("shum")).not.toContain("moses 7:5");
+    expect(refs("senine")).toEqual(expect.arrayContaining(["alma 30:33", "3-ne 12:26"]));
+    expect(refs("onti")).toContain("alma 11:22");
+  });
+  it("reads Alma 11's ladder as the text gives it", () => {
+    const v = Object.fromEntries(d.alma11.map((u) => [u.unit, u.senines]));
+    expect(v).toMatchObject({ senine: 1, senum: 1, seon: 2, shum: 4, amnor: 2, ezrom: 4, shiblon: 0.5, shiblum: 0.25, leah: 0.125, antion: 1.5 });
+    expect(d.alma11.filter((u) => u.reading).map((u) => u.unit)).toEqual(["limnah", "onti"]);
+  });
+  it("does the text's own arithmetic: a talent of 3,000 shekels (Exodus 38), a maneh of 60 (Ezekiel 45)", () => {
+    expect(d.equivalences.find((e) => e.id === "talent")!.result).toMatchObject({ men: 603550, shekelsOver: 1775, perTalent: 3000 });
+    expect(d.equivalences.find((e) => e.id === "maneh")!.result?.total).toBe(60);
+    expect(d.equivalences.find((e) => e.id === "gerahs")!.verses.map(ref)).toEqual(expect.arrayContaining(["ex 30:13", "ezek 45:12"]));
+  });
+  it("counts talents and pounds only as money or weights", () => {
+    expect(refs("talent")).toContain("matt 25:15");
+    expect(refs("talent")).not.toContain("dc 60:2");
+    expect(refs("talent")).not.toContain("ether 12:35");
+    expect(refs("pound")).toContain("luke 19:13");
+    expect(refs("pound")).not.toContain("john 12:3");
+    expect(refs("pound")).not.toContain("john 19:39");
+  });
+  it("finds the stories it points to", () => {
+    const titles = d.stories.map((s) => s.title);
+    expect(titles).toEqual(expect.arrayContaining(["The widow's two mites", "The tribute money", "Thirty pieces of silver", "The coin in the fish's mouth"]));
+    expect(refs("pieces of silver")).toEqual(expect.arrayContaining(["matt 26:15", "zech 11:12"]));
   });
 });

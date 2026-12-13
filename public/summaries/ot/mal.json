@@ -1,0 +1,80 @@
+{
+ "volume": "ot",
+ "book": "mal",
+ "summary": {
+  "text": "The burden of the word of the LORD to Israel by Malachi opens with the LORD's declaration of love for Jacob over Esau, followed by a rebuke of priests who offer blind and lame sacrifices. The LORD warns the priests concerning the covenant of Levi and rebukes Judah for dealing treacherously with the wife of their youth. He then announces his messenger to prepare the way, rebukes the people for robbing him in tithes and offerings, and remembers those who fear him. The book closes with the coming burning day, the Sun of righteousness, and the promise to send Elijah the prophet.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The LORD declares he loved Jacob and hated Esau, whose heritage in Edom he laid waste and whose rebuilding he will throw down.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "The LORD of hosts rebukes the priests for despising his name by offering polluted bread and blind, lame, and sick animals, declaring his name great among the Gentiles.",
+     "from": 6,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The LORD warns the priests of a curse if they will not give glory to his name, reminding them of his covenant of life and peace with Levi.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Judah is rebuked for profaning the LORD's holiness by marrying the daughter of a strange god and dealing treacherously with the wife of their youth.",
+     "from": 10,
+     "to": 17
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The LORD declares he will send his messenger to prepare the way, and the Lord shall suddenly come to his temple as a refiner's fire to purify the sons of Levi.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The LORD calls the people to return to him and bring all the tithes into the storehouse, promising to open the windows of heaven and rebuke the devourer.",
+     "from": 7,
+     "to": 12
+    },
+    {
+     "text": "While some say it is vain to serve God, those who fear the LORD speak often one to another, and a book of remembrance is written before him.",
+     "from": 13,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The LORD declares the coming day shall burn the proud and wicked like stubble, while unto those who fear his name the Sun of righteousness shall arise with healing.",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "text": "The people are commanded to remember the law of Moses commanded in Horeb, and the LORD promises to send Elijah the prophet before the great and dreadful day.",
+     "from": 4,
+     "to": 6
+    }
+   ]
+  }
+ ]
+}

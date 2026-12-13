@@ -1,0 +1,64 @@
+{
+ "volume": "ot",
+ "book": "nahum",
+ "summary": {
+  "text": "The book of the vision of Nahum the Elkoshite opens with the majesty and anger of the LORD against his adversaries, while promising goodness and safety to those who trust in him and good tidings to Judah. It then portrays the siege, flooding, plundering, and flight of Nineveh by chariots and warriors in scarlet. The final chapter pronounces woe upon the bloody city, compares its fate to populous No, and declares that Nineveh's wound is incurable and all who hear will clap their hands.",
+  "chapters": [
+   1,
+   2,
+   3
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The burden of Nineveh, the vision of Nahum the Elkoshite, declares that the LORD is jealous and avenging against his adversaries, yet good and a strong hold to those who trust in him.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The LORD promises to break the yoke from Judah and cut off graven images, while announcing upon the mountains the feet of him that bringeth good tidings.",
+     "from": 9,
+     "to": 15
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Valiant men in scarlet and flaming chariots race through the streets as the gates of the rivers are opened and the palace is dissolved.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Nineveh is of old like a pool of water, yet her people flee and none look back, her silver and gold are spoiled, and the LORD of hosts declares he is against her.",
+     "from": 8,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Woe is pronounced upon the bloody city of Nineveh, full of lies and robbery, with flashing swords and multitudes of slain.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "Nineveh is asked if she is better than populous No, which was carried into captivity, and is warned that her strong holds will fall like ripe figs.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "Though Nineveh draws waters and fortifies her brickkilns, fire and sword will devour her, her captains will flee like grasshoppers, and all who hear will clap their hands.",
+     "from": 14,
+     "to": 19
+    }
+   ]
+  }
+ ]
+}

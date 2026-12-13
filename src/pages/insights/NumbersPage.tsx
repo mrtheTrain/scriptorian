@@ -53,6 +53,7 @@ export default function NumbersPage() {
       <div className="mb-6">
       <Exportable
         title="Numbers in scripture"
+        note="How often each number is written out in the text, by value. “One” and ordinals (“the third day”) aren't counted."
         csv={() => ({
           header: ["Number", "Mentions", ...VOLS.map((v) => VOLUME_NAMES[v])],
           rows: data.data![0].map((x) => [x.value, x.n, ...VOLS.map((v) => x.byVol[v] ?? 0)]),

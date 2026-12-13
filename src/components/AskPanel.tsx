@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../lib/auth";
 import { askErrorMessage, askQuestion, blocks, citeExists, gatherPassages, MAX_QUESTION, normalize, segments, verifyQuotes, type AskScope, type Cite } from "../lib/ask";
 import { countQuestion, DailyLimitReached, DAILY_LIMIT, saveAskSettings, useAskAccount } from "../lib/askAccount";
+import { saveAsk } from "../lib/askHistory";
 import { formatRef, loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
+import Sheet from "./Sheet";
 
-type Exchange = { id: number; question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
+export type Exchange = { id: number; question: string; answer: string; done: boolean; error?: string; quotes?: Map<string, boolean> };
 
 const CHAPTER_STARTERS = ["What is this chapter about?", "Who is speaking here, and to whom?", "Which ideas come back again and again in this chapter?"];
 const VERSE_STARTERS = ["What does this verse mean in its setting?", "Where else do the scriptures say something like this?", "What do the key words in this verse mean?"];
@@ -23,6 +25,7 @@ export function CompanionNotice() {
         The companion runs on Google's free tier, where Google may use questions to improve its products. Please don't include personal details. Your notes
         and highlights are never sent.
       </p>
+      <p>Your questions and their answers are kept privately in your account, so you can come back to them. You can turn this off in Settings.</p>
     </>
   );
 }
@@ -62,7 +65,7 @@ function Rich({ text, index, quotes }: { text: string; index: VerseIndex; quotes
   );
 }
 
-function Answer({ ex, index }: { ex: Exchange; index: VerseIndex }) {
+export function Answer({ ex, index }: { ex: Exchange; index: VerseIndex }) {
   const parts = blocks(ex.answer);
   return (
     <div className="space-y-2 leading-relaxed">
@@ -91,23 +94,15 @@ function Answer({ ex, index }: { ex: Exchange; index: VerseIndex }) {
 }
 
 /** Ask questions about the open chapter or a verse. Same sheet layout as the other reader panels. */
-export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose: () => void }) {
+export default function AskPanel({ scope, onClose, onClickCapture }: { scope: AskScope; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
   const { user, signIn } = useAuth();
   const { settings, remaining } = useAskAccount(user?.uid);
   const index = useAsync(loadVerseIndex, []);
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<Exchange[]>([]);
   const busy = history.some((h) => !h.done);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const title = scope.verse ? `${scope.heading}:${scope.verse}` : scope.heading;
-
-  useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
 
   // Block bodies: an effect must return nothing or a cleanup function (scrollIntoView returns a
   // Promise in current browsers, which React would try to call as the cleanup).
@@ -136,7 +131,10 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
       await countQuestion(user.uid);
       const passages = await gatherPassages(scope, q);
       const answer = await askQuestion(scope, q, passages, (text) => update(i, { answer: text }));
-      update(i, { answer, done: true, quotes: await verifyQuotes(answer, passages, index.data) });
+      const quotes = await verifyQuotes(answer, passages, index.data);
+      update(i, { answer, done: true, quotes });
+      // Kept for the reader's history unless they've turned that off. A failed save never spoils the answer.
+      if (settings?.history !== false && answer.trim()) saveAsk(user.uid, scope, q, answer, quotes).catch((e) => console.warn("Couldn't save the question:", e));
     } catch (e) {
       console.error("Study companion:", e);
       update(i, {
@@ -176,7 +174,8 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
       </div>
     );
   } else if (index.data) {
-    const starters = scope.verse ? VERSE_STARTERS : CHAPTER_STARTERS;
+    // D&C has sections, not chapters.
+    const starters = scope.verse ? VERSE_STARTERS : scope.volume === "dc" ? CHAPTER_STARTERS.map((s) => s.replace("chapter", "section")) : CHAPTER_STARTERS;
     body = (
       <div className="space-y-5 py-3">
         {history.length === 0 && (
@@ -212,22 +211,16 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
   const ready = user && settings?.acknowledged && index.data;
 
   return (
-    <aside
-      role="dialog"
-      aria-label={`Ask about ${title}`}
-      className="fixed inset-x-0 bottom-0 z-20 flex max-h-[75dvh] flex-col rounded-t-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-stone-900 lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-h-[calc(100dvh-7rem)] lg:w-[30rem] lg:rounded-2xl"
-    >
-      <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5 dark:border-stone-800">
-        <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Ask about {title}</p>
-        <button ref={closeRef} onClick={onClose} className="rounded-md px-2 py-1 text-sm text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="Close">
-          ✕
-        </button>
-      </header>
-      <div className="overflow-y-auto px-4" aria-live="polite">
-        {body}
-      </div>
-      {ready && (
-        <form onSubmit={onSubmit} className="space-y-1.5 border-t border-stone-200 px-4 py-2.5 dark:border-stone-800">
+    <Sheet
+      label={`Ask about ${title}`}
+      title={`Ask about ${title}`}
+      onClose={onClose}
+      onClickCapture={onClickCapture}
+      bodyClassName="px-4"
+      live
+      footer={
+        ready ? (
+        <form onSubmit={onSubmit} className="space-y-1.5 py-0.5">
           <div className="flex gap-2">
             <textarea
               value={question}
@@ -257,12 +250,20 @@ export default function AskPanel({ scope, onClose }: { scope: AskScope; onClose:
             <span>
               {remaining} of {DAILY_LIMIT} questions left today
             </span>
-            <Link to="/settings" className="hover:underline">
-              Settings
-            </Link>
+            <span className="flex gap-3">
+              <Link to="/my-questions" className="hover:underline">
+                Your questions
+              </Link>
+              <Link to="/settings" className="hover:underline">
+                Settings
+              </Link>
+            </span>
           </p>
         </form>
-      )}
-    </aside>
+        ) : undefined
+      }
+    >
+      {body}
+    </Sheet>
   );
 }

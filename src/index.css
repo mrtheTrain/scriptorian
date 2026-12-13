@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
 /*
+ * Dark mode follows the system, except inside `.export-paper`: exported images are always printed
+ * on paper (light), whatever the app's theme. `:where` keeps `dark:` utilities at their usual weight.
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.export-paper, .export-paper *)) {
+      @slot;
+    }
+  }
+}
+
+/*
  * Scriptorian's look: warm, inviting, unhurried, like opening a well-loved book.
  * The app is written with Tailwind's `stone` (neutrals) and `amber` (accent) scales; they are
  * redefined here as parchment-and-ink and honey-gold, so the whole app takes on the warmth
@@ -17,7 +29,7 @@
   --color-stone-200: #eadfcf;
   --color-stone-300: #d9c8b2;
   --color-stone-400: #b29b84;
-  --color-stone-500: #866f5d;
+  --color-stone-500: #7a6453; /* muted small text: ≥4.5:1 on stone-50, amber-50 and amber-100 */
   --color-stone-600: #6b5747;
   --color-stone-700: #523f33;
   --color-stone-800: #3b2e26;
@@ -39,6 +51,13 @@
 
 :root {
   color-scheme: light dark;
+}
+
+/* Light (paper) tokens. Repeated on `.export-paper` so an exported image resolves them in light
+   even when the page around it is dark: vars that use var() are resolved where they're declared. */
+:root,
+.export-paper {
+  --color-stone-500: #7a6453; /* repeated from @theme so exported paper keeps the daylight value */
   /* One color per volume (categorical slots 1-5, validated for colorblind separation in both modes).
      Never the only cue: volume names always label the marks. */
   --vol-ot: #2a78d6;
@@ -58,8 +77,19 @@
   --heat-none: var(--color-stone-100);
   --heat-ink: #ffffff;
 }
+.export-paper {
+  color-scheme: light;
+}
+/* An Instagram card is narrow whatever the window: side-by-side layouts for wide screens stack. */
+.export-card [class*="md:grid-cols-"],
+.export-card [class*="lg:grid-cols-"],
+.export-card [class*="xl:grid-cols-"] {
+  grid-template-columns: minmax(0, 1fr);
+}
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Muted text by candlelight: the daylight stone-500 was 3.3:1 on stone-900; this is ≥4.8:1. */
+    --color-stone-500: #a08a77;
     --vol-ot: #3987e5;
     --vol-nt: #d95926;
     --vol-bofm: #199e70;
@@ -107,4 +137,82 @@ body {
 option,
 optgroup {
   @apply bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100;
+}
+
+/* Motion: a page settles in gently; sheets rise from the bottom on phones and fade in at the side. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+.page-in {
+  animation: page-in 220ms ease-out;
+}
+.sheet {
+  animation: sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet-backdrop {
+  animation: fade-in 200ms ease-out;
+}
+.rise-in {
+  animation: card-in 200ms ease-out;
+}
+@media (min-width: 64rem) {
+  .sheet {
+    animation: card-in 200ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-in,
+  .sheet,
+  .sheet-backdrop,
+  .rise-in {
+    animation: none;
+  }
+}
+
+/* An insight's chart opened to fill the screen. */
+.chart-full {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  padding: max(3.5rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  @apply bg-stone-50 dark:bg-stone-950;
+}
+/* Fill the screen's height; on a narrow phone the chart grows wider than the screen and pans. */
+.chart-full > * {
+  flex: none;
+  width: max(100%, calc((100dvh - 5rem) * 1.5));
+  margin: auto;
+}
+.chart-full svg {
+  max-height: none !important;
+}
+
+/* Rows of chips that scroll sideways on phones, without a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

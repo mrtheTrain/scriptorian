@@ -1,0 +1,80 @@
+{
+ "volume": "nt",
+ "book": "col",
+ "summary": {
+  "text": "Paul and Timotheus write to the saints at Colosse, giving thanks for their faith and love heard through Epaphras, and declaring Christ as the image of the invisible God and head of the church. Paul writes of his conflict for those at Colosse and Laodicea, warning them against philosophy, vain deceit, and ordinances of men, because they are complete in Christ. He urges them to seek things above, mortify earthly sins, put on charity and mercy, and keep household duties among wives, husbands, children, fathers, servants, and masters. Paul closes by urging prayer, sending Tychicus and Onesimus, and conveying greetings from Aristarchus, Marcus, Justus, Epaphras, Luke, and Demas.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul and Timotheus greet the saints at Colosse, giving thanks for their faith and love learned from Epaphras, and praying they may walk worthy of the Lord.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "Paul declares Christ is the image of the invisible God, creator of all things, and head of the body, the church, making peace through his cross.",
+     "from": 15,
+     "to": 23
+    },
+    {
+     "text": "He rejoices in his sufferings for them, fulfilling God's word to make known the mystery of Christ in them, the hope of glory.",
+     "from": 24,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul writes of his great conflict for them and those at Laodicea, warning them not to be spoiled through philosophy and vain deceit.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He states they are circumcised and buried with Christ in baptism, and warns them not to let anyone judge them over meats, holy days, or worshipping of angels.",
+     "from": 11,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul urges them to seek things above, mortify earthly sins, and put on the new man, together with mercies, kindness, humbleness, meekness, and charity.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "He instructs wives, husbands, children, fathers, and servants in their duties unto the Lord.",
+     "from": 18,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul tells masters to give their servants what is just and equal, urges all to continue in prayer and walk in wisdom, and sends Tychicus and Onesimus to declare his state.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "He sends greetings from Aristarchus, Marcus, Jesus called Justus, Epaphras, Luke, and Demas, asks them to greet the brethren in Laodicea and Nymphas, to exchange epistles with Laodicea, and to tell Archippus to fulfil his ministry.",
+     "from": 10,
+     "to": 18
+    }
+   ]
+  }
+ ]
+}

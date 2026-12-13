@@ -1,0 +1,317 @@
+{
+ "volume": "nt",
+ "book": "rom",
+ "summary": {
+  "text": "Paul writes to the saints in Rome, declaring the gospel of Jesus Christ and God's righteousness revealed by faith. He states that both Jews and Gentiles are under sin, and that justification comes through faith in Jesus Christ, citing Abraham as an example. Paul describes life in the Spirit, adoption as children of God, and God's mercy toward Israel and the Gentiles. He then exhorts believers to present their bodies as a living sacrifice, love one another, obey rulers, and bear with the weak in faith, closing with plans to visit Jerusalem, Rome, and Spain, and greetings from himself and his companions.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "Paul, a servant of Jesus Christ, writes to the saints in Rome, thanking God for their faith and expressing his desire to visit them.",
+     "from": 1,
+     "to": 15
+    },
+    {
+     "text": "He declares he is not ashamed of the gospel of Christ, in which God's righteousness is revealed from faith to faith.",
+     "from": 16,
+     "to": 17
+    },
+    {
+     "text": "Paul states that God's wrath is revealed against ungodliness and unrighteousness, because people knew God yet worshiped idols and fell into vile affections.",
+     "from": 18,
+     "to": 32
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "Paul warns those who judge others that God's judgment is according to truth and will render to every person according to his deeds.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He writes that those who sin without law perish without law, that doers of the law are justified, and that God will judge men's secrets by Jesus Christ.",
+     "from": 12,
+     "to": 16
+    },
+    {
+     "text": "Paul addresses those who rest in the law yet break it, stating that true circumcision is of the heart, in the spirit.",
+     "from": 17,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "Paul asks what advantage the Jew has and answers that unto them were committed the oracles of God, though some did not believe.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Citing scripture, Paul states that both Jews and Gentiles are all under sin, and by the deeds of the law no flesh shall be justified.",
+     "from": 9,
+     "to": 20
+    },
+    {
+     "text": "He writes that God's righteousness through faith in Jesus Christ is upon all who believe, freely justified by his grace through the redemption in Christ.",
+     "from": 21,
+     "to": 31
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "Paul asks what Abraham found and cites scripture that Abraham believed God, and it was counted unto him for righteousness.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He notes that faith was reckoned to Abraham before he was circumcised, making him the father of all who believe.",
+     "from": 9,
+     "to": 17
+    },
+    {
+     "text": "Paul writes that Abraham, against hope, believed God's promise regarding his seed, and that righteousness is imputed to all who believe on him who raised Jesus.",
+     "from": 18,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "Paul states that being justified by faith, believers have peace with God through Jesus Christ, and glory in tribulations because God's love is shed abroad in their hearts.",
+     "from": 1,
+     "to": 11
+    },
+    {
+     "text": "He writes that by one man sin and death entered the world, and by the obedience of one, Jesus Christ, many are made righteous.",
+     "from": 12,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "Paul asks if believers should continue in sin and writes that those baptized into Jesus Christ were buried with him into death to walk in newness of life.",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "text": "He urges them not to yield their members as servants to sin, because the wages of sin is death, but the gift of God is eternal life.",
+     "from": 15,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "Paul compares a believer's release from the law to a woman freed from her husband's law after his death, so they may serve in newness of spirit.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "He states that the law is holy and good, though sin used the commandment to deceive and slay him.",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "text": "Paul describes the struggle within himself, doing the evil he hates rather than the good he wills, and thanks God through Jesus Christ.",
+     "from": 14,
+     "to": 25
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "Paul writes that there is no condemnation to those in Christ Jesus who walk after the Spirit, and those led by God's Spirit are his children.",
+     "from": 1,
+     "to": 17
+    },
+    {
+     "text": "He states that the whole creation groans while believers wait for the adoption, and the Spirit helps their infirmities with groanings.",
+     "from": 18,
+     "to": 27
+    },
+    {
+     "text": "Paul declares that all things work together for good to those who love God, and nothing can separate believers from God's love in Christ Jesus.",
+     "from": 28,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "Paul expresses great heaviness of heart for his kinsmen according to the flesh, the Israelites, to whom pertain the adoption, covenants, and promises.",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "text": "Citing the promise of Isaac, Rebecca's sons, and God's words to Moses and Pharaoh, he writes that God has mercy on whom he will have mercy, as the potter has power over the clay.",
+     "from": 6,
+     "to": 24
+    },
+    {
+     "text": "Paul quotes Osee and Esaias concerning the Gentiles obtaining righteousness by faith while Israel stumbled at the stumblingstone.",
+     "from": 25,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Paul prays that Israel might be saved, noting they have a zeal for God without knowledge and have not submitted to God's righteousness.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "He writes that whosoever believes with the heart and confesses with the mouth the Lord Jesus shall be saved, whether Jew or Greek.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "Paul states that faith comes by hearing the word of God, and cites Esaias and Moses regarding Israel's disobedience.",
+     "from": 14,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Paul states that God has not cast away his people, citing Elias and a remnant according to the election of grace.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He compares Gentiles to wild olive branches grafted into the root, warning them not to boast against the natural branches.",
+     "from": 11,
+     "to": 24
+    },
+    {
+     "text": "Paul writes that blindness in part has happened to Israel until the fulness of the Gentiles comes in, and praises God's unsearchable judgments.",
+     "from": 25,
+     "to": 36
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Paul beseeches the brethren to present their bodies a living sacrifice and to use their differing gifts as members of one body in Christ.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "He exhorts them to love without dissimulation, bless persecutors, live peaceably with all men, and overcome evil with good.",
+     "from": 9,
+     "to": 21
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "Paul instructs every soul to be subject unto the higher powers, pay tribute, and owe no man anything except to love one another.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "He urges them to cast off the works of darkness and put on the Lord Jesus Christ, because the day is at hand.",
+     "from": 11,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "s": [
+    {
+     "text": "Paul instructs believers to receive him who is weak in the faith, without judging one another over meats or the esteeming of days.",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "text": "He urges them not to put a stumblingblock in a brother's way, because the kingdom of God is righteousness, peace, and joy in the Holy Ghost.",
+     "from": 13,
+     "to": 23
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "s": [
+    {
+     "text": "Paul exhorts the strong to bear the infirmities of the weak and receive one another, citing Christ's example and scripture about the Gentiles praising God.",
+     "from": 1,
+     "to": 13
+    },
+    {
+     "text": "He writes of preaching the gospel from Jerusalem round about unto Illyricum, and his plan to carry a contribution from Macedonia and Achaia to Jerusalem.",
+     "from": 14,
+     "to": 27
+    },
+    {
+     "text": "Paul asks for their prayers as he goes to Jerusalem before visiting Rome on his way into Spain.",
+     "from": 28,
+     "to": 33
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "s": [
+    {
+     "text": "Paul commends Phebe of Cenchrea and greets Priscilla, Aquila, Epænetus, Mary, Andronicus, Junia, Urbane, and other believers in Rome.",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "text": "He warns them to avoid those who cause divisions, sends greetings from Timotheus, Lucius, Jason, Sosipater, Tertius, Gaius, Erastus, and Quartus, and praises God.",
+     "from": 17,
+     "to": 27
+    }
+   ]
+  }
+ ]
+}

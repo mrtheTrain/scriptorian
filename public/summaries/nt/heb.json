@@ -1,0 +1,289 @@
+{
+ "volume": "nt",
+ "book": "heb",
+ "summary": {
+  "text": "The epistle to the Hebrews opens by presenting God's Son as superior to the prophets, the angels, and Moses, warning readers not to harden their hearts as Israel did in the wilderness. It describes Jesus as a great high priest after the order of Melchisedec who offered himself once for all, establishing a new and better covenant by his own blood. The writer exhorts believers to hold fast their faith, recalls the faith of Abel, Enoch, Noah, Abraham, Moses, Rahab, and others, and urges them to run with patience unto mount Sion. The letter closes with calls to brotherly love, hospitality, obedience to rulers, praise, and greetings from those of Italy.",
+  "chapters": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "s": [
+    {
+     "text": "The writer states that God, who spake in time past by the prophets, hath in these last days spoken by his Son, who sat down on the right hand of the Majesty.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Quoting scripture, the writer sets the Son above the angels, calling his throne for ever and ever and describing angels as ministering spirits sent forth to minister for heirs of salvation.",
+     "from": 5,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "s": [
+    {
+     "text": "The writer urges readers to give earnest heed to what they heard, noting the word spoken by angels was steadfast and quoting scripture that all things are put under man.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "The writer declares that Jesus was made a little lower than the angels for the suffering of death, bringing many sons unto glory and not ashamed to call them brethren.",
+     "from": 9,
+     "to": 13
+    },
+    {
+     "text": "Because the children are partakers of flesh and blood, Jesus likewise took part of the same to destroy him that had the power of death and succour them that are tempted.",
+     "from": 14,
+     "to": 18
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "s": [
+    {
+     "text": "The writer bids holy brethren consider Jesus, the Apostle and High Priest of their profession, counting him worthy of more glory than Moses, who was faithful as a servant.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "Quoting what the Holy Ghost saith, the writer warns them not to harden their hearts as in the provocation in the wilderness, exhorting one another daily.",
+     "from": 7,
+     "to": 13
+    },
+    {
+     "text": "The writer recalls that some who came out of Egypt by Moses provoked God, whose carcases fell in the wilderness, and notes they could not enter in because of unbelief.",
+     "from": 14,
+     "to": 19
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "s": [
+    {
+     "text": "The writer warns them to fear lest any seem to come short of the promise of entering God's rest, noting that David spake again of a day called To day.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "The writer reasons that a rest remaineth to the people of God, and declares that the word of God is quick, powerful, and sharper than any twoedged sword.",
+     "from": 8,
+     "to": 13
+    },
+    {
+     "text": "Having a great high priest passed into the heavens, Jesus the Son of God, the writer urges them to hold fast their profession and come boldly unto the throne of grace.",
+     "from": 14,
+     "to": 16
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "s": [
+    {
+     "text": "The writer describes how every high priest taken from among men is ordained to offer gifts and sacrifices, and notes that Christ was called of God after the order of Melchisedec.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The writer recounts that Christ in the days of his flesh offered up prayers with strong crying and tears, learned obedience by suffering, and became the author of eternal salvation.",
+     "from": 7,
+     "to": 10
+    },
+    {
+     "text": "Saying they have become dull of hearing, the writer tells them they need milk and not strong meat, which belongeth to them that are of full age.",
+     "from": 11,
+     "to": 14
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "s": [
+    {
+     "text": "The writer urges leaving the principles of the doctrine of Christ to go on unto perfection, warning that those who fall away cannot be renewed again unto repentance.",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "text": "Persuaded of better things concerning them, the writer reminds them that God is not unrighteous to forget their work and labour of love in ministering to the saints.",
+     "from": 9,
+     "to": 12
+    },
+    {
+     "text": "The writer recalls God's promise and oath to Abraham, declaring this hope an anchor of the soul entering within the veil, where Jesus is made an high priest after Melchisedec's order.",
+     "from": 13,
+     "to": 20
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "s": [
+    {
+     "text": "The writer recounts how Melchisedec, king of Salem and priest of the most high God, met Abraham returning from the slaughter of the kings, blessed him, and received tithes.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Observing that our Lord sprang out of Juda, of which tribe Moses spake nothing concerning priesthood, the writer states a new priest ariseth after the similitude of Melchisedec.",
+     "from": 11,
+     "to": 19
+    },
+    {
+     "text": "The writer contrasts priests made without an oath with Jesus, who was made surety of a better testament with an oath, continues ever, and offered up himself once for all.",
+     "from": 20,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "s": [
+    {
+     "text": "The writer states they have an high priest set on the right hand of the Majesty in the heavens, a minister of the true tabernacle which the Lord pitched, not man.",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "text": "The writer quotes the Lord's promise to make a new covenant with the house of Israel and Judah, writing his laws in their mind and heart.",
+     "from": 7,
+     "to": 13
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "s": [
+    {
+     "text": "The writer describes the first covenant's worldly sanctuary, its candlestick, table, shewbread, golden censer, and ark, into which the high priest alone entered once every year with blood.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Christ being come an high priest of good things to come, the writer declares he entered once into the holy place by his own blood, having obtained eternal redemption.",
+     "from": 11,
+     "to": 14
+    },
+    {
+     "text": "Explaining that a testament is of force after men are dead, the writer notes Moses sprinkled the book and people with blood, and Christ appeared once to put away sin by himself.",
+     "from": 15,
+     "to": 28
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "s": [
+    {
+     "text": "Saying the law had a shadow of good things to come and sacrifices could not take away sins, the writer quotes words spoken of him who cometh into the world to do God's will.",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "text": "Contrasting priests who stand daily offering the same sacrifices with this man who offered one sacrifice for sins for ever, the writer recalls the covenant promise to remember sins no more.",
+     "from": 11,
+     "to": 18
+    },
+    {
+     "text": "Having boldness to enter the holiest by the blood of Jesus, the writer exhorts them to draw near with a true heart, hold fast their faith, and not forsake assembling together.",
+     "from": 19,
+     "to": 25
+    },
+    {
+     "text": "The writer warns against sinning wilfully after receiving the truth, reminds them of their former afflictions and compassion toward him in his bonds, and urges them not to cast away confidence.",
+     "from": 26,
+     "to": 39
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "s": [
+    {
+     "text": "Defining faith as the substance of things hoped for, the writer recounts how Abel offered a more excellent sacrifice than Cain, Enoch was translated, and Noah prepared an ark.",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "text": "By faith Abraham went out to a place he should receive, sojourned in the land of promise with Isaac and Jacob, and Sara herself received strength to conceive seed.",
+     "from": 8,
+     "to": 16
+    },
+    {
+     "text": "By faith Abraham offered up Isaac, Isaac blessed Jacob and Esau, Jacob blessed both the sons of Joseph, and Joseph gave commandment concerning his bones.",
+     "from": 17,
+     "to": 22
+    },
+    {
+     "text": "The writer recounts the faith of Moses, Israel passing through the Red sea, Jericho's walls falling, Rahab, and Gedeon, Barak, Samson, Jephthae, David, and Samuel, who obtained a good report.",
+     "from": 23,
+     "to": 40
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "s": [
+    {
+     "text": "Compassed about with so great a cloud of witnesses, the writer exhorts them to run with patience the race set before them, looking unto Jesus who endured the cross.",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "text": "Urging them not to despise the chastening of the Lord, the writer compares God's correction to fathers of our flesh and bids them make straight paths for their feet.",
+     "from": 5,
+     "to": 13
+    },
+    {
+     "text": "The writer warns them to follow peace and holiness, lest any be a profane person as Esau, and contrasts their approach with the burning mount that made Moses exceedingly fear and quake.",
+     "from": 14,
+     "to": 21
+    },
+    {
+     "text": "Declaring they are come unto mount Sion, the heavenly Jerusalem, and Jesus the mediator of the new covenant, the writer exhorts them to serve God acceptably with reverence and godly fear.",
+     "from": 22,
+     "to": 29
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "s": [
+    {
+     "text": "The writer exhorts them to let brotherly love continue, entertain strangers, remember them in bonds, keep marriage honourable, be content, and remember them which have the rule over them.",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "text": "Noting Jesus suffered without the gate to sanctify the people with his own blood, the writer urges going forth unto him without the camp and offering the sacrifice of praise.",
+     "from": 10,
+     "to": 16
+    },
+    {
+     "text": "The writer asks them to obey their rulers and pray for him, offers a blessing through the God of peace, notes brother Timothy is set at liberty, and sends greetings from them of Italy.",
+     "from": 17,
+     "to": 25
+    }
+   ]
+  }
+ ]
+}
