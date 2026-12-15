@@ -3,6 +3,8 @@ import { useSearchParams } from "react-router";
 import { Search } from "lucide-react";
 import { searchByMeaning } from "../lib/meaning";
 import { searchWords } from "../lib/textSearch";
+import { Link } from "react-router";
+import { isHebrew, searchRoots, STEPBIBLE, strongLabel, type RootHit } from "../lib/originals";
 import { loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
@@ -27,10 +29,10 @@ export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const q = params.get("q")?.trim() ?? "";
   const scope = params.get("in") ?? "";
-  const by = params.get("by") === "words" ? "words" : "meaning";
+  const by = params.get("by") === "words" ? "words" : params.get("by") === "roots" ? "roots" : "meaning";
   const [text, setText] = useState(q);
   const index = useAsync(loadVerseIndex, []);
-  const [state, setState] = useState<{ ids?: number[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
+  const [state, setState] = useState<{ ids?: number[]; roots?: RootHit[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
 
   useEffect(() => setText(q), [q]);
   useEffect(() => {
@@ -39,7 +41,9 @@ export default function SearchPage() {
     setState({ busy: true });
     const keep = keeper(index.data, scope);
     const run =
-      by === "words"
+      by === "roots"
+        ? searchRoots(q).then((roots) => ({ roots }))
+        : by === "words"
         ? searchWords(q, index.data, keep).then((r) => ({ ids: r.ids.slice(0, 200), total: r.total, terms: r.terms, note: r.note }))
         : searchByMeaning(q, 30, keep).then((hits) => ({ ids: hits.map((h) => h.id) }));
     run.then(
@@ -58,9 +62,9 @@ export default function SearchPage() {
     else next.delete("q");
     setParams(next);
   };
-  const setBy = (v: "meaning" | "words") => {
+  const setBy = (v: "meaning" | "words" | "roots") => {
     const next = new URLSearchParams(params);
-    if (v === "words") next.set("by", "words");
+    if (v !== "meaning") next.set("by", v);
     else next.delete("by");
     setParams(next, { replace: true });
   };
@@ -79,7 +83,7 @@ export default function SearchPage() {
     <div>
       <h1 className="font-display text-3xl font-semibold">Search</h1>
       <div role="tablist" aria-label="Search by" className="mt-3 inline-flex rounded-full bg-stone-100 p-0.5 text-sm dark:bg-stone-800">
-        {(["meaning", "words"] as const).map((k) => (
+        {(["meaning", "words", "roots"] as const).map((k) => (
           <button
             key={k}
             role="tab"
@@ -87,14 +91,16 @@ export default function SearchPage() {
             onClick={() => setBy(k)}
             className={`rounded-full px-3 py-1 font-medium ${by === k ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400"}`}
           >
-            {k === "meaning" ? "By meaning" : "Words & phrases"}
+            {k === "meaning" ? "By meaning" : k === "words" ? "Words & phrases" : "Hebrew & Greek"}
           </button>
         ))}
       </div>
       <p className="mt-2 text-stone-600 dark:text-stone-400">
         {by === "meaning"
           ? "Search by meaning: describe what you're looking for in your own words. Verses are found by what they're about, even when they share none of your words."
-          : "Verses with every word you type. Put a phrase in “quotes” to find it word for word."}
+          : by === "words"
+            ? "Verses with every word you type. Put a phrase in “quotes” to find it word for word."
+            : "Hebrew and Greek words of the Bible by their English meaning (\u201Clove\u201D, \u201Cmercy\u201D), or by Strong's number (H157, G26)."}
       </p>
       <form onSubmit={go} role="search" className="mt-4 flex gap-2">
         <label className="sr-only" htmlFor="meaning-q">
@@ -104,7 +110,7 @@ export default function SearchPage() {
           id="meaning-q"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={by === "meaning" ? "e.g. comfort when someone has died" : "e.g. faith seed, or \u201Cstill small voice\u201D"}
+          placeholder={by === "meaning" ? "e.g. comfort when someone has died" : by === "words" ? "e.g. faith seed, or \u201Cstill small voice\u201D" : "e.g. love, mercy, or H157"}
           enterKeyHint="search"
           className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-900"
         />
@@ -113,7 +119,7 @@ export default function SearchPage() {
           Search
         </button>
       </form>
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+      <div className={`mt-3 flex flex-wrap items-center gap-2 text-sm ${by === "roots" ? "hidden" : ""}`}>
         <label htmlFor="meaning-in" className="text-stone-600 dark:text-stone-400">
           In
         </label>
@@ -149,6 +155,35 @@ export default function SearchPage() {
       )}
       {state.note && <p className="mt-6 text-stone-600 dark:text-stone-400">{state.note}</p>}
       {state.error && <Problem>Search by meaning couldn't start on this device. Check your connection and try again.</Problem>}
+      {state.roots && (
+        <section className="mt-6" aria-label="Hebrew and Greek words">
+          {state.roots.length === 0 ? (
+            <p className="text-stone-600 dark:text-stone-400">No Hebrew or Greek word has that meaning in its short gloss. Try a simpler word.</p>
+          ) : (
+            <>
+              <p className="text-sm text-stone-500">Most used first</p>
+              <ul className="mt-2 divide-y divide-stone-100 dark:divide-stone-800">
+                {state.roots.map(([s, w, t, g, n]) => (
+                  <li key={s}>
+                    <Link to={`/root/${s}`} className="flex items-baseline gap-3 py-2.5 hover:bg-amber-50/60 dark:hover:bg-stone-800/60">
+                      <span lang={isHebrew(s) ? "he" : "grc"} dir={isHebrew(s) ? "rtl" : undefined} className="w-28 shrink-0 font-scripture text-lg">
+                        {w}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="font-semibold">{g}</span> <span className="text-sm italic text-stone-600 dark:text-stone-400">{t}</span>
+                      </span>
+                      <span className="shrink-0 text-xs text-stone-500">
+                        {strongLabel(s)} · {n?.toLocaleString()} {n === 1 ? "verse" : "verses"}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-stone-500">Lexicon: {STEPBIBLE.credit}.</p>
+            </>
+          )}
+        </section>
+      )}
       {state.ids && !state.note && index.data && (
         <section className="mt-6" aria-label="Search results">
           <p className="text-sm text-stone-500">

@@ -94,6 +94,27 @@ describe("study companion", () => {
   });
 });
 
+describe("study plans", () => {
+  const plan = { scope: "bofm/alma", days: 30, start: "2026-12-14", done: [0, 1], log: ["2026-12-14"], updatedAt: serverTimestamp() };
+  it("saves and updates a plan the way savePlan does, and lets the owner delete it", async () => {
+    const ref = doc(alice(), "users/alice/plans/bofm-alma");
+    await assertSucceeds(setDoc(ref, plan));
+    await assertSucceeds(setDoc(ref, { ...plan, done: [0, 1, 2] }));
+    await assertFails(getDoc(doc(bob(), "users/alice/plans/bofm-alma")));
+    await assertSucceeds(deleteDoc(ref));
+  });
+  it("rejects bad scopes, sizes, extra fields and client timestamps", async () => {
+    const ref = doc(alice(), "users/alice/plans/bofm");
+    await assertFails(setDoc(ref, { ...plan, scope: "Not a scope!" }));
+    await assertFails(setDoc(ref, { ...plan, days: 0 }));
+    await assertFails(setDoc(ref, { ...plan, days: 2.5 }));
+    await assertFails(setDoc(ref, { ...plan, start: "yesterday" }));
+    await assertFails(setDoc(ref, { ...plan, note: "x" }));
+    await assertFails(setDoc(ref, { ...plan, updatedAt: new Date(2000, 0, 1) }));
+    await assertFails(setDoc(doc(alice(), "users/alice/plans/Bad Id"), plan));
+  });
+});
+
 describe("deleting an account", () => {
   it("lets only the owner delete every kind of document they have", async () => {
     await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/study"), { track: true, updatedAt: serverTimestamp() }));

@@ -9,3 +9,11 @@ describe("deleteUserData", () => {
     expect([...USER_COLLECTIONS].sort()).toEqual([...new Set(inRules)].sort());
   });
 });
+
+describe("plainData", async () => {
+  const { plainData } = await import("./account");
+  it("turns Firestore timestamps into ISO dates, deeply", () => {
+    const ts = { toDate: () => new Date("2026-12-14T10:00:00Z") };
+    expect(plainData({ a: ts, b: [ts, 1], c: { d: "x" } })).toEqual({ a: "2026-12-14T10:00:00.000Z", b: ["2026-12-14T10:00:00.000Z", 1], c: { d: "x" } });
+  });
+});

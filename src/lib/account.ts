@@ -9,7 +9,7 @@ import { collection, getDocs, writeBatch } from "firebase/firestore";
 import { db } from "./firebase";
 
 /** Every collection a reader's data lives in (firestore.rules, users/{uid}/…). */
-export const USER_COLLECTIONS = ["notes", "highlights", "settings", "reading", "lookups", "asks", "usage"] as const;
+export const USER_COLLECTIONS = ["notes", "highlights", "settings", "reading", "lookups", "asks", "usage", "plans"] as const;
 
 /** Deletes all of the reader's documents. Client SDKs can't list subcollections, hence the list. */
 export async function deleteUserData(uid: string) {
@@ -23,6 +23,28 @@ export async function deleteUserData(uid: string) {
       await batch.commit();
     }
   }
+}
+
+/** Firestore values as plain JSON: timestamps become ISO dates. */
+export function plainData(v: unknown): unknown {
+  if (v && typeof v === "object") {
+    if (typeof (v as { toDate?: unknown }).toDate === "function") return (v as { toDate: () => Date }).toDate().toISOString();
+    if (Array.isArray(v)) return v.map(plainData);
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plainData(x)]));
+  }
+  return v;
+}
+
+/** Everything the reader has stored, by collection and document id, for "Download my data". */
+export async function exportUserData(uid: string, email?: string | null) {
+  const store = db;
+  const out: Record<string, Record<string, unknown>> = {};
+  if (store)
+    for (const name of USER_COLLECTIONS) {
+      const snap = await getDocs(collection(store, "users", uid, name));
+      if (!snap.empty) out[name] = Object.fromEntries(snap.docs.map((d) => [d.id, plainData(d.data())]));
+    }
+  return { app: "Scriptorian", exportedAt: new Date().toISOString(), account: email ?? undefined, data: out };
 }
 
 /** Thrown when the reader closes the sign-in window: nothing was deleted. */

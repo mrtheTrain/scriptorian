@@ -1,7 +1,9 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { BookA, Bookmark, ChevronRight, Compass, Lightbulb, type LucideIcon } from "lucide-react";
-import { loadBook, loadLibrary } from "../lib/scriptures";
+import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, type LucideIcon } from "lucide-react";
+import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
+import { useAuth } from "../lib/auth";
+import { dayChapters, planStatus, scopeChapters, scopeTitle, stepLabel, streak, usePlans } from "../lib/plans";
 import { useAsync } from "../lib/useAsync";
 import { getLastRead, lastReadPath, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
@@ -58,6 +60,23 @@ function Card({ to, title, children, icon: Icon, accent }: { to: string; title: 
   );
 }
 
+/** Today's reading from the reader's first unfinished study plan (signed in). */
+function TodaysPlan({ lib }: { lib: Library }) {
+  const { user } = useAuth();
+  const plans = usePlans(user?.uid);
+  const plan = plans?.find((p) => !planStatus(p, scopeChapters(lib, p.scope)).complete);
+  if (!plan) return null;
+  const chapters = scopeChapters(lib, plan.scope);
+  const s = planStatus(plan, chapters);
+  const reading = dayChapters(chapters, plan.days, s.next!);
+  const days = streak(plan.log);
+  return (
+    <Card to={`/${reading[0].volume}/${reading[0].book}/${reading[0].chapter}`} title="Today's reading" icon={CalendarCheck} accent>
+      {`${stepLabel(reading)} · day ${s.next! + 1} of ${s.total} in ${scopeTitle(lib, plan.scope)}${days > 1 ? ` · ${days} days in a row` : ""}`}
+    </Card>
+  );
+}
+
 export default function Home() {
   const { data, error, loading } = useAsync(loadLibrary, []);
   const last = getLastRead();
@@ -88,6 +107,7 @@ export default function Home() {
             {`Pick up where you left off in ${last.title}.`}
           </Card>
         )}
+        {data && <TodaysPlan lib={data} />}
         <TodaysVerse />
       </section>
 

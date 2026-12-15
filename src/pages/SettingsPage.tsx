@@ -6,7 +6,8 @@ import { Loading } from "../ui";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import type { User } from "firebase/auth";
-import { DeleteCancelled, deleteAccount } from "../lib/account";
+import { DeleteCancelled, deleteAccount, exportUserData } from "../lib/account";
+import { download } from "../lib/export";
 import { Map as MapIcon, MessageCircleQuestion } from "lucide-react";
 import { clearStudyMap, saveStudySettings, useStudySettings } from "../lib/study";
 
@@ -52,6 +53,14 @@ export default function SettingsPage() {
             Sign out
           </button>
         </div>
+      </section>
+
+      <section className={card}>
+        <h2 className="mb-2 font-display text-xl font-semibold">Study plans</h2>
+        <p className="text-sm text-stone-600 dark:text-stone-400">Read a volume or a book a little each day, with your progress and streak.</p>
+        <Link to="/plans" className="mt-2 inline-block font-medium text-amber-700 hover:underline dark:text-amber-400">
+          Your study plans →
+        </Link>
       </section>
 
       <section className={card}>
@@ -146,12 +155,42 @@ export default function SettingsPage() {
         </section>
       )}
 
+      <ExportData user={user} />
       <DeleteAccount user={user} />
     </div>
   );
 }
 
 /** Deleting the account and everything in it, after a confirmation and a fresh sign-in. */
+/** Downloads everything the reader has stored as one JSON file. */
+function ExportData({ user }: { user: User }) {
+  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const run = async () => {
+    setState("busy");
+    try {
+      const data = await exportUserData(user.uid, user.email);
+      download(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), `scriptorian-my-data-${new Date().toISOString().slice(0, 10)}.json`);
+      setState("done");
+    } catch {
+      setState("error");
+    }
+  };
+  return (
+    <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+      <h2 className="mb-2 font-display text-xl font-semibold">Your data</h2>
+      <p className="text-sm text-stone-600 dark:text-stone-400">
+        Download everything Scriptorian keeps for you (study plans, chapters read, words looked up, saved questions and settings) as one file.
+      </p>
+      <button onClick={run} disabled={state === "busy"} className="mt-3 rounded-xl bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-60 dark:bg-amber-600">
+        {state === "busy" ? "Preparing…" : "Download my data"}
+      </button>
+      <span aria-live="polite" className="ml-3 text-sm text-stone-500">
+        {state === "done" ? "Downloaded." : state === "error" ? "Couldn't download; try again." : ""}
+      </span>
+    </section>
+  );
+}
+
 function DeleteAccount({ user }: { user: User }) {
   const navigate = useNavigate();
   const [state, setState] = useState<"idle" | "confirm" | "busy" | "cancelled" | "failed">("idle");

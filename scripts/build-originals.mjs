@@ -143,3 +143,10 @@ for (const [k, ids] of uses) {
 }
 await mkdir(join(out, "uses"), { recursive: true });
 for (const [k, v] of ub) await writeFile(join(out, "uses", `${k}.json`), JSON.stringify(v));
+
+// Every word's gloss in one file, for the Roots tab in search: [strong, word, translit, gloss, verses].
+const glossIndex = [];
+for (const v of buckets.values()) for (const [k, e] of Object.entries(v)) glossIndex.push([k, e.w, e.t, e.g, e.n]);
+glossIndex.sort((a, b) => b[4] - a[4]);
+await writeFile(join(out, "glosses.json"), JSON.stringify(glossIndex));
+console.log(`gloss index: ${glossIndex.length} words`);

@@ -52,6 +52,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   the word panel shows what a tapped KJV word translates, matched on STEPBible's English glosses (a
   heuristic: say so). OT and NT only. `/root/<strong>` (`RootPage`) lists every verse using a word, by
   book (`public/originals/uses/`); a bare number like H157 gathers its senses (H0157G, H0157H).
+  `/search?by=roots` finds words by English gloss or Strong's number (`searchRoots`, `public/originals/glosses.json`).
 - **Search by meaning** (`/search?q=&in=<vol>`, `src/pages/SearchPage.tsx`, `src/lib/meaning.ts`): every
   verse and the reader's words are embedded by the same open model, all-MiniLM-L6-v2 (Apache 2.0, 8-bit
   ONNX). `npm run embed:fetch` puts the model in `public/models/`; Vite bundles the ONNX runtime
@@ -121,6 +122,12 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   only: no doctrine or application, never the Church's chapter headings. All five volumes done (D&C sections 1-138; the Official Declarations are not in our text).
   Names in summaries follow the text's spelling (KJV hyphens and æ: Beth-el, Cæsar); words of book
   and volume titles count as names.
+- **Study plans** (`/plans`, `src/lib/plans.ts`, signed-in): a volume or book over N days, stored at
+  `users/{uid}/plans/{vol or vol-book}` (`scope, days, start, done, log, updatedAt`); the daily schedule is
+  computed from the library, never stored. "Mark read" logs the date for the streak. Home shows today's
+  reading. No push reminders (they would need Cloud Functions, i.e. the paid plan).
+- **Your data**: Settings → "Download my data" (`exportUserData` in `src/lib/account.ts`) writes every
+  collection in `USER_COLLECTIONS` as one JSON file; add new collections there (delete uses it too).
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).
@@ -143,7 +150,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`, `plans`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no

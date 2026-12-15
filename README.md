@@ -64,8 +64,9 @@ For local development against emulators: `npm run emulators` and set
 ### 4. Notes & study journal (Firestore, per user)
 - [ ] Highlights (colors) and notes on verses or passages, with tags
 - [x] Study map: chapters read and words looked up (private, can be paused or cleared)
-- [ ] Study journal and study plans
-- [ ] Export your data
+- [x] Study plans: a volume or book over N days, with progress and a streak (no push reminders)
+- [ ] Study journal
+- [x] Export your data (Settings → Download my data, one JSON file)
 
 ### 4b. More insights
 - [x] Conversations: who speaks most, and who speaks to whom

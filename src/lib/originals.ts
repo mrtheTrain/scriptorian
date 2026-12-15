@@ -65,6 +65,28 @@ function stem(w: string) {
     .replace(/e$/, "");
 }
 
+export type RootHit = [strong: string, word: string, translit: string, gloss: string, verses: number];
+let glosses: Promise<RootHit[]> | null = null;
+
+/**
+ * Hebrew and Greek words whose brief gloss has the reader's English word ("love" → H157 אָהֵב,
+ * G25 ἀγαπάω), most used first; a Strong's number ("H157", "g26") finds that word.
+ */
+export async function searchRoots(query: string, limit = 40): Promise<RootHit[]> {
+  glosses ??= getJson<RootHit[]>("/originals/glosses.json").catch((e) => ((glosses = null), Promise.reject(e)));
+  const all = await glosses;
+  const strong = parseStrong(query);
+  if (strong) return all.filter((h) => h[0] === strong || h[0].replace(/[A-Z]$/, "") === strong).slice(0, limit);
+  const want = query.split(/[^A-Za-z']+/).filter(Boolean).map(stem).filter((s) => s.length >= 2);
+  if (!want.length) return [];
+  return all
+    .filter((h) => {
+      const g = new Set(h[3].split(/[^A-Za-z']+/).filter(Boolean).map(stem));
+      return want.every((w) => g.has(w));
+    })
+    .slice(0, limit);
+}
+
 /** The original words a KJV word in this verse most likely translates, matched on their glosses. */
 export function originalsFor(word: string, words: Original[]): Original[] {
   const s = stem(word);
