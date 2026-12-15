@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import json
 import os
 import re
@@ -26,6 +27,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -90,13 +92,32 @@ def strict_known() -> set[str]:
 # ---------------------------------------------------------------------------------------------
 # The Archive's OCR, page by page, from its _djvu.xml (about 115 MB a volume, downloaded once).
 
+RETRY_WAITS = (10, 30, 90)  # seconds before each retry of a failed download
+
+
 def download(url: str, dest: Path) -> None:
+    """Download to dest, retrying timeouts, dropped connections and the Archive's busy replies."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".part")
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
-        shutil.copyfileobj(r, f)
-    tmp.replace(dest)
+    for attempt in range(len(RETRY_WAITS) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
+                shutil.copyfileobj(r, f)
+            tmp.replace(dest)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise  # a missing page won't appear on retry
+            err: Exception = e
+        except (OSError, http.client.HTTPException) as e:  # timeouts, resets, cut-off replies
+            err = e
+        tmp.unlink(missing_ok=True)
+        if attempt == len(RETRY_WAITS):
+            raise err
+        wait = RETRY_WAITS[attempt]
+        print(f"  download failed ({err}); retrying in {wait}s...")
+        time.sleep(wait)
 
 
 def archive_pages(vol: str) -> list[str]:
@@ -262,11 +283,23 @@ def cmd_run(args) -> None:
         pages = [(vol.zfill(2), int(n))]
     else:
         pages = next_pages(args.batch)
+    failed_in_a_row = 0
     for vol, n in pages:
         base = PAGES / vol
         img_path = base / "images" / f"n{n:04d}.jpg"
         t = time.time()
-        text = ocr_page(page_image(vol, n, img_path), args.scale, args.psm)
+        try:
+            img = page_image(vol, n, img_path)
+        except (OSError, http.client.HTTPException) as e:
+            # Not recorded, so the next run tries this page again.
+            failed_in_a_row += 1
+            print(f"vol {vol} n{n:04d}: skipped, couldn't download the page ({e})")
+            if failed_in_a_row >= 3:
+                sys.exit("Three pages in a row failed to download: the Archive or the network is "
+                         "down. Try again later; finished pages are kept.")
+            continue
+        failed_in_a_row = 0
+        text = ocr_page(img, args.scale, args.psm)
         (base / "ours").mkdir(parents=True, exist_ok=True)
         (base / "ours" / f"n{n:04d}.txt").write_text(text, encoding="utf-8")
         archive = (base / "archive" / f"n{n:04d}.txt").read_text(encoding="utf-8")
