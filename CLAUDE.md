@@ -52,7 +52,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   the word panel shows what a tapped KJV word translates, matched on STEPBible's English glosses (a
   heuristic: say so). OT and NT only. `/root/<strong>` (`RootPage`) lists every verse using a word, by
   book (`public/originals/uses/`); a bare number like H157 gathers its senses (H0157G, H0157H).
-  `/search?by=roots` finds words by English gloss or Strong's number (`searchRoots`, `public/originals/glosses.json`).
+  `/search?by=roots` finds words by English gloss, then by the other words of their lexicon meaning (labelled
+  "also means"), or by Strong's number (`searchRoots`, `public/originals/glosses.json`, ~0.6 MB gzipped).
 - **Search by meaning** (`/search?q=&in=<vol>`, `src/pages/SearchPage.tsx`, `src/lib/meaning.ts`): every
   verse and the reader's words are embedded by the same open model, all-MiniLM-L6-v2 (Apache 2.0, 8-bit
   ONNX). `npm run embed:fetch` puts the model in `public/models/`; Vite bundles the ONNX runtime

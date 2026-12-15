@@ -65,26 +65,35 @@ function stem(w: string) {
     .replace(/e$/, "");
 }
 
-export type RootHit = [strong: string, word: string, translit: string, gloss: string, verses: number];
+export type RootHit = [strong: string, word: string, translit: string, gloss: string, verses: number, meaning?: string];
+/** `viaMeaning`: found in the lexicon's longer meaning, not the short gloss. */
+export type RootMatch = { hit: RootHit; viaMeaning: boolean };
 let glosses: Promise<RootHit[]> | null = null;
 
 /**
  * Hebrew and Greek words whose brief gloss has the reader's English word ("love" → H157 אָהֵב,
- * G25 ἀγαπάω), most used first; a Strong's number ("H157", "g26") finds that word.
+ * G25 ἀγαπάω), then those whose longer lexicon meaning has it ("mercy" → H2617 חֶסֶד, gloss
+ * "kindness"), each most used first; a Strong's number ("H157", "g26") finds that word.
  */
-export async function searchRoots(query: string, limit = 40): Promise<RootHit[]> {
+export async function searchRoots(query: string, limit = 40): Promise<RootMatch[]> {
   glosses ??= getJson<RootHit[]>("/originals/glosses.json").catch((e) => ((glosses = null), Promise.reject(e)));
   const all = await glosses;
   const strong = parseStrong(query);
-  if (strong) return all.filter((h) => h[0] === strong || h[0].replace(/[A-Z]$/, "") === strong).slice(0, limit);
+  if (strong) return all.filter((h) => h[0] === strong || h[0].replace(/[A-Z]$/, "") === strong).slice(0, limit).map((hit) => ({ hit, viaMeaning: false }));
   const want = query.split(/[^A-Za-z']+/).filter(Boolean).map(stem).filter((s) => s.length >= 2);
   if (!want.length) return [];
-  return all
-    .filter((h) => {
-      const g = new Set(h[3].split(/[^A-Za-z']+/).filter(Boolean).map(stem));
-      return want.every((w) => g.has(w));
-    })
-    .slice(0, limit);
+  const words = (s = "") => new Set(s.split(/[^A-Za-z']+/).filter(Boolean).map(stem));
+  const gloss: RootMatch[] = [];
+  const meaning: RootMatch[] = [];
+  for (const hit of all) {
+    const g = words(hit[3]);
+    if (want.every((w) => g.has(w))) gloss.push({ hit, viaMeaning: false });
+    else if (hit[5]) {
+      const m = words(hit[5]);
+      if (want.every((w) => g.has(w) || m.has(w))) meaning.push({ hit, viaMeaning: true });
+    }
+  }
+  return [...gloss, ...meaning].slice(0, limit);
 }
 
 /** The original words a KJV word in this verse most likely translates, matched on their glosses. */

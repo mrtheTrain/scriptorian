@@ -35,8 +35,13 @@ describe("originals", () => {
   });
   it("finds roots by English gloss or Strong's number, most used first", async () => {
     const love = await searchRoots("love");
-    expect(love.slice(0, 5).map((h) => h[0])).toEqual(expect.arrayContaining(["H0157G", "G0025"]));
-    expect((await searchRoots("H157")).map((h) => h[0])).toContain("H0157G");
+    expect(love.slice(0, 5).map((m) => m.hit[0])).toEqual(expect.arrayContaining(["H0157G", "G0025"]));
+    expect((await searchRoots("H157")).map((m) => m.hit[0])).toContain("H0157G");
+    // Gloss matches first, then the longer meaning: "mercy" finds racham (gloss "to have compassion") after eleos.
+    const mercy = await searchRoots("mercy");
+    const racham = mercy.findIndex((m) => m.hit[0] === "H7355");
+    expect(racham).toBeGreaterThan(mercy.findIndex((m) => m.hit[0] === "G1656"));
+    expect(mercy[racham].viaMeaning).toBe(true);
     expect(await searchRoots("!!")).toEqual([]);
   });
   it("has nothing outside the Bible", async () => {

@@ -144,9 +144,19 @@ for (const [k, ids] of uses) {
 await mkdir(join(out, "uses"), { recursive: true });
 for (const [k, v] of ub) await writeFile(join(out, "uses", `${k}.json`), JSON.stringify(v));
 
-// Every word's gloss in one file, for the Roots tab in search: [strong, word, translit, gloss, verses].
+// Every word's gloss in one file, for the Roots tab in search: [strong, word, translit, gloss, verses,
+// meaning words]. Meaning words are the other English words of its lexicon meaning (lowercase as printed,
+// so references like "Mat" and names drop out; common words skipped), so "mercy" finds H2617 (gloss
+// "kindness"). Searched after the gloss.
+const SKIP = new Set("the and of to in a an or as is be by for with from that this which it its his her their they them he she we you not no are was were been has have had who whom what when where also used see etc than then but into upon over any all one two of".split(" "));
+const meaningWords = (m, g) => {
+  const inGloss = new Set(g.toLowerCase().split(/[^a-z']+/));
+  const out = new Set();
+  for (const w of m.split(/[^A-Za-z']+/)) if (/^[a-z]{3,}$/.test(w) && !SKIP.has(w) && !inGloss.has(w)) out.add(w);
+  return [...out].slice(0, 40).join(" ");
+};
 const glossIndex = [];
-for (const v of buckets.values()) for (const [k, e] of Object.entries(v)) glossIndex.push([k, e.w, e.t, e.g, e.n]);
+for (const v of buckets.values()) for (const [k, e] of Object.entries(v)) glossIndex.push([k, e.w, e.t, e.g, e.n, meaningWords(e.m, e.g)]);
 glossIndex.sort((a, b) => b[4] - a[4]);
 await writeFile(join(out, "glosses.json"), JSON.stringify(glossIndex));
 console.log(`gloss index: ${glossIndex.length} words`);

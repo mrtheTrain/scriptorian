@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { searchByMeaning } from "../lib/meaning";
 import { searchWords } from "../lib/textSearch";
 import { Link } from "react-router";
-import { isHebrew, searchRoots, STEPBIBLE, strongLabel, type RootHit } from "../lib/originals";
+import { isHebrew, searchRoots, STEPBIBLE, strongLabel, type RootMatch } from "../lib/originals";
 import { loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
@@ -32,7 +32,7 @@ export default function SearchPage() {
   const by = params.get("by") === "words" ? "words" : params.get("by") === "roots" ? "roots" : "meaning";
   const [text, setText] = useState(q);
   const index = useAsync(loadVerseIndex, []);
-  const [state, setState] = useState<{ ids?: number[]; roots?: RootHit[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
+  const [state, setState] = useState<{ ids?: number[]; roots?: RootMatch[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
 
   useEffect(() => setText(q), [q]);
   useEffect(() => {
@@ -158,12 +158,12 @@ export default function SearchPage() {
       {state.roots && (
         <section className="mt-6" aria-label="Hebrew and Greek words">
           {state.roots.length === 0 ? (
-            <p className="text-stone-600 dark:text-stone-400">No Hebrew or Greek word has that meaning in its short gloss. Try a simpler word.</p>
+            <p className="text-stone-600 dark:text-stone-400">No Hebrew or Greek word has that meaning in its lexicon. Try a simpler word.</p>
           ) : (
             <>
-              <p className="text-sm text-stone-500">Most used first</p>
+              <p className="text-sm text-stone-500">Words whose short gloss matches come first, then words whose longer meaning does; most used first in each.</p>
               <ul className="mt-2 divide-y divide-stone-100 dark:divide-stone-800">
-                {state.roots.map(([s, w, t, g, n]) => (
+                {state.roots.map(({ hit: [s, w, t, g, n], viaMeaning }) => (
                   <li key={s}>
                     <Link to={`/root/${s}`} className="flex items-baseline gap-3 py-2.5 hover:bg-amber-50/60 dark:hover:bg-stone-800/60">
                       <span lang={isHebrew(s) ? "he" : "grc"} dir={isHebrew(s) ? "rtl" : undefined} className="w-28 shrink-0 font-scripture text-lg">
@@ -171,6 +171,7 @@ export default function SearchPage() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="font-semibold">{g}</span> <span className="text-sm italic text-stone-600 dark:text-stone-400">{t}</span>
+                        {viaMeaning && <span className="block text-xs text-stone-500">also means “{q}” in its longer meaning</span>}
                       </span>
                       <span className="shrink-0 text-xs text-stone-500">
                         {strongLabel(s)} · {n?.toLocaleString()} {n === 1 ? "verse" : "verses"}
