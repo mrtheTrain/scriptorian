@@ -221,3 +221,6 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   a missing code chunk after a deploy reloads once.
 - Scripted edits: write regexes with `String.raw` or the Edit tool. Shell heredocs have turned `\b`
   into a backspace character before, which silently breaks a regex.
+  In JS `s.replace(a, b)`, a `$'` or `$&` inside `b` is a replacement pattern (a rules regex ending
+  `$')` once pasted half the file in): pass `() => b`. `npx firebase deploy --only firestore:rules --dry-run`
+  compiles the rules without the emulator.
