@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadLexEntry, loadOriginals, originalsFor, strongLabel } from "./originals";
+import { loadLexEntry, loadOriginals, loadUses, originalsFor, parseStrong, strongLabel } from "./originals";
 
 describe("originals", () => {
   it("has the Hebrew of Genesis 1:1 in order", async () => {
@@ -23,6 +23,15 @@ describe("originals", () => {
     ];
     expect(originalsFor("loveth", words).map((w) => w[0])).toEqual(["H0157"]);
     expect(originalsFor("obj", words)).toEqual([]);
+  });
+  it("lists every verse using a root, and reads Strong's numbers from URLs", async () => {
+    expect(parseStrong("h157g")).toBe("H0157G");
+    expect(parseStrong("G25")).toBe("G0025");
+    expect(parseStrong("love")).toBeNull();
+    expect((await loadUses("H0157")).length).toBeGreaterThan(190);
+    const ids = await loadUses("G0025");
+    expect(ids.length).toBeGreaterThan(100);
+    expect((await loadLexEntry("H0430J"))?.g).toBeTruthy(); // a sense letter the lexicon lacks still has an entry
   });
   it("has nothing outside the Bible", async () => {
     expect(await loadOriginals("bofm", "1-ne", 1, 1)).toEqual([]);

@@ -7,7 +7,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { OUT_DIR as SCRIPTURE_DIR, RAW_DIR } from "./volumes.mjs";
-import { lemmaCandidates, words } from "./lib/words.mjs";
+import { LOST_HEADWORDS, lemmaCandidates, words } from "./lib/words.mjs";
 import { makeRepairer } from "./lib/ocr-repair.mjs";
 import { DICT_FIXES, applyDictFixes } from "./lib/dict-fixes.mjs";
 
@@ -896,7 +896,8 @@ const alikeOnly = (a, b) => a.length === b.length && [...a].every((ch, i) => ch 
 }
 
 const { repair, fixes, stats, sample, probe } = makeRepairer({
-  headwords: new Set(raw.map((e) => e.key)),
+  // Real words whose entries the scan lost still count as words, so their split or misread forms repair.
+  headwords: new Set([...raw.map((e) => e.key), ...LOST_HEADWORDS]),
   scripture,
   names,
   ocrFreq: freq,

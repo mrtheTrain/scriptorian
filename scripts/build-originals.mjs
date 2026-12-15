@@ -3,7 +3,9 @@
 // shown. Run `node scripts/fetch-stepbible.mjs` first, and after data:build and stats:build.
 //
 // public/originals/<vol>/<book>.json  { c: [chapter][verse] → [strong, word, translit, gloss][] }
-// public/originals/lex/<H|G><2 digits>.json  { strong: { w, t, g, m } }  (m: short meaning, plain text)
+// public/originals/lex/<H|G><2 digits>.json  { strong: { w, t, g, m, n } }  (m: short meaning, plain text;
+//   n: verses using it)
+// public/originals/uses/<H|G><2 digits>.json  { strong: [verse ids] }  (verse ids as in layout.json)
 //
 // STEPBible gives each word's English (KJV) reference first, e.g. "Mal.4.1(3.19)": we use that. Psalm
 // titles (English verse 0) are left out, since our text has none. Greek words are kept only where the
@@ -28,6 +30,7 @@ function add(book, ch, v, w) {
   if (!b.has(ch)) b.set(ch, new Map());
   const c = b.get(ch);
   if (!c.has(v)) c.set(v, []);
+  w[1] = w[1].normalize("NFC");
   c.get(v).push(w);
 }
 const REF = /^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)[^#]*#\d+=(\S+)/;
@@ -64,16 +67,27 @@ for (const f of ["tagnt-1", "tagnt-2"]) {
 // STEPBible's books come in canonical order, as do ours.
 if (order.length !== bible.length) throw new Error(`STEPBible has ${order.length} books, we have ${bible.length}`);
 const used = new Set();
+const uses = new Map(); // strong → verse ids
+const starts = [];
+layout.books.reduce((id, b) => (starts.push(id), id + b.c.reduce((a, n) => a + n, 0)), 0);
+const startOf = new Map(layout.books.map((b, i) => [`${b.v}/${b.b}`, starts[i]]));
 let missing = 0, total = 0;
 for (let i = 0; i < bible.length; i++) {
   const b = bible[i];
   const src = words.get(order[i]);
+  let id = startOf.get(`${b.v}/${b.b}`);
   const c = b.c.map((n, ch) =>
     Array.from({ length: n }, (_, v) => {
       total++;
       const list = src.get(ch + 1)?.get(v + 1) ?? [];
       if (!list.length) missing++;
-      list.forEach((w) => used.add(w[0]));
+      list.forEach((w) => {
+        used.add(w[0]);
+        if (!uses.has(w[0])) uses.set(w[0], []);
+        const ids = uses.get(w[0]);
+        if (ids.at(-1) !== id) ids.push(id);
+      });
+      id++;
       return list;
     }),
   );
@@ -85,19 +99,33 @@ console.log(`verses with original words: ${total - missing} / ${total}`);
 
 // Lexicons: keep entries the text uses; meanings as plain text, shortened.
 const plain = (s) =>
-  s.replace(/<br\s*\/?>/gi, "; ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/__/g, "").replace(/\s+;/g, ";").replace(/([,;])(\s*;)+/g, "$1").replace(/(; )+/g, "; ").replace(/^[;\s]+/, "").trim();
-const buckets = new Map();
+  s.replace(/<br\s*\/?>/gi, "; ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/__/g, "").replace(/\s+;/g, ";").replace(/([,;])(\s*;)+/g, "$1").replace(/(; )+/g, "; ").replace(/^[;:\s]+/, "").trim();
+const all = new Map();
 for (const f of ["tbesh", "tbesg"]) {
   for (const line of (await readFile(join(raw, f + ".txt"), "utf8")).split("\n")) {
     const col = line.split("\t");
     const key = /^([HG]\d+[A-Z]?) =/.exec(col[1] ?? "")?.[1];
-    if (!key || !used.has(key)) continue;
+    if (!key || all.has(key)) continue;
     let m = plain(col[7] ?? "");
     if (m.length > 600) m = m.slice(0, m.lastIndexOf(" ", 600)) + " …";
-    const bucket = key.slice(0, 3);
-    if (!buckets.has(bucket)) buckets.set(bucket, {});
-    buckets.get(bucket)[key] = { w: col[3], t: col[4], g: col[6], m };
+    all.set(key, { w: col[3], t: col[4], g: col[6], m });
   }
+}
+// A Strong's number with a sense letter the lexicon lacks (H0430J) falls back to the same number.
+const digits = (k) => k.replace(/[A-Z]$/, "");
+const byDigits = new Map();
+for (const k of all.keys()) if (!byDigits.has(digits(k)) || k === digits(k)) byDigits.set(digits(k), k);
+const buckets = new Map();
+const lost = [];
+for (const key of used) {
+  const e = all.get(key) ?? all.get(byDigits.get(digits(key)));
+  if (!e) {
+    lost.push(key);
+    continue;
+  }
+  const bucket = key.slice(0, 3);
+  if (!buckets.has(bucket)) buckets.set(bucket, {});
+  buckets.get(bucket)[key] = { ...e, n: uses.get(key).length };
 }
 await mkdir(join(out, "lex"), { recursive: true });
 let entries = 0;
@@ -105,5 +133,13 @@ for (const [k, v] of buckets) {
   entries += Object.keys(v).length;
   await writeFile(join(out, "lex", `${k}.json`), JSON.stringify(v));
 }
-const lost = [...used].filter((k) => !buckets.get(k.slice(0, 3))?.[k]);
 console.log(`lexicon: ${entries} entries; ${lost.length} Strong's numbers without one (e.g. ${lost.slice(0, 5).join(" ")})`);
+
+const ub = new Map();
+for (const [k, ids] of uses) {
+  const b = k.slice(0, 3);
+  if (!ub.has(b)) ub.set(b, {});
+  ub.get(b)[k] = ids;
+}
+await mkdir(join(out, "uses"), { recursive: true });
+for (const [k, v] of ub) await writeFile(join(out, "uses", `${k}.json`), JSON.stringify(v));

@@ -76,3 +76,20 @@ export function lemmaCandidates(word, { strict = false } = {}) {
   }
   return out;
 }
+
+/**
+ * Common English words the 1828 text uses often but whose own entries were lost in the scan
+ * ("spe cies", "col umn" could not be rejoined without them). Checked by hand from the most frequent
+ * non-headwords in the OCR; names of authorities, abbreviations and misreadings left out. Not
+ * "position", "pear", "artificial" or "political": knowing them keeps "dis position", "ap pear",
+ * "in artificial" split.
+ */
+export const LOST_HEADWORDS = `species ideas seamen expression material anatomy proposition geometry
+pressure poem column metallic stage surgery intellect yellowish tumor rhetoric movable writers
+substitute moves oxygen defendant pronunciation synonymous fortification useless mineralogy engine
+failure expose education surrender elegance superiority vigorous improvement dialect uniform specific
+equator extraneous confinement legislative official recovery vicious aversion hydrogen genera pungent
+mechanical orange transitive rapidity submission preposition patron university exhibition assemblage
+superficial suspicion triangle guardian features sluggish plum plaintiff exclamation pious apparatus
+park rustic destructive ridicule hemp universe handsome uncommon gratitude survey dependence impel
+oily`.split(/\s+/);

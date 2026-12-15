@@ -28,7 +28,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   coverage and the share of unrecognized words in definitions (~95% of scripture word uses covered,
   ~3.3% unrecognized); keep both from getting worse, and check `node scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with `SHOW_FIXES=1` (random
   sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
-  Irregular forms (spake → speak) are in `scripts/lib/words.mjs`. Don't use the other 1828 datasets on
+  Irregular forms (spake → speak) are in `scripts/lib/words.mjs`, as is `LOST_HEADWORDS`: real words whose
+  entries the scan lost, given to the repair as known words so their split forms rejoin ("spe cies").
+  Check the diff for new splits when adding one ("position" kept "dis position" apart). Don't use the other 1828 datasets on
   GitHub: they are unlicensed or share-alike.
 - **Analytics** (`npm run stats:build` → `scripts/build-stats.mjs`, run after `data:build`; output in
   `public/stats/`, committed): word clouds per scope (`scope/all|<vol>|<vol>/<book>.json`, frequent +
@@ -48,7 +50,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   KJV verse numbers from STEPBible's English refs; Greek words only where the TR/KJV text has them) and
   `public/originals/lex/<H|G><2 digits>.json`, committed. The verse panel lists a verse's original words;
   the word panel shows what a tapped KJV word translates, matched on STEPBible's English glosses (a
-  heuristic: say so). OT and NT only.
+  heuristic: say so). OT and NT only. `/root/<strong>` (`RootPage`) lists every verse using a word, by
+  book (`public/originals/uses/`); a bare number like H157 gathers its senses (H0157G, H0157H).
 - **Search by meaning** (`/search?q=&in=<vol>`, `src/pages/SearchPage.tsx`, `src/lib/meaning.ts`): every
   verse and the reader's words are embedded by the same open model, all-MiniLM-L6-v2 (Apache 2.0, 8-bit
   ONNX). `npm run embed:fetch` puts the model in `public/models/`; Vite bundles the ONNX runtime

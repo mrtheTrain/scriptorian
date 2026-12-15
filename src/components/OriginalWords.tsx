@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { isGrammar, isHebrew, loadLexEntry, STEPBIBLE, strongLabel, type Original } from "../lib/originals";
 import { useAsync } from "../lib/useAsync";
 
 /** A brief lexicon entry (STEPBible) for one Strong's number. */
-export function LexEntryView({ strong }: { strong: string }) {
+export function LexEntryView({ strong, link = true }: { strong: string; link?: boolean }) {
   const { data, loading, error } = useAsync(() => loadLexEntry(strong), [strong]);
   if (loading) return <p className="text-sm text-stone-500">Looking up {strongLabel(strong)}…</p>;
   if (error || !data) return <p className="text-sm text-stone-500">No lexicon entry for {strongLabel(strong)}.</p>;
@@ -17,6 +18,11 @@ export function LexEntryView({ strong }: { strong: string }) {
         <span className="text-xs text-stone-500">{strongLabel(strong)}</span>
       </p>
       {data.m && <p className="mt-1 leading-relaxed text-stone-700 dark:text-stone-300">{data.m}</p>}
+      {link && data.n ? (
+        <Link to={`/root/${strong}`} className="mt-1 inline-block font-medium text-amber-700 hover:underline dark:text-amber-400">
+          All {data.n.toLocaleString()} {data.n === 1 ? "verse" : "verses"} with this word →
+        </Link>
+      ) : null}
     </div>
   );
 }

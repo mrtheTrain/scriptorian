@@ -28,6 +28,8 @@ describe("the reader", () => {
     ["/word/faith", /faith/],
     ["/dictionary/faith", /faith/i],
     ["/search", /search by meaning/i],
+    ["/root/G25", /to love/i],
+    ["/root/nonsense", /isn't a Strong's number/i],
     ["/settings", /Sign-in isn't set up|Settings/],
     ["/my-questions", /Sign-in isn't set up|Your questions/],
     ["/about", /not made, sponsored or endorsed/],

@@ -20,6 +20,7 @@ import Footer from "./components/Footer";
 import { useChromeHidden } from "./lib/chrome";
 
 // Insights pages load on demand, so the reader stays light.
+const RootPage = lazy(() => import("./pages/RootPage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
 const InsightsHub = lazy(() => import("./pages/insights/InsightsHub"));
 const WordWebPage = lazy(() => import("./pages/insights/WordWebPage"));
@@ -107,6 +108,7 @@ export default function App() {
           <Route path="/explore/:volume/:book/:chapter" element={<ExplorePage />} />
           <Route path="/word/:word" element={<WordPage />} />
           <Route path="/search" element={<SearchPage />} />
+          <Route path="/root/:strong" element={<RootPage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/dictionary/:word" element={<DictionaryPage />} />
           <Route path="/names" element={<NamePage />} />

@@ -3,7 +3,8 @@
  * Cambridge, CC BY 4.0), built by scripts/build-originals.mjs into public/originals/. Always credited.
  */
 export type Original = [strong: string, word: string, translit: string, gloss: string];
-export type LexEntry = { w: string; t: string; g: string; m: string };
+/** `n`: how many verses use it. */
+export type LexEntry = { w: string; t: string; g: string; m: string; n?: number };
 
 export const STEPBIBLE = {
   credit: "STEPBible.org, Tyndale House Cambridge (CC BY 4.0)",
@@ -34,7 +35,25 @@ const lex = new Map<string, Promise<Record<string, LexEntry>>>();
 export async function loadLexEntry(strong: string): Promise<LexEntry | undefined> {
   const k = strong.slice(0, 3);
   if (!lex.has(k)) lex.set(k, getJson<Record<string, LexEntry>>(`/originals/lex/${k}.json`).catch((e) => (lex.delete(k), Promise.reject(e))));
-  return (await lex.get(k)!)[strong];
+  const shard = await lex.get(k)!;
+  return shard[strong] ?? Object.entries(shard).find(([key]) => key.replace(/[A-Z]$/, "") === strong)?.[1];
+}
+
+const uses = new Map<string, Promise<Record<string, number[]>>>();
+/** Ids of every verse that uses a Strong's number (as in layout.json). */
+export async function loadUses(strong: string): Promise<number[]> {
+  const k = strong.slice(0, 3);
+  if (!uses.has(k)) uses.set(k, getJson<Record<string, number[]>>(`/originals/uses/${k}.json`).catch((e) => (uses.delete(k), Promise.reject(e))));
+  const shard = await uses.get(k)!;
+  if (shard[strong] || /[A-Z]$/.test(strong.slice(1))) return shard[strong] ?? [];
+  // A bare number (H0157) gathers all its senses (H0157G, H0157H).
+  const ids = Object.entries(shard).flatMap(([key, v]) => (key.replace(/[A-Z]$/, "") === strong ? v : []));
+  return [...new Set(ids)].sort((x, y) => x - y);
+}
+/** A Strong's number from a URL ("h157", "H0157G"), or null. */
+export function parseStrong(s: string): string | null {
+  const m = /^([HG])0*(\d{1,4})([A-Z]?)$/i.exec(s.trim());
+  return m ? `${m[1].toUpperCase()}${m[2].padStart(4, "0")}${m[3].toUpperCase()}` : null;
 }
 
 /** A rough English stem, so "loveth", "loved" and "loving" meet "love". */
