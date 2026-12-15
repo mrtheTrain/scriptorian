@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router";
 import { BookA, BookOpen, Compass, Lightbulb, UserRound, type LucideIcon } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { getLastRead } from "../lib/daily";
-import { exploreTarget, inReader } from "../lib/nav";
+import { exploreTarget, readTarget } from "../lib/nav";
 import { useChromeHidden } from "../lib/chrome";
 
 type Tab = { to: string; label: string; icon: LucideIcon; active: boolean };
@@ -16,10 +16,9 @@ export default function TabBar() {
   const { pathname, search } = useLocation();
   const { available } = useAuth();
   const hidden = useChromeHidden();
-  const last = getLastRead();
-  const reading = pathname === "/" || inReader(pathname);
+  const read = readTarget(pathname, getLastRead());
   const tabs: Tab[] = [
-    { to: reading || !last ? "/" : `/${last.volume}/${last.book}/${last.chapter}`, label: "Read", icon: BookOpen, active: reading },
+    { ...read, label: "Read", icon: BookOpen },
     { to: exploreTarget(pathname, search), label: "Explore", icon: Compass, active: pathname.startsWith("/explore") || pathname.startsWith("/word") },
     { to: "/insights", label: "Insights", icon: Lightbulb, active: pathname.startsWith("/insights") || pathname.startsWith("/names") },
     { to: "/dictionary", label: "Dictionary", icon: BookA, active: pathname.startsWith("/dictionary") },

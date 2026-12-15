@@ -4,7 +4,9 @@ import { isAskConfigured } from "../lib/firebase";
 import { CompanionNotice } from "../components/AskPanel";
 import { Loading } from "../ui";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import type { User } from "firebase/auth";
+import { DeleteCancelled, deleteAccount } from "../lib/account";
 import { Map as MapIcon, MessageCircleQuestion } from "lucide-react";
 import { clearStudyMap, saveStudySettings, useStudySettings } from "../lib/study";
 
@@ -143,6 +145,63 @@ export default function SettingsPage() {
           </div>
         </section>
       )}
+
+      <DeleteAccount user={user} />
     </div>
+  );
+}
+
+/** Deleting the account and everything in it, after a confirmation and a fresh sign-in. */
+function DeleteAccount({ user }: { user: User }) {
+  const navigate = useNavigate();
+  const [state, setState] = useState<"idle" | "confirm" | "busy" | "cancelled" | "failed">("idle");
+  const button = "rounded-full px-4 py-1.5 text-sm font-semibold";
+
+  const confirm = async () => {
+    setState("busy");
+    try {
+      await deleteAccount(user);
+      navigate("/", { replace: true, state: { accountDeleted: true } });
+    } catch (e) {
+      setState(e instanceof DeleteCancelled ? "cancelled" : "failed");
+    }
+  };
+
+  return (
+    <section className="rounded-2xl border border-red-200 bg-white p-5 dark:border-red-900/60 dark:bg-stone-900">
+      <h2 className="mb-2 font-display text-xl font-semibold">Delete my account</h2>
+      <div className="space-y-3 text-sm text-stone-700 dark:text-stone-300">
+        <p>
+          This removes your study map, your saved questions and answers, your settings and your sign-in account from Scriptorian. Reading stays open to
+          everyone, and you can sign in again later to start fresh.
+        </p>
+        {state === "confirm" || state === "busy" ? (
+          <div role="alert" className="space-y-3 rounded-xl bg-red-50 p-3 text-red-900 dark:bg-red-950/40 dark:text-red-100">
+            <p className="font-semibold">Delete your account and everything in it? This can't be undone.</p>
+            <p>To make sure it's you, Google will ask you to sign in once more.</p>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={confirm} disabled={state === "busy"} className={`${button} bg-red-700 text-white hover:bg-red-800 disabled:opacity-60`}>
+                {state === "busy" ? "Deleting…" : "Delete my account"}
+              </button>
+              <button onClick={() => setState("idle")} disabled={state === "busy"} className={`${button} hover:bg-red-100 dark:hover:bg-red-900/40`}>
+                Keep it
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <button onClick={() => setState("confirm")} className={`${button} border border-red-300 text-red-800 hover:bg-red-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950/40`}>
+              Delete my account…
+            </button>
+            {state === "cancelled" && <p aria-live="polite">Nothing was deleted.</p>}
+            {state === "failed" && (
+              <p aria-live="polite" className="text-red-800 dark:text-red-300">
+                Your account couldn't be deleted just now. Please try again; if some of your study data was already removed, trying again finishes the job.
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </section>
   );
 }

@@ -1,5 +1,5 @@
 import { useCallback, useState, type ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { BookA, Bookmark, ChevronRight, Compass, Lightbulb, type LucideIcon } from "lucide-react";
 import { loadBook, loadLibrary } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
@@ -64,14 +64,23 @@ export default function Home() {
   const [picking, setPicking] = useState<string | null>(null);
   const close = useCallback(() => setPicking(null), []);
   const sheetLink = useSheetHistory(picking !== null, close);
+  const deleted = (useLocation().state as { accountDeleted?: boolean } | null)?.accountDeleted;
 
   return (
     <div className="space-y-8 sm:space-y-10">
+      {deleted && (
+        <p role="status" className="rounded-2xl border border-stone-200 bg-white/80 px-4 py-3 text-sm dark:border-stone-800 dark:bg-stone-900/80">
+          Your account and everything in it have been deleted. Thank you for studying with Scriptorian.
+        </p>
+      )}
       <section className="space-y-4 sm:space-y-5 sm:pt-2">
         <div>
           <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{greeting()}.</h1>
           <p className="mt-1.5 max-w-xl text-stone-600 sm:mt-2 sm:text-lg dark:text-stone-400">
             Welcome. Take a quiet moment, open the scriptures, and see what you discover today.
+          </p>
+          <p className="mt-2 max-w-xl text-sm text-stone-600 dark:text-stone-400">
+            Scriptorian is a place to read the Standard Works and study their words: tap any word for its 1828 meaning, see a chapter's word cloud, and trace people, phrases and themes across all five volumes.
           </p>
         </div>
         {last && (
@@ -117,6 +126,21 @@ export default function Home() {
         <Card to="/dictionary" title="1828 Dictionary" icon={BookA}>
           What words meant in Joseph Smith's day.
         </Card>
+        <p className="text-sm text-stone-600 sm:col-span-3 dark:text-stone-400">
+          A few places to start:{" "}
+          {[
+            ["/insights/money", "Money in scripture"],
+            ["/names", "People & places"],
+            ["/insights/timeline", "Book of Mormon timeline"],
+          ].map(([to, label], i) => (
+            <span key={to}>
+              {i > 0 && " · "}
+              <Link to={to} className="font-semibold text-amber-800 underline-offset-2 hover:underline dark:text-amber-300">
+                {label}
+              </Link>
+            </span>
+          ))}
+        </p>
       </section>
 
       <section className="max-md:hidden">

@@ -27,8 +27,12 @@ describe("the reader", () => {
     ["/dc/dc/4", /Doctrine and Covenants 4|Section 4/],
     ["/word/faith", /faith/],
     ["/dictionary/faith", /faith/i],
+    ["/search", /search by meaning/i],
     ["/settings", /Sign-in isn't set up|Settings/],
     ["/my-questions", /Sign-in isn't set up|Your questions/],
+    ["/about", /not made, sponsored or endorsed/],
+    ["/privacy", /Nothing about you is sent anywhere/],
+    ["/terms", /without warranty/],
   ])("%s renders", async (url, text) => {
     const errors: unknown[] = [];
     const spy = vi.spyOn(console, "error").mockImplementation((...a) => errors.push(a));

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Compass, MessageCircleQuestion, X } from "lucide-react";
+import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Cloud, Headphones, MessageCircleQuestion, X } from "lucide-react";
 import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { setLastRead } from "../lib/daily";
 import { useAsync } from "../lib/useAsync";
@@ -18,12 +18,14 @@ import { isAskConfigured } from "../lib/firebase";
 import { recordChapter, useStudySettings } from "../lib/study";
 import { SIZES, SPACINGS, useReadingPrefs } from "../lib/readingPrefs";
 import { useSheetHistory } from "../lib/useSheetHistory";
-import { useChromeHidden } from "../lib/chrome";
+import { scrollByQuietly, showChrome, useChromeHidden } from "../lib/chrome";
 import { loadRelated } from "../lib/stats";
+import { canReadAloud, splitVerse, useReadAloud } from "../lib/readAloud";
+import ListenBar from "../components/ListenBar";
 
 /** A verse split into words (tappable) and the spaces and punctuation between them. */
-function VerseText({ text, verse, selected }: { text: string; verse: number; selected?: number }) {
-  const parts = text.split(/([A-Za-z]+(?:['’-][A-Za-z]+)*)/);
+function VerseText({ text, verse, selected, spoken }: { text: string; verse: number; selected?: number; spoken?: number }) {
+  const parts = splitVerse(text);
   return (
     <>
       {parts.map((part, i) =>
@@ -32,7 +34,7 @@ function VerseText({ text, verse, selected }: { text: string; verse: number; sel
             key={i}
             data-word={part}
             data-at={`${verse}:${i}`}
-            className={`cursor-pointer rounded-sm hover:bg-amber-100 dark:hover:bg-amber-900/40 ${selected === i ? "bg-amber-200 dark:bg-amber-800/60" : ""}`}
+            className={`cursor-pointer rounded-sm hover:bg-amber-100 dark:hover:bg-amber-900/40 ${selected === i ? "bg-amber-200 dark:bg-amber-800/60" : ""} ${spoken === i ? "bg-amber-300/70 dark:bg-amber-700/60" : ""}`}
           >
             {part}
           </span>
@@ -92,6 +94,18 @@ export default function ChapterPage() {
   const chromeHidden = useChromeHidden();
   const close = useCallback(() => setPanel(null), []);
   const sheetLink = useSheetHistory(panel !== null, close);
+  const noVerses = useRef<string[]>([]).current;
+  const reader = useReadAloud(ch?.verses ?? noVerses);
+
+  // Keep the verse being read in view, unless the reader has scrolled away to read ahead.
+  useEffect(() => {
+    if (!reader.verse) return;
+    const el = document.getElementById(`v${reader.verse}`);
+    const r = el?.getBoundingClientRect();
+    if (!el || !r || (r.top > 80 && r.bottom < window.innerHeight - 160)) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  }, [reader.verse]);
 
   const doneWithTip = () => {
     setTip(false);
@@ -154,6 +168,12 @@ export default function ChapterPage() {
     setSelected((s) => (s === verse ? null : verse));
     history.replaceState(history.state, "", `#v${verse}`);
     if (tip) doneWithTip();
+    // The verse's actions open in a bar at the bottom of the screen: keep the verse above it.
+    if (selected !== verse) showChrome(); // the verse's actions, even after scrolling down to it
+    const el = selected === verse ? null : document.getElementById(`v${verse}`);
+    const r = el?.getBoundingClientRect();
+    const below = r ? Math.min(r.bottom - (window.innerHeight - 200), r.top - 100) : 0; // never past its first line
+    if (below > 0) scrollByQuietly(below);
   };
 
   // Swipe sideways across the text to turn the page.
@@ -213,9 +233,25 @@ export default function ChapterPage() {
           <button onClick={() => setPanel({ kind: "settings" })} className={toolButton} aria-label="Reading settings" title="Reading settings">
             <ALargeSmall aria-hidden className={toolIcon} />
           </button>
-          <Link to={`/explore/${volume}/${book}/${n}`} className={toolButton} aria-label={`Explore this ${label.toLowerCase()}`} title={`Explore this ${label.toLowerCase()}: word cloud`}>
-            <Compass aria-hidden className={toolIcon} />
-            <span className="max-sm:hidden">Explore</span>
+          {canReadAloud && (
+            <button
+              onClick={() => {
+                const from = selected ?? 1;
+                setSelected(null);
+                setPanel(null);
+                reader.start(from);
+              }}
+              className={toolButton}
+              aria-label={selected ? `Read aloud from verse ${selected}` : `Read this ${label.toLowerCase()} aloud`}
+              title="Read aloud"
+            >
+              <Headphones aria-hidden className={toolIcon} />
+              <span className="max-sm:hidden">Listen</span>
+            </button>
+          )}
+          <Link to={`/explore/${volume}/${book}/${n}`} className={toolButton} aria-label={`Word cloud for this ${label.toLowerCase()}`} title={`Word cloud for this ${label.toLowerCase()}`}>
+            <Cloud aria-hidden className={toolIcon} />
+            <span className="max-sm:hidden">Word cloud</span>
           </Link>
           {canAsk && (
             <button onClick={() => setPanel({ kind: "ask", verse: 0 })} className={toolButton} aria-label={`Ask about this ${label.toLowerCase()}`} title={`Ask about this ${label.toLowerCase()}`}>
@@ -242,7 +278,7 @@ export default function ChapterPage() {
       >
         {ch.verses.map((text, i) => {
           const v = i + 1;
-          const on = selected === v || panelVerse === v;
+          const on = selected === v || panelVerse === v || reader.verse === v;
           return (
             <li
               key={i}
@@ -259,14 +295,26 @@ export default function ChapterPage() {
               >
                 {v}
               </button>
-              <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} />
+              <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} spoken={reader.verse === v ? reader.word : undefined} />
               {paragraphs && " "}
             </li>
           );
         })}
       </ol>
 
-      <nav aria-label={`${label}s`} className="mt-10 flex items-stretch justify-between gap-3 border-t border-stone-200 pt-5 dark:border-stone-800">
+      <Link
+        to={`/explore/${volume}/${book}/${n}`}
+        className="mt-10 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 hover:border-amber-400 hover:bg-amber-100/70 dark:border-amber-900/60 dark:bg-amber-950/30 dark:hover:border-amber-700"
+      >
+        <Cloud aria-hidden className="size-6 shrink-0 text-amber-700 dark:text-amber-400" />
+        <span>
+          <span className="block font-semibold">See this {label.toLowerCase()}'s word cloud</span>
+          <span className="block text-sm text-stone-600 dark:text-stone-400">The words {heading} uses most, and the ones that set it apart</span>
+        </span>
+        <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-amber-700 dark:text-amber-400" />
+      </Link>
+
+      <nav aria-label={`${label}s`} className="mt-6 flex items-stretch justify-between gap-3 border-t border-stone-200 pt-5 dark:border-stone-800">
         {prev ? (
           <Link to={prev.to} className="flex min-h-12 items-center gap-1 rounded-2xl border border-stone-200 bg-white/70 py-2 pr-4 pl-2.5 text-sm font-semibold hover:border-amber-300 hover:bg-amber-50 dark:border-stone-800 dark:bg-stone-900/70 dark:hover:border-amber-700">
             <ChevronLeft aria-hidden className="size-5 text-amber-700 dark:text-amber-400" />
@@ -285,8 +333,11 @@ export default function ChapterPage() {
         )}
       </nav>
 
+      {/* Room to read the last verses above the verse actions bar. */}
+      {(selected || reader.verse) && !panel && <div aria-hidden className="h-36" />}
+
       {/* On phones, previous and next float just above the tab bar whenever it shows. */}
-      {!panel && !selected && !chromeHidden && (
+      {!panel && !selected && !reader.verse && !chromeHidden && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 flex justify-between px-3 md:hidden">
           {prev ? (
             <Link to={prev.to} aria-label={`Previous: ${prev.label}`} className="pointer-events-auto grid size-11 place-items-center rounded-full border border-stone-200 bg-white/90 shadow-md backdrop-blur dark:border-stone-700 dark:bg-stone-900/90">
@@ -303,6 +354,7 @@ export default function ChapterPage() {
         </div>
       )}
 
+      {reader.verse && !panel && !selected && <ListenBar reader={reader} reference={refTitle} />}
       {selected && !panel && (
         <VerseActions
           verse={{ text: ch.verses[selected - 1], reference: `${refTitle}:${selected}`, path: `/${volume}/${book}/${n}#v${selected}` }}

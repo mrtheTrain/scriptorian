@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
  */
 let hidden = false;
 let lastY = 0;
+let quietUntil = 0;
 const listeners = new Set<() => void>();
 
 function set(next: boolean) {
@@ -16,6 +17,13 @@ function set(next: boolean) {
 
 function onScroll() {
   const y = window.scrollY;
+  const now = performance.now();
+  if (now < quietUntil) {
+    // A scroll the app made, not the reader: leave the chrome as it is until it settles.
+    quietUntil = Math.max(quietUntil, now + 150);
+    lastY = y;
+    return;
+  }
   const nearEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
   if (y < 80 || nearEnd) set(false);
   else if (y > lastY + 6) set(true);
@@ -33,6 +41,13 @@ function subscribe(l: () => void) {
     listeners.delete(l);
     if (listeners.size === 0) window.removeEventListener("scroll", onScroll);
   };
+}
+
+/** Scroll by `top` pixels without tucking the header, tab bar or verse actions away. */
+export function scrollByQuietly(top: number) {
+  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  quietUntil = performance.now() + (smooth ? 900 : 150);
+  window.scrollBy({ top, behavior: smooth ? "smooth" : "auto" });
 }
 
 /** Bring the header and tab bar back (after a page change, say). */

@@ -90,8 +90,20 @@ describe("study companion", () => {
     await assertSucceeds(setDoc(ref, { count: 1, updatedAt: serverTimestamp() }));
     for (let n = 2; n <= 20; n++) await assertSucceeds(updateDoc(ref, { count: n, updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(ref, { count: 21, updatedAt: serverTimestamp() }));
-    await assertFails(deleteDoc(ref));
     await assertFails(setDoc(doc(alice(), "users/alice/usage/today"), { count: 1, updatedAt: serverTimestamp() }));
+  });
+});
+
+describe("deleting an account", () => {
+  it("lets only the owner delete every kind of document they have", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/study"), { track: true, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/settings/ask"), { enabled: true, acknowledged: true, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(alice(), "users/alice/usage/2026-12-10"), { count: 1, updatedAt: serverTimestamp() }));
+    for (const path of ["users/alice/settings/study", "users/alice/settings/ask", "users/alice/usage/2026-12-10"]) {
+      await assertFails(deleteDoc(doc(bob(), path)));
+      await assertFails(deleteDoc(doc(anon(), path)));
+      await assertSucceeds(deleteDoc(doc(alice(), path)));
+    }
   });
 });
 

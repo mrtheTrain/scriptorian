@@ -41,6 +41,13 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   keep it free of browser APIs and TS-only syntax (Node strips the types). Routes: `/explore[/:volume
   [/:book[/:chapter]]]`, `/word/:word?in=<vol[/book]>`. Volume colors are `--vol-*` in `index.css`
   (dataviz categorical slots 1-5, validated); always pair them with volume names.
+- **Search by meaning** (`/search?q=&in=<vol>`, `src/pages/SearchPage.tsx`, `src/lib/meaning.ts`): every
+  verse and the reader's words are embedded by the same open model, all-MiniLM-L6-v2 (Apache 2.0, 8-bit
+  ONNX). `npm run embed:fetch` puts the model in `public/models/`; Vite bundles the ONNX runtime
+  (self-hosted: CSP is self only, plus `'wasm-unsafe-eval'`); `npm run embed:build` (after
+  `stats:build`) writes `public/embeddings/verses.i8` (signed bytes, verse-id order) and `meta.json`. All
+  committed; rebuild the embeddings whenever the verse text or the model changes, since both sides must
+  match. transformers.js loads lazily on the first search; nothing leaves the device.
 - **Insights** (`npm run insights:build` → `scripts/build-insights.mjs`, run after `data:build`; one
   module per insight in `scripts/insights/`; output in `public/insights/`, committed; shapes in
   `src/lib/insights.ts`): names for Deity per book, every question, words of one book, theme profiles
@@ -115,7 +122,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (search, delete, CSV). Free-tier questions may be used by Google, so never send notes or highlights.
 - In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number selects the
   verse and shows `VerseActions` (Related → `VersePanel`, Ask, Share, Copy). The title opens
-  `BookPicker` (volume → book → chapter); "Aa" opens `ReadingSettings` (`src/lib/readingPrefs.ts`, this
+  `BookPicker` (volume → book → chapter); "Listen" reads the chapter aloud
+  (`src/lib/readAloud.ts`, Web Speech API, no network; from the selected verse if any) with the
+  verse and spoken word highlighted, controls in `ListenBar`; "Aa" opens `ReadingSettings` (`src/lib/readingPrefs.ts`, this
   device only). Sideways swipes and the floating ‹ › turn the chapter, running on into the next book. Webster's scripture citations
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the

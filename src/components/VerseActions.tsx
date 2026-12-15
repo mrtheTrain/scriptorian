@@ -32,8 +32,13 @@ export default function VerseActions({ verse, onRelated, onAsk, onClose }: { ver
     <div
       role="toolbar"
       aria-label={`Verse ${verse.reference}`}
-      className={`rise-in fixed inset-x-3 z-20 mx-auto max-w-md rounded-2xl border border-stone-200 bg-white/95 p-1.5 shadow-xl backdrop-blur transition-[bottom] duration-300 dark:border-stone-700 dark:bg-stone-800/95 ${
-        hidden ? "bottom-[max(0.75rem,env(safe-area-inset-bottom))]" : "bottom-[calc(4.5rem+env(safe-area-inset-bottom))]"
+      inert={hidden}
+      // While the reader scrolls down through the text the bar slides out of the way (it covered
+      // the verses), and it comes back as soon as they scroll up or stop at the end.
+      className={`rise-in fixed inset-x-3 z-20 mx-auto max-w-md rounded-2xl border border-stone-200 bg-white/95 p-1.5 shadow-xl backdrop-blur transition-[bottom,transform,opacity] duration-300 motion-reduce:transition-none dark:border-stone-700 dark:bg-stone-800/95 ${
+        hidden
+          ? "pointer-events-none bottom-[max(0.75rem,env(safe-area-inset-bottom))] translate-y-[calc(100%+1.5rem)] opacity-0"
+          : "bottom-[calc(4.5rem+env(safe-area-inset-bottom))]"
       } md:bottom-6`}
     >
       <div className="flex items-center justify-between px-2 pt-0.5 pb-1">

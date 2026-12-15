@@ -36,9 +36,11 @@ For local development against emulators: `npm run emulators` and set
 ### 1. Read (in place)
 - [x] Library → book → chapter reader, verse links (`/bofm/alma/32#v21`)
 - [ ] Remember last position, chapter keyboard navigation
+- [x] Read aloud (the browser's own voices), highlighting each verse and word as it is spoken
 - [ ] Offline reading (service worker), installable PWA
 
 ### 2. Search & cross-references
+- [x] Search by meaning: describe a topic in your own words; an open model (MiniLM) on the device ranks every verse, offline
 - [ ] Full-text search across all volumes (prebuilt client-side index; phrase, word, and book/volume filters)
 - [x] Related verses for every verse, computed from shared distinctive words and phrases (finds Isaiah in 2 Nephi, the Sermon on the Mount in 3 Nephi)
 - [x] Shared passages: long word-for-word quotations between books, as an arc diagram and side-by-side texts

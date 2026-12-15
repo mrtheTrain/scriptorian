@@ -46,7 +46,7 @@ service cloud.firestore {
 
       // Settings: the study companion ("ask", src/lib/askAccount.ts) and the study map ("study", src/lib/study.ts).
       match /settings/{docId} {
-        allow read: if isOwner(userId);
+        allow read, delete: if isOwner(userId); // delete: only when deleting the account (src/lib/account.ts)
         allow create, update: if isOwner(userId)
           && request.resource.data.updatedAt == request.time
           && ((docId == 'ask'
@@ -100,9 +100,10 @@ service cloud.firestore {
       }
 
       // Questions asked of the companion per day (local date). A courtesy limit: counts only
-      // go up by one, to DAILY_LIMIT (20) in src/lib/askAccount.ts. Never deleted.
+      // go up by one, to DAILY_LIMIT (20) in src/lib/askAccount.ts. Deleted only with the account
+      // (src/lib/account.ts); the hard limit is the AI Logic per-user quota, not this count.
       match /usage/{day} {
-        allow read: if isOwner(userId);
+        allow read, delete: if isOwner(userId);
         allow create: if isOwner(userId)
           && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
           && request.resource.data.keys().hasOnly(['count', 'updatedAt'])

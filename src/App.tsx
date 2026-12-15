@@ -11,12 +11,16 @@ import WordPage from "./pages/WordPage";
 import SettingsPage from "./pages/SettingsPage";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { lazy, Suspense } from "react";
+import { Search } from "lucide-react";
 import { Loading } from "./ui";
 import TabBar from "./components/TabBar";
-import { exploreTarget, useScrollMemory } from "./lib/nav";
+import { exploreTarget, readTarget, useScrollMemory } from "./lib/nav";
+import { getLastRead } from "./lib/daily";
+import Footer from "./components/Footer";
 import { useChromeHidden } from "./lib/chrome";
 
 // Insights pages load on demand, so the reader stays light.
+const SearchPage = lazy(() => import("./pages/SearchPage"));
 const InsightsHub = lazy(() => import("./pages/insights/InsightsHub"));
 const WordWebPage = lazy(() => import("./pages/insights/WordWebPage"));
 const PeoplePage = lazy(() => import("./pages/insights/PeoplePage"));
@@ -42,6 +46,9 @@ const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
 const ConversationsPage = lazy(() => import("./pages/insights/ConversationsPage"));
 const NamePage = lazy(() => import("./pages/NamePage"));
 const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
+const AboutPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.AboutPage })));
+const PrivacyPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.TermsPage })));
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
   `rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3.5 ${
@@ -51,6 +58,7 @@ const navLink = ({ isActive }: { isActive: boolean }) =>
 export default function App() {
   const { pathname, search } = useLocation();
   const hidden = useChromeHidden();
+  const read = readTarget(pathname, getLastRead());
   useScrollMemory();
   return (
     <div className="min-h-dvh">
@@ -64,9 +72,18 @@ export default function App() {
             <img src="/favicon.svg" alt="" className="size-7 md:size-8" />
             <span className="font-display text-lg font-semibold tracking-tight md:text-xl">{APP_NAME}</span>
           </Link>
+          <Link to="/search" aria-label="Search by meaning" title="Search by meaning" className="grid size-10 place-items-center rounded-full hover:bg-stone-200/60 md:hidden dark:hover:bg-stone-800">
+            <Search aria-hidden className="size-5 text-amber-700 dark:text-amber-400" />
+          </Link>
           <nav aria-label="Main" className="flex items-center gap-1 max-md:hidden">
+            <NavLink to={read.to} className={() => navLink({ isActive: read.active })} title={read.to === "/" ? "The Standard Works" : "Continue reading"}>
+              Read
+            </NavLink>
             <NavLink to={exploreTarget(pathname, search)} className={() => navLink({ isActive: pathname.startsWith("/explore") || pathname.startsWith("/word") })}>
               Explore
+            </NavLink>
+            <NavLink to="/search" className={navLink}>
+              Search
             </NavLink>
             <NavLink to="/insights" className={navLink}>
               Insights
@@ -78,7 +95,7 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 pt-5 pb-28 md:pt-6 md:pb-10">
+      <main className="mx-auto max-w-3xl px-4 pt-5 pb-12 md:pt-6">
         <ErrorBoundary key={pathname}>
         <div className="page-in">
         <Suspense fallback={<Loading />}>
@@ -89,11 +106,15 @@ export default function App() {
           <Route path="/explore/:volume/:book" element={<ExplorePage />} />
           <Route path="/explore/:volume/:book/:chapter" element={<ExplorePage />} />
           <Route path="/word/:word" element={<WordPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/dictionary/:word" element={<DictionaryPage />} />
           <Route path="/names" element={<NamePage />} />
           <Route path="/names/:name" element={<NamePage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="/my-questions" element={<AskHistoryPage />} />
           <Route path="/insights" element={<InsightsHub />} />
           <Route path="/insights/web" element={<WordWebPage />} />
@@ -126,6 +147,7 @@ export default function App() {
         </div>
         </ErrorBoundary>
       </main>
+      <Footer />
       <TabBar />
     </div>
   );
