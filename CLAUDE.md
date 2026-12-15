@@ -41,6 +41,14 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   keep it free of browser APIs and TS-only syntax (Node strips the types). Routes: `/explore[/:volume
   [/:book[/:chapter]]]`, `/word/:word?in=<vol[/book]>`. Volume colors are `--vol-*` in `index.css`
   (dataviz categorical slots 1-5, validated); always pair them with volume names.
+- **Hebrew and Greek** (`src/lib/originals.ts`, `components/OriginalWords.tsx`): STEPBible's tagged Hebrew OT
+  and Greek NT (TAHOT, TAGNT) and brief lexicons (TBESH, TBESG), Tyndale House Cambridge, **CC BY 4.0: credit
+  "STEPBible.org" wherever shown**. `npm run originals:fetch` → `data/raw/stepbible/`, `npm run originals:build`
+  (after `stats:build`) → `public/originals/<vol>/<book>.json` (`{ c: [ch][v] → [strong, word, translit, gloss][] }`,
+  KJV verse numbers from STEPBible's English refs; Greek words only where the TR/KJV text has them) and
+  `public/originals/lex/<H|G><2 digits>.json`, committed. The verse panel lists a verse's original words;
+  the word panel shows what a tapped KJV word translates, matched on STEPBible's English glosses (a
+  heuristic: say so). OT and NT only.
 - **Search by meaning** (`/search?q=&in=<vol>`, `src/pages/SearchPage.tsx`, `src/lib/meaning.ts`): every
   verse and the reader's words are embedded by the same open model, all-MiniLM-L6-v2 (Apache 2.0, 8-bit
   ONNX). `npm run embed:fetch` puts the model in `public/models/`; Vite bundles the ONNX runtime

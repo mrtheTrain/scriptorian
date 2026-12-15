@@ -8,11 +8,11 @@
  *   at once and refreshed in the background.
  * Nothing from other sites (sign-in, Firestore, the study companion) is touched.
  */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = `shell-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const DATA = `data-${VERSION}`;
-const DATA_PATHS = ["/scriptures/", "/dictionary/", "/stats/", "/insights/", "/summaries/", "/easton/", "/embeddings/", "/models/"];
+const DATA_PATHS = ["/scriptures/", "/dictionary/", "/stats/", "/insights/", "/summaries/", "/easton/", "/embeddings/", "/models/", "/originals/"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

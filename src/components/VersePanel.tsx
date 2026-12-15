@@ -6,6 +6,8 @@ import { useAsync } from "../lib/useAsync";
 import VerseList from "./VerseList";
 import ShareVerse from "./ShareVerse";
 import Sheet from "./Sheet";
+import OriginalWords from "./OriginalWords";
+import { loadOriginals } from "../lib/originals";
 
 /**
  * Verses related to one verse, found by shared distinctive words and phrases (built by
@@ -37,6 +39,7 @@ export default function VersePanel({
     const [related, index] = await Promise.all([loadRelated(volume, book), loadVerseIndex()]);
     return { list: related[chapter - 1]?.[verse - 1] ?? [], index };
   }, [volume, book, chapter, verse]);
+  const originals = useAsync(() => loadOriginals(volume, book, chapter, verse).catch(() => []), [volume, book, chapter, verse]);
   const shared = new Set(tokenize(text).filter(isContentWord));
 
   const scores = new Map(data.data?.list ?? []);
@@ -67,6 +70,7 @@ export default function VersePanel({
       <div className="border-b border-stone-100 py-2.5 dark:border-stone-800">
         <ShareVerse verse={{ text, reference: `${title}:${verse}`, path: `/${volume}/${book}/${chapter}#v${verse}` }} />
       </div>
+      {originals.data && originals.data.length > 0 && <OriginalWords words={originals.data} />}
       {data.loading && <p className="py-3 text-stone-500">Finding related verses…</p>}
       {data.error && <p className="py-3 text-red-700 dark:text-red-400">Related verses couldn't be loaded.</p>}
       {data.data && data.data.list.length === 0 && <p className="py-3 text-stone-600 dark:text-stone-400">No closely related verses found.</p>}

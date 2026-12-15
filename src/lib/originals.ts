@@ -1,0 +1,60 @@
+/**
+ * The Hebrew and Greek behind Bible verses: STEPBible's tagged texts and brief lexicons (Tyndale House,
+ * Cambridge, CC BY 4.0), built by scripts/build-originals.mjs into public/originals/. Always credited.
+ */
+export type Original = [strong: string, word: string, translit: string, gloss: string];
+export type LexEntry = { w: string; t: string; g: string; m: string };
+
+export const STEPBIBLE = {
+  credit: "STEPBible.org, Tyndale House Cambridge (CC BY 4.0)",
+  url: "https://www.stepbible.org",
+};
+
+export const hasOriginals = (volume: string) => volume === "ot" || volume === "nt";
+export const isHebrew = (strong: string) => strong.startsWith("H");
+/** "H0430G" → "H430", as Strong's numbers are usually written. */
+export const strongLabel = (s: string) => s.replace(/^([HG])0*(\d+)[A-Z]?$/, "$1$2");
+/** Glosses like "<obj.>" or "<the>" mark grammar, not a word to study. */
+export const isGrammar = (o: Original) => /^<.*>$/.test(o[3]);
+
+const books = new Map<string, Promise<{ c: Original[][][] }>>();
+function getJson<T>(url: string): Promise<T> {
+  return fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : Promise.reject(new Error(url))));
+}
+
+/** The original words of one verse (empty outside the Bible). */
+export async function loadOriginals(volume: string, book: string, chapter: number, verse: number): Promise<Original[]> {
+  if (!hasOriginals(volume)) return [];
+  const key = `${volume}/${book}`;
+  if (!books.has(key)) books.set(key, getJson<{ c: Original[][][] }>(`/originals/${key}.json`).catch((e) => (books.delete(key), Promise.reject(e))));
+  return (await books.get(key)!).c[chapter - 1]?.[verse - 1] ?? [];
+}
+
+const lex = new Map<string, Promise<Record<string, LexEntry>>>();
+export async function loadLexEntry(strong: string): Promise<LexEntry | undefined> {
+  const k = strong.slice(0, 3);
+  if (!lex.has(k)) lex.set(k, getJson<Record<string, LexEntry>>(`/originals/lex/${k}.json`).catch((e) => (lex.delete(k), Promise.reject(e))));
+  return (await lex.get(k)!)[strong];
+}
+
+/** A rough English stem, so "loveth", "loved" and "loving" meet "love". */
+function stem(w: string) {
+  return w
+    .toLowerCase()
+    .replace(/['’]s$/, "")
+    .replace(/(eth|est|ed|ing|es|s)$/, "")
+    .replace(/e$/, "");
+}
+
+/** The original words a KJV word in this verse most likely translates, matched on their glosses. */
+export function originalsFor(word: string, words: Original[]): Original[] {
+  const s = stem(word);
+  if (s.length < 2) return [];
+  const seen = new Set<string>();
+  return words.filter((o) => {
+    if (isGrammar(o) || seen.has(o[0])) return false;
+    const hit = o[3].split(/[^A-Za-z']+/).some((g) => g && stem(g) === s);
+    if (hit) seen.add(o[0]);
+    return hit;
+  });
+}

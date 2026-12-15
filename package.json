@@ -21,6 +21,8 @@
     "easton:fetch": "node scripts/fetch-easton.mjs",
     "easton:build": "node scripts/build-easton.mjs",
     "stats:build": "node scripts/build-stats.mjs",
+    "originals:fetch": "node scripts/fetch-stepbible.mjs",
+    "originals:build": "node scripts/build-originals.mjs",
     "embed:fetch": "node scripts/fetch-embed-model.mjs",
     "embed:build": "node scripts/build-embeddings.mjs",
     "emulators": "firebase emulators:start --only auth,firestore",

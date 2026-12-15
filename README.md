@@ -59,7 +59,7 @@ For local development against emulators: `npm run emulators` and set
 - [x] Names for Deity by book, every question asked, words found in only one book, theme profiles
 - [x] Chiasmus candidates and a mirror map for any chapter
 - [ ] Theme trails: follow a topic through the Standard Works
-- [ ] Hebrew/Greek roots for Bible words (Strong's numbers, public domain)
+- [x] Hebrew and Greek behind every Bible verse, and the root of a tapped word (STEPBible tagged texts and lexicons, CC BY)
 
 ### 4. Notes & study journal (Firestore, per user)
 - [ ] Highlights (colors) and notes on verses or passages, with tags

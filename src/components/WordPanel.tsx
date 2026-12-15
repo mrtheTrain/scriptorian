@@ -11,6 +11,8 @@ import { KIND_LABEL, nameAtVerse, nameFacts, nodePath } from "../lib/names";
 import { lookupEaston } from "../lib/easton";
 import NameSwatch from "./NameSwatch";
 import Sheet from "./Sheet";
+import { LexEntryView } from "./OriginalWords";
+import { loadOriginals, originalsFor, STEPBIBLE } from "../lib/originals";
 
 export type VerseAt = { volume: string; book: string; chapter: number; verse: number };
 type NameCard = { label: string; kind: NameKind; verses: number; path: string; meaning?: string };
@@ -33,6 +35,10 @@ export default function WordPanel({ word, at, onClose, onClickCapture }: { word:
   const { data, error, loading } = useAsync(() => lookup(word), [word]);
   const name = useAsync(() => (at ? nameIn(word, at).catch(() => null) : Promise.resolve(null)), [word, at?.volume, at?.book, at?.chapter, at?.verse]);
   const card = name.data;
+  const roots = useAsync(
+    () => (at ? loadOriginals(at.volume, at.book, at.chapter, at.verse).then((w) => originalsFor(word, w)).catch(() => []) : Promise.resolve([])),
+    [word, at?.volume, at?.book, at?.chapter, at?.verse],
+  );
   const { user } = useAuth();
   const study = useStudySettings(user?.uid);
 
@@ -72,6 +78,15 @@ export default function WordPanel({ word, at, onClose, onClickCapture }: { word:
             </span>
             <span className="mt-0.5 block text-sm font-medium text-amber-700 dark:text-amber-400">Family, verses and more →</span>
           </Link>
+        )}
+        {roots.data && roots.data.length > 0 && (
+          <section aria-label="Original language" className="mb-4 space-y-3 rounded-xl border border-stone-200 px-3 py-2.5 dark:border-stone-700">
+            <h3 className="font-sans text-xs font-semibold tracking-wide text-stone-500 uppercase">Translates, in this verse</h3>
+            {roots.data.map((o) => (
+              <LexEntryView key={o[0]} strong={o[0]} />
+            ))}
+            <p className="text-xs text-stone-500">Matched on STEPBible's English glosses; {STEPBIBLE.credit}.</p>
+          </section>
         )}
         {loading && <p className="text-stone-500">Looking up “{word}”…</p>}
         {error && <p className="text-red-700 dark:text-red-400">The dictionary couldn't be loaded.</p>}
