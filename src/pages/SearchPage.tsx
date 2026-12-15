@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router";
 import { Search } from "lucide-react";
-import { searchByMeaning, type Hit } from "../lib/meaning";
+import { searchByMeaning } from "../lib/meaning";
+import { searchWords } from "../lib/textSearch";
 import { loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
@@ -26,23 +27,29 @@ export default function SearchPage() {
   const [params, setParams] = useSearchParams();
   const q = params.get("q")?.trim() ?? "";
   const scope = params.get("in") ?? "";
+  const by = params.get("by") === "words" ? "words" : "meaning";
   const [text, setText] = useState(q);
   const index = useAsync(loadVerseIndex, []);
-  const [state, setState] = useState<{ hits?: Hit[]; error?: boolean; busy?: boolean }>({});
+  const [state, setState] = useState<{ ids?: number[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
 
   useEffect(() => setText(q), [q]);
   useEffect(() => {
     if (!q || !index.data) return setState({});
     let live = true;
     setState({ busy: true });
-    searchByMeaning(q, 30, keeper(index.data, scope)).then(
-      (hits) => live && setState({ hits }),
+    const keep = keeper(index.data, scope);
+    const run =
+      by === "words"
+        ? searchWords(q, index.data, keep).then((r) => ({ ids: r.ids.slice(0, 200), total: r.total, terms: r.terms, note: r.note }))
+        : searchByMeaning(q, 30, keep).then((hits) => ({ ids: hits.map((h) => h.id) }));
+    run.then(
+      (r) => live && setState(r),
       () => live && setState({ error: true }),
     );
     return () => {
       live = false;
     };
-  }, [q, scope, index.data]);
+  }, [q, scope, by, index.data]);
 
   const go = (e?: FormEvent, value = text) => {
     e?.preventDefault();
@@ -50,6 +57,12 @@ export default function SearchPage() {
     if (value.trim()) next.set("q", value.trim());
     else next.delete("q");
     setParams(next);
+  };
+  const setBy = (v: "meaning" | "words") => {
+    const next = new URLSearchParams(params);
+    if (v === "words") next.set("by", "words");
+    else next.delete("by");
+    setParams(next, { replace: true });
   };
   const setScope = (v: string) => {
     const next = new URLSearchParams(params);
@@ -64,9 +77,24 @@ export default function SearchPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-semibold">Search by meaning</h1>
-      <p className="mt-1 text-stone-600 dark:text-stone-400">
-        Describe what you're looking for in your own words. Verses are found by what they're about, even when they share none of your words.
+      <h1 className="font-display text-3xl font-semibold">Search</h1>
+      <div role="tablist" aria-label="Search by" className="mt-3 inline-flex rounded-full bg-stone-100 p-0.5 text-sm dark:bg-stone-800">
+        {(["meaning", "words"] as const).map((k) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={by === k}
+            onClick={() => setBy(k)}
+            className={`rounded-full px-3 py-1 font-medium ${by === k ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400"}`}
+          >
+            {k === "meaning" ? "By meaning" : "Words & phrases"}
+          </button>
+        ))}
+      </div>
+      <p className="mt-2 text-stone-600 dark:text-stone-400">
+        {by === "meaning"
+          ? "Search by meaning: describe what you're looking for in your own words. Verses are found by what they're about, even when they share none of your words."
+          : "Verses with every word you type. Put a phrase in “quotes” to find it word for word."}
       </p>
       <form onSubmit={go} role="search" className="mt-4 flex gap-2">
         <label className="sr-only" htmlFor="meaning-q">
@@ -76,7 +104,7 @@ export default function SearchPage() {
           id="meaning-q"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="e.g. comfort when someone has died"
+          placeholder={by === "meaning" ? "e.g. comfort when someone has died" : "e.g. faith seed, or \u201Cstill small voice\u201D"}
           enterKeyHint="search"
           className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-900"
         />
@@ -99,7 +127,7 @@ export default function SearchPage() {
         </select>
       </div>
 
-      {!q && (
+      {!q && by === "meaning" && (
         <div className="mt-6">
           <p className="text-sm text-stone-600 dark:text-stone-400">Try</p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -116,14 +144,21 @@ export default function SearchPage() {
       )}
       {state.busy && (
         <p aria-live="polite" className="mt-6 text-stone-500">
-          Searching… the first search takes a moment to get the model ready.
+          {by === "meaning" ? "Searching… the first search takes a moment to get the model ready." : "Searching…"}
         </p>
       )}
+      {state.note && <p className="mt-6 text-stone-600 dark:text-stone-400">{state.note}</p>}
       {state.error && <Problem>Search by meaning couldn't start on this device. Check your connection and try again.</Problem>}
-      {state.hits && index.data && (
-        <section className="mt-6" aria-label="Verses closest in meaning">
-          <p className="text-sm text-stone-500">Closest in meaning first</p>
-          <VerseList index={index.data} ids={state.hits.map((h) => h.id)} highlight={() => []} />
+      {state.ids && !state.note && index.data && (
+        <section className="mt-6" aria-label="Search results">
+          <p className="text-sm text-stone-500">
+            {by === "meaning"
+              ? "Closest in meaning first"
+              : state.total === 0
+                ? "No verses found."
+                : `${state.total!.toLocaleString()} ${state.total === 1 ? "verse" : "verses"}${state.total! > state.ids.length ? `, first ${state.ids.length} shown` : ""}, in order`}
+          </p>
+          <VerseList index={index.data} ids={state.ids} highlight={() => (by === "words" ? state.terms ?? [] : [])} />
         </section>
       )}
     </div>

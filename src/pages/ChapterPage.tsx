@@ -131,6 +131,23 @@ export default function ChapterPage() {
     if (data && ch) setLastRead({ volume, book, chapter: n, title: data.chapters.length === 1 ? data.title : `${data.title} ${n}` });
   }, [data, ch, volume, book, n]);
 
+  // Remember the verse at the top of the screen, so "Continue reading" opens there.
+  useEffect(() => {
+    if (!data || !ch) return;
+    const title = data.chapters.length === 1 ? data.title : `${data.title} ${n}`;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const top = [...document.querySelectorAll<HTMLElement>("li.verse")].find((el) => el.getBoundingClientRect().bottom > 80);
+        const verse = top ? Number(top.id.slice(1)) : undefined;
+        if (verse) setLastRead({ volume, book, chapter: n, title, verse });
+      }, 400);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => (clearTimeout(t), window.removeEventListener("scroll", onScroll));
+  }, [data, ch, volume, book, n]);
+
   // Fetch the book's related verses while the reader reads, so the panel opens at once.
   useEffect(() => {
     if (!ch) return;
@@ -194,6 +211,17 @@ export default function ChapterPage() {
     const to = dx < 0 ? steps.next : steps.prev;
     if (to) navigate(to.to);
   };
+
+  // ← and → turn the chapter (not while typing or with a panel open).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (panel || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || (e.target as HTMLElement).closest?.("input, textarea, select, [contenteditable]")) return;
+      const to = e.key === "ArrowLeft" ? steps.prev : e.key === "ArrowRight" ? steps.next : undefined;
+      if (to) (e.preventDefault(), navigate(to.to));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panel, steps.prev, steps.next, navigate]);
 
   if (loading) return <ReaderSkeleton />;
   if (error || !data || !ch) return <Problem>That chapter wasn't found.</Problem>;

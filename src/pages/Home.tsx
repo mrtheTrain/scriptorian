@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { BookA, Bookmark, ChevronRight, Compass, Lightbulb, type LucideIcon } from "lucide-react";
 import { loadBook, loadLibrary } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
-import { getLastRead, greeting, todaysVerse } from "../lib/daily";
+import { getLastRead, lastReadPath, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
 import { VolumeSummary } from "../components/Summaries";
 import ShareVerse from "../components/ShareVerse";
@@ -84,7 +84,7 @@ export default function Home() {
           </p>
         </div>
         {last && (
-          <Card to={`/${last.volume}/${last.book}/${last.chapter}`} title="Continue reading" icon={Bookmark} accent>
+          <Card to={lastReadPath(last)} title="Continue reading" icon={Bookmark} accent>
             {`Pick up where you left off in ${last.title}.`}
           </Card>
         )}

@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { Link } from "react-router";
 import { loadRelated, loadVerseIndex } from "../lib/stats";
 import { isContentWord, tokenize } from "../lib/textstats";
@@ -8,6 +8,7 @@ import ShareVerse from "./ShareVerse";
 import Sheet from "./Sheet";
 import OriginalWords from "./OriginalWords";
 import { loadOriginals } from "../lib/originals";
+import { similarVerses } from "../lib/meaning";
 
 /**
  * Verses related to one verse, found by shared distinctive words and phrases (built by
@@ -40,6 +41,15 @@ export default function VersePanel({
     return { list: related[chapter - 1]?.[verse - 1] ?? [], index };
   }, [volume, book, chapter, verse]);
   const originals = useAsync(() => loadOriginals(volume, book, chapter, verse).catch(() => []), [volume, book, chapter, verse]);
+  const [by, setBy] = useState<"words" | "meaning">("words");
+  const meaning = useAsync(
+    async () => {
+      if (by !== "meaning") return null;
+      const index = await loadVerseIndex();
+      return { hits: await similarVerses(index.id(volume, book, chapter, verse), 15), index };
+    },
+    [by, volume, book, chapter, verse],
+  );
   const shared = new Set(tokenize(text).filter(isContentWord));
 
   const scores = new Map(data.data?.list ?? []);
@@ -53,7 +63,7 @@ export default function VersePanel({
       bodyClassName="px-4 py-1"
       footer={
         <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
-          <span>Matched on shared distinctive words and phrases.</span>
+          <span>{by === "words" ? "Matched on shared distinctive words and phrases." : "Matched on meaning by an on-device model; suggestions to weigh."}</span>
           <span className="flex shrink-0 gap-3">
             {onAsk && (
               <button onClick={onAsk} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
@@ -71,10 +81,30 @@ export default function VersePanel({
         <ShareVerse verse={{ text, reference: `${title}:${verse}`, path: `/${volume}/${book}/${chapter}#v${verse}` }} />
       </div>
       {originals.data && originals.data.length > 0 && <OriginalWords words={originals.data} />}
-      {data.loading && <p className="py-3 text-stone-500">Finding related verses…</p>}
-      {data.error && <p className="py-3 text-red-700 dark:text-red-400">Related verses couldn't be loaded.</p>}
-      {data.data && data.data.list.length === 0 && <p className="py-3 text-stone-600 dark:text-stone-400">No closely related verses found.</p>}
-      {data.data && data.data.list.length > 0 && (
+      <div role="tablist" aria-label="Related by" className="mt-3 inline-flex rounded-full bg-stone-100 p-0.5 text-sm dark:bg-stone-800">
+        {(["words", "meaning"] as const).map((k) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={by === k}
+            onClick={() => setBy(k)}
+            className={`rounded-full px-3 py-1 font-medium ${by === k ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400"}`}
+          >
+            {k === "words" ? "Shared words" : "Similar meaning"}
+          </button>
+        ))}
+      </div>
+      {by === "meaning" && (
+        <>
+          {meaning.loading && <p className="py-3 text-stone-500">Finding verses close in meaning…</p>}
+          {meaning.error && <p className="py-3 text-red-700 dark:text-red-400">Verses by meaning couldn't be loaded.</p>}
+          {meaning.data && <VerseList index={meaning.data.index} ids={meaning.data.hits.map((h) => h.id)} highlight={() => []} />}
+        </>
+      )}
+      {by === "words" && data.loading && <p className="py-3 text-stone-500">Finding related verses…</p>}
+      {by === "words" && data.error && <p className="py-3 text-red-700 dark:text-red-400">Related verses couldn't be loaded.</p>}
+      {by === "words" && data.data && data.data.list.length === 0 && <p className="py-3 text-stone-600 dark:text-stone-400">No closely related verses found.</p>}
+      {by === "words" && data.data && data.data.list.length > 0 && (
         <VerseList
           index={data.data.index}
           ids={data.data.list.map(([id]) => id)}

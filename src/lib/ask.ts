@@ -82,8 +82,21 @@ async function textsOf(index: VerseIndex, ids: number[]): Promise<Passage[]> {
 
 /**
  * What the model gets to read: the open chapter, the chosen verse's related verses, and a few
- * verses for the rarest words in the question (from the word index).
+ * verses for the rarest words in the question (from the word index), and verses closest to the
+ * question in meaning (on-device model; skipped if it isn't ready within a few seconds).
  */
+/** Verse ids closest in meaning to the question, or none if search by meaning is slow or unavailable. */
+async function meaningMatches(question: string, ms = 6000): Promise<number[]> {
+  if (import.meta.env.MODE === "test") return [];
+  try {
+    const { searchByMeaning } = await import("./meaning");
+    const hits = await Promise.race([searchByMeaning(question, 8), new Promise<never>((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
+    return hits.map((h) => h.id);
+  } catch {
+    return [];
+  }
+}
+
 export async function gatherPassages(scope: AskScope, question: string): Promise<Passage[]> {
   const [book, index] = await Promise.all([loadBook(scope.volume, scope.book), loadVerseIndex()]);
   const ch = book.chapters[scope.chapter - 1];
@@ -103,6 +116,7 @@ export async function gatherPassages(scope: AskScope, question: string): Promise
   const infos = (await Promise.all(words.map(loadWord))).filter((w) => w !== null);
   infos.sort((a, b) => a.n - b.n);
   for (const w of infos.slice(0, 3)) extra.push(...spread(w.v, 4));
+  extra.push(...(await meaningMatches(question)));
 
   const seen = new Set(passages.map((p) => p.ref));
   for (const p of await textsOf(index, [...new Set(extra)])) {

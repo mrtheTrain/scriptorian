@@ -35,13 +35,13 @@ For local development against emulators: `npm run emulators` and set
 
 ### 1. Read (in place)
 - [x] Library → book → chapter reader, verse links (`/bofm/alma/32#v21`)
-- [ ] Remember last position, chapter keyboard navigation
+- [x] Remember last position (the verse you were reading), ← → to turn chapters
 - [x] Read aloud (the browser's own voices), highlighting each verse and word as it is spoken
 - [ ] Offline reading (service worker), installable PWA
 
 ### 2. Search & cross-references
 - [x] Search by meaning: describe a topic in your own words; an open model (MiniLM) on the device ranks every verse, offline
-- [ ] Full-text search across all volumes (prebuilt client-side index; phrase, word, and book/volume filters)
+- [x] Word and phrase search across all volumes, with a volume filter (word index; "quoted phrases" checked against the text)
 - [x] Related verses for every verse, computed from shared distinctive words and phrases (finds Isaiah in 2 Nephi, the Sermon on the Mount in 3 Nephi)
 - [x] Shared passages: long word-for-word quotations between books, as an arc diagram and side-by-side texts
 
@@ -73,7 +73,7 @@ For local development against emulators: `npm run emulators` and set
 
 ### 5. AI study companion
 - [x] Ask questions about a chapter or verse; answers grounded in and citing the scripture text, quotations checked against it
-- [ ] "Find related passages" by meaning, not just words (embeddings)
+- [x] "Find related passages" by meaning, not just words (embeddings): Similar meaning in the verse panel, and Ask reads verses close to the question in meaning
 - [x] Gemini through Firebase AI Logic (free tier) with App Check; no API key in the client
 - [ ] Optional "use your own Gemini key" setting for heavy use
 

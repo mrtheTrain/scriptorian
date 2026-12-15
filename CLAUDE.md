@@ -55,7 +55,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (self-hosted: CSP is self only, plus `'wasm-unsafe-eval'`); `npm run embed:build` (after
   `stats:build`) writes `public/embeddings/verses.i8` (signed bytes, verse-id order) and `meta.json`. All
   committed; rebuild the embeddings whenever the verse text or the model changes, since both sides must
-  match. transformers.js loads lazily on the first search; nothing leaves the device.
+  match. transformers.js loads lazily on the first search; nothing leaves the device. The same vectors give
+  the verse panel's "Similar meaning" (`similarVerses`, no model needed) and extra passages for Ask
+  (skipped after 6 s or in tests). `/search?by=words` is word and "phrase" search (`src/lib/textSearch.ts`)
+  over the word index; common words count only inside a quoted phrase.
 - **Insights** (`npm run insights:build` → `scripts/build-insights.mjs`, run after `data:build`; one
   module per insight in `scripts/insights/`; output in `public/insights/`, committed; shapes in
   `src/lib/insights.ts`): names for Deity per book, every question, words of one book, theme profiles

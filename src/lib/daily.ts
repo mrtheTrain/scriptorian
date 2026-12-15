@@ -27,7 +27,12 @@ export function todaysVerse(date = new Date()) {
   return DAILY_VERSES[day % DAILY_VERSES.length];
 }
 
-export type LastRead = { volume: string; book: string; chapter: number; title: string };
+/** `verse`: the verse at the top of the screen when the reader last scrolled. */
+export type LastRead = { volume: string; book: string; chapter: number; title: string; verse?: number };
+
+/** The link back to where you left off, at the verse you were reading. */
+export const lastReadPath = (l: { volume: string; book: string; chapter: number; verse?: number }) =>
+  `/${l.volume}/${l.book}/${l.chapter}${l.verse && l.verse > 1 ? `#v${l.verse}` : ""}`;
 const KEY = "scriptorian.lastRead";
 
 /** Where you left off, kept only in this browser. Storage can be unavailable; that's fine. */

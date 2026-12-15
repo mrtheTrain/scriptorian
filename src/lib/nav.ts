@@ -1,3 +1,4 @@
+import { lastReadPath } from "./daily";
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
 import { showChrome } from "./chrome";
@@ -26,9 +27,9 @@ export const inReader = (pathname: string) => VOLUMES.has(pathname.split("/")[1]
  * Where "Read" should take you: the chapter you were last reading, or the library when there is
  * none or you are already reading (like a tab going back to its start).
  */
-export function readTarget(pathname: string, last: { volume: string; book: string; chapter: number } | null) {
+export function readTarget(pathname: string, last: { volume: string; book: string; chapter: number; verse?: number } | null) {
   const reading = pathname === "/" || inReader(pathname);
-  return { to: reading || !last ? "/" : `/${last.volume}/${last.book}/${last.chapter}`, active: reading };
+  return { to: reading || !last ? "/" : lastReadPath(last), active: reading };
 }
 
 const positions = new Map<string, number>();
