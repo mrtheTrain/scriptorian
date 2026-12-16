@@ -11,6 +11,8 @@ See the guide "Re-scanning Webster's 1828 with Tesseract". Run from the repo roo
 Optional AI check of the pages still bad after Tesseract (a free Gemini key; see cmd_ai):
   python scripts/ocr/webster_ocr.py flag            # list them
   python scripts/ocr/webster_ocr.py ai --batch 5    # Gemini reads 5; vote.py takes only safe words
+  python scripts/ocr/webster_ocr.py export --batch 5   # or: column images to paste into the Gemini app
+  python scripts/ocr/webster_ocr.py import          # then merge the replies saved beside them
 
 Everything goes in data/raw/webster1828/pages/ (not committed):
   <vol>/archive/n0100.txt  the Archive's OCR of that page (from its _djvu.xml)
@@ -421,6 +423,13 @@ Rules:
 - Leave out the running head at the top (large spaced capitals like "H Y D").
 - Output only the transcription."""
 
+CHAT_PROMPT = AI_PROMPT.replace(
+    "This image is one column of a page",
+    "These three images are the three columns, in order, of one page").replace(
+    "- Output only the transcription.",
+    "- Transcribe each image separately. Before each one write a line of its own: === column 1 ===,\n"
+    "  === column 2 ===, === column 3 ===.\n- Output only the transcription.")
+
 DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 
 
@@ -498,12 +507,86 @@ def flagged(over: float) -> list[tuple[float, str, int]]:
     """Pages Tesseract has done where even the better text is still above `over` unrecognized."""
     out = []
     for vol in VOLUMES:
-        skip = ai_done(vol)
+        skip = set(ai_done(vol)) | exported(vol)
         for n, r in done_pages(vol).items():
             best = min(float(r["archive"]), float(r["ours"]))
             if best > over and n not in skip:
                 out.append((best, vol, n))
     return sorted(out, reverse=True)
+
+
+CHAT = PAGES / "chat"  # column images for reading in the Gemini app, and the replies pasted back
+
+
+def exported(vol: str) -> set[int]:
+    """Pages exported for the Gemini app and not yet imported: API batches leave them alone."""
+    return {int(f.name.split("-")[1][1:]) for f in CHAT.glob(f"{vol}-n*-c1.png")} if CHAT.exists() else set()
+
+
+def column_images(vol: str, n: int) -> list[Image.Image]:
+    """The page's three columns, straightened and cut as the OCR saw them."""
+    img_path = PAGES / vol / "images" / f"n{n:04d}.jpg"
+    img = page_image(vol, n, img_path)
+    gray = deskew(ImageOps.autocontrast(ImageOps.grayscale(img), cutoff=1))
+    img.close()
+    img_path.unlink(missing_ok=True)
+    h = gray.height
+    return [gray.crop((x0, int(h * 0.045), x1, h)) for x0, x1 in columns(np.asarray(gray))]
+
+
+def cmd_export(args) -> None:
+    """Save the next flagged pages' columns as images, to paste into the Gemini app by hand."""
+    CHAT.mkdir(parents=True, exist_ok=True)
+    (CHAT / "prompt.txt").write_text(CHAT_PROMPT + "\n", encoding="utf-8")
+    pages = [(v, n) for _, v, n in flagged(args.over)[args.skip:args.skip + args.batch]]
+    for vol, n in pages:
+        try:
+            cols = column_images(vol, n)
+        except (OSError, http.client.HTTPException) as e:
+            print(f"vol {vol} n{n:04d}: skipped, couldn't download the page ({e})")
+            continue
+        for i, col in enumerate(cols, 1):
+            col.save(CHAT / f"{vol}-n{n:04d}-c{i}.png")
+        print(f"vol {vol} n{n:04d}: 3 columns saved")
+        time.sleep(1)
+    print(f"In {CHAT}: for each page, send its three column images (c1, c2, c3, in order) to Gemini\n"
+          f"in one message with prompt.txt, and save the whole reply as 01-n0928.txt (the page's name).\n"
+          f"Then run `import`.")
+
+
+def cmd_import(args) -> None:
+    """Merge the replies saved from the Gemini app, for pages with all three columns answered."""
+    count = 0
+    for vol in VOLUMES:
+        done = done_pages(vol)
+        for n in sorted(exported(vol)):
+            names = [CHAT / f"{vol}-n{n:04d}-c{i}" for i in (1, 2, 3)]
+            page_reply = CHAT / f"{vol}-n{n:04d}.txt"
+            if page_reply.exists():  # one reply for the page, split at the column markers
+                reply = re.sub(r"(?m)^\s*```\w*\s*$", "", page_reply.read_text(encoding="utf-8"))  # code fences
+                parts = re.split(r"(?im)^\W*column\s*[123]\W*$", reply)
+                parts = [p.strip() for p in parts if p.strip()]
+                if len(parts) != 3:
+                    print(f"vol {vol} n{n:04d}: {page_reply.name} should have three parts, each after a line "
+                          f"'=== column 1 ===' (2, 3); found {len(parts)}")
+                    continue
+                cols = parts
+            elif all(f.with_suffix(".txt").exists() for f in names):  # or one reply per column
+                cols = [f.with_suffix(".txt").read_text(encoding="utf-8").strip() for f in names]
+            else:
+                print(f"vol {vol} n{n:04d}: waiting for {page_reply.name}")
+                continue
+            ai_raw = "\n\n".join(cols)
+            (PAGES / vol / "ai").mkdir(parents=True, exist_ok=True)
+            (PAGES / vol / "ai" / f"n{n:04d}.txt").write_text(ai_raw, encoding="utf-8")
+            merge_page(vol, n, done[n], ai_raw, replace_row=True)
+            done_dir = CHAT / "imported"
+            done_dir.mkdir(exist_ok=True)
+            for f in [*(f.with_suffix(x) for f in names for x in (".png", ".txt")), page_reply]:
+                if f.exists():
+                    f.replace(done_dir / f.name)
+            count += 1
+    print(f"Imported {count} pages.")
 
 
 def cmd_flag(args) -> None:
@@ -627,6 +710,12 @@ def main() -> None:
     a.add_argument("--pause", type=float, default=6, help="seconds between requests (default 6)")
     a.add_argument("--keep-image", action="store_true", help="keep the page image for checking by eye")
     a.set_defaults(fn=cmd_ai)
+    e = sub.add_parser("export", help="save flagged pages' columns as images for the Gemini app")
+    e.add_argument("--batch", type=int, default=5, help="how many pages (default 5)")
+    e.add_argument("--over", type=float, default=0.05, help="unrecognized share to flag (default 0.05)")
+    e.add_argument("--skip", type=int, default=0, help="leave the first N flagged pages (to an API batch)")
+    e.set_defaults(fn=cmd_export)
+    sub.add_parser("import", help="merge replies saved from the Gemini app").set_defaults(fn=cmd_import)
     sub.add_parser("remerge", help="vote again on saved Gemini readings (no Gemini calls)").set_defaults(
         fn=cmd_remerge)
     args = p.parse_args()
