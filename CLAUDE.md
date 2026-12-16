@@ -30,7 +30,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
   Our own OCR (owner-run, in progress): `scripts/ocr/webster_ocr.py` (Python, Tesseract, free) re-reads
   page images worst first into `data/raw/webster1828/pages/<01|02>/` (`archive/` and `ours/` text per
-  "n" page, `results.csv` says which is better); `ai` has Gemini (free key in `.env.ocr`) read pages still
+  "n" page, `results.csv` says which is better; columns are cut along the printed rules band by band, since
+  they can be faint, double or bowed; `redo` re-reads finished pages after a change to the cut); `ai` has Gemini (free key in `.env.ocr`) read pages still
   bad, and `scripts/ocr/vote.py` takes its words only where a vote allows (never adds or drops a word;
   `python -m unittest discover scripts/ocr`). The build doesn't read these pages yet.
   Irregular forms (spake → speak) are in `scripts/lib/words.mjs`, as is `LOST_HEADWORDS`: real words whose

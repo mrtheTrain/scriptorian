@@ -7,6 +7,7 @@ See the guide "Re-scanning Webster's 1828 with Tesseract". Run from the repo roo
   python scripts/ocr/webster_ocr.py run --batch 20  # OCR the next 20 worst pages; run as often as you like
   python scripts/ocr/webster_ocr.py report          # what's done, and where ours beat the Archive
   python scripts/ocr/webster_ocr.py run --page 01:100 --keep-image   # one page, keep its image to compare
+  python scripts/ocr/webster_ocr.py redo --batch 20 # OCR finished pages again after a change to the cut
 
 Optional AI check of the pages still bad after Tesseract (a free Gemini key; see cmd_ai):
   python scripts/ocr/webster_ocr.py flag            # list them
@@ -217,22 +218,88 @@ def page_image(vol: str, n: int, dest: Path) -> Image.Image:
     return Image.open(dest)
 
 
-def columns(gray: np.ndarray) -> list[tuple[int, int]]:
-    """Left/right x of each text column. The pages have three columns with printed rules between."""
+def _rule_x(rows: np.ndarray, lo: int, hi: int) -> tuple[int, float]:
+    """Where in [lo, hi) a printed rule runs down these rows, and how sure (about 0.3+ = a rule).
+
+    A rule is a thin line, often faint and sometimes double, with blank gutter beside it; the
+    edge of a column of text is also dark down the page but has text on both sides of it, so
+    the side test keeps the cut from landing inside the column (it once clipped column 3's first
+    letters on pages whose rule was too faint to win on darkness alone)."""
+    faint = (rows < 200).mean(axis=0)
+    faint = np.maximum(faint, np.maximum(np.roll(faint, 1), np.roll(faint, -1)))  # a rule may lean a pixel
+    dark = (rows < 140).mean(axis=0)
+    best, best_x = -9.0, (lo + hi) // 2
+    for x in range(max(lo, 19), min(hi, rows.shape[1] - 19)):
+        side = min(dark[x + 5: x + 19].mean(), dark[x - 18: x - 4].mean())
+        s = float(faint[x] - 3 * side)
+        if s > best:
+            best, best_x = s, x
+    return best_x, best
+
+
+def _rule_span(rows: np.ndarray, x: int) -> tuple[int, int]:
+    """How far a rule found at x reaches left and right (a double rule is two lines ~8 px apart)."""
+    faint = (rows < 200).mean(axis=0)
+    near = np.arange(max(0, x - 9), min(rows.shape[1], x + 10))
+    lines = near[faint[near] >= 0.8 * faint[max(0, x - 1): x + 2].max()]
+    return (int(lines.min()) - x, int(lines.max()) - x) if len(lines) else (0, 0)
+
+
+def column_bounds(gray: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Left and right x of each of the page's three columns, row by row.
+
+    The printed rules between the columns can bow with the page, so each is followed down the
+    page in bands rather than cut straight."""
     h, w = gray.shape
-    body = gray[int(h * 0.06): int(h * 0.97)]  # skip the running head ("A B I")
-    dark = (body < 140).mean(axis=0)  # share of dark pixels down each pixel column
-    cuts = []
+    y0, y1 = int(h * 0.06), int(h * 0.97)  # skip the running head ("A B I")
+    body = gray[y0:y1]
+    ink = np.where((body < 140).mean(axis=0) > 0.01)[0]
+    left, right = (int(ink[0]), int(ink[-1])) if len(ink) else (0, w - 1)
+    band = 150
+    centers = np.arange(y0 + band // 2, y1, band)
+    rows = np.arange(h)
+    paths = []
     for target in (w / 3, 2 * w / 3):
         lo, hi = int(target - w * 0.08), int(target + w * 0.08)
-        x = lo + int(np.argmax(dark[lo:hi]))
-        if dark[x] < 0.25:  # no printed rule found: use the emptiest gap instead
-            x = lo + int(np.argmin(np.convolve(dark[lo:hi], np.ones(15) / 15, mode="same")))
-        cuts.append(x)
-    ink = np.where(dark > 0.01)[0]
-    left, right = (int(ink[0]), int(ink[-1])) if len(ink) else (0, w)
-    edges = [left, *cuts, right]
-    return [(edges[i] + (6 if i else 0), edges[i + 1] - 6) for i in range(3)]
+        xs, spans = [], []
+        for c in centers:
+            x, sure = _rule_x(gray[c - band // 2: c + band // 2], lo, hi)
+            xs.append(x if sure > 0.3 else np.nan)
+            if sure > 0.3:
+                spans.append(_rule_span(gray[c - band // 2: c + band // 2], x))
+        xs = np.array(xs, dtype=float)
+        if (~np.isnan(xs)).sum() >= 3:  # a band far from the others caught something else
+            xs[np.abs(xs - np.nanmedian(xs)) > 45] = np.nan
+        if np.isnan(xs).all():
+            xs[:] = _rule_x(body, lo, hi)[0]
+            spans = [(0, 0)]
+        good = ~np.isnan(xs)
+        xs = np.interp(centers, centers[good], xs[good])
+        # a band that caught a stray letter stroke instead of the rule: take its neighbors' median
+        xs = np.array([np.median(xs[max(0, i - 2): i + 3]) for i in range(len(xs))])
+        path = np.interp(rows, centers, xs)
+        sp = np.median(np.array(spans), axis=0)
+        paths.append((path + sp[0], path + sp[1]))  # the rule's left and right edges
+    # 6 px clear of the whole rule; the page's outer text edges get room instead (justified
+    # lines end right at the last ink, and trimming there cut their final letters)
+    outer_l, outer_r = np.full(h, max(0, left - 10), float), np.full(h, min(w - 1, right + 10), float)
+    (a_l, a_r), (b_l, b_r) = paths
+    return [(outer_l, a_l - 6), (a_r + 6, b_l - 6), (b_r + 6, outer_r)]
+
+
+def cut_columns(gray: Image.Image) -> list[Image.Image]:
+    """The page's three columns, each cut along the rules and the rest of the page blanked."""
+    arr = np.asarray(gray)
+    h = arr.shape[0]
+    top = int(h * 0.045)
+    xs = np.arange(arr.shape[1])
+    out = []
+    for lo, hi in column_bounds(arr):
+        x0, x1 = int(lo.min()), int(np.ceil(hi.max()))
+        mask = (xs[None, :] < lo[:, None]) | (xs[None, :] > hi[:, None])
+        col = np.where(mask, 255, arr).astype(np.uint8)
+        out.append(Image.fromarray(col[top:, x0:x1]))
+    return out
 
 
 def deskew(gray: Image.Image) -> Image.Image:
@@ -253,12 +320,9 @@ def ocr_page(img: Image.Image, scale: float, psm: int) -> str:
     gray = ImageOps.grayscale(img)
     gray = ImageOps.autocontrast(gray, cutoff=1)
     gray = deskew(gray)
-    arr = np.asarray(gray)
-    h = arr.shape[0]
     tess = tesseract_exe()
     out = []
-    for x0, x1 in columns(arr):
-        col = gray.crop((x0, int(h * 0.045), x1, h))
+    for col in cut_columns(gray):
         if scale != 1:
             col = col.resize((int(col.width * scale), int(col.height * scale)), Image.LANCZOS)
         r = subprocess.run([tess, "stdin", "stdout", "--psm", str(psm), "-l", "eng"],
@@ -350,6 +414,53 @@ def cmd_run(args) -> None:
             img_path.unlink(missing_ok=True)
         print(f"vol {vol} n{n:04d}: Archive {a:.1%} unrecognized, ours {o:.1%} -> {better} "
               f"({time.time() - t:.0f}s)")
+        time.sleep(1)  # be polite to the Archive
+
+
+def cmd_redo(args) -> None:
+    """OCR finished pages again with the current column cut, worst first, keeping the new text only
+    where it scores better; pages Gemini has read are voted again on the new text."""
+    todo = []
+    for vol in VOLUMES:
+        f = PAGES / vol / "redone.txt"
+        redone = set(f.read_text(encoding="utf-8").split()) if f.exists() else set()
+        for n, r in done_pages(vol).items():
+            if str(n) not in redone:
+                todo.append((float(r["ours"]), vol, n))
+    todo.sort(reverse=True)
+    if not todo:
+        print("Every finished page has been redone.")
+    failed_in_a_row = 0
+    for _, vol, n in todo[:args.batch]:
+        base = PAGES / vol
+        img_path = base / "images" / f"n{n:04d}.jpg"
+        try:
+            img = page_image(vol, n, img_path)
+        except (OSError, http.client.HTTPException) as e:
+            failed_in_a_row += 1
+            print(f"vol {vol} n{n:04d}: skipped, couldn't download the page ({e})")
+            if failed_in_a_row >= 3:
+                sys.exit("Three pages in a row failed to download: try again later; finished pages are kept.")
+            continue
+        failed_in_a_row = 0
+        text = ocr_page(img, 1.5, 4)
+        img_path.unlink(missing_ok=True)
+        rows = done_pages(vol)
+        r = rows[n]
+        old, (_, new) = float(r["ours"]), score(text)
+        if new < old:
+            (base / "ours" / f"n{n:04d}.txt").write_text(text, encoding="utf-8")
+            r.update(ours=f"{new:.4f}", better="ours" if new < float(r["archive"]) else "archive")
+            with open(base / "results.csv", "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=["page", "archive", "ours", "better", "date"])
+                w.writeheader()
+                w.writerows(rows.values())
+        print(f"vol {vol} n{n:04d}: ours {old:.1%} -> {new:.1%} ({'kept' if new < old else 'old text kept'})")
+        ai = base / "ai" / f"n{n:04d}.txt"
+        if new < old and ai.exists():
+            merge_page(vol, n, r, ai.read_text(encoding="utf-8"), replace_row=True)
+        with open(base / "redone.txt", "a", encoding="utf-8") as fh:
+            fh.write(f"{n}\n")
         time.sleep(1)  # be polite to the Archive
 
 
@@ -530,8 +641,7 @@ def column_images(vol: str, n: int) -> list[Image.Image]:
     gray = deskew(ImageOps.autocontrast(ImageOps.grayscale(img), cutoff=1))
     img.close()
     img_path.unlink(missing_ok=True)
-    h = gray.height
-    return [gray.crop((x0, int(h * 0.045), x1, h)) for x0, x1 in columns(np.asarray(gray))]
+    return cut_columns(gray)
 
 
 def cmd_export(args) -> None:
@@ -618,11 +728,10 @@ def cmd_ai(args) -> None:
             print(f"vol {vol} n{n:04d}: skipped, couldn't download the page ({e})")
             continue
         gray = deskew(ImageOps.autocontrast(ImageOps.grayscale(img), cutoff=1))
-        h = gray.height
         cols = []
         try:
-            for i, (x0, x1) in enumerate(columns(np.asarray(gray))):
-                png = _png(gray.crop((x0, int(h * 0.045), x1, h)))
+            for i, col in enumerate(cut_columns(gray)):
+                png = _png(col)
                 try:
                     cols.append(gemini_read(png, key, args.model))
                 except ColumnRefused as e:
@@ -697,6 +806,9 @@ def main() -> None:
     r.add_argument("--psm", type=int, default=4, help="Tesseract page mode (default 4: one column)")
     r.add_argument("--keep-image", action="store_true", help="keep the page image for checking by eye")
     r.set_defaults(fn=cmd_run)
+    d = sub.add_parser("redo", help="OCR finished pages again with the current column cut")
+    d.add_argument("--batch", type=int, default=20, help="how many pages (default 20)")
+    d.set_defaults(fn=cmd_redo)
     sub.add_parser("report", help="progress and results").set_defaults(fn=cmd_report)
     sub.add_parser("rescore", help="score saved pages again after a scoring change").set_defaults(fn=cmd_rescore)
     f = sub.add_parser("flag", help="list pages still bad after Tesseract")
