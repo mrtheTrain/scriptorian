@@ -28,6 +28,11 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   coverage and the share of unrecognized words in definitions (~95% of scripture word uses covered,
   ~3.3% unrecognized); keep both from getting worse, and check `node scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with `SHOW_FIXES=1` (random
   sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
+  Our own OCR (owner-run, in progress): `scripts/ocr/webster_ocr.py` (Python, Tesseract, free) re-reads
+  page images worst first into `data/raw/webster1828/pages/<01|02>/` (`archive/` and `ours/` text per
+  "n" page, `results.csv` says which is better); `ai` has Gemini (free key in `.env.ocr`) read pages still
+  bad, and `scripts/ocr/vote.py` takes its words only where a vote allows (never adds or drops a word;
+  `python -m unittest discover scripts/ocr`). The build doesn't read these pages yet.
   Irregular forms (spake → speak) are in `scripts/lib/words.mjs`, as is `LOST_HEADWORDS`: real words whose
   entries the scan lost, given to the repair as known words so their split forms rejoin ("spe cies").
   Check the diff for new splits when adding one ("position" kept "dis position" apart). Don't use the other 1828 datasets on

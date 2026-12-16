@@ -1,6 +1,6 @@
 """Re-OCR Webster's 1828 pages with Tesseract, a few at a time, worst pages first.
 
-Free and local: needs Python 3, Pillow, numpy and the Tesseract program (no AI, no keys).
+The OCR is free and local: Python 3, Pillow, numpy and the Tesseract program (no AI, no keys).
 See the guide "Re-scanning Webster's 1828 with Tesseract". Run from the repo root:
 
   python scripts/ocr/webster_ocr.py rank            # once: score every page of the Archive's OCR
@@ -8,11 +8,17 @@ See the guide "Re-scanning Webster's 1828 with Tesseract". Run from the repo roo
   python scripts/ocr/webster_ocr.py report          # what's done, and where ours beat the Archive
   python scripts/ocr/webster_ocr.py run --page 01:100 --keep-image   # one page, keep its image to compare
 
+Optional AI check of the pages still bad after Tesseract (a free Gemini key; see cmd_ai):
+  python scripts/ocr/webster_ocr.py flag            # list them
+  python scripts/ocr/webster_ocr.py ai --batch 5    # Gemini reads 5; vote.py takes only safe words
+
 Everything goes in data/raw/webster1828/pages/ (not committed):
   <vol>/archive/n0100.txt  the Archive's OCR of that page (from its _djvu.xml)
   <vol>/ours/n0100.txt     our OCR of the same page
   <vol>/rank.csv           every page, worst first, by the share of unrecognized words
   <vol>/results.csv        pages we've done: both scores and which is better
+  <vol>/ai/n0100.txt       Gemini's raw reading;  merged/n0100.txt the voted text, .log.txt what it took
+  <vol>/ai.csv             pages the AI has read: score before and after, words taken and not
 Page numbers are the Archive viewer's "n" numbers (n0 = first page shown).
 """
 from __future__ import annotations
@@ -51,24 +57,53 @@ UA = {"User-Agent": "scriptorian-ocr/1.0 (personal study project)"}
 _KNOWN: set[str] | None = None
 
 
-def score(text: str) -> tuple[int, float]:
-    """(words, share unrecognized). Words of 3+ letters only; capitalized names count too."""
+def known(w: str) -> bool:
+    """Is this lowercase word (apostrophes removed) a real word? Allows common endings (-s, -ed, -ing)."""
     global _KNOWN
     if _KNOWN is None:
         _KNOWN = strict_known()
-    toks = re.findall(r"[A-Za-z]{3,}", text)
+    if w in _KNOWN:
+        return True
+    stems = [w[:-1], w[:-2], w[:-3], w[:-2] + "e", w[:-3] + "e", w[:-3] + "y", w[:-2] + "y"]
+    return any(s in _KNOWN for s in stems if len(s) >= 3)
+
+
+def score(text: str) -> tuple[int, float]:
+    """(words, share unrecognized). Latin-letter words of 3+ letters; capitalized names count too.
+    A word split at a line-end hyphen ("hy-/drogen") or at a headword's stress mark (HYDROG'URET)
+    counts as one word, so a clean text isn't marked down for its layout."""
+    text = re.sub(r"(?<=[A-Za-z])-[ \t]*\n\s*(?=[a-z])", "", text)
+    toks = [t.replace("'", "") for t in re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)*", text)]
+    toks = [t for t in toks if len(t) >= 3]
     if not toks:
         return 0, 0.0
-    bad = 0
-    for t in toks:
-        w = t.lower()
-        if w in _KNOWN:
-            continue
-        stems = [w[:-1], w[:-2], w[:-3], w[:-2] + "e", w[:-3] + "e", w[:-3] + "y", w[:-2] + "y"]
-        if any(s in _KNOWN for s in stems if len(s) >= 3):
-            continue
-        bad += 1
+    bad = sum(1 for t in toks if not known(t.lower()))
     return len(toks), bad / len(toks)
+
+
+_FREQ: dict[str, int] | None = None
+
+
+def freq(w: str) -> int:
+    """How common a lowercase word (apostrophes removed) is: its uses in the current definitions,
+    plus 50 for a headword or scripture form. No endings stripped; 0 = not seen. The vote uses this:
+    the current definitions still hold some OCR misreadings ("Encye" for "Encyc"), but far less often
+    than the real word."""
+    global _FREQ
+    if _FREQ is None:
+        _FREQ = {}
+        for f in (ROOT / "public" / "dictionary").glob("*.json"):
+            data = json.loads(f.read_text(encoding="utf-8"))
+            if f.name == "forms.json":
+                for x in (*data.keys(), *data.values()):
+                    _FREQ[x] = _FREQ.get(x, 0) + 50
+                continue
+            for k, entries in data.items():
+                _FREQ[k.lower()] = _FREQ.get(k.lower(), 0) + 50
+                for e in entries:
+                    for x in re.findall(r"[a-z]+", " ".join(e["p"]).lower()):
+                        _FREQ[x] = _FREQ.get(x, 0) + 1
+    return _FREQ.get(w, 0)
 
 
 def strict_known() -> set[str]:
@@ -333,7 +368,224 @@ def cmd_report(args) -> None:
     print(f"All: {total} pages done, ours better on {ours}.")
 
 
+def cmd_rescore(args) -> None:
+    """Score the saved pages again, after the scoring changes (no downloads, no OCR)."""
+    for vol in VOLUMES:
+        base = PAGES / vol
+        if not (base / "rank.csv").exists():
+            sys.exit("Run `rank` first.")
+        rows = []
+        for n in DICT_PAGES[vol]:
+            f = base / "archive" / f"n{n:04d}.txt"
+            if f.exists():
+                words, bad = score(f.read_text(encoding="utf-8"))
+                rows.append((n, words, bad))
+        rows.sort(key=lambda r: (r[1] < 300, -r[2]))
+        with open(base / "rank.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["page", "words", "unrecognized"])
+            for n, words, bad in rows:
+                w.writerow([n, words, f"{bad:.4f}"])
+        done = done_pages(vol)
+        if done:
+            out = []
+            for n, r in done.items():
+                _, a = score((base / "archive" / f"n{n:04d}.txt").read_text(encoding="utf-8"))
+                _, o = score((base / "ours" / f"n{n:04d}.txt").read_text(encoding="utf-8"))
+                out.append({"page": n, "archive": f"{a:.4f}", "ours": f"{o:.4f}",
+                            "better": "ours" if o < a else "archive", "date": r["date"]})
+            with open(base / "results.csv", "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=["page", "archive", "ours", "better", "date"])
+                w.writeheader()
+                w.writerows(out)
+        full = [r for r in rows if r[1] >= 300]
+        print(f"Volume {vol}: rescored {len(rows)} pages (average {sum(r[2] for r in full) / len(full):.1%} "
+              f"unrecognized) and {len(done)} finished pages.")
+
+
+# ---------------------------------------------------------------------------------------------
+# The AI check: Gemini reads the pages still bad after Tesseract; its words are taken only where
+# the vote in vote.py allows. Needs a free Gemini API key (Google AI Studio) in GEMINI_API_KEY or
+# in a file .env.ocr at the repo root (GEMINI_API_KEY=...; .env* files are never committed).
+
+AI_PROMPT = """This image is one column of a page from Noah Webster's "An American Dictionary of the English Language" (1828). Transcribe it exactly as printed.
+
+Rules:
+- Keep the 1828 spelling exactly, even where it differs from modern spelling (oxyd, not oxide).
+- Keep each printed line as its own line, including words split with a hyphen at the end of a line.
+- Keep the stress marks in headwords as an apostrophe (HYDROG'URET) and marks over letters as printed.
+- Keep Greek and Hebrew in their own letters, as printed.
+- Write italic words as *italic*.
+- Write the brace that joins two headwords as { at the end of the first line.
+- Don't fix, finish, modernize or explain anything. If you can't read a word, write [?] in its place.
+- Leave out the running head at the top (large spaced capitals like "H Y D").
+- Output only the transcription."""
+
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
+
+
+class QuotaUsedUp(Exception):
+    pass
+
+
+class ColumnRefused(Exception):
+    pass
+
+
+def gemini_key() -> str:
+    k = os.environ.get("GEMINI_API_KEY")
+    f = ROOT / ".env.ocr"
+    if not k and f.exists():
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith("GEMINI_API_KEY="):
+                k = line.split("=", 1)[1].strip().strip('"')
+    if not k:
+        sys.exit("No Gemini key. Make a free key at https://aistudio.google.com/apikey and put the line\n"
+                 "GEMINI_API_KEY=<your key> in a file named .env.ocr at the repo root.")
+    return k
+
+
+def gemini_read(png: bytes, key: str, model: str) -> str:
+    import base64
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = json.dumps({
+        "contents": [{"parts": [{"text": AI_PROMPT},
+                                {"inline_data": {"mime_type": "image/png",
+                                                 "data": base64.b64encode(png).decode("ascii")}}]}],
+        "generationConfig": {"temperature": 0},
+    }).encode("utf-8")
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    waits = (30, 60, 120)
+    for attempt in range(len(waits) + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 404:
+                sys.exit(f"Gemini doesn't know the model {model!r}. Pass --model (or set GEMINI_MODEL) "
+                         f"to one listed at https://ai.google.dev/gemini-api/docs/models")
+            if e.code in (400, 401, 403):
+                sys.exit(f"Gemini refused the request ({e.code}): {detail}")
+            if attempt == len(waits):
+                if e.code == 429:
+                    raise QuotaUsedUp(detail)
+                raise
+            print(f"  Gemini busy or over the per-minute limit ({e.code}); waiting {waits[attempt]}s...")
+        except (OSError, http.client.HTTPException) as e:
+            if attempt == len(waits):
+                raise
+            print(f"  Gemini request failed ({e}); waiting {waits[attempt]}s...")
+        time.sleep(waits[attempt])
+    cands = data.get("candidates") or []
+    if not cands or cands[0].get("finishReason") not in ("STOP", None):
+        reason = cands[0].get("finishReason") if cands else data.get("promptFeedback", {}).get("blockReason")
+        raise ColumnRefused(str(reason))
+    return "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts", [])).strip()
+
+
+def ai_done(vol: str) -> dict[int, dict]:
+    f = PAGES / vol / "ai.csv"
+    if not f.exists():
+        return {}
+    with open(f, encoding="utf-8") as fh:
+        return {int(r["page"]): r for r in csv.DictReader(fh)}
+
+
+def flagged(over: float) -> list[tuple[float, str, int]]:
+    """Pages Tesseract has done where even the better text is still above `over` unrecognized."""
+    out = []
+    for vol in VOLUMES:
+        skip = ai_done(vol)
+        for n, r in done_pages(vol).items():
+            best = min(float(r["archive"]), float(r["ours"]))
+            if best > over and n not in skip:
+                out.append((best, vol, n))
+    return sorted(out, reverse=True)
+
+
+def cmd_flag(args) -> None:
+    pages = flagged(args.over)
+    for best, vol, n in pages:
+        print(f"vol {vol} n{n:04d}: {best:.1%} unrecognized in the better text")
+    print(f"{len(pages)} pages flagged over {args.over:.0%} (not yet read by the AI).")
+
+
+def cmd_ai(args) -> None:
+    from vote import merge, plain_ai
+    key = gemini_key()
+    if args.page:
+        vol, n = args.page.split(":")
+        pages = [(vol.zfill(2), int(n))]
+    else:
+        pages = [(v, n) for _, v, n in flagged(args.over)[:args.batch]]
+    if not pages:
+        print("No flagged pages left. Run more Tesseract batches, or lower --over.")
+    for vol, n in pages:
+        base_dir = PAGES / vol
+        r = done_pages(vol).get(n)
+        if not r:
+            print(f"vol {vol} n{n:04d}: run Tesseract on it first (run --page {vol}:{n})")
+            continue
+        img_path = base_dir / "images" / f"n{n:04d}.jpg"
+        try:
+            img = page_image(vol, n, img_path)
+        except (OSError, http.client.HTTPException) as e:
+            print(f"vol {vol} n{n:04d}: skipped, couldn't download the page ({e})")
+            continue
+        gray = deskew(ImageOps.autocontrast(ImageOps.grayscale(img), cutoff=1))
+        h = gray.height
+        cols = []
+        try:
+            for i, (x0, x1) in enumerate(columns(np.asarray(gray))):
+                png = _png(gray.crop((x0, int(h * 0.045), x1, h)))
+                try:
+                    cols.append(gemini_read(png, key, args.model))
+                except ColumnRefused as e:
+                    print(f"  column {i + 1}: Gemini gave no text ({e}); that column keeps the OCR")
+                    cols.append("")
+                time.sleep(args.pause)
+        except QuotaUsedUp:
+            sys.exit("Gemini's free quota is used up for now (it resets daily). Finished pages are kept.")
+        if not args.keep_image:
+            img_path.unlink(missing_ok=True)
+        ai_raw = "\n\n".join(cols)
+        (base_dir / "ai").mkdir(parents=True, exist_ok=True)
+        (base_dir / "ai" / f"n{n:04d}.txt").write_text(ai_raw, encoding="utf-8")
+
+        archive = (base_dir / "archive" / f"n{n:04d}.txt").read_text(encoding="utf-8")
+        ours = (base_dir / "ours" / f"n{n:04d}.txt").read_text(encoding="utf-8")
+        base, other = (ours, archive) if r["better"] == "ours" else (archive, ours)
+        m = merge(base, other, plain_ai(ai_raw), known, freq)
+        (base_dir / "merged").mkdir(parents=True, exist_ok=True)
+        (base_dir / "merged" / f"n{n:04d}.txt").write_text(m.text, encoding="utf-8")
+        log = [f"Page n{n:04d}, volume {vol}. Base: {r['better']} text.", "", "TAKEN FROM THE AI"]
+        log += [f"  {b!r} -> {a!r}  ({why})" for b, a, why in m.accepted]
+        log += ["", "NOT TAKEN (check these against the page)"]
+        log += [f"  {b!r} / AI {a!r}  ({why})" for b, a, why in m.rejected]
+        (base_dir / "merged" / f"n{n:04d}.log.txt").write_text("\n".join(log), encoding="utf-8")
+
+        before = min(float(r["archive"]), float(r["ours"]))
+        _, after = score(m.text)
+        if not args.page or n not in ai_done(vol):
+            f = base_dir / "ai.csv"
+            new = not f.exists()
+            with open(f, "a", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=["page", "before", "after", "taken", "not_taken", "date"])
+                if new:
+                    w.writeheader()
+                w.writerow({"page": n, "before": f"{before:.4f}", "after": f"{after:.4f}",
+                            "taken": len(m.accepted), "not_taken": len(m.rejected),
+                            "date": time.strftime("%Y-%m-%d")})
+        print(f"vol {vol} n{n:04d}: {before:.1%} -> {after:.1%} unrecognized; "
+              f"{len(m.accepted)} words taken from the AI, {len(m.rejected)} not (see merged/n{n:04d}.log.txt)")
+
+
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")  # Greek in messages on a Windows console
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("rank", help="score every page of the Archive's OCR (once)").set_defaults(fn=cmd_rank)
@@ -345,6 +597,18 @@ def main() -> None:
     r.add_argument("--keep-image", action="store_true", help="keep the page image for checking by eye")
     r.set_defaults(fn=cmd_run)
     sub.add_parser("report", help="progress and results").set_defaults(fn=cmd_report)
+    sub.add_parser("rescore", help="score saved pages again after a scoring change").set_defaults(fn=cmd_rescore)
+    f = sub.add_parser("flag", help="list pages still bad after Tesseract")
+    f.add_argument("--over", type=float, default=0.05, help="unrecognized share to flag (default 0.05)")
+    f.set_defaults(fn=cmd_flag)
+    a = sub.add_parser("ai", help="have Gemini read the next flagged pages, and vote")
+    a.add_argument("--batch", type=int, default=5, help="how many pages (default 5)")
+    a.add_argument("--over", type=float, default=0.05, help="unrecognized share to flag (default 0.05)")
+    a.add_argument("--page", help="one page instead, as VOL:N, e.g. 01:928")
+    a.add_argument("--model", default=DEFAULT_MODEL, help=f"Gemini model (default {DEFAULT_MODEL})")
+    a.add_argument("--pause", type=float, default=6, help="seconds between requests (default 6)")
+    a.add_argument("--keep-image", action="store_true", help="keep the page image for checking by eye")
+    a.set_defaults(fn=cmd_ai)
     args = p.parse_args()
     args.fn(args)
 
