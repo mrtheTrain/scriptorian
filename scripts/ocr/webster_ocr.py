@@ -514,7 +514,6 @@ def cmd_flag(args) -> None:
 
 
 def cmd_ai(args) -> None:
-    from vote import merge, plain_ai
     key = gemini_key()
     if args.page:
         vol, n = args.page.split(":")
@@ -555,32 +554,51 @@ def cmd_ai(args) -> None:
         (base_dir / "ai").mkdir(parents=True, exist_ok=True)
         (base_dir / "ai" / f"n{n:04d}.txt").write_text(ai_raw, encoding="utf-8")
 
-        archive = (base_dir / "archive" / f"n{n:04d}.txt").read_text(encoding="utf-8")
-        ours = (base_dir / "ours" / f"n{n:04d}.txt").read_text(encoding="utf-8")
-        base, other = (ours, archive) if r["better"] == "ours" else (archive, ours)
-        m = merge(base, other, plain_ai(ai_raw), known, freq)
-        (base_dir / "merged").mkdir(parents=True, exist_ok=True)
-        (base_dir / "merged" / f"n{n:04d}.txt").write_text(m.text, encoding="utf-8")
-        log = [f"Page n{n:04d}, volume {vol}. Base: {r['better']} text.", "", "TAKEN FROM THE AI"]
-        log += [f"  {b!r} -> {a!r}  ({why})" for b, a, why in m.accepted]
-        log += ["", "NOT TAKEN (check these against the page)"]
-        log += [f"  {b!r} / AI {a!r}  ({why})" for b, a, why in m.rejected]
-        (base_dir / "merged" / f"n{n:04d}.log.txt").write_text("\n".join(log), encoding="utf-8")
+        merge_page(vol, n, r, ai_raw, replace_row=bool(args.page))
 
-        before = min(float(r["archive"]), float(r["ours"]))
-        _, after = score(m.text)
-        if not args.page or n not in ai_done(vol):
-            f = base_dir / "ai.csv"
-            new = not f.exists()
-            with open(f, "a", newline="", encoding="utf-8") as fh:
-                w = csv.DictWriter(fh, fieldnames=["page", "before", "after", "taken", "not_taken", "date"])
-                if new:
-                    w.writeheader()
-                w.writerow({"page": n, "before": f"{before:.4f}", "after": f"{after:.4f}",
-                            "taken": len(m.accepted), "not_taken": len(m.rejected),
-                            "date": time.strftime("%Y-%m-%d")})
-        print(f"vol {vol} n{n:04d}: {before:.1%} -> {after:.1%} unrecognized; "
-              f"{len(m.accepted)} words taken from the AI, {len(m.rejected)} not (see merged/n{n:04d}.log.txt)")
+
+def merge_page(vol: str, n: int, r: dict, ai_raw: str, replace_row: bool) -> None:
+    """Vote Gemini's reading into the better OCR text; write merged/ and its log, and record it."""
+    from vote import merge, plain_ai
+    base_dir = PAGES / vol
+    archive = (base_dir / "archive" / f"n{n:04d}.txt").read_text(encoding="utf-8")
+    ours = (base_dir / "ours" / f"n{n:04d}.txt").read_text(encoding="utf-8")
+    base, other = (ours, archive) if r["better"] == "ours" else (archive, ours)
+    m = merge(base, other, plain_ai(ai_raw), known, freq)
+    (base_dir / "merged").mkdir(parents=True, exist_ok=True)
+    (base_dir / "merged" / f"n{n:04d}.txt").write_text(m.text, encoding="utf-8")
+    log = [f"Page n{n:04d}, volume {vol}. Base: {r['better']} text.", "", "TAKEN FROM THE AI"]
+    log += [f"  {b!r} -> {a!r}  ({why})" for b, a, why in m.accepted]
+    log += ["", "NOT TAKEN (check these against the page)"]
+    log += [f"  {b!r} / AI {a!r}  ({why})" for b, a, why in m.rejected]
+    (base_dir / "merged" / f"n{n:04d}.log.txt").write_text("\n".join(log), encoding="utf-8")
+
+    before = min(float(r["archive"]), float(r["ours"]))
+    _, after = score(m.text)
+    row = {"page": n, "before": f"{before:.4f}", "after": f"{after:.4f}", "taken": len(m.accepted),
+           "not_taken": len(m.rejected), "date": time.strftime("%Y-%m-%d")}
+    rows = ai_done(vol)
+    if n not in rows or replace_row:
+        rows[n] = row
+        with open(base_dir / "ai.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["page", "before", "after", "taken", "not_taken", "date"])
+            w.writeheader()
+            w.writerows(rows.values())
+    print(f"vol {vol} n{n:04d}: {before:.1%} -> {after:.1%} unrecognized; "
+          f"{len(m.accepted)} words taken from the AI, {len(m.rejected)} not (see merged/n{n:04d}.log.txt)")
+
+
+def cmd_remerge(args) -> None:
+    """Vote again on the saved Gemini readings, after a change to vote.py (no Gemini calls)."""
+    count = 0
+    for vol in VOLUMES:
+        done = done_pages(vol)
+        for f in sorted((PAGES / vol / "ai").glob("n*.txt")):
+            n = int(f.stem[1:])
+            if n in done:
+                merge_page(vol, n, done[n], f.read_text(encoding="utf-8"), replace_row=True)
+                count += 1
+    print(f"Re-merged {count} pages.")
 
 
 def main() -> None:
@@ -609,6 +627,8 @@ def main() -> None:
     a.add_argument("--pause", type=float, default=6, help="seconds between requests (default 6)")
     a.add_argument("--keep-image", action="store_true", help="keep the page image for checking by eye")
     a.set_defaults(fn=cmd_ai)
+    sub.add_parser("remerge", help="vote again on saved Gemini readings (no Gemini calls)").set_defaults(
+        fn=cmd_remerge)
     args = p.parse_args()
     args.fn(args)
 

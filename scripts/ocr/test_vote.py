@@ -52,6 +52,14 @@ class VoteTest(unittest.TestCase):
     def test_keeps_base_lines_and_punctuation(self):
         self.assertEqual(run("of hy-\ndrogen ;", "of hy- drogen;").text, "of hy-\ndrogen ;")
 
+    def test_never_cuts_a_word_short(self):
+        FREQ.update({"plaisant": 5, "of": 9000, "as": 9000})
+        self.assertEqual(run("UN OM'PLAISANT, a.", "UN PLAISANT, a.").text, "UN OM'PLAISANT, a.")
+        self.assertEqual(run("one ofa kind", "one of kind").text, "one ofa kind")  # "of a", not "of"
+
+    def test_accent_as_stress_mark(self):
+        self.assertEqual(plain_ai("UNCONCE\u00b4IVABLE"), "UNCONCE'IVABLE")
+
     def test_plain_ai(self):
         self.assertEqual(plain_ai("HȲDROLOĠ'IꞒAL, *a.* “so”"), "HYDROLOG'ICAL, a. \"so\"")
         self.assertEqual(plain_ai("Gr. ὕδωρ"), "Gr. ὕδωρ")  # Greek keeps its marks

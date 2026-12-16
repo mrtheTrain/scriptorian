@@ -33,6 +33,8 @@ def plain_ai(text: str) -> str:
     (HȲDROLOĠ'IꞒAL -> HYDROLOG'ICAL). Greek and Hebrew keep their letters."""
     text = text.replace("*", "")
     text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    # Gemini writes the stress mark in headwords as an accent (UNCONCE´IVABLE); the OCR text has '.
+    text = re.sub("[´′ʹˊʼ`]", "'", text)
     text = text.replace("Ꞓ", "C").replace("ꞓ", "c")  # barred C (hard c) -> C
     out = []
     for ch in unicodedata.normalize("NFD", text):
@@ -61,8 +63,12 @@ def lev(a: str, b: str) -> int:
 
 
 def close(a: str, b: str) -> bool:
-    """Within the kind of slip OCR makes: one letter in a short word, two in a longer one."""
-    return lev(a, b) <= (2 if max(len(a), len(b)) >= 6 else 1)
+    """Within the kind of slip OCR makes: one letter in a short word, two in a longer one. Never two
+    letters fewer than the OCR saw: OCR adds junk letters but doesn't invent real ones, so a shorter
+    AI word is more likely a word cut short ("OM'PLAISANT" -> "PLAISANT") than a fix."""
+    if len(b) < len(a) and (a.startswith(b) or a.endswith(b)):
+        return False  # "ofa" -> "of", "sas" -> "as": the OCR joined two words; the AI kept only one
+    return lev(a, b) <= (2 if max(len(a), len(b)) >= 6 else 1) and len(b) >= len(a) - 1
 
 
 @dataclass
@@ -180,7 +186,7 @@ def merge(base: str, other: str, ai: str, known, freq) -> Merge:
         b_join, a_join = "".join(bk[i1:i2]), "".join(ak[j1:j2])
         a_keys = ak[j1:j2]
         if (i2 - i1 <= 3 and j2 - j1 <= 3 and close(b_join, a_join)
-                and all(is_latin(a) and v.ai_ok(key(a)) for a in a_words)
+                and all(is_latin(a) and len(a) >= 2 and v.ai_ok(key(a)) for a in a_words)
                 and (not v.real(b_join) or freq(b_join) * 20 <= min(freq(k) for k in a_keys))):
             edits.append((bt[i1].start(), bt[i2 - 1].end(), ai[am[j1].start():am[j2 - 1].end()]))
             result.accepted.append((" ".join(b_words), " ".join(a_words), "words split or joined"))
