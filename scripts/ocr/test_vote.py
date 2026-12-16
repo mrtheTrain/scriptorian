@@ -1,7 +1,7 @@
 """Tests for the AI vote: python -m unittest discover scripts/ocr (no network, no key)."""
 import unittest
 
-from vote import merge, plain_ai
+from vote import merge, plain_ai  # noqa: F401
 
 FREQ = {"the": 5000, "or": 3000, "from": 4000, "form": 800, "encyc": 4000, "encye": 30,
         "hydrogen": 60, "crystals": 40, "water": 900, "and": 9000, "a": 9000, "to": 9000}
@@ -56,6 +56,20 @@ class VoteTest(unittest.TestCase):
         FREQ.update({"plaisant": 5, "of": 9000, "as": 9000})
         self.assertEqual(run("UN OM'PLAISANT, a.", "UN PLAISANT, a.").text, "UN OM'PLAISANT, a.")
         self.assertEqual(run("one ofa kind", "one of kind").text, "one ofa kind")  # "of a", not "of"
+
+    def test_two_ocrs_outvote_the_ai(self):
+        base = "prediction of div-\nination. Encyc."
+        self.assertEqual(run(base, "prediction of div-\nμαντεια. Encyc.", other=base).text, base)
+
+    def test_split_word_and_greek_in_one_run(self):
+        FREQ.update({"man": 900, "divination": 40, "pote": 0})
+        r = run("man, and pote, div ination.", "man, and μαντεια, divination.")
+        self.assertEqual(r.text, "man, and μαντεια, divination.")
+
+    def test_barred_c_as_cyrillic(self):
+        self.assertEqual(plain_ai("UN\u0404LOUD'ED"), "UNCLOUD'ED")
+        FREQ.update({"uncloud": 0})
+        self.assertEqual(merge("LOUD'ED, a.", "", "UN\u0404LOUD'ED, a.", known, freq).text, "LOUD'ED, a.")
 
     def test_accent_as_stress_mark(self):
         self.assertEqual(plain_ai("UNCONCE\u00b4IVABLE"), "UNCONCE'IVABLE")

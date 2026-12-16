@@ -35,7 +35,9 @@ def plain_ai(text: str) -> str:
     text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     # Gemini writes the stress mark in headwords as an accent (UNCONCE´IVABLE); the OCR text has '.
     text = re.sub("[´′ʹˊʼ`]", "'", text)
-    text = text.replace("Ꞓ", "C").replace("ꞓ", "c")  # barred C (hard c) -> C
+    # Webster's barred C (a hard c), which Gemini writes as Ꞓ, Є (Cyrillic) or €: plain C.
+    for barred, plain in (("Ꞓ", "C"), ("ꞓ", "c"), ("\u0404", "C"), ("\u0454", "c"), ("€", "C")):
+        text = text.replace(barred, plain)
     out = []
     for ch in unicodedata.normalize("NFD", text):
         if unicodedata.combining(ch) and out and LATIN.match(out[-1]):
@@ -50,6 +52,11 @@ def key(w: str) -> str:
 
 def is_latin(w: str) -> bool:
     return all("a" <= c.lower() <= "z" or c == "'" for c in w)
+
+
+def is_foreign(w: str) -> bool:
+    """Greek, Hebrew or another script throughout: no Latin letters mixed in."""
+    return not any("a" <= c.lower() <= "z" for c in w)
 
 
 def lev(a: str, b: str) -> int:
@@ -98,8 +105,12 @@ class Vote:
             return "single letter; kept"
         if other == ak:
             return "+the other OCR agrees"
+        if other == bk:
+            return "both OCRs read it this way; kept"  # "ination" (of div-ination), not Greek
         if not is_latin(a):
-            if not self.real(bk) and abs(len(a) - len(b)) <= 2:
+            if not is_foreign(a):
+                return "Latin letters mixed with another script"
+            if not self.real(bk) and abs(len(a) - len(b)) <= greek_slack(a):
                 return "+Greek or Hebrew in place of junk"
             return "Greek or Hebrew, but the base word is real or a different length"
         if not self.ai_ok(ak):
@@ -114,26 +125,40 @@ class Vote:
 
     def pairable(self, bk: str, ak: str, b: str, a: str) -> bool:
         if not is_latin(a):
-            return not is_latin(b) or abs(len(a) - len(b)) <= 2
+            return not is_latin(b) or abs(len(a) - len(b)) <= greek_slack(a)
         return close(bk, ak)
 
 
-def align_chunk(bks: list[str], aks: list[str], ok) -> list[tuple[int, int]]:
-    """Pair words of two short runs in order, as many good pairs as possible."""
-    n, m = len(bks), len(aks)
+def greek_slack(a: str) -> int:
+    """How far OCR junk for a Greek or Hebrew word may differ in length from it ("pote" for μαντεια)."""
+    return max(2, len(a) // 2)
+
+
+def align_chunk(n: int, m: int, ok) -> list[tuple[int, int, int]]:
+    """Pair the words of two short runs in order: each AI word j with one base word, or with 2-3
+    base words in a row that OCR split ("div ination" -> "divination"). ok(i, k, j) says whether
+    base words i..k-1 can stand for AI word j. Returns (i, k, j), covering as many base words as
+    possible."""
     best = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(n - 1, -1, -1):
         for j in range(m - 1, -1, -1):
-            best[i][j] = max(best[i + 1][j], best[i][j + 1], best[i + 1][j + 1] + 1 if ok(i, j) else 0)
+            options = [best[i + 1][j], best[i][j + 1]]
+            for k in range(i + 1, min(n, i + 3) + 1):
+                if ok(i, k, j):
+                    options.append(best[k][j + 1] + (k - i))
+            best[i][j] = max(options)
     pairs, i, j = [], 0, 0
     while i < n and j < m:
-        if ok(i, j) and best[i][j] == best[i + 1][j + 1] + 1:
-            pairs.append((i, j))
-            i, j = i + 1, j + 1
-        elif best[i + 1][j] >= best[i][j + 1]:
-            i += 1
+        for k in range(i + 1, min(n, i + 3) + 1):
+            if ok(i, k, j) and best[i][j] == best[k][j + 1] + (k - i):
+                pairs.append((i, k, j))
+                i, j = k, j + 1
+                break
         else:
-            j += 1
+            if best[i][j] == best[i + 1][j]:
+                i += 1
+            else:
+                j += 1
     return pairs
 
 
@@ -191,13 +216,29 @@ def merge(base: str, other: str, ai: str, known, freq) -> Merge:
             edits.append((bt[i1].start(), bt[i2 - 1].end(), ai[am[j1].start():am[j2 - 1].end()]))
             result.accepted.append((" ".join(b_words), " ".join(a_words), "words split or joined"))
             continue
-        # Otherwise pair what pairs, word for word; the rest stays as the base has it.
-        pairs = align_chunk(bk[i1:i2], ak[j1:j2],
-                            lambda i, j: v.pairable(bk[i1 + i], ak[j1 + j], b_words[i], a_words[j]))
-        for i, j in pairs:
-            word_for_word(i1 + i, j1 + j)
-        left_b = [b_words[i] for i in range(len(b_words)) if i not in {p[0] for p in pairs}]
-        left_a = [a_words[j] for j in range(len(a_words)) if j not in {p[1] for p in pairs}]
+        # Otherwise pair what pairs; the rest stays as the base has it.
+        def can_pair(i: int, k: int, j: int) -> bool:
+            if k - i == 1:
+                return v.pairable(bk[i1 + i], ak[j1 + j], b_words[i], a_words[j])
+            return is_latin(a_words[j]) and close("".join(bk[i1 + i:i1 + k]), ak[j1 + j])
+
+        pairs = align_chunk(i2 - i1, j2 - j1, can_pair)
+        for i, k, j in pairs:
+            if k - i == 1:
+                word_for_word(i1 + i, j1 + j)
+                continue
+            run_b = " ".join(b_words[i:k])
+            b_join, a_word = "".join(bk[i1 + i:i1 + k]), am[j1 + j].group()
+            if b_join == ak[j1 + j] or (v.ai_ok(ak[j1 + j])
+                                        and (not v.real(b_join) or freq(b_join) * 20 <= freq(ak[j1 + j]))):
+                edits.append((bt[i1 + i].start(), bt[i1 + k - 1].end(), a_word))
+                result.accepted.append((run_b, a_word, "words split or joined"))
+            else:
+                result.rejected.append((run_b, a_word, "split or joined, not confirmed"))
+        used_b = {x for i, k, _ in pairs for x in range(i, k)}
+        used_a = {j for _, _, j in pairs}
+        left_b = [b_words[i] for i in range(len(b_words)) if i not in used_b]
+        left_a = [a_words[j] for j in range(len(a_words)) if j not in used_a]
         if left_b or left_a:
             result.rejected.append((" ".join(left_b), " ".join(left_a), "no match; kept"))
 
