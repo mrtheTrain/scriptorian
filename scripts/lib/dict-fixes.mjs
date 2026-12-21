@@ -36,6 +36,53 @@ export const DICT_FIXES = {
     [/make a farthing\S*\s*[;,] ?nine\s?\S*arthings a Cornish acre ?; and fo\S* Cornish acres/, "make a farthing-land; nine farthings a Cornish acre; and four Cornish acres"],
   ],
   farthingsworth: [["Arbuihnot.", "Arbuthnot."]],
+  // LORD, LOVE, GRACE, WRIST: the review of Dec 20, 2026, each checked against the scan
+  // (vol. 2 n77, n83, n944; vol. 1 n849).
+  lord: [
+    ["is in hike manner written hlefdeg; and deg can", "is in like manner written hlæfdæg; and dæg can"],
+    ["Archbishops and_ bishops", "Archbishops and bishops"],
+    ["lord advocate, lora chamberlain", "lord advocate, lord chamberlain"],
+    ["translation of Jenovan,", "translation of Jehovah,"],
+    ["applied to Christ, Ps. ex. Col. in. and to the Holy Spirit, 2 Thess. in.", "applied to Christ, Ps. cx. Col. iii. and to the Holy Spirit, 2 Thess. iii."],
+    ["to kings, Gen. x. 2 Sam. xix.", "to kings, Gen. xl. 2 Sam. xix."],
+    [/^'To domineer/, "To domineer"],
+    ["and sometimes by 7, in the manner", "and sometimes by it, in the manner"],
+    ["The whiles she Jordeth", "The whiles she lordeth"],
+    ["licentious bliss. Spenser I see them", "licentious bliss. Spenser. I see them"],
+    ["London streets. Shak They lorded", "London streets. Shak. They lorded"],
+    [/serve\. Milton,$/, "serve. Milton."],
+  ],
+  love: [
+    ["[Sax. luyfian, luvian; D. lieven: G, lieben;", "[Sax. lufian, luvian; D. lieven: G. lieben;"],
+    ["See Lief The sense", "See Lief. The sense"],
+    ["whether animal on intellectual", "whether animal or intellectual"],
+    ["happiness to in. telligent beings", "happiness to intelligent beings"],
+    ["the chris: tian loves God", "the christian loves God"],
+    ["the love of gratitude for favor; received.", "the love of gratitude for favors received."],
+    ["good will for. John in.", "good will for. John iii."],
+    ["in some cases _ instinctive", "in some cases instinctive"],
+    [/^Godis love\. 1 John iv\.$/, "God is love. 1 John iv."],
+    ["The lover and the Jove of human kind.", "The lover and the love of human kind."],
+  ],
+  grace: [
+    ["and ready. 'The primary sense of gratus", "and ready. The primary sense of gratus"],
+    [/receive from him And if by grace, then it is no more of works Rom\. xi\./, "receive from him. And if by grace, then it is no more of works. Rom. xi."],
+    ["Where sin abounded,,grace did much more abound. Rom. vy.", "Where sin abounded, grace did much more abound. Rom. v."],
+    [/^5\. A state of reconciliation to God\. Rom\. Wii ee$/, "5. A state of reconciliation to God. Rom. v. 2."],
+    ["disposition, asa liberal disposition", "disposition, as a liberal disposition"],
+    ["the qualifications of an apostle. Eph. in. 8.", "the qualifications of an apostle. Eph. iii. 8."],
+    ["grace of plants. [.Vot used,] Shak.", "grace of plants. [Not used.] Shak."],
+    ["when an offer is nade to sinners", "when an offer is made to sinners"],
+    ["to make paymentin.", "to make payment in."],
+    ["Great Jove and Phebus graced", "Great Jove and Phœbus graced"],
+    ["his noble line. Pope. | And hail", "his noble line. Pope. And hail"],
+    [/^3\. 'To favor;/, "3. To favor;"],
+  ],
+  wrist: [
+    ["allied probably tc wrest and wrestle; that is, a twist or june: tion.]", "allied probably to wrest and wrestle; that is, a twist or junction.]"],
+    ["the hand ts united te the arm", "the hand is united to the arm"],
+    ["is that of thie cavalier's left hand. Cyc", "is that of the cavalier's left hand. Cyc."],
+  ],
 };
 
 /** Applies the fixes for `key` to its paragraphs; returns the finds that matched nothing. */

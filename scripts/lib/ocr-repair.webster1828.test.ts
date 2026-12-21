@@ -408,3 +408,19 @@ describe("fixed printed text in the shipped entries", () => {
     expect(t("ic", "ice")).toContain("Sax. is, isa;");
   });
 });
+
+// LORD, LOVE, GRACE, WRIST: hand fixes checked against the scan (Dec 20, 2026).
+describe("LORD, LOVE, GRACE, WRIST", () => {
+  it("read as the page prints them", () => {
+    const lo = load("lo.json"), gr = load("gr.json"), wr = load("wr.json");
+    const t = [lo.lord, lo.love, gr.grace, wr.wrist].map((e) => textOf(e ?? [])).join("\n");
+    for (const good of [
+      "lord chamberlain", "The whiles she lordeth", "sometimes by it,", "translation of Jehovah", "Ps. cx. Col. iii.",
+      "God is love. 1 John iv.", "The lover and the love of human kind.", "good will for. John iii.", "favors received.",
+      "as a liberal disposition", "when an offer is made", "Eph. iii. 8.", "Rom. v. 2.", "a twist or junction.]",
+    ]) expect(t).toContain(good);
+    for (const bad of ["lora", "Jordeth", "Godis", "Jove of human", "asa liberal", "nade", "Rom. vy.", "Jenovan", "june: tion"]) expect(t).not.toContain(bad);
+    // The page itself prints "Free of love" (for "Tree"): kept as printed.
+    expect(t).toContain("Free of love, a plant of the genus Cercis.");
+  });
+});
