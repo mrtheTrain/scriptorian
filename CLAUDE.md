@@ -15,25 +15,34 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   source (`1-ne`, `alma`, `gen`…); D&C is one book `dc` whose chapters are sections.
 - Routes: `/` library, `/:volume/:book` chapter list, `/:volume/:book/:chapter#v<verse>`,
   `/dictionary/:word`.
-- **Webster's 1828 dictionary** is built by us from the OCR text of the University of California's
-  scan of the original (Internet Archive `americandictiona01websrich` / `02`, public domain):
-  `npm run dict:fetch` → `data/raw/webster1828/`, `npm run dict:build` →
-  `public/dictionary/<first two letters>.json` (`{ key: [{ h, pos, p[] }] }`) and `forms.json`
-  (scripture word → headword: "sleepeth" → "sleep"). The generated files are committed. The OCR is
-  imperfect; `scripts/build-webster1828.mjs` recovers damaged headwords (alphabetical-order check,
-  neighbor-based first-letter repair, OCR confusion tables checked against the scripture vocabulary)
-  and repairs misread words in definitions (`scripts/lib/ocr-repair.mjs`: a table of classic
-  misreadings like "tlie" → "the", plus one look-alike-letter slips for one-off words; recurring
-  words and recurring capitalized words such as Webster's authorities are never changed). It prints
-  coverage and the share of unrecognized words in definitions (~95% of scripture word uses covered,
-  ~3.3% unrecognized); keep both from getting worse, and check `node scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with `SHOW_FIXES=1` (random
-  sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
-  Our own OCR (owner-run, in progress): `scripts/ocr/webster_ocr.py` (Python, Tesseract, free) re-reads
+- **Webster's 1828 dictionary** is built by us from OCR of the University of California's scan of the
+  original (Internet Archive `americandictiona01websrich` / `02`, public domain): `npm run dict:fetch` →
+  `data/raw/webster1828/` (the Archive's OCR), `npm run dict:build` → `public/dictionary/<first two
+  letters>.json` (`{ key: [{ h, pos, p[] }] }`) and `forms.json` (scripture word → headword: "sleepeth" →
+  "sleep"). The generated files are committed. **The committed build reads our own OCR of every page**
+  (`data/raw/webster1828/pages/`, owner-run, not committed; see below): per page the Gemini-checked merge,
+  else the better of our Tesseract text and the Archive's, plus the Archive's entry for any real headword our
+  text garbled. Without `pages/` the build falls back to the Archive's text and warns: never commit that
+  (`WEBSTER_SOURCE=archive|archive-pages` builds the Archive's text on purpose, for comparing).
+  `scripts/build-webster1828.mjs` recovers damaged headwords (alphabetical-order check, neighbor-based
+  first-letter repair, OCR confusion tables checked against the scripture vocabulary; Tesseract's barred C
+  read as "E" or "€C", stress marks read as "/" or a space) and senses (closing "]" read as "|", "}" or ")";
+  misread sense numbers renumbered from their neighbors), and repairs misread words in definitions
+  (`scripts/lib/ocr-repair.mjs`: a table of classic misreadings like "tlie" → "the", plus one look-alike-letter
+  slips for one-off words; recurring words and recurring capitalized words such as Webster's authorities are
+  never changed). It prints coverage and the share of unrecognized words in definitions (~99% of scripture
+  word uses covered, ~1.3% unrecognized); keep both from getting worse, and check `node
+  scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts
+  with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with
+  `SHOW_FIXES=1` (random sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.
+  Hand fixes (`scripts/lib/dict-fixes.mjs`) restore what the printed page says; check the scan before adding one.
+  Our own OCR (owner-run): `scripts/ocr/webster_ocr.py` (Python, Tesseract, free) re-reads
   page images worst first into `data/raw/webster1828/pages/<01|02>/` (`archive/` and `ours/` text per
   "n" page, `results.csv` says which is better; columns are cut along the printed rules band by band, since
-  they can be faint, double or bowed; `redo` re-reads finished pages after a change to the cut); `ai` has Gemini (free key in `.env.ocr`) read pages still
-  bad, and `scripts/ocr/vote.py` takes its words only where a vote allows (never adds or drops a word;
-  `python -m unittest discover scripts/ocr`). The build doesn't read these pages yet.
+  they can be faint, double or bowed; `redo` re-reads finished pages after a change to the cut); `ai` has
+  Gemini (free key in `.env.ocr`) read pages still bad, and `scripts/ocr/vote.py` takes its words only where
+  a vote allows (never adds or drops a word; `python -m unittest discover scripts/ocr`). Rebuild the
+  dictionary after new Gemini pages.
   Irregular forms (spake → speak) are in `scripts/lib/words.mjs`, as is `LOST_HEADWORDS`: real words whose
   entries the scan lost, given to the repair as known words so their split forms rejoin ("spe cies").
   Check the diff for new splits when adding one ("position" kept "dis position" apart). Don't use the other 1828 datasets on

@@ -5,7 +5,8 @@
  * use this table to change or modernize Webster's wording.
  *
  * key → [find, replace] pairs, applied to the entry's paragraphs after the automatic repair.
- * The build fails if a `find` no longer occurs, so a fix never silently goes stale.
+ * The build fails if a `find` no longer occurs and the entry doesn't already read as the fix would
+ * make it, so a fix never silently goes stale.
  */
 export const DICT_FIXES = {
   mite: [
@@ -23,15 +24,16 @@ export const DICT_FIXES = {
     ["turn Ihe pamy.", "turn the penny."],
   ],
   synagogue: [
-    ["Gr, avvay^yri; aw, together, and ayu, to drive", "Gr. συναγωγη; συν, together, and αγω, to drive"],
-    ["of the.Tews", "of the Jews"],
+    [/Gr[,.]\s*[^\s;]+\s*;?\s*[^\s,]+\s*,\s*together, and [^\s,]+, to drive/, "Gr. συναγωγη; συν, together, and αγω, to drive"],
+    [/of the ?\.[JT]ews/, "of the Jews"],
     [/^Ci\/c\.$/, "Cyc."],
   ],
   farthing: [
     ["The fouiih of a penny", "The fourth of a penny"],
     ["is of difierent value", "is of different value"],
-    ["[Not note used.]", "[Not now used.]"],
-    ["make a farthingAaaA; nine^arthings a Cornish acre; and fom- Cornish acres", "make a farthing-deal; nine farthings a Cornish acre; and four Cornish acres"],
+    [/\[[^\]\)]{0,12}used\.[\])]/, "[Not now used.]"],
+    // the page reads "farthing-land" (checked against the scan)
+    [/make a farthing\S*\s*[;,] ?nine\s?\S*arthings a Cornish acre ?; and fo\S* Cornish acres/, "make a farthing-land; nine farthings a Cornish acre; and four Cornish acres"],
   ],
   farthingsworth: [["Arbuihnot.", "Arbuthnot."]],
 };
@@ -49,7 +51,9 @@ export function applyDictFixes(key, paras) {
       if (next !== p) hit = true;
       return next;
     });
-    if (!hit) stale.push(String(find));
+    // A find that matched nothing is stale only if the text doesn't already read as the fix would
+    // make it (our own OCR of the pages often gets right what the Archive's misread).
+    if (!hit && !out.some((p) => p.includes(to))) stale.push(String(find));
   }
   return { paras: out, stale };
 }

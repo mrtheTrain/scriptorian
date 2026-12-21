@@ -169,12 +169,13 @@ describe("LORD", () => {
   const lord = lo.lord[0];
   it("keeps the etymology in one bracket paragraph with no fake sense", () => {
     expect(lord.p[0].startsWith("[")).toBe(true);
-    expect(lord.p[0]).toContain("hread-giver"); // bracket-protected: left as scanned
+    expect(lord.p[0]).toContain("bread-giver");
     expect(lord.p.some((p) => p.startsWith("1. in Saxon"))).toBe(false);
   });
-  it("runs senses 1..6 with the Scripture sense following", () => {
-    expect(senseNumbers(lord)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(lord.p.some((p) => p.includes("Supreme Being"))).toBe(true);
+  it("runs senses 1..7, the Scripture sense last", () => {
+    // Our OCR read 5, 6 and 7 as "»", "}." and "'.": renumbered from the senses around them.
+    expect(senseNumbers(lord)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(lord.p.some((p) => p.startsWith("7. In Scripture, the Supreme Being"))).toBe(true);
   });
   it("reads Shak., not Shah", () => {
     const t = textOf([lord]);
@@ -207,12 +208,13 @@ describe("sense restoration guards", () => {
   it("does not invent a numeral without a confirming gap (BOOBY)", () => {
     const booby = bo.booby[0];
     expect(booby.p.some((p) => p.startsWith("2. I'ellow"))).toBe(false);
-    expect(booby.p[1]).toContain("a stupid I'ellow; a lubber");
+    expect(booby.p.some((p) => p.includes("a stupid fellow; a lubber"))).toBe(true);
   });
   it("does not number a quotation as a sense (MORTALITY)", () => {
     const mortality = mo.mortality[0];
     expect(mortality.p.some((p) => p.startsWith("3. Gladly"))).toBe(false);
-    expect(senseNumbers(mortality)).toEqual([1, 2, 4, 5]);
+    // printed unnumbered "Subjection to death…", then 2-5
+    expect(senseNumbers(mortality)).toEqual([2, 3, 4, 5]);
   });
 });
 
@@ -238,13 +240,13 @@ describe("review fixes", () => {
     for (const [key, def] of [
       ["abditive", "Having the power"],
       ["bursar", "A treasurer"],
-      ["confraternity", "A brothprhood"],
+      ["confraternity", "A brotherhood"],
       ["acinus", "In botany"],
       ["asquint", "To the corner"],
       ["mint", "A plant of the genus Mentha"],
     ] as const) {
       const entries = load2(key);
-      const hit = entries.find((e) => e.p.some((p) => p.startsWith(def)));
+      const hit = entries.find((e) => e.p.some((p) => p.replace(/^1\. /, "").startsWith(def)));
       expect(hit, key).toBeTruthy();
       expect(hit!.p[0].startsWith("["), key).toBe(true);
       expect(hit!.p[0].endsWith("]"), key).toBe(true);

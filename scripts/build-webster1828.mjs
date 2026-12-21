@@ -1,4 +1,5 @@
-// Builds Webster's 1828 dictionary for the app from the Internet Archive OCR text
+// Builds Webster's 1828 dictionary for the app from the OCR of the University of California's scan:
+// our own page by page (data/raw/webster1828/pages/, see volumeText) or the Internet Archive's
 // (data/raw/webster1828/, from `npm run dict:fetch`):
 //   public/dictionary/<xx>.json   entries by the first two letters of their key: { key: Entry[] }
 //   public/dictionary/forms.json  scripture word -> headword key, where they differ ("sleepeth": "sleep")
@@ -17,19 +18,63 @@ const OUT = "public/dictionary";
 // Where the dictionary proper begins and ends in each volume's OCR text (front matter, the
 // Additions and errata are left out).
 const VOLUMES = [
-  { file: "americandictiona01websrich.txt", start: /^A\s+has\s+in\s+English/, end: /^END\s+OF\s+VOL/, first: "A" },
-  { file: "americandictiona02websrich.txt", start: /^J\.\s+This\s+/, end: /^ADDITIONS\.\s*$/, first: "J" },
+  // Our OCR read "A has" as "-1 has": the start allows a letter or two of junk.
+  { file: "americandictiona01websrich.txt", pages: "01", start: /^\S{1,2}\s+has\s+in\s+English/, end: /^END\s+OF\s+VOL/, first: "A" },
+  { file: "americandictiona02websrich.txt", pages: "02", start: /^J\.\s+This\s+/, end: /^ADDITIONS\.\s*$/, first: "J" },
 ];
+
+// The text comes page by page from data/raw/webster1828/pages/ (scripts/ocr/webster_ocr.py, owner-run,
+// not committed) when it is there: for each page the AI-checked merge (merged/), else the better of our
+// Tesseract reading (ours/) and the Archive's (archive/), as results.csv records. Without it, the
+// Archive's whole-volume text file. WEBSTER_SOURCE=archive-pages takes only the Archive's pages, and
+// WEBSTER_SOURCE=archive the file (both for comparing).
+const PAGES = join(SRC, "pages");
+const SOURCE = process.env.WEBSTER_SOURCE ?? "best";
+const pageUse = new Map(); // which text each page came from, for the report
+
+async function volumeText(vol, source = SOURCE, count = true) {
+  const dir = join(PAGES, vol.pages);
+  const names = source === "archive" ? [] : await readdir(join(dir, "archive")).catch(() => []);
+  if (!names.length) {
+    if (count) pageUse.set("archive file", (pageUse.get("archive file") ?? 0) + 1);
+    return readFile(join(SRC, vol.file), "utf8");
+  }
+  const better = new Map();
+  if (source === "best") {
+    const csv = await readFile(join(dir, "results.csv"), "utf8").catch(() => "");
+    for (const line of csv.split(/\r?\n/).slice(1)) {
+      const [page, , , which] = line.split(",");
+      if (page) better.set(Number(page), which);
+    }
+  }
+  const merged = new Set(source === "best" ? await readdir(join(dir, "merged")).catch(() => []) : []);
+  const pages = [];
+  for (const name of names.filter((n) => /^n\d+\.txt$/.test(n)).sort()) {
+    const n = Number(name.slice(1, -4));
+    const use = merged.has(name) ? "merged" : better.get(n) === "ours" ? "ours" : "archive";
+    if (count) pageUse.set(use, (pageUse.get(use) ?? 0) + 1);
+    pages.push(await readFile(join(dir, use, name), "utf8"));
+  }
+  return pages.join("\n\n");
+}
 
 // ---------------------------------------------------------------------------------------------
 // 1. Lines -> raw entries
 
 // Parts of speech as the OCR misreads them ("71." for "n.", "li. t." for "v. t.").
 const POS_FIX = [
+  [/^v\.\s*[7z]\.(?=\s|$)/, "v. i."], // Tesseract: "v. 7." / "v. ¢."
+  [/^v\.\s*¢\.(?=\s|$)/, "v. t."],
   [/^[A-Za-z0-9«)'\-]{1,2}\.\s*[t«]\.(?=\s|$)/, "v. t."],
   [/^[VvDr]\.\s*i\.(?=\s|$)/, "v. i."],
   [/^(?:7!|J!)\s*\.(?=\s*\[)/, "n."], // "7! . [Sax…" / "J!. [Sax…" before an etymology
   [/^(?:71|7l|7i|7!|ri|re|«|u|ti|ii|li|ft|ji|Ji|\)i|ra|tu|m|\?!|\?;|7J)\.(?=\s|$)/, "n."],
+  // Tesseract's readings of the italic "n." ("x.", "xn.", "2."), checked against the Archive's
+  // reading of the same headwords
+  [/^(?:x|xn|nx|vn|zn|nv|2x|nn|2)\.(?=\s|$)/, "n."],
+  [/^n,(?=\s)/, "n."],
+  [/^»v\.(?=\s|$)/, "v."],
+  [/^«a\.(?=\s|$)/, "a."],
   [/^o\.(?=\s|$)/, "a."],
   [/^V\.(?=\s|$)/, "v."],
 ];
@@ -45,7 +90,7 @@ const isPageFurniture = (line) => /^[A-Z](?:\s{1,3}[A-Z]){1,3}\s*$/.test(line) |
 /** Undo the usual OCR damage inside a capitalized headword: "BRETH'iiEN", "F'.\T1IER", "€ARE", "E'lTHER". */
 function fixHeadword(w) {
   return w
-    .replace(/’/g, "'")
+    .replace(/[’/]/g, "'") // Tesseract's stress mark can be "/" ("A€/CURATE")
     .replace(/[\^■|]/g, "")
     .replace(/€/g, "C")
     .replace(/VV|\\V/g, "W")
@@ -63,7 +108,7 @@ function fixHeadword(w) {
 
 function headword(line) {
   // OCR sometimes prefixes the first capital with junk ("iVBAN'DONING", "rVY", "!bA'RE").
-  const m = line.match(/^[^A-Za-z€\\]{0,2}([a-z|!]{0,2})([A-Z€][A-Za-z0-9'’\-\\.^■|€!]*?(?: [A-Z][A-Z'’\-]+){0,2})(,|;|\.(?=\s)|\s+(?=[a-z]{1,4}\.\s))\s*(.*)$/);
+  const m = line.match(/^[^A-Za-z€\\]{0,2}([a-z|!]{0,2})([A-Z€][A-Za-z0-9'’/\-\\.^■|€!]*?(?: [A-Z][A-Z'’\-]+){0,2})(,|;|\.(?=\s)|\s+(?=[a-z]{1,4}\.\s))\s*(.*)$/);
   if (!m) return null;
   let [, junk, word, sep, rest] = m;
   const raw = word;
@@ -127,10 +172,10 @@ function longestOrderedRun(values) {
   return keep;
 }
 
-async function rawEntries() {
+async function rawEntries(source = SOURCE, count = true) {
   const entries = [];
   for (const vol of VOLUMES) {
-    const lines = (await readFile(join(SRC, vol.file), "utf8")).split(/\r?\n/);
+    const lines = (await volumeText(vol, source, count)).split(/\r?\n/);
     const from = lines.findIndex((l) => vol.start.test(l));
     const to = lines.findIndex((l, i) => i > from && vol.end.test(l));
     if (from < 0 || to < 0) throw new Error(`${vol.file}: couldn't find the dictionary's start or end`);
@@ -150,7 +195,9 @@ async function rawEntries() {
       // goes. A wrong join falls out of the alphabetical-order check like any other false start.
       .map((l) =>
         l.replace(/^([A-Z])\s{1,3}(?=[A-Z]{2}[A-Z'\-]*,\s+(?:n|a|v|adv|ppr|pp)\.)/, (_, c) => (c === "I" ? "" : c)),
-      );
+      )
+      // Tesseract sets a space after a headword's stress mark ("ABASH' ING, ppr."): join it.
+      .map((l) => l.replace(/^(\S{0,3}[A-Z][A-Z'’\-€]*['’])\s+(?=[A-Z]{2,}[A-Z'’\-€]*[,;\s])/, "$1"));
     const found = body.map(headword);
     const candidates = found.flatMap((h, i) => (h ? [i] : []));
     const keep = longestOrderedRun(candidates.map((i) => order(found[i].key)));
@@ -321,7 +368,49 @@ function closeBracketText(rawText, numberedSeen) {
  * like "No. 16."). If the bracket never closes in the rest of the entry, it is treated as
  * implicitly closed so a following sense still starts fresh.
  */
+/**
+ * Tesseract often reads the "]" closing an etymology or a "[Not used.]" as "|", "}" or ")". Left
+ * alone, the bracket never closes and the definition after it is folded away with the etymology:
+ * while a "[" is open, the first such mark (not inside a word, and a ")" only with no "(" open
+ * since the "[") is read as its "]".
+ */
+function fixMisreadCloses(lines) {
+  let depth = 0, parens = 0;
+  return lines.map((line) => {
+    let out = "";
+    for (let i = 0; i < line.length; i++) {
+      let ch = line[i];
+      if (ch === "[") (depth++, (parens = 0));
+      else if (ch === "]") depth = Math.max(0, depth - 1);
+      else if (ch === "(") parens++;
+      else if (depth > 0 && (ch === "|" || ch === "}" || (ch === ")" && parens === 0)) && !/[A-Za-z]/.test(line[i + 1] ?? "")) {
+        ch = "]";
+        depth--;
+      } else if (ch === ")") parens = Math.max(0, parens - 1);
+      out += ch;
+    }
+    return out;
+  });
+}
+
+/**
+ * An etymology whose "[" the OCR lost ("ASQUINT', adv. De schuinte, a slope; … See Squint.]",
+ * for "[D. schuinte"): the entry's opening text closes a "]" it never opened and cites languages.
+ */
+function restoreEtymologyOpen(lines) {
+  const first = lines.findIndex((l) => l.trim());
+  if (first < 0 || /^\s*[\[\d]/.test(lines[first])) return lines;
+  const text = lines.slice(first).join(" ");
+  const close = text.indexOf("]"), open = text.indexOf("[");
+  if (close < 0 || close > 300 || (open >= 0 && open < close)) return lines;
+  if (!/\b(?:Sax|L|Lat|Fr|Gr|D|G|Sw|Dan|Sp|It|W|Ir|Heb|Ar|Port|Arm|See)\./.test(text.slice(0, close))) return lines;
+  const out = [...lines];
+  out[first] = "[" + out[first].trimStart();
+  return out;
+}
+
 function paragraphs(lines) {
+  lines = fixMisreadCloses(restoreEtymologyOpen(lines));
   // A run-together next entry can start mid-line ("…(A.: UNDERSET'TER, n. …", garbled
   // "(ilN, n." for GIN): break the line there when the token reads as a headword (mostly
   // capitals, a part of speech after its comma) so it starts its own paragraph.
@@ -547,7 +636,44 @@ function paragraphs(lines) {
       }
     }
   }
-  return finishEntry(restoreSenses(tidied));
+  return finishEntry(restoreSenses(renumberMisreadSenses(tidied)));
+}
+
+/**
+ * A sense number the OCR misread ("7." for 1, "9." for 2, "1." for 4): Webster numbers senses in
+ * order, so a number between k and k + 2 is k + 1, and a first sense followed by "2." is 1.
+ */
+function renumberMisreadSenses(paras) {
+  // A sense number read as a mark ("» A nobleman", "}. An honorary", "'. In Scripture") after
+  // numbered senses, where the next number doesn't already follow on: the next number.
+  paras = [...paras];
+  let last = null;
+  paras.forEach((p, i) => {
+    const n = p.match(/^(\d{1,2})\.\s/);
+    if (n) {
+      last = Number(n[1]);
+      return;
+    }
+    const mark = p.match(/^(?:[»}|§*'"]\.|[»}|§])\s+(?=[A-Z])/);
+    if (!mark || last === null) return;
+    const after = paras.slice(i + 1).find((q) => /^\d{1,2}\.\s/.test(q));
+    if (after && Number(after.match(/^\d{1,2}/)[0]) === last + 1) return;
+    last += 1;
+    paras[i] = `${last}. ` + p.slice(mark[0].length);
+  });
+  const at = paras.flatMap((p, i) => (/^\d{1,2}\.\s/.test(p) ? [i] : []));
+  const num = (i) => Number(paras[i].match(/^(\d{1,2})\./)[1]);
+  const nums = at.map(num);
+  const out = [...paras];
+  at.forEach((i, k) => {
+    const prev = nums[k - 1], cur = nums[k], next = nums[k + 1];
+    const want = prev !== undefined ? (next === prev + 2 ? prev + 1 : null) : next === 2 ? 1 : null;
+    if (want !== null && cur !== want) {
+      out[i] = out[i].replace(/^\d{1,2}\./, `${want}.`);
+      nums[k] = want;
+    }
+  });
+  return out;
 }
 
 const ETYM_WORD = /^(?:Qu|See|Sax|Saxon|L|Lat|Fr|Gr|D|G|Sw|Dan|Russ|It|Sp|Port|Arm|Heb|W|Ir|Eth|Ar|Ch|Chal|Syr|Goth|Sans|Pers|Teut|Eng|Norm|Ice|This|Hence|Whence|It)\b/;
@@ -796,6 +922,9 @@ async function scriptureWords() {
 }
 
 const raw = await rawEntries();
+// The Archive's reading of the same pages, when ours was used: a second witness for headwords.
+const archiveRaw = SOURCE === "best" && pageUse.has("ours") ? await rawEntries("archive-pages", false) : [];
+const archiveKeys = new Set(archiveRaw.map((e) => e.key));
 const { counts: scripture, names } = await scriptureWords();
 
 // How often each word occurs in the OCR text: used to tell real words from misreadings.
@@ -835,6 +964,52 @@ for (const e of raw) {
       renamed++;
       break;
     }
+  }
+}
+
+// A headword whose stress mark the OCR read as a space ("CONFRATER NITY", "ACCESS IBLE") became a
+// two-part key: joined when one part is no word and the joined word is one the text uses or the
+// Archive's reading has as a headword.
+// (SEA-BAT and LION'S-FOOT are made of words and stay.)
+{
+  const word = (w) => (freq.get(w) ?? 0) >= 2 || scripture.has(w);
+  for (const e of raw) {
+    if (!e.key.includes("-")) continue;
+    const joined = e.key.replace(/-/g, "");
+    if (!e.key.split("-").filter(Boolean).every(word) && (word(joined) || archiveKeys.has(joined))) {
+      if (process.env.SHOW_RENAMES) console.log(`  rename ${e.key} -> ${joined} (split at the stress mark)`);
+      e.key = joined;
+      e.word = e.word.replace(/ /g, "");
+      renamed++;
+    }
+  }
+}
+
+// Webster prints a barred C, which Tesseract reads as "E" ("ACOUS'TIE", "DESERIBE") or as "€C"
+// ("€CU'BIT", so "ccubit"). A headword the text never uses is renamed when turning an "e" (or two)
+// into "c", or "cc" into "c", makes a word the definitions use (and only one such word).
+{
+  // "glect" is counted only as the end of a "neg-lect" broken at a line end: not a word
+  const tail = (k) => ["ne", "re", "de", "in", "un", "en", "se", "con", "com", "pro", "dis", "ex"].some((p) => (freq.get(p + k) ?? 0) > (freq.get(k) ?? 0));
+  const known = (k) => scripture.has(k) || archiveKeys.has(k) || ((freq.get(k) ?? 0) >= 2 && !tail(k));
+  const swaps = (k) => {
+    const out = [];
+    for (let i = k.indexOf("cc"); i >= 0; i = k.indexOf("cc", i + 1)) out.push(k.slice(0, i) + k.slice(i + 1));
+    const es = [...k].flatMap((ch, i) => (ch === "e" ? [i] : []));
+    for (const i of es) out.push(k.slice(0, i) + "c" + k.slice(i + 1));
+    for (const i of es) for (const j of es) if (j > i) out.push(k.slice(0, i) + "c" + k.slice(i + 1, j) + "c" + k.slice(j + 1));
+    return out;
+  };
+  for (const e of raw) {
+    if (scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
+    // CHEEKED and DIETED are real words built on CHEEK and DIET, not damaged "checked", "dicted"
+    if (lemmaCandidates(e.key, { strict: true }).some((c) => c !== e.key && known(c))) continue;
+    const hits = [...new Set(swaps(e.key))].filter((c) => c !== e.key && known(c) && order(c) === order(e.key));
+    if (hits.length !== 1) continue;
+    if (process.env.SHOW_RENAMES) console.log(`  rename ${e.key} -> ${hits[0]} (barred C)`);
+    e.key = hits[0];
+    e.word = hits[0].toUpperCase();
+    renamed++;
   }
 }
 
@@ -895,6 +1070,21 @@ const alikeOnly = (a, b) => a.length === b.length && [...a].every((ch, i) => ch 
   }
 }
 
+// A page whose text came from our OCR can still have garbled a headword the Archive read well
+// ("ALL. C HEE'RING" for ALL-CHEERING): add the Archive's entry for any real word (each part used
+// in the definitions or the scriptures) that our text has no entry for.
+let restored = 0;
+{
+  const have = new Set(raw.map((e) => e.key));
+  const real = (k) => k.split("-").every((w) => w.length > 1 && ((freq.get(w) ?? 0) >= 2 || scripture.has(w)));
+  for (const e of archiveRaw)
+    if (!have.has(e.key) && real(e.key)) {
+      have.add(e.key);
+      raw.push(e);
+      restored++;
+    }
+}
+
 const { repair, fixes, stats, sample, probe } = makeRepairer({
   // Real words whose entries the scan lost still count as words, so their split or misread forms repair.
   headwords: new Set([...raw.map((e) => e.key), ...LOST_HEADWORDS]),
@@ -922,7 +1112,9 @@ for (const e of raw) {
   const entry = { h: e.word, ...(e.pos ? { pos: e.pos } : {}), p };
   const list = byKey.get(e.key) ?? [];
   // Some pages were scanned twice; keep one copy of an entry.
-  if (list.some((x) => x.pos === entry.pos && x.p[0]?.slice(0, 40) === p[0]?.slice(0, 40))) continue;
+  // (letters only: the two copies' OCR can differ in a stray mark, "'To domineer").
+  const opening = (q) => (q ?? "").replace(/[^A-Za-z]/g, "").slice(0, 30);
+  if (list.some((x) => x.pos === entry.pos && opening(x.p[0]) === opening(p[0]))) continue;
   list.push(entry);
   byKey.set(e.key, list);
 }
@@ -968,6 +1160,10 @@ for (const [s, obj] of shards) {
 await writeFile(join(OUT, "forms.json"), JSON.stringify(forms));
 
 const pct = (a, b) => ((100 * a) / b).toFixed(1) + "%";
+if (pageUse.has("archive file") && SOURCE !== "archive")
+  console.warn("\nWARNING: data/raw/webster1828/pages/ is missing, so this is the Archive's OCR alone. The committed\n" +
+    "dictionary is built from our own OCR of the pages (scripts/ocr/webster_ocr.py): don't commit this build.\n");
+console.log(`Text from: ${[...pageUse].map(([k, n]) => `${k} ${n.toLocaleString()}`).join(", ")}${pageUse.has("archive file") ? "" : " pages"}${restored ? `; ${restored.toLocaleString()} entries our OCR lost restored from the Archive's` : ""}`);
 console.log(`${raw.length.toLocaleString()} entries, ${byKey.size.toLocaleString()} headwords, ${shards.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
 const st = stats();
 if (process.env.SHOW_FIXES) console.log(`Sample of repairs:\n  ${sample().join(" | ")}`);
