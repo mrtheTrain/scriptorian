@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { canonicalMeter, finishStanzas, isAuthorLine, joinLines, meterLines, sentenceCase, splitLds, toStanzas } from "./hymns-parse.mjs";
+import { canonicalMeter, finishStanzas, isAuthorLine, joinLines, meterLines, scrub, sentenceCase, splitLds, toStanzas } from "./hymns-parse.mjs";
 import { applySuggestions, makeVoter, suggest } from "./hymns-vote.mjs";
 
 const known = (w: string) => w !== "kternal" && (["returning", "the", "visions", "and", "blessings", "of", "old", "are", "supply", "in", "eternal", "lord", "my", "redeemer"].includes(w) || w.length > 3);
@@ -24,6 +24,27 @@ describe("hymn lines", () => {
 
   it("joins a last word set alone below its line", () => {
     expect(joinLines(["How firm a foundation, ye Saints of the", "Lord,", "Is laid for your faith"], known)).toEqual(["How firm a foundation, ye Saints of the Lord,", "Is laid for your faith"]);
+  });
+});
+
+describe("OCR specks", () => {
+  const junk = new Set(["eta", "ol", "ee", "oa", "hs", "te", "sansa", "el", "apa", "ing"]);
+  const known = (w: string) => !junk.has(w);
+  it("drops specks after a line's last word and a misread stanza number before its first", () => {
+    expect(scrub("The glory, bursting from afar, eta", known).line).toBe("The glory, bursting from afar,");
+    expect(scrub("And hides our life above. ol ee", known).line).toBe("And hides our life above.");
+    expect(scrub("oO We all partake the joy of one,", known)).toEqual({ line: "We all partake the joy of one,", fresh: true });
+    expect(scrub("4 - The hungry bird resigns its prey,", known).line).toBe("The hungry bird resigns its prey,");
+    expect(scrub("sansa el apa", known).line).toBe("");
+  });
+  it("keeps words, a garbled author and what is left of a drop initial", () => {
+    expect(scrub("O Lord, do Thou", known).line).toBe("O Lord, do Thou");
+    expect(scrub("Pak. Peett", known).line).toBe("Pak. Peett");
+    expect(scrub('111" AN of sorrows," what a name', known).line).toBe('111" AN of sorrows," what a name');
+    expect(scrub("G RACE! 'tis a charming sound,", known).line).toBe("G RACE! 'tis a charming sound,");
+  });
+  it("keeps the start of a line that finishes a broken word", () => {
+    expect(joinLines(["At the blessed hour of prayer, trust-", "ing Him, we believe"], known)).toEqual(["At the blessed hour of prayer, trusting Him, we believe"]);
   });
 });
 

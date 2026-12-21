@@ -132,10 +132,12 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `data/raw/hymns/` (Internet Archive OCR of several copies), `npm run hymns:build` (after `stats:build`, `embed:build`,
   `dict:build`) → `public/hymns/` (`index.json`, `<book>/<n>.json`, `verses.json` verse id → hymns), committed. Parsing in
   `scripts/lib/hymns-parse.mjs` (headings, stanzas split by meter when the scan lost their numbers, refrains, turnovers
-  in "[ word"); other copies vote on misread words (`scripts/lib/hymns-vote.mjs`), then Webster's OCR repair. Links are
+  in "[ word", OCR specks at line ends by `scrub`); other copies vote on misread words (`scripts/lib/hymns-vote.mjs`), then Webster's OCR repair,
+  then `mendWords` in the build (look-alike letters, run-together words; never in the Scots hymns gh-404, gh-417) and hand fixes
+  (`scripts/lib/hymn-fixes.mjs`, warned about when they stop applying). Readings that need the owner's decision are in `docs/hymns-review.md`. Links are
   computed by us, never copied: quotations (4-word runs, stock phrases dropped), allusions (rare-word idf cosine per
   stanza) and meaning (the search model, whole hymn); shown as suggestions. The verse panel lists "In hymns". The
-  Gospel Hymns scan lacks hymns 168-282. It prints the unrecognized-word share (~1.4%); keep it from rising, and
+  Gospel Hymns scan lacks hymns 168-282. It prints the unrecognized-word share (~1.0%); keep it from rising, and
   keep the pinned links in `src/lib/hymns.test.ts` (Job 19:25, Isaiah 41:10, Exodus 33:22). Research: `docs/hymns-research.md`.
 - **Summaries** (`public/summaries/`, committed; shapes in `src/lib/summaries.ts`, shown by
   `components/Summaries.tsx`): `index.json` holds each volume's summary and the books that have

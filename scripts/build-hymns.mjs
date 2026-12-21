@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { RAW_DIR } from "./volumes.mjs";
 import { HYMNALS } from "./lib/hymnals.mjs";
 import { splitLds, splitGh, readIndex, toStanzas, finishStanzas, sentenceCase, similarity } from "./lib/hymns-parse.mjs";
+import { HYMN_FIXES } from "./lib/hymn-fixes.mjs";
 import { makeVoter, suggest, applySuggestions } from "./lib/hymns-vote.mjs";
 import { makeRepairer } from "./lib/ocr-repair.mjs";
 import { lemmaCandidates } from "./lib/words.mjs";
@@ -124,6 +125,103 @@ for (const book of HYMNALS) {
   books.push({ book, hymns, voters, index });
 }
 
+// ---------------------------------------------------------------------------------------------
+// Word-level mending of misreadings these scans repeat (see also scripts/lib/hymn-fixes.mjs).
+
+// Look-alike letter groups: what the OCR printed -> what the type says ("hoiv" -> "how", "stiU" -> "still").
+// Groups of two or more letters are distinctive; a single swapped letter (e/o, c/e) is trusted only in a
+// lowercase word of four letters or more whose mend is a frequent scripture word ("heme" -> "home").
+const LOOKALIKE = [["iv", "w"], ["vv", "w"], ["VV", "W"], ["U", "ll"], ["tJi", "th"], ["tli", "th"], ["fh", "th"], ["ii", "u"], ["tii", "th"], ["rn", "m"], ["ffl", "h"], ["©", "e"]];
+const SINGLE = [["e", "o"], ["o", "e"], ["c", "e"], ["e", "c"]];
+const inScripture = (w, n) => (scripture.get(w) ?? 0) >= n;
+function lookalike(tok) {
+  const lw = tok.toLowerCase();
+  if (lw.length < 3 || known(lw)) return null;
+  const found = new Set();
+  const tryAll = (table, min) => {
+    for (const [from, to] of table)
+      for (let i = tok.indexOf(from); i >= 0; i = tok.indexOf(from, i + 1)) {
+        const c = tok.slice(0, i) + to + tok.slice(i + from.length);
+        if (inScripture(c.toLowerCase(), min)) found.add(c);
+      }
+  };
+  tryAll(LOOKALIKE, 3);
+  if (!found.size && lw.length >= 4 && /^[a-z]+$/.test(tok)) tryAll(SINGLE, 20);
+  return found.size === 1 ? [...found][0] : null;
+}
+// Words run together ("livingwater", "letussing", "athome"): split into common words, fewest pieces.
+// Only lowercase tokens, and a two-piece split needs a short function word ("at home", "made thee"), since
+// compounds such as "watchword", "nevermore" or "heartfelt" are real words the vocabulary may lack.
+const GLUE = new Set(["a", "i", "o", "at", "to", "of", "in", "on", "my", "by", "is", "us", "we", "he", "be", "so", "and", "the", "thee", "thy", "his", "her", "our", "for", "let", "all", "who", "that"]);
+function segment(tok) {
+  if (tok.length < 6 || known(tok) || !/^[a-z]+$/.test(tok)) return null;
+  const ok = (w) => (w.length >= 2 || GLUE.has(w)) && inScripture(w, 5);
+  let best = null;
+  const go = (at, parts) => {
+    if (parts.length > 5 || (best && parts.length >= best.length)) return;
+    if (at === tok.length) return void (best = parts);
+    for (let e = tok.length; e > at; e--) if (ok(tok.slice(at, e))) go(e, [...parts, tok.slice(at, e)]);
+  };
+  go(0, []);
+  if (!best || best.length < 2 || (best.length === 2 && !best.some((w) => GLUE.has(w)))) return null;
+  return best.join(" ");
+}
+// Hymns in Scots dialect: their spellings ("oor", "sae", "ower") are not misreadings.
+const SCOTS = new Set(["gh-404", "gh-417"]);
+function mendWords(l) {
+  return l
+    .replace(/[:;.,]?\s*[\\|[\]jJlIf1/(]{1,3}\s*$/, (m) => (/^[:;]/.test(m) || /[\\[\]]/.test(m) ? "" : m)) // repeat signs ":\\", ":jj", ":["
+    .replace(/(^|\s)[jJ]\(?:(?=\S)/g, "$1") // "j:More love"
+    .replace(/(^|[\s“"‘(])(?:Til|ril|111|1\*11|Vl|lil|III)(?=\s)/g, "$1I'll")
+    .replace(/(^|[\s“"‘(])(?:Tm|Ym|Fm)(?=\s)/g, "$1I'm")
+    .replace(/(^|[\s“"‘(])Fve(?=\s)/g, "$1I've")
+    .replace(/\btherell\b/g, "there'll")
+    .replace(/(^|\s)01(?=\s)/g, "$1O I")
+    .replace(/\b01d\b/g, "Old")
+    .replace(/([a-z])[*^$<>»«\\%#~•■]+(?=[\s,.;:!?'’”"]|$)/g, "$1") // marks stuck to a word's end
+    .replace(/([a-z])©/g, "$1e")
+    .replace(/[A-Za-z][A-Za-z©]+/g, (tok, at, str) => {
+      // Leave elisions and compounds alone: "pow'r", "thinkin'", "o'erreach", "trysting-place".
+      if (/['’\-^\w]/.test(str[at - 1] ?? "") || /['’\-]/.test(str[at + tok.length] ?? "")) return tok;
+      // "meetHim", "andSadness": a capital inside a word marks two words.
+      const split = tok.match(/^([a-z]{2,})([A-Z][a-z]+)$/);
+      if (split && inScripture(split[1], 3) && known(split[2].toLowerCase())) return `${split[1]} ${split[2]}`;
+      return lookalike(tok) ?? segment(tok) ?? tok;
+    })
+    // A stanza number left inside a stanza: "31 sing" (3 I sing), "40 sing" (4 O sing), "2=When", "9 when".
+    .replace(/^[2-9]1 (?=[a-z])/, "I ")
+    .replace(/^[2-9]0 (?=[a-z])/, "O ")
+    .replace(/^\d{1,2}\s*[=\-~—]*\s*(?=[A-Z“"‘'’])/, "")
+    .replace(/^\d{1,2}\s+([a-z])/, (_, c) => c.toUpperCase())
+    .replace(/^(?:II|Jj|JJ|j)[:.]\s*/, "") // a repeat sign at a line's start
+    .replace(/\b1s\b/g, "is")
+    .replace(/\bThro1(?=\s)/g, "Thro'")
+    .replace(/([.!?])(?:'1|11)$/, "$1'")
+    // A speck between a phrase's end and the next capital: "harmony. oO We all", "come; ie ’Twill".
+    .replace(/([.,;:!?’”])\s+(\S{1,3})\s+(?=[A-Z‘“'’])/g, (m, p, t) => (isSpeckWord(t) ? `${p} ` : m))
+    .replace(/^[^A-Za-z]*$/, "") // nothing left but marks or digits
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+function isSpeckWord(t) {
+  if (!/[A-Za-z]/.test(t)) return true;
+  if (/^[a-z]+[A-Z]/.test(t)) return true; // "oO", "dD"
+  const w = t.toLowerCase();
+  return /^[a-z]{1,3}$/.test(t) && !["a", "i", "o", "oh", "ah", "lo"].includes(w) && !known(w);
+}
+
+// Heading lines the parser let into a hymn's text: the tune reference ("Psalmody No. 210", misread as
+// "Pslalmody", "Bealmody", "Pgalmody"), "Tune: ‘GOD SAVE THE QUEEN.’", "By Permission".
+// After the hand fixes, a comma read as a period is mended too: "O happy souls. who pray".
+const PSALMODY = /^\W{0,3}[A-Z]?\s?[PBR][a-z]{0,3}[lI1]?m[oa]dy\.?\s+No\b\.?\s*\d*\S*\s*/;
+function headNoise(l) {
+  if (/^(?:Tune:|By Permission\b)/.test(l)) return "";
+  const m = l.match(PSALMODY);
+  if (!m) return l;
+  const rest = l.slice(m[0].length).replace(/^(?:[a-z]{1,2}\s+)?/, "");
+  return /[A-Za-z]{3,}/.test(rest) && /^[A-Z“"‘'’]/.test(rest) ? rest : "";
+}
+
 // 2. Votes, then the OCR repair, over each hymn's text.
 const before = [];
 const after = [];
@@ -139,17 +237,52 @@ for (const { hymns } of books)
         }
 const { repair } = makeRepairer({ headwords, scripture, names, ocrFreq, capFreq, lemmas: lemmaCandidates });
 let voted = 0;
-for (const { hymns, voters } of books)
+for (const { book, hymns, voters } of books)
   for (const h of hymns) {
+    const hid = `${book.id}-${h.n}`;
     const text = h.st.map((s) => s.l.join("\n")).join("\n\n");
     before.push(text);
     const ideas = suggest(text, voters, known);
     voted += ideas.length;
     const fixed = applySuggestions(text, ideas);
     const blocks = fixed.split("\n\n");
-    h.st = h.st.map((s, i) => ({ ...s, l: (blocks[i] ?? "").split("\n").map((l) => tidy(repair(l))) }));
+    h.st = h.st.map((s, i) => ({ ...s, l: (blocks[i] ?? "").split("\n").map((l) => (SCOTS.has(hid) ? tidy(repair(l)) : mendWords(tidy(repair(l))))) }));
+    applyFixes(h, hid);
     after.push(h.st.map((s) => s.l.join("\n")).join("\n\n"));
   }
+
+/** Hand corrections (scripts/lib/hymn-fixes.mjs), then drop lines and stanzas left empty. */
+function applyFixes(h, hid) {
+  const fix = HYMN_FIXES[hid];
+  if (fix) {
+    for (const [from, to] of fix.r ?? []) {
+      if (from.startsWith("=")) {
+        const where = h.st.flatMap((s, si) => s.l.map((l, li) => [si, li, l])).filter(([, , l]) => l === from.slice(1));
+        if (where.length === 1) h.st[where[0][0]].l[where[0][1]] = to ?? "";
+        else console.warn(`hymn fix ${hid}: line "${from.slice(1)}" found ${where.length} times`);
+        continue;
+      }
+      const where = h.st.flatMap((s, si) => s.l.map((l, li) => [si, li, l])).filter(([, , l]) => l.includes(from));
+      const text = h.st.map((s) => s.l.join("\n")).join("\n\n");
+      if (to === null) {
+        if (where.length !== 1) { console.warn(`hymn fix ${hid}: line "${from}" found ${where.length} times`); continue; }
+        h.st[where[0][0]].l[where[0][1]] = "";
+      } else if (text.split(from).length === 2) {
+        const si = h.st.findIndex((s) => s.l.join("\n").includes(from));
+        // A "\n\n" in the fix splits two stanzas the scan ran together.
+        const parts = h.st[si].l.join("\n").replace(from, () => to).split("\n\n");
+        h.st.splice(si, 1, ...parts.map((p, k) => ({ ...h.st[si], ...(k ? { cho: undefined } : {}), l: p.split("\n") })));
+        if (parts.length > 1 && h.st.every((s) => s.n || s.cho)) { let n = 0; for (const s of h.st) if (!s.cho) s.n = ++n; }
+      } else console.warn(`hymn fix ${hid}: "${from}" found ${text.split(from).length - 1} times`);
+    }
+    if (fix.a !== undefined) h.author = fix.a || undefined;
+  }
+  h.st = h.st.map((s) => ({ ...s, l: s.l.map((l) => headNoise(l).replace(/([a-z])\. (?=[a-z])/g, "$1, ")).filter((l) => l.trim()) })).filter((s) => s.l.length);
+}
+for (const id of Object.keys(HYMN_FIXES)) {
+  const [b, n] = [id.slice(0, id.indexOf("-")), Number(id.slice(id.indexOf("-") + 1))];
+  if (!books.some(({ book, hymns }) => book.id === b && hymns.some((h) => h.n === n))) console.warn(`hymn fix for unknown hymn ${id}`);
+}
 
 function tidy(l) {
   return l
@@ -159,6 +292,12 @@ function tidy(l) {
     .replace(/^\d{1,2}\.?\s*(?=["“'‘’]|[A-Z][a-z’' ])/, "")
     .replace(/^[’'‘]\s+(?=[A-Z])/, "")
     .replace(/(\w[.,!?;:]?)1[*'"]/g, "$1”") // OCR of a closing quotation mark
+    // Classic misreadings in these scans: "1" and "l" for I, "0" for O, "Pll" for I'll.
+    .replace(/(^|[\s,;:!?“"‘(])[1l](?=\s+[a-z])/g, "$1I")
+    .replace(/(^|[\s“"‘(])0(?=[\s,!])/g, "$1O")
+    .replace(/\bPll\b/g, "I'll")
+    .replace(/\blam\b/g, "I am")
+    .replace(/(^|\s)[*•■»«^~\\/<>%©®]+(?=\s|$)/g, "$1") // marks standing alone
     .replace(/(\w)\s+'\s?s\b/g, "$1's")
     .replace(/' ' /g, "“")
     .replace(/\s+([,;:.!?])/g, "$1")

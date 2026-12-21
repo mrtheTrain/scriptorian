@@ -45,7 +45,7 @@ export function splitLds(text) {
   // Hymns run until the index of first lines.
   let end = all.findIndex((l) => /^INDEX\b.*FIRST/i.test(l));
   if (end < 0) end = all.length;
-  const isPsalmody = (l) => /^P[sa]a?[lI1]m[oa]dy\b/i.test(l) || /^Psal/i.test(l);
+  const isPsalmody = (l) => /^\W{0,3}P[sa]a?[lI1]m[oa]dy\b/i.test(l) || /^\W{0,3}Psal/i.test(l) || /\blmody\s+No\b/i.test(l);
   const headingNum = (l) => {
     const m = l.match(/^\W{0,3}H\s?[YVX¥]\s?M\s?N\W{0,3}([0-9OIlSB]{1,3})\b/i);
     return m ? Number(m[1].replace(/O/g, "0").replace(/[Il]/g, "1").replace(/S/g, "5").replace(/B/g, "8")) : null;
@@ -300,11 +300,11 @@ export function toStanzas(lines, layout, known = () => true) {
     // The author closes the hymn, sometimes followed by a speck or two the noise filter kept.
     for (let back = 1; back <= 3 && back < body.length; back++) {
       const at = body.length - back;
-      const line = body[at].replace(/^[_\-–—|'‘.,\s]+/, "").replace(/\s*\.(?:\s*\.)+$/, ".");
+      const line = scrub(cleanLine(body[at]), known, false).line.replace(/^[_\-–—|'‘.,\s]+/, "").replace(/\s*\.(?:\s*\.)+$/, ".");
       const prevEnds = /[.!?;,]\W*$/.test(body[at - 1] ?? "");
       const surname = /^[A-Z][a-z]{3,}\.$/.test(line) && prevEnds && !known(line.slice(0, -1).toLowerCase()); // "Kirkham."
       if (isAuthorLine(line) || surname) {
-        if (body.slice(at + 1).every((l) => l.split(/\s+/).length <= 3)) {
+        if (body.slice(at + 1).every((l) => l.split(/\s+/).length <= 3 || !scrub(cleanLine(l), known).line)) {
           author = line.replace(/[.,]+$/, "");
           body.splice(at);
         }
@@ -395,14 +395,16 @@ export function joinLines(printed, known) {
   }
   const out = [];
   for (let l of lines) {
-    l = cleanLine(l);
+    // After a word broken at a line end, what follows finishes it ("trust-" / "ing Him"): keep its start.
+    const scrubbed = scrub(cleanLine(l), known, !/-$/.test(out[out.length - 1] ?? ""));
+    l = scrubbed.line;
     if (!l) continue;
     // A stray lone fragment ("fant") the noise filter let through.
     if (!/\s/.test(l) && /^[a-z]+$/.test(l) && !known(l)) continue;
     const prev = out[out.length - 1];
     // "Lord," alone under "How firm a foundation, ye Saints of the": a line's last word set below it.
     const shortTail = prev && !/[,;:.!?—–\-'’”"]$/.test(prev) && l.split(/\s+/).length <= 2 && /[,;:.!?]$/.test(l);
-    const continues = out.length && (/^[a-z]/.test(l) || /^[,;:.!?)]/.test(l) || /-$/.test(prev) || shortTail);
+    const continues = out.length && (/-$/.test(prev) || (!scrubbed.fresh && (/^[a-z]/.test(l) || /^[,;:.!?)]/.test(l) || shortTail)));
     if (continues) out[out.length - 1] = attach(out[out.length - 1], l, known);
     else out.push(l);
   }
@@ -423,6 +425,56 @@ function attach(head, tail, known) {
     }
   }
   return `${head} ${tail}`.replace(/\s+/g, " ");
+}
+
+// Short words that may open a line of verse ("O Lord", "Lo, the mighty God").
+const OPENERS = new Set(["a", "i", "o", "oh", "lo", "ah", "ye", "we", "he", "my", "no", "so", "to", "be", "in", "on", "as", "at", "by", "if", "is", "it", "go", "up", "us", "an", "do", "me", "the", "and", "for", "but", "how", "who", "his", "her", "our", "all", "let", "now", "yet", "nor", "not", "thy", "thou", "may", "see", "far", "one", "why", "are", "was", "has", "had", "too", "see", "sin", "joy", "god", "lord"]);
+
+/** An OCR speck rather than a word: digits, marks, or a short string the build doesn't know. */
+function isSpeck(tok, known) {
+  if (!/[A-Za-z]/.test(tok)) return true; // "4", "©", "2°", "3;", "/"
+  const w = tok.replace(/[^A-Za-z'’]/g, "");
+  if (/^[b-hj-np-zB-HJ-NP-Z]$/.test(w)) return true; // a lone letter other than a, I, O
+  if (/\d/.test(tok) && w.length <= 2) return true; // "a5", "8's"
+  if (w.length > 3 || /[’']/.test(w)) return false;
+  const lw = w.toLowerCase();
+  if (OPENERS.has(lw) || lw === "etc") return false;
+  if (/^[a-z]+[A-Z]/.test(w)) return true; // "oO", "dD", "eS": case flips mid-word
+  return !known(lw);
+}
+
+/**
+ * Specks the noise filter let through, at the ends of a line: a misread stanza number before its
+ * first word ("oO We all partake", "4 - The hungry bird", "6) He lives"), a run of specks after its
+ * last ("…from afar, eta", "…above. ol ee"), or a whole line of them ("OM ON hs ee te").
+ * `fresh` says a speck stood where a stanza number goes: the line opens a new line of verse.
+ * @returns {{ line: string, fresh: boolean }}
+ */
+export function scrub(line, known, lead = true) {
+  let toks = line.split(/\s+/).filter(Boolean);
+  if (!toks.length) return { line: "", fresh: false };
+  const words = toks.filter((t) => /[A-Za-z]{2,}/.test(t));
+  const real = words.filter((t) => !isSpeck(t, known));
+  if (words.length >= 2 && real.length * 2 < words.length && real.join("").length < 12) return { line: "", fresh: false };
+  // Leading specks before a capitalized word.
+  let fresh = false;
+  let k = 0;
+  // A capitalized token is kept ("Pak. Pratt" is a garbled author), and a lone capital before a word in
+  // capitals is the hymn's drop initial ("G RACE!", "M AN of sorrows").
+  const strip = (t, next) =>
+    isSpeck(t, known) && (!/^[A-Z]/.test(t) || (/^[A-Z]$/.test(t.replace(/[^A-Za-z]/g, "")) && !/^[A-Z]{2,}/.test(next)));
+  while (lead && k < toks.length - 1 && k < 3 && strip(toks[k], toks[k + 1])) k++;
+  // Before a word in capitals the specks are what is left of a drop initial ("111\" AN of sorrows"):
+  // the opening is mended later against the hymnal's index.
+  if (k > 0 && /^["'‘“(]?[A-Z]/.test(toks[k]) && !/^["'‘“(]?[A-Z]{2,}/.test(toks[k])) {
+    toks = toks.slice(k);
+    fresh = true;
+  }
+  // Trailing specks after a word that ends a phrase, or a run of three or more.
+  let e = toks.length;
+  while (e > 1 && isSpeck(toks[e - 1], known)) e--;
+  if (e < toks.length && (/[.,;:!?'’”"]$/.test(toks[e - 1]) || toks.length - e >= 3 || !/[A-Za-z]/.test(toks.slice(e).join("")))) toks = toks.slice(0, e);
+  return { line: toks.join(" ").replace(/\s+([,;:.!?])/g, "$1").trim(), fresh };
 }
 
 /** Spacing and the OCR's stray marks at line ends. */
