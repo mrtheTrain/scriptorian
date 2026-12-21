@@ -178,6 +178,9 @@ function mendWords(l) {
     .replace(/(^|[\s“"‘(])(?:Tm|Ym|Fm)(?=\s)/g, "$1I'm")
     .replace(/(^|[\s“"‘(])Fve(?=\s)/g, "$1I've")
     .replace(/\btherell\b/g, "there'll")
+    // A contraction the scan split: "we ll", "they ve", "you’ ve"; "ll sing" at a line's start is I'll.
+    .replace(/\b(we|you|they|We|You|They)(?: |[’'] )(ll|ve|re)\b/g, (_, w, c, at, str) => `${w}${str.includes("’") ? "’" : "'"}${c}`)
+    .replace(/^\(?ll (?=[a-z])/, (_, at, str) => (str.includes("’") ? "I’ll " : "I'll "))
     .replace(/(^|\s)01(?=\s)/g, "$1O I")
     .replace(/\b01d\b/g, "Old")
     .replace(/([a-z])[*^$<>»«\\%#~•■]+(?=[\s,.;:!?'’”"]|$)/g, "$1") // marks stuck to a word's end

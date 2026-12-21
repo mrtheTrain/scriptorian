@@ -66,4 +66,18 @@ describe("hymns", () => {
     // The Gospel Hymns speak of Christ far more often than the scriptures as a whole.
     expect(w.books.gh.themes.christ).toBeGreaterThan(3 * w.scripture.themes.christ);
   });
+
+  // OCR misreadings fixed from the other scanned copies (scripts/lib/hymn-fixes.mjs, second pass): keep them fixed.
+  it("keeps the readings the other copies of each hymnal agree on", async () => {
+    const text = async (id: string) => (await loadHymn(id))!.s.map((s) => s.l.join("\n")).join("\n\n");
+    expect(await text("lds-5")).toContain("righteousness are taught");
+    expect(await text("lds-282")).toContain("Stain Illinois, while the earth lauds his fame.");
+    expect(await text("lds-293")).toContain("Shrink not from your duty");
+    expect(await text("gh-109")).toContain("While all the armies of the sky\nConspire to raise the sound.");
+    // The split contractions the scan made ("we ll", "they ve") are rejoined everywhere.
+    const { hymns } = await loadHymnIndex();
+    const all = await Promise.all(hymns.map((h) => text(h[0])));
+    expect(all.filter((t) => /\b(?:we|you|they)(?: |[’'] )(?:ll|ve|re)\b/i.test(t))).toEqual([]);
+  });
 });
+
