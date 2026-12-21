@@ -46,7 +46,7 @@ if (rows.length) {
   line("Word errors", all, `${all.errors} in ${all.words.toLocaleString()} words`);
   for (const kind of ["definition", "etymology"]) {
     const r = errorRate(rows.filter((x) => x.kind === kind));
-    if (r.words) line(`  ${kind}s`, r, `${r.errors} in ${r.words.toLocaleString()} words`);
+    if (r.words) line(kind === "etymology" ? "  etymologies" : "  definitions", r, `${r.errors} in ${r.words.toLocaleString()} words`);
   }
   const clean = share(rows.filter((r) => !r.errors).length, rows.length);
   line("Paragraphs word-perfect", clean, `${clean.hits} of ${clean.n}`);

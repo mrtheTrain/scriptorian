@@ -51,6 +51,10 @@ describe("dictionary accuracy scoring", () => {
     const context = [...filler.slice(-10), ...t("a fowl aspecies of sandpiper with long legs")];
     const hit = locate(wordIndex(scan), context, 10, context.length);
     expect(hit.positions).toContain(scan.indexOf("sandpiper"));
+    // Only our own lines, not the same common words next door.
+    const near = [...filler, ...t("the end of the first entry"), ...t("the state of the art"), ...t("of the next entry the last"), ...filler.map((w) => `${w}x`)];
+    const all = near.slice(280, 330), at = near.indexOf("state") - 1;
+    expect(locate(wordIndex(near), all, at - 280, at - 275).positions).toEqual([0, 1, 2, 3, 4].map((k) => at + k));
     expect(locate(wordIndex(scan), ["nothing", "here"], 0, 2)).toBeNull();
   });
 });

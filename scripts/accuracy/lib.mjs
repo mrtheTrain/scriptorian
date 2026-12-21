@@ -81,7 +81,7 @@ export function wordIndex(words, common = 4000) {
 /**
  * Finds a passage in the scan's words: each word votes for the places it could start, rare words
  * most. `own` is the share of the passage's own words found there. `context` is the passage with its surroundings, `from`/`to` the passage inside it. Returns the
- * positions of the passage's own words (or its estimated place) or null when nothing agrees.
+ * positions of the passage's own words, or null when nothing agrees.
  */
 export function locate({ at: index, words }, context, from, to) {
   const votes = new Map();
@@ -99,19 +99,38 @@ export function locate({ at: index, words }, context, from, to) {
     if (sum > top) { top = sum; best = b; }
   }
   if (best === null) return null;
-  // Now that the place is known, common words count too.
-  const near = (w, i) => {
-    const out = [];
-    for (let p = Math.max(0, (best - 1) * 20 + i); p < (best + 3) * 20 + i; p++) if (words[p] === w) out.push(p);
-    return out;
-  };
-  const agreeing = context.filter((w, i) => near(w, i).length).length;
-  if (agreeing < 4) return null;
-  const start = best * 20 + 20;
+  // Now line the passage and its surroundings up with the scan there, word for word and in order, so a
+  // stray "the" in a neighboring entry can't be taken for ours.
+  const first = Math.max(0, (best - 2) * 20);
+  const at = align(context, words.slice(first, (best + 5) * 20 + context.length));
   const own = [];
+  let same = 0;
   for (let i = from; i < to; i++) {
-    const p = near(context[i], i).sort((a, b) => Math.abs(a - i - start) - Math.abs(b - i - start))[0];
-    if (p !== undefined) own.push(p);
+    if (at[i] === undefined) continue;
+    own.push(first + at[i]);
+    if (words[first + at[i]] === context[i]) same++;
   }
-  return { positions: own.length ? own : [start + from], agreeing: agreeing / context.length, own: own.length / Math.max(1, to - from) };
+  if (!own.length || context.filter((w, i) => at[i] !== undefined && words[first + at[i]] === w).length < Math.min(4, context.length)) return null;
+  return { positions: own, own: same / Math.max(1, to - from) };
+}
+
+/** For each word of a passage, the place it lines up with in a longer text (undefined where it has none). */
+export function align(passage, text) {
+  const cost = [new Float64Array(text.length + 1)];
+  for (let i = 1; i <= passage.length; i++) {
+    const row = new Float64Array(text.length + 1);
+    row[0] = i;
+    for (let j = 1; j <= text.length; j++) {
+      row[j] = Math.min(cost[i - 1][j - 1] + (passage[i - 1] === text[j - 1] ? 0 : 1.2), cost[i - 1][j] + 1, row[j - 1] + 1);
+    }
+    cost.push(row);
+  }
+  const out = Array(passage.length).fill(undefined);
+  let i = passage.length, j = cost[i].indexOf(Math.min(...cost[i]));
+  while (i > 0 && j > 0) {
+    if (cost[i][j] === cost[i - 1][j - 1] + (passage[i - 1] === text[j - 1] ? 0 : 1.2)) out[--i] = --j;
+    else if (cost[i][j] === cost[i - 1][j] + 1) i--;
+    else j--;
+  }
+  return out;
 }

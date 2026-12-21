@@ -32,6 +32,7 @@
   <div id="fields"></div>
   <label class="tick"><input type="checkbox" id="unreadable"> I can't read this on the scan (leave it out)</label>
   <label for="note">Note (optional)</label><input id="note">
+  <div class="row"><button id="reset">Put our text back</button></div>
   <div class="row"><button id="save" class="main">Save and next (Ctrl+Enter)</button><button id="back">Back</button><button id="skip">Skip</button></div>
   <p id="status" role="status"></p>
   <div class="row"><button id="prevPage">‹ Page</button><button id="nextPage">Page ›</button><button id="out">−</button><button id="in">+</button><button id="home">Back to the mark</button></div>
@@ -40,6 +41,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let sure = null; // the text already warned about
 let data, mode = "texts", i = 0, page = 0, zoom = 1.9;
 const item = () => data.sample[mode][i];
 const place = () => (mode === "spots" ? item() : item().scan);
@@ -58,7 +60,7 @@ function show() {
   $("status").textContent = ""; $("status").className = "";
   if (mode === "texts") {
     $("title").textContent = it.key;
-    $("help").textContent = (it.scan && !it.scan.sure ? "The outline is only a guess: the text may be nearby or on another page. " : "") + (it.scan ? "Compare word by word with the outlined place, and change the text to what the page prints. " : "This one wasn't found: turn the pages to find it. ") +
+    $("help").textContent = (it.scan && !it.scan.sure ? "The outline is only a guess: the text may be nearby or on another page. " : "") + (it.scan ? "Below is our text. Find it on the page (the outline shows about where) and fix only the words we got wrong. Don't add lines from above or below it. " : "This one wasn't found: turn the pages to find it. ") +
       "Ignore stress marks, words divided at a line's end, and italics.";
     field("h", "Headword as printed", m?.h ?? it.h);
     field("pos", "Part", m?.pos ?? it.pos);
@@ -69,6 +71,8 @@ function show() {
     $("help").textContent = "Type the first headword that starts at or below the line, going on to the next column or page if there is none. Ignore stress marks.";
     field("h", "Headword as printed", m?.h ?? "");
   }
+  $("reset").parentElement.hidden = mode !== "texts"; $("reset").parentElement.style.display = mode === "texts" ? "" : "none";
+  sure = null;
   $("unreadable").checked = m?.unreadable ?? false;
   $("note").value = m?.note ?? "";
   const list = data.sample[mode];
@@ -106,6 +110,13 @@ async function save() {
   const mark = { id: item().id, h: $("h").value.trim(), unreadable: $("unreadable").checked, note: $("note").value.trim() };
   if (mode === "texts") Object.assign(mark, { text: $("text").value.trim(), pos: $("pos").value.trim(), split: $("split").checked });
   if (!mark.unreadable && !mark.h) return fail("Type the headword first.");
+  if (mode === "texts" && !mark.unreadable && sure !== mark.text) {
+    const count = (s) => s.split(/\s+/).filter(Boolean).length, ours = count(item().text), now = count(mark.text);
+    if (Math.abs(now - ours) > Math.max(3, ours * 0.25)) {
+      sure = mark.text;
+      return fail(`Our text has ${ours} words and yours has ${now}. Did lines from above or below get in, or was some of ours taken out? If the page really prints it so, save again.`);
+    }
+  }
   try {
     const r = await fetch("/mark", { method: "POST", body: JSON.stringify(mark) });
     if (!r.ok) throw new Error(await r.text());
@@ -116,7 +127,8 @@ async function save() {
 function fail(text) { $("status").textContent = text; $("status").className = "bad"; }
 const go = (d) => { i = Math.max(0, Math.min(data.sample[mode].length - 1, i + d)); show(); };
 function open(m) { mode = m; const k = data.sample[m].findIndex((x) => !data.marks[x.id]); i = k < 0 ? 0 : k; show(); }
-$("save").onclick = save; $("back").onclick = () => go(-1); $("skip").onclick = () => go(1);
+$("save").onclick = save; $("reset").onclick = () => { $("text").value = item().text; $("text").focus(); };
+$("back").onclick = () => go(-1); $("skip").onclick = () => go(1);
 $("modeT").onclick = () => open("texts"); $("modeS").onclick = () => open("spots");
 $("prevPage").onclick = () => { page--; turn(); }; $("nextPage").onclick = () => { page++; turn(); };
 $("in").onclick = () => { zoom *= 1.2; draw(true); }; $("out").onclick = () => { zoom = Math.max(0.5, zoom / 1.2); draw(true); };

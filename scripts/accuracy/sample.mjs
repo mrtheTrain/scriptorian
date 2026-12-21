@@ -1,6 +1,7 @@
 // Draws the accuracy test: random paragraphs of the dictionary, each found on its page scan, and random
 // spots on the pages for counting missing entries. Usage: npm run accuracy:sample -- [--name first]
-// [--seed 1828] [--paragraphs 200] [--spots 100] [--ref HEAD]. Never overwrites a sample.
+// [--seed 1828] [--paragraphs 200] [--spots 100] [--ref HEAD]. Never overwrites a sample; --relocate only
+// works out again where its paragraphs stand on the scans, after a change to the matching.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { commit, readDictionary } from "./dict.mjs";
@@ -8,11 +9,14 @@ import { locate, pick, rng, tokens, wordIndex } from "./lib.mjs";
 
 const { values: o } = parseArgs({ options: {
   name: { type: "string", default: "first" }, seed: { type: "string", default: "1828" },
-  paragraphs: { type: "string", default: "200" }, spots: { type: "string", default: "100" }, ref: { type: "string", default: "HEAD" },
+  paragraphs: { type: "string", default: "200" }, spots: { type: "string", default: "100" }, ref: { type: "string", default: "HEAD" }, relocate: { type: "boolean", default: false },
 } });
 if (!/^[\w-]+$/.test(o.name)) throw new Error("--name may have only letters, digits, - and _");
 const OUT = `data/accuracy/${o.name}.sample.json`;
-if (existsSync(OUT)) throw new Error(`${OUT} exists: a sample never changes once drawn. Choose another --name (and --seed).`);
+if (existsSync(OUT) && !o.relocate) throw new Error(`${OUT} exists: a sample never changes once drawn. Choose another --name (and --seed).`);
+
+const old = o.relocate ? JSON.parse(readFileSync(OUT, "utf8")) : null;
+const ref = old?.from ?? o.ref;
 
 // Dictionary pages of each volume, as in scripts/ocr/webster_ocr.py.
 const VOLUMES = [["01", "americandictiona01websrich", 96, 1012], ["02", "americandictiona02websrich", 8, 951]];
@@ -34,7 +38,7 @@ const scans = VOLUMES.map(([vol, item, first, last]) => {
 });
 
 const paragraphs = [];
-for (const [key, entries] of readDictionary(o.ref)) {
+for (const [key, entries] of readDictionary(ref)) {
   entries.forEach((e, entry) => e.p.forEach((text, para) => paragraphs.push({ key, h: e.h, pos: e.pos ?? "", entry, para, text })));
 }
 
@@ -73,6 +77,18 @@ function findOnScan(i) {
     box: [Math.min(...box.map((p) => p[1])), Math.min(...box.map((p) => p[2])), Math.max(...box.map((p) => p[3])), Math.max(...box.map((p) => p[4]))],
     sure: hit.own >= 0.5,
   };
+}
+
+if (old) {
+  const where = new Map(paragraphs.map((p, i) => [`${p.key}/${p.entry}/${p.para}`, i]));
+  for (const t of old.texts) {
+    const i = where.get(`${t.key}/${t.entry}/${t.para}`);
+    if (paragraphs[i]?.text !== t.text) throw new Error(`${t.id} (${t.key}) is not in ${ref}`);
+    t.scan = findOnScan(i);
+  }
+  writeFileSync(OUT, JSON.stringify(old, null, 1) + "\n");
+  console.log(`Placed again: ${old.texts.length}. Only a guess: ${old.texts.filter((t) => !t.scan?.sure).map((t) => t.key).join(", ") || "none"}`);
+  process.exit();
 }
 
 const random = rng(Number(o.seed));
