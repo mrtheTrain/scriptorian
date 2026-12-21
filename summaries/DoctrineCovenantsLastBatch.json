@@ -1,0 +1,255 @@
+{
+"book": "Doctrine and Covenants (Sections 106–138, Official Declarations 1–2)",
+"summary": {
+"text": "The Doctrine and Covenants records revelations given primarily through Joseph Smith, Jun., as the Lord restores his church, priesthood, and the Book of Mormon. Early sections counsel witnesses and scribes, outline church organization, offices, and covenants, and direct the gathering of saints to Ohio and Missouri to build Zion. Later revelations teach the three degrees of glory, the oath and covenant of the priesthood, the Word of Wisdom, and instructions for building temples in Kirtland and Nauvoo, where heavenly messengers restore priesthood keys. Closing sections preserve teachings from prison, revelations on baptism for the dead, eternal marriage, and the spirit world, accounts of Joseph and Hyrum Smith's martyrdom, and two official declarations.",
+"chapters": [1, 13, 17, 20, 27, 37, 42, 57, 76, 84, 89, 95, 107, 109, 110, 121, 124, 128, 132, 135, 137, 138]
+},
+"chapters": [
+{
+"n": 106,
+"s": [
+{ "text": "The Lord calls Warren A. Cowdery to serve as a presiding high priest over the church in Freedom and the regions round about.", "from": 1, "to": 3 },
+{ "text": "The Lord warns of his sudden coming, forgives Warren's sins, and promises grace and exaltation if he remains humble and faithful.", "from": 4, "to": 8 }
+]
+},
+{
+"n": 107,
+"s": [
+{ "text": "The Lord explains the Melchizedek and Aaronic priesthoods, the First Presidency, the Twelve Apostles, the Seventy, and the duties of bishops, high priests, elders, priests, teachers, and deacons.", "from": 1, "to": 38 },
+{ "text": "The record traces priesthood ordinations from Adam to Enoch, Noah, and Methuselah, and outlines the duties of presidents of the high priesthood and quorums.", "from": 39, "to": 100 }
+]
+},
+{
+"n": 108,
+"s": [
+{ "text": "The Lord tells Lyman Sherman that his sins are forgiven because he has obeyed the Lord's voice in coming to inquire of his duty.", "from": 1, "to": 3 },
+{ "text": "The Lord tells Lyman to wait patiently for a solemn assembly, strengthen his brethren, and receive the promised blessing.", "from": 4, "to": 8 }
+]
+},
+{
+"n": 109,
+"s": [
+{ "text": "In a dedicatory prayer, the saints thank God for the completed house built by commandment and ask him to accept it and let his glory rest upon it.", "from": 1, "to": 28 },
+{ "text": "The prayer pleads for protection from enemies, the scattering of Zion's oppressors, and the gathering of Israel and all nations into the church.", "from": 29, "to": 80 }
+]
+},
+{
+"n": 110,
+"s": [
+{ "text": "The veil is taken from their minds, and the Lord appears standing upon the breastwork of the pulpit, accepting the house and promising his endowment.", "from": 1, "to": 10 },
+{ "text": "Afterward, Moses commits the keys of the gathering of Israel, Elias commits the dispensation of the gospel of Abraham, and Elijah commits the keys of turning hearts before the great day.", "from": 11, "to": 16 }
+]
+},
+{
+"n": 111,
+"s": [
+{ "text": "The Lord tells the brethren not to fear concerning their debts, promising treasure in Salem and souls waiting to be gathered.", "from": 1, "to": 5 },
+{ "text": "The Lord instructs them to inquire diligently about the city's inhabitants and promises to order all things for their good.", "from": 6, "to": 11 }
+]
+},
+{
+"n": 112,
+"s": [
+{ "text": "The Lord commends Thomas B. Marsh's humility and calls him to preside over the Twelve Apostles and send them to every nation.", "from": 1, "to": 15 },
+{ "text": "The Lord declares that the First Presidency holds the keys of the kingdom and warns the Twelve not to rebel or exalt themselves.", "from": 16, "to": 34 }
+]
+},
+{
+"n": 113,
+"s": [
+{ "text": "Answering questions on Isaiah, the Lord identifies the Stem of Jesse as Christ and the rod and root of Jesse as servants holding priesthood keys to gather his people.", "from": 1, "to": 6 },
+{ "text": "Asked by Elias Higbee about Zion putting on her strength, the Lord explains it refers to those called in the last days holding priesthood authority.", "from": 7, "to": 10 }
+]
+},
+{
+"n": 114,
+"s": [
+{ "text": "The Lord instructs David W. Patten to settle his business as soon as he can so he may go on a mission next spring with the Twelve.", "from": 1, "to": 1 },
+{ "text": "The Lord states that those who are unfaithful will have their bishopric taken and given to another.", "from": 2, "to": 2 }
+]
+},
+{
+"n": 115,
+"s": [
+{ "text": "The Lord addresses Joseph Smith, Jun., Sidney Rigdon, Hyrum Smith, and the church, naming it The Church of Jesus Christ of Latter-day Saints.", "from": 1, "to": 6 },
+{ "text": "The Lord commands them to build up Far West, lay the foundation of a house of the Lord, and refrain from going into debt.", "from": 7, "to": 19 }
+]
+},
+{
+"n": 116,
+"s": [
+{ "text": "The Lord names Spring Hill in Daviess County, Missouri, Adam-ondi-Ahman.", "from": 1, "to": 1 },
+{ "text": "The Lord declares it is the place where Adam will come to visit his people, as spoken by Daniel the prophet.", "from": 1, "to": 1 }
+]
+},
+{
+"n": 117,
+"s": [
+{ "text": "The Lord commands William Marks and Newel K. Whitney to settle their affairs in Kirtland and move quickly to Missouri.", "from": 1, "to": 11 },
+{ "text": "The Lord instructs Oliver Granger to contend for the redemption of the First Presidency, promising his name will be held in sacred remembrance.", "from": 12, "to": 16 }
+]
+},
+{
+"n": 118,
+"s": [
+{ "text": "The Lord commands the Twelve Apostles to depart from Far West on April 26 next from the building site of his house to cross the great waters.", "from": 1, "to": 5 },
+{ "text": "The Lord calls John Taylor, John E. Page, Wilford Woodruff, and Willard Richards to fill the vacancies in the Twelve.", "from": 6, "to": 6 }
+]
+},
+{
+"n": 119,
+"s": [
+{ "text": "The Lord requires his people to give all their surplus property to the bishop in Zion for building his house and paying debts.", "from": 1, "to": 3 },
+{ "text": "Afterward, the Lord commands them to pay one-tenth of all their interest annually as a standing law forever.", "from": 4, "to": 7 }
+]
+},
+{
+"n": 120,
+"s": [
+{ "text": "The Lord declares that the tithing collected under the standing law shall be disposed of by a council.", "from": 1, "to": 1 },
+{ "text": "This council consists of the First Presidency, the bishop and his council, and the high council, guided by the Lord's voice.", "from": 1, "to": 1 }
+]
+},
+{
+"n": 121,
+"s": [
+{ "text": "In prison, Joseph Smith, Jun., asks God how long the saints will suffer oppression, and the Lord comforts him that his trials will last but a small moment.", "from": 1, "to": 10 },
+{ "text": "The Lord promises judgment upon those who falsely accuse the saints, and teaches that priesthood power works only through persuasion, long-suffering, gentleness, meekness, and unfeigned love.", "from": 11, "to": 46 }
+]
+},
+{
+"n": 122,
+"s": [
+{ "text": "The Lord tells Joseph Smith, Jun., that the ends of the earth will inquire after his name, though fools will deride him.", "from": 1, "to": 4 },
+{ "text": "Listing extreme trials Joseph might face, the Lord declares that all these things will give him experience and be for his good, reminding him that the Son of Man descended below them all.", "from": 5, "to": 9 }
+]
+},
+{
+"n": 123,
+"s": [
+{ "text": "Writing from prison, Joseph Smith, Jun., urges the saints to gather and record every account of their persecution, losses, and murders in Missouri.", "from": 1, "to": 6 },
+{ "text": "He calls it an imperative duty to bring hidden wrongs to light, urging the saints to cheerfully do all in their power and stand still to see God's salvation.", "from": 7, "to": 17 }
+]
+},
+{
+"n": 124,
+"s": [
+{ "text": "The Lord commands Joseph Smith, Jun., to proclaim the gospel to kings and rulers, instructs the saints to build the Nauvoo House for travelers, and commands them to build a temple in Nauvoo.", "from": 1, "to": 55 },
+{ "text": "The Lord accepts Hyrum Smith as patriarch and counselor, releases William Law and others with counsel, and names the presiding officers of the church, stakes, and quorums.", "from": 56, "to": 145 }
+]
+},
+{
+"n": 125,
+"s": [
+{ "text": "Answering concerning the saints in the territory of Iowa, the Lord instructs them to gather into places he appoints.", "from": 1, "to": 2 },
+{ "text": "The Lord tells them to build up cities and especially a city across the river from Nauvoo called Zarahemla.", "from": 3, "to": 4 }
+]
+},
+{
+"n": 126,
+"s": [
+{ "text": "The Lord commends Brigham Young for his past labors and tells him it is no longer required of him to leave his family.", "from": 1, "to": 2 },
+{ "text": "The Lord commands Brigham to take special care of his family from this time henceforth.", "from": 3, "to": 3 }
+]
+},
+{
+"n": 127,
+"s": [
+{ "text": "Hiding from enemies, Joseph Smith, Jun., writes to the saints instructing them to keep careful, witnessed records of every baptism for the dead.", "from": 1, "to": 8 },
+{ "text": "He promises to write more soon and testifies that the Lord's work will triumph.", "from": 9, "to": 12 }
+]
+},
+{
+"n": 128,
+"s": [
+{ "text": "Joseph Smith, Jun., explains why baptismal fonts are placed below the ground and how recorders must record baptisms for the dead in a general church book.", "from": 1, "to": 14 },
+{ "text": "He teaches that the living and the dead cannot be made perfect without each other, calling for a welding link and rejoicing in the restoration of priesthood keys.", "from": 15, "to": 25 }
+]
+},
+{
+"n": 129,
+"s": [
+{ "text": "Joseph Smith explains that angels are resurrected beings with bodies of flesh and bones, while spirits of just men made perfect are not resurrected.", "from": 1, "to": 3 },
+{ "text": "He gives three keys to distinguish messengers by asking to shake hands: an angel's hand can be felt, a spirit of a just man will not move, and the devil's hand cannot be felt.", "from": 4, "to": 9 }
+]
+},
+{
+"n": 130,
+"s": [
+{ "text": "Joseph Smith teaches that the Father and the Son have bodies of flesh and bones while the Holy Ghost is a personage of Spirit, and that knowledge gained here rises with us.", "from": 1, "to": 19 },
+{ "text": "He states that every blessing from God comes by obedience to the law upon which it is predicated.", "from": 20, "to": 23 }
+]
+},
+{
+"n": 131,
+"s": [
+{ "text": "Joseph Smith teaches that entering the highest degree of celestial glory requires entering the new and everlasting covenant of marriage.", "from": 1, "to": 4 },
+{ "text": "He explains that a person cannot be saved in ignorance and that all spirit is matter, only more fine or pure.", "from": 5, "to": 8 }
+]
+},
+{
+"n": 132,
+"s": [
+{ "text": "Answering Joseph Smith's question about ancient patriarchs having multiple wives, the Lord explains the new and everlasting covenant of marriage, promising eternal exaltation to those sealed by priesthood authority.", "from": 1, "to": 33 },
+{ "text": "The Lord explains that Abraham, Isaac, Jacob, Moses, and David received multiple wives by his command, gives laws governing plural marriage, and counsels Emma Smith to forgive Joseph and abide in his law.", "from": 34, "to": 66 }
+]
+},
+{
+"n": 133,
+"s": [
+{ "text": "The Lord commands his people to go out from Babylon and gather to Zion before the wicked are destroyed.", "from": 1, "to": 16 },
+{ "text": "He foretells the continents reuniting, the ten tribes returning from the north, and Christ appearing in red apparel to judge the nations and reign with his saints.", "from": 17, "to": 74 }
+]
+},
+{
+"n": 134,
+"s": [
+{ "text": "This declaration states that governments are instituted by God to protect life, property, and free exercise of conscience, and that all citizens should obey just laws.", "from": 1, "to": 8 },
+{ "text": "It affirms that religious societies may discipline members only within their own fellowship and should not interfere with bondservants contrary to their masters' wishes.", "from": 9, "to": 12 }
+]
+},
+{
+"n": 135,
+"s": [
+{ "text": "The record announces the martyrdom of Joseph Smith and Hyrum Smith in Carthage jail on June 27, 1844, noting John Taylor was wounded and Willard Richards unharmed.", "from": 1, "to": 2 },
+{ "text": "It praises Joseph Smith for bringing forth the Book of Mormon and sealing his testimony with his blood alongside Hyrum.", "from": 3, "to": 7 }
+]
+},
+{
+"n": 136,
+"s": [
+{ "text": "At the Camp of Israel, the Lord instructs Brigham Young to organize the saints into companies with captains of hundreds, fifties, and tens to journey westward.", "from": 1, "to": 16 },
+{ "text": "The Lord commands the companies to avoid contention, keep promises, care for the poor, and remember how Joseph Smith sealed his testimony with his blood.", "from": 17, "to": 42 }
+]
+},
+{
+"n": 137,
+"s": [
+{ "text": "In vision, Joseph Smith sees the celestial kingdom's gate and streets of gold, the Father and the Son on their throne, Adam, Abraham, his parents, and his brother Alvin.", "from": 1, "to": 6 },
+{ "text": "The Lord declares that all who died without knowing the gospel—who would have received it—and all little children who die before accountability are heirs of the celestial kingdom.", "from": 7, "to": 10 }
+]
+},
+{
+"n": 138,
+"s": [
+{ "text": "On October 3, 1918, while pondering Peter's writings on Christ's atonement, the narrator sees in vision the righteous dead gathered in the spirit world.", "from": 1, "to": 24 },
+{ "text": "He learns that Christ did not personally visit the wicked in prison, but organized righteous spirits—including Adam, Eve, Noah, Abraham, and prophets—to preach the gospel to them.", "from": 25, "to": 50 },
+{ "text": "He sees Joseph Smith, Hyrum Smith, Brigham Young, John Taylor, and Wilford Woodruff continuing that work among the spirits while temples on earth redeem the dead.", "from": 51, "to": 60 }
+]
+},
+{
+"n": "Official Declaration 1",
+"s": [
+{ "text": "President Wilford Woodruff declares that the church is no longer teaching or permitting plural marriage, in accordance with United States laws.", "from": 1, "to": 1 },
+{ "text": "Speaking at general conference, he explains that the Lord showed him in vision the loss of temples and ordinances if the practice continued, and the saints sustain the manifesto.", "from": 1, "to": 1 }
+]
+},
+{
+"n": "Official Declaration 2",
+"s": [
+{ "text": "The First Presidency announces that after long prayer and pleading in the temple, the Lord has confirmed by revelation that the promised day has come.", "from": 1, "to": 1 },
+{ "text": "All worthy male members of the church may now be ordained to the priesthood without regard for race or color, and conference members sustain the revelation.", "from": 1, "to": 1 }
+]
+}
+]
+}
