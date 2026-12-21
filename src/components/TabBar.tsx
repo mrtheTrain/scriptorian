@@ -20,7 +20,7 @@ export default function TabBar() {
   const tabs: Tab[] = [
     { ...read, label: "Read", icon: BookOpen },
     { to: exploreTarget(pathname, search), label: "Explore", icon: Compass, active: pathname.startsWith("/explore") || pathname.startsWith("/word") },
-    { to: "/insights", label: "Insights", icon: Lightbulb, active: pathname.startsWith("/insights") || pathname.startsWith("/names") },
+    { to: "/insights", label: "Insights", icon: Lightbulb, active: pathname.startsWith("/insights") || pathname.startsWith("/names") || pathname.startsWith("/hymns") },
     { to: "/dictionary", label: "Dictionary", icon: BookA, active: pathname.startsWith("/dictionary") },
   ];
   if (available) tabs.push({ to: "/settings", label: "Me", icon: UserRound, active: pathname === "/settings" || pathname === "/my-questions" || pathname === "/plans" });

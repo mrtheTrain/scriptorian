@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ChevronRight, Map as MapIcon, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { ChevronRight, Map as MapIcon, Music, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { CircleHelp, Coins, Compass, Fingerprint, FlipHorizontal2, Gem, Hash, Hourglass, Leaf, MessageSquareQuote, MessagesSquare, Network, PenLine, Quote, Scale, ScrollText, Signpost, Sparkles, Sprout, TrendingUp, Users } from "lucide-react";
 import { useAuth } from "../../lib/auth";
 import { getLastRead } from "../../lib/daily";
@@ -15,6 +15,7 @@ const SECTIONS: { title: string; cards: Card[] }[] = [
       { to: "/insights/timeline", icon: Hourglass, title: "Book of Mormon timeline", text: "Every verse that tells the year, on one line from Lehi leaving Jerusalem to Moroni's farewell." },
       { to: "/insights/conversations", icon: MessagesSquare, title: "Conversations", text: "Who speaks most, and who speaks to whom: the Lord and Moses, Alma and Zeezrom, Jesus and his disciples." },
       { to: "/insights/narrators", icon: PenLine, title: "Narrators", text: "“I, Nephi”, “I, Mormon”, “I John”: the voices who name themselves, book by book." },
+      { to: "/hymns", icon: Music, title: "Hymns", text: "Hymns from old hymnals, each beside the verses it quotes, echoes or comes close to in meaning." },
       { to: "/insights/quotations", icon: Quote, title: "Shared passages", text: "Where one book quotes another at length: Isaiah in Nephi, Malachi in 3 Nephi, the Gospels side by side." },
     ],
   },

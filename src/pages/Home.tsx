@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, type LucideIcon } from "lucide-react";
+import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, Music, type LucideIcon } from "lucide-react";
 import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { useAuth } from "../lib/auth";
 import { dayChapters, planStatus, scopeChapters, scopeTitle, stepLabel, streak, usePlans } from "../lib/plans";
@@ -136,7 +136,7 @@ export default function Home() {
         </section>
       )}
 
-      <section className="grid gap-3 sm:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-2">
         <Card to="/explore" title="Explore" icon={Compass}>
           Word clouds and word counts for any book or chapter.
         </Card>
@@ -146,12 +146,14 @@ export default function Home() {
         <Card to="/dictionary" title="1828 Dictionary" icon={BookA}>
           What words meant in Joseph Smith's day.
         </Card>
-        <p className="text-sm text-stone-600 sm:col-span-3 dark:text-stone-400">
+        <Card to="/hymns" title="Hymns" icon={Music}>
+          Old hymns beside the verses they quote or draw on.
+        </Card>
+        <p className="text-sm text-stone-600 sm:col-span-2 dark:text-stone-400">
           A few places to start:{" "}
           {[
             ["/insights/money", "Money in scripture"],
             ["/names", "People & places"],
-            ["/hymns", "Hymns and the verses they draw on"],
             ["/insights/timeline", "Book of Mormon timeline"],
           ].map(([to, label], i) => (
             <span key={to}>
