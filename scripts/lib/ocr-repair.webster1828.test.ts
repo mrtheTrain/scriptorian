@@ -352,3 +352,59 @@ describe("FARTHING, MITE, PENNY, SYNAGOGUE", () => {
     expect(senseNumbers(mi.mite[0])).toEqual([1, 2, 3, 4]);
   });
 });
+
+// Recurring misreadings of fixed printed text (mapping of Dec 20, 2026).
+describe("fixed printed text", () => {
+  it("restores authority and citation abbreviations", () => {
+    expect(repair("Cyc. Encye.")).toBe("Cyc. Encyc.");
+    expect(repair("Of sand. Encyce. Eneye. Cye.")).toBe("Of sand. Encyc. Encyc. Cyc.");
+    expect(repair("Light; inconstant. Proy. xii.")).toBe("Light; inconstant. Prov. xii.");
+    expect(repair("mentioned Rey. xvi.")).toBe("mentioned Rev. xvi.");
+    expect(repair("A part of worship. Ibm.")).toBe("A part of worship. Ibid.");
+  });
+  it("leaves Isaiah, a misread Gen., and Spanish rey alone", () => {
+    expect(repair("Cry aloud. Isa. lviii.")).toBe("Cry aloud. Isa. lviii.");
+    expect(repair("in the firmament. Ibm. i. 14.")).toBe("in the firmament. Ibm. i. 14.");
+    expect(repair("[Sp. rey, a king.] A king.")).toBe("[Sp. rey, a king.] A king.");
+  });
+  it("restores Webster's bracket notes", () => {
+    expect(repair("Together. [.Vot in use.]")).toBe("Together. [Not in use.]");
+    expect(repair("To abjure. [Vol used.] Kames.")).toBe("To abjure. [Not used.] Kames.");
+    expect(repair("To differ. [ot in use.]")).toBe("To differ. [Not in use.]");
+    expect(repair("Contention. [Lattle used.]")).toBe("Contention. [Little used.]");
+    expect(repair("Abdication. ([Luattle used.]")).toBe("Abdication. [Little used.]");
+    expect(repair("Rash. [Rarely used.] [Not now used.] [Little used.]")).toBe("Rash. [Rarely used.] [Not now used.] [Little used.]");
+    expect(repair("[F'r. valable; from value.] Precious.")).toBe("[Fr. valable; from value.] Precious.");
+  });
+  it("reads 'from', but not a Welsh or Dutch etymon", () => {
+    expect(repair("[L. victum, trom vivo, to live.] A being.")).toContain("from vivo");
+    expect(repair("freed fron foul air")).toBe("freed from foul air");
+    expect(repair("[W. trom, heavy.] Dull.")).toBe("[W. trom, heavy.] Dull.");
+  });
+  it("splits short words run together, guarding etymons in brackets", () => {
+    expect(repair("Ina general sense, youth. Itis ofa kind witha shade.")).toBe("In a general sense, youth. It is of a kind with a shade.");
+    expect(repair("Asmall vessel, as the house.")).toBe("A small vessel, as the house.");
+    expect(repair("Apiece.")).toBe("Apiece.");
+    expect(repair("[Sax. is, isa; G. eis.] Water frozen.")).toBe("[Sax. is, isa; G. eis.] Water frozen.");
+    expect(repair("[In this sense, itis usually intransitive.]")).toBe("[In this sense, it is usually intransitive.]");
+  });
+  it("rejoins -tion split off at a line break", () => {
+    expect(repair("in the connec tion, or with action")).toBe("in the connection, or with action");
+    expect(repair("a decision. tion of it")).toBe("a decision. tion of it");
+  });
+});
+
+// The examples of the Dec 20, 2026 mapping, as shipped.
+describe("fixed printed text in the shipped entries", () => {
+  it("reads the printed abbreviations, notes and short words", () => {
+    const t = (f: string, k: string) => textOf(load(`${f}.json`)[k] ?? []);
+    expect(t("yo", "youth")).toContain("In a general sense");
+    expect(t("ye", "year")).toContain("Cyc. Encyc.");
+    expect(t("yi", "yiere")).toContain("[Not in use.]");
+    expect(t("wr", "wrangle")).toContain("[Little used.]");
+    expect(t("wi", "wight")).toContain("from vivo");
+    expect(t("va", "valuable")).toContain("[Fr. valable");
+    expect(t("wa", "wages")).toContain("that which is given");
+    expect(t("ic", "ice")).toContain("Sax. is, isa;");
+  });
+});

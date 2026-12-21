@@ -756,6 +756,7 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
   }
 
   const multiMemo = new Map();
+  const LANG_ANY = /\b(?:Sax|L|Lat|Gr|Fr|D|G|Sw|Dan|Russ|It|Sp|Port|Arm|Heb|W|Ir|Qu|Goth|Eng|Ar|Ch|Syr|Pers|Teut|Ice|Norm|Sans|Corn|Scot|Old)\./;
   const LANG_BEFORE = /\b(?:Sax|L|Lat|Gr|Fr|D|G|Sw|Dan|Russ|It|Sp|Port|Arm|Heb|W|Ir|Qu|Goth|Eng|Ar|Ch|Syr|Pers|Teut|Ice|Norm|Sans|Corn|Arm|Scot|Old)\.\s*$/;
 
   function repairSegment(seg, headwordKey = null) {
@@ -847,14 +848,89 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     });
   }
 
+  /**
+   * Recurring misreadings of text the page prints the same way every time: authority and citation
+   * abbreviations ("Encye." for "Encyc.", "Proy. xv." for "Prov. xv."), Webster's bracket notes
+   * ("[.Vot in use.]", "[Lattle used.]") and a few short words ("trom", "whicl"). Runs on the whole
+   * paragraph, brackets included, since the notes and "[F'r." live inside brackets.
+   */
+  function fixedText(text) {
+    const sub = (re, fn) => {
+      text = text.replace(re, (...a) => {
+        const out = fn(...a);
+        if (out !== a[0]) noteFix(a[0], out);
+        return out;
+      });
+    };
+    // Encyc. (Encyclopedia) and Cyc.: "Encye.", "Encyce.", "Eneye.", "Enceyc.", "Cye.".
+    sub(/\bE[nm](?=[ceyo]*y)[ceyo]{2,5}\./g, () => "Encyc.");
+    sub(/\bCye\./g, () => "Cyc.");
+    // [Not in use.], [Not used.], [Not now used.], [Little used.] with the first word misread
+    // ("[.Vot used.]", "[Vol in use.]", "[ot in use.]", "[Zattle used.]"), a "(" sometimes read for
+    // the "[" or left before it.
+    sub(/(?:\(\[\(?|\[\(?|\()([^\s[\]()]{1,8}) (in use|used|now used|much used)\.?[\])]/g, (m, word, rest) => {
+      const w = word.replace(/[.,/'(^>]/g, "");
+      let fixed = null;
+      if (w.length >= 1 && w.length <= 4 && /^[NVWMJjAY]{0,2}[ob)0ei]?[tlib]{0,2}$/.test(w)) fixed = "Not";
+      else if (rest === "used" && /^[LZTUlJ][A-Za-z]{4,6}$/.test(w) && /[tli]{3}/i.test(w) && /le?$/.test(w)) fixed = "Little";
+      if (!fixed || (fixed === word && m.startsWith("[") && m.endsWith("]"))) return m;
+      return `[${fixed} ${rest}.]`;
+    });
+    sub(/\[F'r\./g, () => "[Fr.");
+    sub(/\bwhicl\b/g, () => "which");
+    // "from", but not a word right after its language ("W. fron") or a word piece ("saf- fron,").
+    sub(/\b(trom|fron)(?= [A-Za-z(])/g, (m, w, offset, whole) => (LANG_BEFORE.test(whole.slice(Math.max(0, offset - 12), offset)) ? m : "from"));
+    // Ibid., unless a chapter follows ("Ibm. i. 14" is a misread "Gen.").
+    sub(/\bIbm\.(?!\s+[ivxlcIVXLC]+[.,\s])/g, () => "Ibid.");
+    // Proverbs and Revelation, before a chapter or at the end ("Sp. rey" is lowercase).
+    sub(/\b(Proy|Rey)\.(?=\s+[ivxlcIVXLC]+\b|\s*$)/g, (m, w) => (w === "Proy" ? "Prov." : "Rev."));
+    return tionSplits(text);
+  }
+
+  /** "-tion" split off its word at a line break: "posi tion", "satisfac- | tion", "por: tion". */
+  function tionSplits(text) {
+    return text.replace(/(?<![A-Za-z«^])([A-Za-z]?[a-z]{2,})[.:~-]{0,2}(?: \|)? tion\b/g, (m, a) => {
+      if (!isWord((a + "tion").toLowerCase())) return m;
+      noteFix(m, a + "tion");
+      return a + "tion";
+    });
+  }
+
+  // Short words run together, the space lost: "Itis", "ofa", "inthe", "Asmall". "Isa." is
+  // Isaiah and "Apiece" a word, so neither is here. In brackets ("ina", "isa", "ofa", "asin" can
+  // be foreign forms or pieces), only after an English word.
+  const FUSED = {
+    Itis: "It is", itis: "it is", ofthe: "of the", inthe: "in the", tothe: "to the", asthe: "as the",
+    witha: "with a", froma: "from a", asmall: "a small", notin: "not in",
+    ofa: "of a", Ofa: "Of a", ina: "in a", isa: "is a", asin: "as in",
+  };
+  const FUSED_SHORT = new Set(["ofa", "Ofa", "ina", "isa", "asin"]);
+  const A_FUSED = ["small", "species", "state", "kind", "name", "term", "large", "bird", "person", "place", "sort", "plant", "speaker"];
+  const fusedRe = new RegExp(String.raw`\b(?:${Object.keys(FUSED).join("|")}|Ina(?= [a-z])|A(?:${A_FUSED.join("|")}))\b`, "g");
+  function fusedWords(seg, bracket) {
+    return seg.replace(fusedRe, (tok, offset, whole) => {
+      if (bracket) {
+        // Not in a clause that cites a language ("Sax. is, isa; G. eis"): there it is an etymon.
+        const clause = whole.slice(0, offset).split(/[;:[\]]/).pop();
+        if (LANG_ANY.test(clause)) return tok;
+        const prev = clause.match(/([A-Za-z]{2,})\s+$/);
+        const next = whole.slice(offset + tok.length).match(/^ ([a-z]+)/);
+        if (FUSED_SHORT.has(tok) && !(prev && isWord(prev[1].toLowerCase()) && next && isWord(next[1]))) return tok;
+      }
+      const out = FUSED[tok] ?? (tok === "Ina" ? "In a" : "A " + tok.slice(1));
+      noteFix(tok, out);
+      return out;
+    });
+  }
+
   const SHAK_VARIANTS = ["Shah", "Shale", "Shali", "Shok"];
   const KNOWN_AUTHORITIES = ["Dryden", "Milton", "Pope", "Locke", "Bailey", "Spenser", "Boyle"];
 
   /** Repair a paragraph. Bracketed text is left as is. */
   function repair(text, headwordKey = null) {
-    text = bracketP(text);
+    text = fixedText(bracketP(text));
     const segs = segmentsOf(text);
-    const parts = segs.map((seg) => (seg.bracket ? bracketEnglish(seg.text) : repairSegment(seg.text, headwordKey)));
+    const parts = segs.map((seg) => (seg.bracket ? bracketEnglish(fusedWords(seg.text, true)) : repairSegment(fusedWords(seg.text, false), headwordKey)));
     // Context fixes, outside brackets only.
     for (let i = 0; i < parts.length; i++) {
       if (segs[i].bracket) continue;
@@ -881,7 +957,8 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
       }
       parts[i] = s;
     }
-    let out = parts.join("");
+    // Again after the word repair, for a tail that was itself misread ("posi tioii").
+    let out = tionSplits(parts.join(""));
     // A paragraph that is only an attribution ("Popi.") is that authority misread:
     // the best capitalized target within one substitution or deletion.
     const lone = out.trim().match(/^([A-Z][a-z]{2,})(\.?)$/);
