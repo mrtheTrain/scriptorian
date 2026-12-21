@@ -142,7 +142,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (`scripts/lib/hymn-fixes.mjs`, warned about when they stop applying). Readings that need the owner's decision are in `docs/hymns-review.md`. Links are
   computed by us, never copied: quotations (4-word runs, stock phrases dropped), allusions (rare-word idf cosine per
   stanza) and meaning (the search model, whole hymn); shown as suggestions. The verse panel lists "In hymns". The
-  Gospel Hymns scan lacks hymns 168-282. It prints the unrecognized-word share (~1.0%); keep it from rising, and
+  Gospel Hymns scan lacks hymns 168-282. A hymn the scan ran into its neighbor (number lost) gets its place back from
+  a fix's `text` (whole hymn retyped from the clean scan, "Refrain:" marks the refrain) and the neighbor's `cut`. It prints the unrecognized-word share (~1.0%); keep it from rising, and
   keep the pinned links in `src/lib/hymns.test.ts` (Job 19:25, Isaiah 41:10, Exodus 33:22). Research: `docs/hymns-research.md`.
   Two insights: `/insights/hymns` (`HymnScripturePage`, books and verses each hymnal draws on, tallied in the browser from
   `verses.json` by `tallyHymnScripture`; `?hymnal=&link=quotes|meaning&book=vol/book`) and `/insights/hymn-words`

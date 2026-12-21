@@ -41,7 +41,7 @@ describe("hymns", () => {
     const bookOf = (v: number) => verses.bookIndex(verses.ref(v).volume, verses.ref(v).book);
     const title = (b: number) => verses.layout.books[b].t;
     const both = tallyHymnScripture(index, map, bookOf, { kind: 1 });
-    expect(both.totals).toEqual({ lds: 384, gh: 279 });
+    expect(both.totals).toEqual({ lds: 384, gh: 300 });
     // Psalms is among the books most drawn on by both hymnals; the D&C by the Latter-day Saint one.
     const top = (hymnal: string) =>
       tallyHymnScripture(index, map, bookOf, { kind: 1, hymnal }).books.slice(0, 3).map((b) => title(b.book));
@@ -78,6 +78,32 @@ describe("hymns", () => {
     const { hymns } = await loadHymnIndex();
     const all = await Promise.all(hymns.map((h) => text(h[0])));
     expect(all.filter((t) => /\b(?:we|you|they)(?: |[’'] )(?:ll|ve|re)\b/i.test(t))).toEqual([]);
+  });
+
+  it("gives Gospel Hymns run into the hymn before them their own number back", async () => {
+    const text = async (id: string) => (await loadHymn(id))!.s.map((s) => s.l.join("\n")).join("\n\n");
+    // The scan lost these numbers, so each hymn was read as more stanzas of the one before.
+    const pairs: [string, string, string][] = [
+      ["gh-14", "gh-15", "There is a gate that stands ajar"],
+      ["gh-116", "gh-117", "My faith looks up to Thee"],
+      ["gh-116", "gh-118", "Nearer, my God, to Thee"],
+      ["gh-160", "gh-161", "Oh for the peace that floweth as a river"],
+      ["gh-160", "gh-162", "My hope is built on nothing less"],
+      ["gh-409", "gh-410", "Jesus, hail! enthroned in glory"],
+    ];
+    for (const [host, lost, first] of pairs) {
+      expect((await loadHymn(lost))!.s[0].l[0]).toContain(first);
+      expect(await text(host)).not.toContain(first);
+    }
+    // No Gospel Hymn holds another's first line, and the rebuilt hymns keep their refrains.
+    const { hymns } = await loadHymnIndex();
+    const gh = await Promise.all(hymns.filter((h) => h[2] === "gh").map(async (h) => [h[0], (await loadHymn(h[0]))!] as const));
+    const firsts = gh.map(([id, h]) => [id, h.s[0].l[0]] as const).filter(([, l]) => l.length > 24);
+    for (const [id, h] of gh) {
+      const body = h.s.slice(1).flatMap((s) => s.l);
+      expect([id, firsts.filter(([other, l]) => other !== id && body.includes(l)).map(([other]) => other)]).toEqual([id, []]);
+    }
+    expect((await loadHymn("gh-162"))!.s.find((s) => s.cho)?.l[0]).toBe("On Christ the solid Rock I stand:");
   });
 });
 

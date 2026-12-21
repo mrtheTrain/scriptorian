@@ -48,26 +48,23 @@ reading is only a likely one.
 
 ## Damaged beyond word fixes
 
-In these hymns the scan cut across columns or skipped type, so whole lines are fragments. They need the
-text keyed in from a clean copy, or hiding until then:
+The rebuild (December 2026) retyped the Gospel Hymns whose columns the scan cut across from the cleanest copy
+(`gospelhymnsconso00harr`), checked against the others. These are in the `REBUILT` block of `hymn-fixes.mjs`:
+gh-76, 79, 81, 97, 106, 116, 139, 147, 153, 160, 166, 370, 375, 377, 379, 384, 391, 392 and 409. The same pass
+gave 22 hymns back their own numbers. The scan had lost those numbers, so each was read as more stanzas of the
+hymn before it: gh-15, 25, 80, 82, 92, 98, 117, 118, 128, 133, 155, 161, 162, 306, 324, 345, 358, 366, 371,
+385 and 410. The hymnal's own index agrees where it names them (15 *Gate ajar*, 25 *Revive us again*, 358
+*going home*, 385 *Bethany*). lds-194 *Redeemer of Israel* was fixed earlier, with stanza 4 split back out.
 
-- lds-194 *Redeemer of Israel*: fixed, and stanza 4 split back out.
-- gh-76 *Fully persuaded*, stanza 2.
-- gh-81 *Yet there is room*, and the *Armor-bearer* hymn the scan ran into it (stanza 2 mixes lines of
-  the two hymns; the rest is fixed).
-- gh-106 *Sinners, turn*.
-- gh-116 *Come, Thou Fount* and *Nearer, my God*. Stanza 1 has another hymn's half-lines mixed in.
-- gh-139 *All my doubts*.
-- gh-147 *The sands of time*.
-- gh-153 *Call them in*.
-- gh-166 *We're marching to Canaan*, the line `i>/i, who is there among us`.
-- gh-370 *Sowing in the morning*, stanzas 4 and 5. These came from the neighboring hymn "Saints, arise".
-- gh-375 *I am waiting for the morning*.
-- gh-379 *Jesus is coming*.
-- gh-384 *No works of law*. Also *When the Lord to Bethany comes*.
-- gh-391 *Sound the alarm*, last stanza.
-- gh-392 *Beautiful morning*.
-- gh-409 *Saviour, visit Thy plantation*.
+Still open:
 
-Also missing: LDS hymn 337 (its heading was lost; its text is probably inside hymn 336), and Gospel Hymns 168–282
-(not in the scan).
+- gh-44 to gh-47 are tangled: gh-45 *Near the Cross* ends with half of *Mighty to save*, and gh-46 holds its
+  last stanza and then *Not now, my child* (hymn 47). They need the pages read side by side.
+- gh-24 *Rejoice and be glad*, stanza 6 ends "on His throne in the". The last word is lost in every scan.
+- gh-384 *No works of law*: stanza 4 is unreadable in every scan, so it is left out.
+- gh-155 *Where are the reapers*: both scans end the first line at "garner". "in" is added from the refrain's
+  "garner in", for the rhyme with "sin". Check the page.
+
+Also missing: LDS hymn 337 (its heading was lost; its text is probably inside hymn 336). Gospel Hymns 168–282
+are not in the scan. Ten more numbers aren't in our copy at all and weren't found inside a neighbor: 34, 39,
+51, 96, 104, 122, 163, 374, 393 and 394. The clean scan has most of them, so they could be keyed in.

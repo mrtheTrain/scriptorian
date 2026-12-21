@@ -475,3 +475,1134 @@ for (const [id, f] of Object.entries(SECOND_PASS)) {
   const had = HYMN_FIXES[id] ?? {};
   HYMN_FIXES[id] = { ...had, r: [...(had.r ?? []), ...(f.r ?? [])], ...(f.a !== undefined ? { a: f.a } : {}) };
 }
+
+// Gospel Hymns rebuilt from the cleanest scan (gospelhymnsconso00harr), checked against the others: hymns whose
+// columns the OCR cut across are retyped whole (`text`, which replaces the hymn and its earlier fixes), and
+// hymns run into the one before them because the scan lost their number get it back (`text` for the lost
+// number, `cut` on the hymn that swallowed it). A stanza starting "Refrain:" is the refrain.
+const REBUILT = {
+  "gh-14": { cut: "is a gate that stands ajar" },
+  "gh-15": {
+    text: `There is a gate that stands ajar,
+And through its portals gleaming,
+A radiance from the cross afar,
+The Saviour's love revealing.
+
+Refrain:
+Oh, depth of mercy! can it be
+That gate was left ajar for me?
+For me, for me?
+Was left ajar for me?
+
+That gate ajar stands free for all
+Who seek through it salvation;
+The rich and poor, the great and small,
+Of every tribe and nation.
+
+Press onward, then, though foes may frown,
+While mercy's gate is open;
+Accept the cross, and win the crown,
+Love's everlasting token.
+
+Beyond the river's brink we'll lay
+The cross that here is given,
+And bear the crown of life away,
+And love Him more in heaven.`,
+  },
+  "gh-24": { cut: "E praise Thee, O God! for the Son" },
+  "gh-25": {
+    text: `We praise Thee, O God! for the Son of Thy love,
+For Jesus who died, and is now gone above.
+
+Refrain:
+Hallelujah! Thine the glory, Hallelujah! amen;
+Hallelujah! Thine the glory, revive us again.
+
+We praise Thee, O God! for Thy Spirit of light,
+Who has shown us our Saviour, and scattered our night.
+
+All glory and praise to the Lamb that was slain,
+Who has borne all our sins, and has cleans'd every stain.
+
+All glory and praise to the God of all grace,
+Who has bought us, and sought us, and guided our ways.
+
+Revive us again; fill each heart with Thy love;
+May each soul be rekindled with fire from above.`,
+  },
+  "gh-76": {
+    text: `Fully persuaded, Lord, I believe!
+Fully persuaded, Thy Spirit give;
+I will obey Thy call;
+Low at Thy feet I fall;
+Now I surrender all,
+Christ to receive.
+
+Fully persuaded—Lord, hear my cry!
+Fully persuaded—pass me not by;
+Just as I am, I come,
+I will no longer roam,
+O make my heart Thy home;
+Save, or I die!
+
+Fully persuaded, no more opprest,
+Fully persuaded, now I am blest;
+Jesus is now my Guide,
+I will in Christ abide;
+My soul is satisfied
+In Him to rest!
+
+Fully persuaded, Jesus is mine;
+Fully persuaded, Lord I am Thine!
+O make my love to Thee
+Like Thine own love to me,
+So rich, so full and free,—
+Saviour divine!`,
+  },
+  "gh-79": {
+    text: `Sowing the seed by the daylight fair,
+Sowing the seed by the noonday glare,
+Sowing the seed by the fading light,
+Sowing the seed in the solemn night;
+Oh, what shall the harvest be?
+Oh, what shall the harvest be?
+
+Refrain:
+Sown in the darkness or sown in the light,
+Sown in our weakness or sown in our might,
+Gathered in time or eternity,
+Sure, ah, sure will the harvest be.
+
+Sowing the seed by the wayside high,
+Sowing the seed on the rocks to die,
+Sowing the seed where the thorns will spoil,
+Sowing the seed in the fertile soil;
+Oh, what shall the harvest be?
+Oh, what shall the harvest be?
+
+Sowing the seed of a lingering pain,
+Sowing the seed of a maddened brain,
+Sowing the seed of a tarnished name,
+Sowing the seed of eternal shame;
+Oh, what shall the harvest be?
+Oh, what shall the harvest be?
+
+Sowing the seed with an aching heart,
+Sowing the seed while the tear-drops start,
+Sowing in hope till the reapers come,
+Gladly to gather the harvest home;
+Oh, what shall the harvest be?
+Oh, what shall the harvest be?`,
+  },
+  "gh-80": {
+    text: `There is life for a look at the Crucified One,
+There is life at this moment for thee;
+Then look, sinner, look unto Him and be saved,
+Unto Him who was nailed to the tree.
+
+Refrain:
+Look! look! look and live!
+There is life for a look at the Crucified One,
+There is life at this moment for thee.
+
+Oh, why was He there as the Bearer of sin,
+If on Jesus thy guilt was not laid?
+Oh, why from His side flowed the sin cleansing blood,
+If His dying thy debt has not paid?
+
+It is not thy tears of repentance and prayers,
+But the Blood, that atones for the soul;
+On Him, then, who shed it, thou mayest at once
+Thy weight of iniquities roll.
+
+Then doubt not thy welcome, since God has declared
+There remaineth no more to be done;
+That once in the end of the world He appeared,
+And completed the work He begun.
+
+Then take with rejoicing from Jesus at once
+The life everlasting He gives;
+And know with assurance thou never canst die
+Since Jesus thy righteousness, lives.`,
+  },
+  "gh-81": {
+    text: `Yet there is room! the Lamb's bright hall of song,
+With its fair glory, beckons thee along:
+Room, room, still room! oh, enter, enter now!
+
+Day is declining, and the sun is low;
+The shadows lengthen, light makes haste to go:
+Room, room, still room! oh, enter, enter now!
+
+The bridal hall is filling for the feast:
+Pass in, pass in, and be the Bridegroom's guest;
+Room, room, still room! oh, enter, enter now!
+
+It fills, it fills, that hall of jubilee!
+Make haste, make haste; 'tis not too full for thee:
+Room, room, still room! oh, enter, enter now!
+
+Yet there is room! still open stands the gate,
+The gate of love; it is not yet too late:
+Room, room, still room! oh, enter, enter now!
+
+Pass in, pass in! that banquet is for thee;
+That cup of everlasting love is free;
+Room, room, still room! oh, enter, enter now!
+
+All heaven is there, all joy! go in, go in;
+The angels beckon thee the prize to win:
+Room, room, still room! oh, enter, enter now!
+
+Louder and sweeter, sounds the loving call;
+Come, lingerer, come; enter that festal hall:
+Room, room, still room! oh, enter, enter now!
+
+Ere night that gate may close, and seal thy doom;
+Then the last, low, long cry:—"No room, no room!"
+No room, no room:—oh, woful cry, "No room!"`,
+  },
+  "gh-82": {
+    text: `Only an armor-bearer, proudly I stand,
+Waiting to follow at the King's command;
+Marching "onward" shall the order be,
+Standing by my Captain, serving faithfully.
+
+Refrain:
+Hear ye the battle cry! "Forward" the call!
+See! see the faltering ones! backward they fall.
+Surely the Captain may depend on me,
+Though but an armor-bearer I may be.
+
+Only an armor-bearer, now in the field,
+Guarding a shining helmet, sword, and shield,
+Waiting to hear the thrilling battle-cry,
+Ready then to answer, "Master, here am I."
+
+Only an armor-bearer, yet may I share
+Glory immortal, and a bright crown wear:
+If, in the battle, to my trust I'm true,
+Mine shall be the honors in the Grand Review.`,
+  },
+  "gh-91": { cut: "think of the home over there", r: [["Thy power to save, hen this poor", "Thy power to save;\nWhen this poor"]] },
+  "gh-92": {
+    text: `Oh, think of the home over there,
+By the side of the river of light,
+Where the saints all immortal and fair,
+Are robed in their garments of white.
+Over there, over there,
+Oh, think of the friends over there.
+
+Oh, think of the friends over there,
+Who before us the journey have trod,
+Of the songs that they breathe on the air,
+In their home in the palace of God.
+Over there, over there,
+Oh, think of the friends over there.
+
+My Saviour is now over there,
+There my kindred and friends are at rest;
+Then away from my sorrow and care,
+Let me fly to the land of the blest.
+Over there, over there,
+My Saviour is now over there.
+
+I'll soon be at home over there,
+For the end of my journey I see;
+Many dear to my heart, over there,
+Are watching and waiting for me.
+Over there, over there,
+I'll soon be at home over there.`,
+  },
+  "gh-97": {
+    text: `When He cometh, when He cometh
+To make up His jewels,
+All His jewels, precious jewels,
+His loved and His own.
+
+Refrain:
+Like the stars of the morning,
+His bright crown adorning,
+They shall shine in their beauty,
+Bright gems for His crown.
+
+He will gather, He will gather
+The gems for His kingdom:
+All the pure ones, all the bright ones,
+His loved and His own.
+
+Little children, little children,
+Who love their Redeemer,
+Are the jewels, precious jewels,
+His loved and His own.`,
+  },
+  "gh-98": {
+    text: `"Go work in My vineyard:" there's plenty to do;
+The harvest is great, and the lab'rers are few;
+There's weeding, and fencing, and clearing of roots,
+And plowing, and sowing, and gathering the fruits.
+There are foxes to take, there are wolves to destroy,
+All ages and ranks I can fully employ:
+I've sheep to be tended, and lambs to be fed;
+The lost must be gathered, the weary ones led.
+
+Refrain:
+Go work, go work, go work in My vineyard;
+There's plenty to do;
+Go work, go work, the harvest is great,
+And the lab'rers are few.
+
+"Go work in My vineyard;" I claim thee as Mine;
+With blood did I buy thee and all that is thine—
+Thy time and thy talents, thy loftiest powers,
+Thy warmest affections, thy sunniest hours.
+I willingly yielded My kingdom for thee,
+The songs of archangels—to hang on the tree,
+In pain and temptation, in anguish and shame,
+I paid thy full ransom; My purchase I claim.
+
+"Go work in My vineyard;" oh, work while 'tis day!
+The bright hours of sunshine are hastening away,
+And night's gloomy shadows are gathering fast;
+Then the time for our labor shall ever be past.
+Begin in the morning and toil all the day;
+Thy strength I'll supply, and thy wages I'll pay;
+And blessed, thrice blessed, the diligent few,
+Who'll finish the labor I've given them to do.`,
+  },
+  "gh-106": {
+    text: `Sinners, turn; why will ye die?
+God, your maker, asks you why?
+God, who did your being give,
+Made you with Himself to live;
+He the fatal cause demands;
+Asks the work of His own hands,—
+Why, ye thankless creatures, why
+Will ye cross His love, and die?
+
+Sinners, turn; why will ye die?
+God, your Saviour, asks you why?
+He, who did your souls retrieve,
+Died himself, that ye might live.
+Will ye let Him die in vain?
+Crucify your Lord again?
+Why, ye ransomed sinners, why
+Will ye slight His grace and die?
+
+Sinners, turn; why will ye die?
+God, the Spirit, asks you why?
+He who all your lives hath strove,
+Urged you to embrace His love.
+Will ye not His grace receive?
+Will ye still refuse to live?
+O ye dying sinners, why,
+Why will ye forever die?`,
+  },
+  "gh-116": {
+    text: `Come Thou Fount of every blessing,
+Tune my heart to sing Thy grace;
+Streams of mercy, never ceasing,
+Call for songs of loudest praise;
+Teach me some melodious sonnet,
+Sung by flaming tongues above;
+Praise the mount—I'm fixed upon it,
+Mount of Thy redeeming love.
+
+Here I'll raise my Ebenezer,
+Hither by Thy help I'm come;
+And I hope by thy good pleasure,
+Safely to arrive at home.
+Jesus sought me when a stranger,
+Wandering from the fold of God;
+He to rescue me from danger,
+Interposed His precious blood.
+
+Oh, to grace how great a debtor,
+Daily I'm constrained to be!
+Let Thy goodness as a fetter,
+Bind my wandering heart to Thee;
+Prone to wander, Lord, I feel it,
+Prone to leave the God I love—
+Here's my heart, oh, take and seal it,
+Seal it for Thy courts above.`,
+  },
+  "gh-117": {
+    text: `My faith looks up to Thee,
+Thou Lamb of Calvary;
+Saviour divine;
+Now hear me while I pray;
+Take all my guilt away;
+O let me from this day,
+Be wholly Thine.
+
+May Thy rich grace impart
+Strength to my fainting heart;
+My zeal inspire;
+As Thou hast died for me,
+O may my love to Thee
+Pure, warm, and changeless be—
+A living fire.
+
+While life's dark maze I tread,
+And griefs around me spread,
+Be Thou my guide;
+Bid darkness turn to day;
+Wipe sorrow's tears away,
+Nor let me ever stray
+From Thee aside.
+
+When ends life's transient dream;
+When death's cold, sullen stream
+Shall o'er me roll;
+Blest Saviour, then in love,
+Fear and distrust remove;
+O bear me safe above—
+A ransomed soul.`,
+  },
+  "gh-118": {
+    text: `Nearer, my God, to Thee,
+Nearer to Thee!
+E'en though it be a cross
+That raiseth me;
+Still all my song shall be—
+Nearer, my God, to Thee!
+Nearer to Thee!
+
+Though, like a wanderer,
+The sun gone down;
+Darkness be over me,
+My rest a stone;
+Yet in my dreams I'd be—
+Nearer, my God, to Thee!
+Nearer to Thee!
+
+There let the way appear,
+Steps unto heaven;
+All that Thou sendest me,
+In mercy given;
+Angels to beckon me—
+Nearer, my God, to Thee!
+Nearer to Thee!
+
+Then with my waking thoughts,
+Bright with Thy praise,
+Out of my stony griefs,
+Bethel I'll raise;
+So by my woes to be—
+Nearer, my God, to Thee!
+Nearer to Thee!
+
+Or if on joyful wing,
+Cleaving the sky,
+Sun, moon and stars forgot,
+Upward I fly,
+Still all my song shall be—
+Nearer, my God, to Thee!
+Nearer to Thee!`,
+  },
+  "gh-127": { cut: "Holy Spirit, Heavenly Dove", r: [["Not the righteous,- Sinners", "Not the righteous,—\nSinners"], ["linger j;", "linger;"], ["glimm'ring beam, i", "glimm'ring beam."], ["doubt no more.:", "doubt no more."]] },
+  "gh-128": {
+    text: `Come, Holy Spirit, Heavenly Dove!
+With all Thy quickening powers;
+Kindle a flame of heavenly love
+In these cold hearts of ours.
+
+Dear Lord! and shall we ever live
+At this poor dying rate?
+Our love so faint, so cold to Thee?
+And Thine to us so great?
+
+Come, Holy Spirit, Heavenly Dove!
+With all Thy quickening powers;
+Come shed abroad a Saviour's love,
+And that shall kindle ours.`,
+  },
+  "gh-132": { cut: "Happy Bay", r: [["Helllrenew you", "He'll renew you"]] },
+  "gh-133": {
+    text: `O happy day, that fixed my choice
+On Thee, my Saviour and my God!
+Well may this glowing heart rejoice
+And tell its raptures all abroad.
+
+Refrain:
+Happy day, happy day,
+When Jesus washed my sins away;
+He taught me how to watch and pray,
+And live rejoicing every day;
+Happy day, happy day,
+When Jesus washed my sins away.
+
+'Tis done, the great transaction's done—
+I am my Lord's, and He is mine;
+He drew me, and I followed on,
+Charmed to confess the voice divine.
+
+Now rest, my long divided heart:
+Fixed on this blissful centre, rest;
+Nor ever from thy Lord depart,
+With Him of every good possessed.
+
+High heaven that heard the solemn vow,
+That vow renewed, shall daily hear,
+Till in life's latest hour I bow,
+And bless in death, a bond so dear.`,
+  },
+  "gh-139": {
+    text: `All my doubts I give to Jesus!
+I've His gracious promise heard—
+"I shall never be confounded"—
+I am trusting in that word.
+
+Refrain:
+I am trusting, fully trusting,
+Sweetly trusting in His word.
+I am trusting, fully trusting,
+Sweetly trusting in His word.
+
+All my sin I lay on Jesus!
+He doth wash me in His blood;
+He will keep me pure and holy,
+He will bring me home to God.
+
+All my fears I give to Jesus!
+Rests my weary soul on Him;
+Tho' my way be hid in darkness,
+Never can His light grow dim.
+
+All my joys I give to Jesus!
+He is all I want of bliss;
+He of all the worlds is Master—
+He has all I need in this.
+
+All I am I give to Jesus!
+All my body, all my soul,
+All I have, and all I hope for,
+While eternal ages roll.`,
+  },
+  "gh-147": {
+    text: `The sands of time are sinking,
+The dawn of heaven breaks;
+The summer morn I've sighed for—
+The fair, sweet morn awakes.
+Dark, dark hath been the midnight,
+But day-spring is at hand,
+And glory—glory dwelleth
+In Immanuel's land.
+
+I've wrestled on toward heaven,
+'Gainst storm and wind and tide,
+Now, like a weary trav'ler,
+That leaneth on his guide,
+Amid the shades of evening,
+While sinks life's lingering sand,
+I hail the glory dawning,
+From Immanuel's land.
+
+Deep waters crossed life's pathway,
+The hedge of thorns was sharp;
+Now these lie all behind me—
+O! for a well tuned harp!
+O, to join the hallelujah
+With yon triumphant band!
+Who sing where glory dwelleth,
+In Immanuel's land.`,
+  },
+  "gh-153": {
+    text: `"Call them in,"—the poor, the wretched,
+Sin-stained wand'rers from the fold;
+Peace and pardon freely offer;
+Can you weigh their worth with gold?
+"Call them in,"—the weak, the weary,
+Laden with the doom of sin;
+Bid them come and rest in Jesus;
+He is waiting—"call them in."
+
+"Call them in"—the Jew, the Gentile;
+Bid the stranger to the feast;
+"Call them in"—the rich, the noble,
+From the highest to the least:
+Forth the Father runs to meet them,
+He hath all their sorrows seen;
+Robe, and ring, and royal sandals,
+Wait the lost ones—"call them in."
+
+"Call them in"—the mere professors,
+Slumbering, sleeping, on death's brink:
+Nought of life are they possessors,
+Yet of safety vainly think;
+Bring them in—the careless scoffers,
+Pleasure seekers of the earth;
+Tell of God's most gracious offers,
+And of Jesus priceless worth.
+
+"Call them in"—the broken-hearted,
+Cowering 'neath the brand of shame;
+Speak Love's message low and tender,
+'Twas for sinners Jesus came:
+See, the shadows lengthen round us,
+Soon the day-dawn will begin;
+Can you leave them lost and lonely?
+Christ is coming—"call them in."`,
+  },
+  "gh-154": { cut: "where are the reapers that garner" },
+  // The first line ends "garner" in both scans; "in", rhyming with "sin", is the refrain's own wording.
+  "gh-155": {
+    text: `Oh, where are the reapers that garner in
+The sheaves of the good from the fields of sin?
+With sickles of truth must the work be done,
+And no one may rest till the "harvest home."
+
+Refrain:
+Where are the reapers? Oh, who will come
+And share in the glory of the "harvest home"?
+Oh, who will help us to garner in
+The sheaves of good from the fields of sin?
+
+Go out in the by-ways and search them all;
+The wheat may be there, though the weeds are tall;
+Then search in the highway, and pass none by,
+But gather from all for the home on high.
+
+The fields all are ripening, and far and wide
+The world now is waiting the harvest tide;
+But reapers are few, and the work is great,
+And much will be lost should the harvest wait.
+
+So come with your sickles, ye sons of men,
+And gather together the golden grain;
+Toil on till the Lord of the harvest come,
+Then share ye His joy in the "harvest home."`,
+  },
+  "gh-160": {
+    text: `At the feet of Jesus;
+List'ning to His word,
+Learning wisdom's lesson
+From her loving Lord,
+Mary, led by heav'nly grace,
+Choose the meek disciple's place,
+At the feet of Jesus is the place for me,
+There a humble learner would I choose to be.
+
+At the feet of Jesus,
+Pouring perfume rare,
+Mary did her Saviour
+For the grave prepare;
+And, from love the "good work" done,
+She her Lord's approval won,
+At the feet of Jesus is the place for me,
+There in sweetest service would I ever be.
+
+At the feet of Jesus,
+In the morning hour,
+Loving hearts receiving
+Resurrection power,
+Haste with joy to preach the word;
+"Christ is risen, Praise the Lord!"
+At the feet of Jesus risen now for me,
+I shall sing His praises through eternity.`,
+  },
+  "gh-161": {
+    text: `Oh for the peace that floweth as a river,
+Making life's desert places bloom and smile;
+Oh, for the faith to grasp "Heaven's bright forever,"
+Amid the shadows of earth's "little while."
+
+"A little while" for patient vigil-keeping,
+To face the storm and wrestle with the strong;
+"A little while" to sow the seed with weeping,
+Then bind the sheaves and sing the harvest song.
+
+"A little while" the earthen pitcher taking,
+To wayside brooks, from far off fountains fed;
+Then the parched lip its thirst forever slaking
+Beside the fullness of the Fountain-head.
+
+"A little while" to keep the oil from failing,
+"A little while" faith's flickering lamp to trim;
+And then the Bridegroom's coming footsteps hailing,
+We'll haste to meet Him with the bridal hymn.`,
+  },
+  "gh-162": {
+    text: `My hope is built on nothing less
+Than Jesus' blood and righteousness;
+I dare not trust the sweetest frame,
+But wholly lean on Jesus' name.
+
+Refrain:
+On Christ the solid Rock I stand:
+All other ground is sinking sand,
+All other ground is sinking sand.
+
+When darkness veils His lovely face,
+I rest on His unchanging grace;
+In every high and stormy gale,
+My anchor holds within the vail.
+
+His oath, His covenant, His blood,
+Support me in the whelming flood;
+When all around my soul gives way,
+He then is all my hope and stay.
+
+When He shall come with trumpet sound,
+O, may I then in Him be found;
+Drest in His righteousness alone,
+Faultless to stand before the throne!`,
+  },
+  "gh-166": {
+    text: `We're marching to Canaan with banner and song,
+We're soldiers enlisted to fight 'gainst the wrong,
+But, lest in the conflict our strength should divide,
+We ask, who among us is on the Lord's side?
+
+Refrain:
+Oh, who is there among us, the true and the tried,
+Who'll stand by his colors—who's on the Lord's side?
+Who, who is there among us, the true and the tried,
+Who'll stand by his colors—who's on the Lord's side?
+
+The sword may be burnished, the armor be bright,
+For Satan appears as an angel of light;
+Yet darkly the bosom may treachery hide,
+While lips are professing, "I'm on the Lord's side."
+
+Who is there among us yet under the rod,
+Who knows not the pardoning mercy of God?
+Oh, bring to Him humbly the heart in its pride;
+Oh, haste, while He's waiting and seek the Lord's side.
+
+Oh, heed not the sorrow, the pain and the wrong,
+For soon shall our sighing be changed into song;
+So, bearing the cross of our covenant Guide,
+We'll shout, as we triumph, "I'm on the Lord's side."`,
+  },
+  "gh-305": {
+    cut: "a pilgrim and I'm a stranger",
+    r: [
+      ["The land of corn and wine", "I've reach'd the land of corn and wine"],
+      ["Beulah land, sweet Beulah land", "O Beulah land, sweet Beulah land"],
+      ["shining glory show", "shining glory shore"],
+      ["life forever how", "life forever flow"],
+      ["wHite-robed", "white-robed"],
+    ],
+  },
+  "gh-306": {
+    text: `I'm a pilgrim and I'm a stranger,
+I can tarry, I can tarry but a night;
+Do not detain me, for I am going
+To where streamlets are ever flowing:
+
+Refrain:
+I'm a pilgrim and I'm a stranger,
+I can tarry, I can tarry but a night.
+
+Of that city, to which I journey,
+My Redeemer, my Redeemer is the light;
+There is no sorrow, nor any sighing,
+Nor any tears there, nor any dying:
+
+There the sunbeams are ever shining,
+O my longing heart, my longing heart is there;
+Here in this country, so dark and dreary,
+I long have wander'd, forlorn and weary:`,
+  },
+  "gh-323": { cut: "O Holy Spirit, come" },
+  "gh-324": {
+    text: `O Holy Spirit, come,
+And Jesus' love declare;
+O tell us of our heavenly home,
+And guide us safely there.
+
+Our unbelief remove
+By Thine almighty breath;
+O work the wondrous work of love,
+The mighty work of faith.
+
+Come with resistless power,
+Come with almighty grace,
+Come with the long-expected shower,
+And fall upon this place.`,
+  },
+  "gh-344": { cut: "left it all with Jesus, long ago" },
+  "gh-345": {
+    text: `O I left it all with Jesus, long ago;
+All my sins I brought Him and my woe,
+When by faith I saw Him bleeding on the tree;
+Heard His still small whisper, "'Tis for Thee!"
+From my weary heart the burden rolled away,
+Happy day! happy day!
+
+O I leave it all with Jesus, for He knows,
+How to steal the bitter from life's woes;
+How to gild the tear of sorrow with His smile,
+Make the desert garden bloom awhile.
+Then with all my weakness leaning on His might,
+All is light! all is light!
+
+O I leave all with Jesus, day by day;
+Faith can firmly trust Him, come what may;
+Hope has dropp'd for aye her anchor, found her rest,
+In the calm, sure haven of His breast.
+Love esteems it joy of heaven to abide
+At His side! at His side!
+
+Leave, O leave it all with Jesus, drooping soul;
+Tell not half thy story, but the whole;
+Worlds on worlds are hanging ever on His hand,
+Life and death are waiting His command.
+Yes, His tender, loving mercy makes thee room:
+O come home! O come home!`,
+  },
+  "gh-357": { cut: "way is often rugged" },
+  "gh-358": {
+    text: `Our way is often rugged
+While here on earth we roam,
+And thorns are in the pathway:
+But we are going home.
+
+Refrain:
+We're going, going,
+Yes, we are going home;
+We soon shall cross the river,
+And be with Christ at home.
+
+To Marah's bitter waters
+We oft have murm'ring come,
+But God the cup has sweetened;
+And so we're going home.
+
+When of the desert weary,
+Our God His grace has shown,
+By resting us at Elim,
+With sweet foretastes of home.
+
+With hunger often fainting,
+We've made complaining moan;
+But, fed by heavenly manna,
+We still are going home.
+
+Some stand to-day on Nebo,
+The journey nearly done,
+And some are in the valley;
+But all are going home.`,
+  },
+  "gh-365": { cut: "and weary, lone and dreary" },
+  "gh-366": {
+    text: `Sad and weary, lone and dreary,
+Lord, I would Thy call obey;
+Thee believing, Christ receiving,
+I would come to Thee to-day.
+
+Refrain:
+I am coming, I am coming,
+Coming, Saviour, to be blessed;
+I am coming, I am coming,
+Coming, Lord, to Thee for rest.
+
+Thou, the Holy, meek and lowly,
+Jesus, unto Thee I come;
+Keep me ever, let me never
+From Thy blessed keeping roam.
+
+Here abiding, in Thee hiding,
+Seeks my weary soul to rest,
+Till the dawning of the morning,
+When I wake among the blest.
+
+Be Thou near me, keep and cheer me,
+Thro' life's dark and stormy way;
+Turn my sadness into gladness,
+Turn my darkness into day.`,
+  },
+  "gh-370": {
+    text: `Sowing in the morning, sowing seeds of kindness,
+Sowing in the noontide and the dewy eve;
+Waiting for the Harvest, and the time of reaping,
+We shall come rejoicing, bringing in the sheaves.
+
+Refrain:
+Bringing in the sheaves,
+Bringing in the sheaves,
+We shall come rejoicing,
+Bringing in the sheaves.
+
+Sowing in the sunshine, sowing in the shadows,
+Fearing neither clouds nor winter's chilling breeze;
+By and by the harvest, and the labor ended,
+We shall come rejoicing, bringing in the sheaves.
+
+Going forth with weeping, sowing for the Master,
+Tho' the loss sustain'd our spirit often grieves;
+When our weeping's over, He will bid us welcome,
+We shall come rejoicing, bringing in the sheaves.`,
+  },
+  "gh-371": {
+    text: `Soon shall we see the glorious morning,
+Saints arise! saints arise!
+Sinners, attend the notes of warning,
+Saints arise! saints arise!
+The resurrection day draws near,
+The King of Saints shall soon appear,
+And high His royal standard rear,
+Saints arise! saints arise!
+
+Hear ye the trump of God resounding,
+Saints arise! saints arise!
+Through all the vault of death rebounding,
+Saints arise! saints arise!
+To meet the Bridegroom, haste, prepare,
+Put on your bridal garments fair,
+And hail your Saviour in the air,
+Saints arise! saints arise!
+
+The saints who sleep, with joy awaken,
+All arise! all arise!
+Their beds of death are quick forsaken,
+All arise! all arise!
+Not one of all the faithful few
+Who here on earth the Saviour knew,
+But starts with bliss his Lord to view,
+All arise! all arise!
+
+Fast by the throne of God behold them,
+Crowned with bliss! crowned with bliss!
+See in His arms the Saviour fold them,
+Crowned with bliss! crowned with bliss!
+With wreaths of glory round their head,
+No tears of sorrow now are shed,
+In joy's full fountain all are led,
+Crowned at last! crowned at last!`,
+  },
+  "gh-375": {
+    text: `I am waiting for the morning
+Of the blessed day to dawn,
+When the sorrow and the sadness
+Of this changeful life are gone.
+
+Refrain:
+I am waiting, only waiting,
+Till this weary life is o'er;
+Only waiting for my welcome,
+From my Saviour on the other shore.
+
+I am waiting: worn and weary
+With the battle and the strife,
+Hoping when the warfare's over
+To receive a crown of life.
+
+Waiting, hoping, trusting ever,
+For a home of boundless love;
+Like a pilgrim looking forward
+To the land of bliss above.
+
+Hoping soon to meet the loved ones
+Where the "many mansions" be;
+Listening for the happy welcome
+Of my Saviour calling me.`,
+  },
+  "gh-377": {
+    text: `When the King in His beauty shall come to His throne,
+And around Him are gathered His loved ones, His own;
+There be some who will knock at His fair palace door,
+To be answered within, "There is mercy no more."
+
+Refrain:
+"I have never known you,
+I have never, I have never,
+I have never known you."
+
+They had known whence He came, and the grace which He brought;
+In their presence He healed, in their streets He had taught;
+They had mentioned His name and their friendship professed;
+But they never believed, for of them He confessed:
+
+Now the righteous are reigning with Abraham there;
+But for these is appointed an endless despair,
+It is vain that they call: He once knock'd at their gate,
+But they welcomed Him not; so now this is their fate:
+
+O sinner, give heed to this story of gloom,
+For the hour is fast nearing that fixes your doom;
+Will you still reject mercy? still harden your heart?
+O then, what will you do as the King cries—"Depart!"`,
+  },
+  "gh-379": {
+    text: `Jesus is coming! sing the glad word!
+Coming for those He redeemed by His blood,
+Coming to reign as the glorified Lord,
+Jesus is coming again!
+
+Refrain:
+Jesus is coming, is coming again!
+Jesus is coming again!
+Shout the glad tidings o'er mountain and plain!
+Jesus is coming again!
+
+Jesus is coming! the dead shall arise,
+Loved ones shall meet in a joyful surprise,
+Caught up together to Him in the skies,
+Jesus is coming again!
+
+Jesus is coming! His saints to release;
+Coming to give to the warring earth peace;
+Sinning and sighing, and sorrow, shall cease,
+Jesus is coming again!
+
+Jesus is coming! the promise is true,
+Who are the chosen, the faithful, the few,
+Waiting and watching, prepared for review?
+Jesus is coming again!`,
+  },
+  // Stanza 4 is unreadable in every scan; it is left out rather than guessed.
+  "gh-384": {
+    text: `No works of law have we to boast,
+By nature ruined, guilty, lost;
+Condemned already, but Thy hand
+Provided what Thou didst demand.
+
+Refrain:
+We take the guilty sinner's name,
+The guilty sinner's Saviour claim;
+We take the guilty sinner's name,
+The guilty sinner's Saviour claim.
+
+No faith we bring, 'tis Christ alone,
+'Tis what He is—what He has done;
+He is for us as given by God,
+It was for us He shed His blood.
+
+We do not feel our sins are gone,
+We know it by Thy word alone;
+We know that there our sins didst lay
+On Him who has put sin away.
+
+Because we know our sins forgiven,
+We happy feel—our home is heaven;
+O help us now as sons of God,
+To tread the path that Jesus trod.`,
+  },
+  "gh-385": {
+    text: `There is love, true love, and the heart grows warm,
+When the Lord to Bethany comes;
+And the word of life has a wondrous charm,
+When the Lord to Bethany comes;
+There is joy, glad joy, and a feast is spread,
+When the Lord to Bethany comes;
+For His heavenly voice brings to life the dead,
+When the Lord to Bethany comes.
+
+Refrain:
+'Twas a happy, happy day, in the olden time,
+When the Lord to Bethany came;
+Open wide the door, let Him enter now!
+For His love is ever the same!
+His love is ever the same!
+Open wide the door, let Him enter now!
+For His love is ever the same.
+
+There is peace, sweet peace, and the life grows calm,
+When the Lord to Bethany comes;
+And the trusting soul sings a sweet soft psalm,
+When the Lord to Bethany comes;
+There is faith, strong faith, and our home seems near,
+When the Lord to Bethany comes;
+And the crown more bright, and the cross more dear,
+When the Lord to Bethany comes.`,
+  },
+  "gh-391": {
+    text: `Sound the alarm! Let the watchman cry!
+"Up! for the day of the Lord is nigh;
+Who will escape from the wrath to come?
+Who have a place in the soul's bright home?"
+
+Refrain:
+Sound the alarm, watchman! Sound the alarm!
+For the Lord will come with a conquering arm;
+And the hosts of sin, as their ranks advance,
+Shall wither and fall at His glance.
+
+Sound the alarm! Let the cry go forth,
+Swift as the wind, o'er the realms of earth;
+"Flee to the Rock where the soul may hide!
+Flee to the Rock! in its cleft abide!"
+
+Sound the alarm on the mountain's brow!
+Plead with the lost by the wayside now;
+Warn them to come and the truth embrace;
+Urge them to come and be saved by grace.
+
+Sound the alarm in the youthful ear,
+Sound it aloud that the old may hear;
+Blow ye the trump while the day-beams last!
+Blow ye the trump till the light is past!`,
+  },
+  "gh-392": {
+    text: `Beautiful morning! Day of hope,
+Dawn of a better life;
+Now in the peaceful hours we rest,
+Far from earth's noise and strife.
+
+Refrain:
+Morning of resurrection joy,
+Day when the Saviour rose,
+Singing shall greet thy opening hours,
+Singing shall mark thy close.
+
+Beautiful morning! All the week
+Waiteth thy welcome light,
+Since thy first dawning, calm and clear,
+Out of the darkest night.
+
+Beautiful morning! Grief and pain,
+Weeping before the tomb,
+Fly at thy dawning, Jesus rose,
+Jesus dispelled the gloom.`,
+  },
+  "gh-409": {
+    text: `Saviour! visit Thy plantation;
+Grant us, Lord, a gracious rain:
+All will come to desolation,
+Unless Thou return again.
+
+Keep no longer at a distance;
+Shine upon us from on high,
+Lest for want of Thine assistance,
+Every plant should droop and die.
+
+Let our mutual love be fervent,
+Make us prevalent in prayers;
+Let each one, esteemed Thy servant,
+Shun the world's enticing snares.
+
+Break the tempter's fatal power;
+Turn the stony heart to flesh;
+And begin from this good hour,
+To revive Thy work afresh.`,
+  },
+  "gh-410": {
+    text: `Jesus, hail! enthroned in glory,
+There forever to abide;
+All the heavenly hosts adore Thee,
+Seated at Thy Father's side.
+
+There for sinners Thou art pleading,
+There Thou dost our place prepare;
+Ever for us interceding,
+Till in glory we appear.
+
+Worship, honor, power and blessing,
+Thou art worthy to receive;
+Loudest praises, without ceasing,
+Meet it is for us to give.
+
+Help, ye bright angelic spirits!
+Bring your sweetest, noblest lays;
+Help to bring our Saviour's merits,
+Help to chant Immanuel's praise.`,
+  },
+};
+for (const [id, f] of Object.entries(REBUILT)) {
+  const had = HYMN_FIXES[id] ?? {};
+  HYMN_FIXES[id] = f.text
+    ? { ...(had.a !== undefined ? { a: had.a } : {}), ...f }
+    : { ...had, r: [...(had.r ?? []), ...(f.r ?? [])], ...(f.cut ? { cut: f.cut } : {}) };
+}

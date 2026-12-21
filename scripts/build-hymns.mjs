@@ -241,6 +241,15 @@ for (const { hymns } of books)
           else capFreq.set(w, (capFreq.get(w) ?? 0) + 1);
         }
 const { repair } = makeRepairer({ headwords, scripture, names, ocrFreq, capFreq, lemmas: lemmaCandidates });
+// A hymn whose heading the scan lost was run into the one before it; a fix with `text` for a number
+// the parser never found gives it back its own place (the host's fix `cut`s it away).
+for (const { book, hymns } of books) {
+  for (const id of Object.keys(HYMN_FIXES)) {
+    const [b, n] = [id.slice(0, id.indexOf("-")), Number(id.slice(id.indexOf("-") + 1))];
+    if (b === book.id && HYMN_FIXES[id].text && !hymns.some((h) => h.n === n)) hymns.push({ n, st: [] });
+  }
+  hymns.sort((x, y) => x.n - y.n);
+}
 let voted = 0;
 for (const { book, hymns, voters } of books)
   for (const h of hymns) {
@@ -260,6 +269,9 @@ for (const { book, hymns, voters } of books)
 function applyFixes(h, hid) {
   const fix = HYMN_FIXES[hid];
   if (fix) {
+    // A whole hymn retyped from the clean scan where the columns were cut across: stanzas split by a
+    // blank line, the refrain marked "Refrain:".
+    if (fix.text) h.st = fix.text.trim().split(/\n\s*\n/).map((p) => ({ l: p.split("\n").map((l) => l.trim()) }));
     for (const [from, to] of fix.r ?? []) {
       if (from.startsWith("=")) {
         const where = h.st.flatMap((s, si) => s.l.map((l, li) => [si, li, l])).filter(([, , l]) => l === from.slice(1));
@@ -279,6 +291,21 @@ function applyFixes(h, hid) {
         h.st.splice(si, 1, ...parts.map((p, k) => ({ ...h.st[si], ...(k ? { cho: undefined } : {}), l: p.split("\n") })));
         if (parts.length > 1 && h.st.every((s) => s.n || s.cho)) { let n = 0; for (const s of h.st) if (!s.cho) s.n = ++n; }
       } else console.warn(`hymn fix ${hid}: "${from}" found ${text.split(from).length - 1} times`);
+    }
+    // The next hymn, run in where its heading was lost: everything from its first line on goes (it has
+    // its own entry, with `text`).
+    if (fix.cut) {
+      const si = h.st.findIndex((st) => st.l.some((l) => l.includes(fix.cut)));
+      if (si < 0) console.warn(`hymn fix ${hid}: cut "${fix.cut}" not found`);
+      else {
+        const li = h.st[si].l.findIndex((l) => l.includes(fix.cut));
+        h.st = [...h.st.slice(0, si), ...(li ? [{ ...h.st[si], l: h.st[si].l.slice(0, li) }] : [])];
+      }
+    }
+    if (h.st.some((st) => st.l[0] === "Refrain:") || fix.text) {
+      for (const st of h.st) if (st.l[0] === "Refrain:") { st.l = st.l.slice(1); st.cho = true; }
+      let n = 0;
+      h.st = h.st.map((st) => (st.cho ? { l: st.l, cho: true } : { ...st, cho: undefined, n: ++n }));
     }
     if (fix.a !== undefined) h.author = fix.a || undefined;
   }
@@ -483,6 +510,8 @@ if (!NO_MEANING) {
 // 4. Write.
 const title = (h) =>
   h.st[0].l[0]
+    // A first line that opens with a quotation ("Call them in,"—the poor) is known by the quoted words.
+    .replace(/^["“]([^"”]{6,}?)["”].*$/, "$1")
     .replace(/[,;:.!?—–-]+$/, "")
     .replace(/^["'‘“]+|["'’”]+$/g, "")
     .trim();

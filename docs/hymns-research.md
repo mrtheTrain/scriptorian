@@ -2,7 +2,7 @@
 
 **Status:** the first pass is built (see CLAUDE.md, "Hymns"). It uses the 1912 edition of *Sacred Hymns and
 Spiritual Songs* (383 of 385 hymns), voted against the 1897, 1891 and 1890 editions, and *Gospel Hymns
-Consolidated* (279 hymns; the only clean scan is missing hymns 168-282). Next: find another scan to fill that gap,
+Consolidated* (300 hymns; the only clean scan is missing hymns 168-282). Next: find another scan to fill that gap,
 then the 1927 *Latter-day Saint Hymns*, which needs a parser for words printed under music.
 
 Goal: a set of hymns cross-referenced to the scriptures. That means which verses a hymn quotes, echoes
