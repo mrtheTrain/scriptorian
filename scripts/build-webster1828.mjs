@@ -11,6 +11,7 @@ import { OUT_DIR as SCRIPTURE_DIR, RAW_DIR } from "./volumes.mjs";
 import { LOST_HEADWORDS, lemmaCandidates, words } from "./lib/words.mjs";
 import { makeRepairer } from "./lib/ocr-repair.mjs";
 import { DICT_FIXES, applyDictFixes } from "./lib/dict-fixes.mjs";
+import { recoverPos, websterParagraphs } from "./lib/webster-text.mjs";
 
 const SRC = join(RAW_DIR, "webster1828");
 const OUT = "public/dictionary";
@@ -1103,8 +1104,19 @@ if (process.env.PROBE) {
 
 const byKey = new Map();
 const fixed = new Map(); // key -> finds of scripts/lib/dict-fixes.mjs that matched nothing yet
+let posRecovered = 0;
+let fixedTextCount = 0;
 for (const e of raw) {
-  const result = applyDictFixes(e.key, paragraphs(e.lines).map((para) => repair(para, e.key)));
+  if (!e.pos && e.lines?.length) {
+    const r = recoverPos(e.lines[0]);
+    if (r) {
+      e.pos = r.pos;
+      e.lines = r.rest ? [r.rest, ...e.lines.slice(1)] : e.lines.slice(1);
+      posRecovered++;
+    }
+  }
+  const repaired = websterParagraphs(paragraphs(e.lines).map((para) => repair(para, e.key)), () => fixedTextCount++);
+  const result = applyDictFixes(e.key, repaired);
   const p = result.paras;
   const before = fixed.get(e.key);
   fixed.set(e.key, before ? before.filter((f) => result.stale.includes(f)) : result.stale);
@@ -1168,6 +1180,7 @@ console.log(`${raw.length.toLocaleString()} entries, ${byKey.size.toLocaleString
 const st = stats();
 if (process.env.SHOW_FIXES) console.log(`Sample of repairs:\n  ${sample().join(" | ")}`);
 console.log(`OCR words repaired: ${fixes().toLocaleString()}, damaged headwords renamed: ${renamed}`);
+console.log(`Parts of speech recovered: ${posRecovered.toLocaleString()}, fixed text repaired (s as z., Encyc., Shak., end periods): ${fixedTextCount.toLocaleString()}`);
 console.log(`Unrecognized words in definitions: ${pct(st.unknownBefore, st.tokens)} before repair, ${pct(st.unknownAfter, st.tokens)} after (${st.tokens.toLocaleString()} words)`);
 const common = scripture.size - names.size;
 console.log(`Scripture words with a definition: ${covered.toLocaleString()} of ${common.toLocaleString()} (${pct(covered, common)}), ${pct(coveredUses, totalUses)} of all word uses; ${names.size.toLocaleString()} proper names skipped (${nameHits} defined)`);

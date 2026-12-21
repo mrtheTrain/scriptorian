@@ -868,18 +868,24 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     // [Not in use.], [Not used.], [Not now used.], [Little used.] with the first word misread
     // ("[.Vot used.]", "[Vol in use.]", "[ot in use.]", "[Zattle used.]"), a "(" sometimes read for
     // the "[" or left before it.
-    sub(/(?:\(\[\(?|\[\(?|\()([^\s[\]()]{1,8}) (in use|used|now used|much used)\.?[\])]/g, (m, word, rest) => {
-      const w = word.replace(/[.,/'(^>]/g, "");
+    // The closing "]" may be lost at the paragraph's end or before the next sentence ("[.Vot used.
+    // Robinson."); a comma inside the note ("[Not in use, except…") leaves it alone.
+    sub(/(?:\(\[\(?|\[\{?\(?|\()([^\s[\]()]{1,8}) (in use|used|now used|much used)(?:\.?[\])]|[.,]?\s*$|\.(?= [A-Z]))/g, (m, word, rest, offset, whole) => {
+      const w = word.replace(/[.,/'(^>{]/g, "");
       let fixed = null;
-      if (w.length >= 1 && w.length <= 4 && /^[NVWMJjAY]{0,2}[ob)0ei]?[tlib]{0,2}$/.test(w)) fixed = "Not";
-      else if (rest === "used" && /^[LZTUlJ][A-Za-z]{4,6}$/.test(w) && /[tli]{3}/i.test(w) && /le?$/.test(w)) fixed = "Little";
-      if (!fixed || (fixed === word && m.startsWith("[") && m.endsWith("]"))) return m;
-      return `[${fixed} ${rest}.]`;
+      if (w.length >= 1 && w.length <= 5 && /^[NVWMJjAYXT]{0,3}[ob)0eir]?[tlibfr]{0,2}e?$/.test(w) && !/^(?:Mob|Toil|Vie)$/.test(w)) fixed = "Not";
+      else if (rest === "used" && w.length >= 4 && w.length <= 7 && /^[LZTUlJIa]/.test(w) && /tt|tl|ti|lt|ll/.test(w) && /(?:[lt]e|tl)$/.test(w)) fixed = "Little";
+      if (!fixed || (fixed === word && m.startsWith("[") && /\.[\]]$/.test(m))) return m;
+      // Unclosed, the note may go on ("[Not used. See Task.]"): close it only if no "]" follows.
+      const open = !/[\])]$/.test(m) && /^[^[]*\]/.test(whole.slice(offset + m.length));
+      return `[${fixed} ${rest}.${open ? "" : "]"}` + (/\s$/.test(m) ? " " : "");
     });
     sub(/\[F'r\./g, () => "[Fr.");
     sub(/\bwhicl\b/g, () => "which");
     // "from", but not a word right after its language ("W. fron") or a word piece ("saf- fron,").
-    sub(/\b(trom|fron)(?= [A-Za-z(])/g, (m, w, offset, whole) => (LANG_BEFORE.test(whole.slice(Math.max(0, offset - 12), offset)) ? m : "from"));
+    // After a language it is "from" only when another language or "the" follows ("Fr. trom L.").
+    sub(/\b(trom|fron)(?= [A-Za-z(])/g, (m, w, offset, whole) =>
+      LANG_BEFORE.test(whole.slice(Math.max(0, offset - 12), offset)) && !/^ (?:L|Gr|Fr|Sax|Lat|the)\b/.test(whole.slice(offset + m.length)) ? m : "from");
     // Ibid., unless a chapter follows ("Ibm. i. 14" is a misread "Gen.").
     sub(/\bIbm\.(?!\s+[ivxlcIVXLC]+[.,\s])/g, () => "Ibid.");
     // Proverbs and Revelation, before a chapter or at the end ("Sp. rey" is lowercase).

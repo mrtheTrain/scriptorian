@@ -30,7 +30,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   misread sense numbers renumbered from their neighbors), and repairs misread words in definitions
   (`scripts/lib/ocr-repair.mjs`: a table of classic misreadings like "tlie" → "the", plus one look-alike-letter
   slips for one-off words; recurring words and recurring capitalized words such as Webster's authorities are
-  never changed). It prints coverage and the share of unrecognized words in definitions (~99% of scripture
+  never changed). Webster-only fixed text is in `scripts/lib/webster-text.mjs` (not shared with Easton or
+  the hymns): garbled parts of speech ("nxn." → n.), the "s as z." note, respelling stress marks read as "/",
+  "Encyc."/"Shak." misreadings and a citation's period read as a comma at a paragraph's end. It prints coverage and the share of unrecognized words in definitions (~99% of scripture
   word uses covered, ~1.3% unrecognized); keep both from getting worse, and check `node
   scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts
   with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with
