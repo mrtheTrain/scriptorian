@@ -2,6 +2,15 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "accuracy",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "accuracy:check"
+      ],
+      "port": 4181
+    },
+    {
       "name": "scriptorian",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

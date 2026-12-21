@@ -49,6 +49,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   entries the scan lost, given to the repair as known words so their split forms rejoin ("spe cies").
   Check the diff for new splits when adding one ("position" kept "dis position" apart). Don't use the other 1828 datasets on
   GitHub: they are unlicensed or share-alike.
+  Accuracy against the printed page: `scripts/accuracy/` (`docs/dictionary-accuracy.md`): `npm run accuracy:check` shows a
+  fixed random sample beside the scans for the owner to correct, `accuracy:score` gives error rates with ranges. Never edit
+  a drawn sample or fill in the marks yourself, and don't tune repairs on its passages; quote no accuracy figure until checked.
 - **Analytics** (`npm run stats:build` → `scripts/build-stats.mjs`, run after `data:build`; output in
   `public/stats/`, committed): word clouds per scope (`scope/all|<vol>|<vol>/<book>.json`, frequent +
   distinctive words by log-likelihood vs. the rest of the scriptures), `corpus.json` (chapter clouds

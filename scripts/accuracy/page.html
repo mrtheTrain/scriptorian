@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Dictionary accuracy check</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 26rem; font: 16px/1.5 system-ui, sans-serif; color: #2f261c; background: #faf6ee }
+  #scan { overflow: auto; background: #ddd5c6 }
+  #sheet { position: relative; margin: 0 auto }
+  #sheet img { width: 100%; display: block }
+  #mark { position: absolute; border: 3px solid #b45309; border-radius: 4px; pointer-events: none }
+  #mark.spot { border-width: 4px 0 0; border-radius: 0 }
+  aside { padding: 1.25rem; overflow: auto; border-left: 1px solid #d9cfbc }
+  h1 { font-size: 1.1rem; margin: 0 } p { margin: .5rem 0 }
+  label { display: block; margin-top: .75rem; font-weight: 600 } label.tick { font-weight: 400 }
+  textarea, input:not([type=checkbox]) { width: 100%; font: 1.05rem/1.6 Georgia, serif; padding: .5rem; border: 1px solid #a8977c; border-radius: 6px; background: #fff; color: inherit }
+  button { font: inherit; padding: .45rem .8rem; border: 1px solid #a8977c; border-radius: 6px; background: #fff; color: inherit; cursor: pointer }
+  button.main { background: #8a4b08; border-color: #8a4b08; color: #fff }
+  button[aria-pressed=true] { background: #f3e3c3; font-weight: 600 }
+  #fields { display: grid; grid-template-columns: 1fr 6rem; column-gap: .5rem } #fields .wide { grid-column: 1 / -1 }
+  :focus-visible { outline: 3px solid #d08a1d; outline-offset: 1px }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem } .quiet { color: #6b5a44; font-size: .9rem }
+  #status { min-height: 1.5rem } .bad { color: #a11a0b; font-weight: 600 }
+</style>
+<div id="scan" tabindex="0" aria-label="Page scan"><div id="sheet"><img id="img" alt=""><div id="mark"></div></div></div>
+<aside>
+  <div class="row" style="margin-top:0"><button id="modeT">Text</button><button id="modeS">Missing entries</button></div>
+  <p id="progress" class="quiet"></p>
+  <h1 id="title"></h1>
+  <p id="help" class="quiet"></p>
+  <div id="fields"></div>
+  <label class="tick"><input type="checkbox" id="unreadable"> I can't read this on the scan (leave it out)</label>
+  <label for="note">Note (optional)</label><input id="note">
+  <div class="row"><button id="save" class="main">Save and next (Ctrl+Enter)</button><button id="back">Back</button><button id="skip">Skip</button></div>
+  <p id="status" role="status"></p>
+  <div class="row"><button id="prevPage">‹ Page</button><button id="nextPage">Page ›</button><button id="out">−</button><button id="in">+</button><button id="home">Back to the mark</button></div>
+  <p id="where" class="quiet"></p>
+</aside>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let data, mode = "texts", i = 0, page = 0, zoom = 1.9;
+const item = () => data.sample[mode][i];
+const place = () => (mode === "spots" ? item() : item().scan);
+
+function field(name, label, value, big) {
+  const input = el(big ? "textarea" : "input", { id: name, value });
+  if (big) input.rows = Math.min(16, 3 + Math.ceil(value.length / 38));
+  input.spellcheck = false;
+  const wide = name !== "pos" && !(name === "h" && mode === "texts");
+  $("fields").append(el("div", { className: wide ? "wide" : "" }, el("label", { htmlFor: name, textContent: label }), input));
+}
+function show() {
+  const it = item(), m = data.marks[it.id];
+  page = place()?.page ?? page;
+  $("fields").replaceChildren();
+  $("status").textContent = ""; $("status").className = "";
+  if (mode === "texts") {
+    $("title").textContent = it.key;
+    $("help").textContent = (it.scan && !it.scan.sure ? "The outline is only a guess: the text may be nearby or on another page. " : "") + (it.scan ? "Compare word by word with the outlined place, and change the text to what the page prints. " : "This one wasn't found: turn the pages to find it. ") +
+      "Ignore stress marks, words divided at a line's end, and italics.";
+    field("h", "Headword as printed", m?.h ?? it.h);
+    field("pos", "Part", m?.pos ?? it.pos);
+    field("text", "Text as printed", m?.text ?? it.text, true);
+    $("fields").append(el("label", { className: "tick wide" }, el("input", { type: "checkbox", id: "split", checked: m?.split ?? false }), " Starts or ends in the wrong place, or belongs to another entry"));
+  } else {
+    $("title").textContent = "Which entry comes next?";
+    $("help").textContent = "Type the first headword that starts at or below the line, going on to the next column or page if there is none. Ignore stress marks.";
+    field("h", "Headword as printed", m?.h ?? "");
+  }
+  $("unreadable").checked = m?.unreadable ?? false;
+  $("note").value = m?.note ?? "";
+  const list = data.sample[mode];
+  $("progress").textContent = `${i + 1} of ${list.length} · ${list.filter((x) => data.marks[x.id]).length} checked${m ? " · this one is saved" : ""}. The order is random, so you can stop at any point.`;
+  $("modeT").setAttribute("aria-pressed", mode === "texts"); $("modeS").setAttribute("aria-pressed", mode === "spots");
+  turn();
+  const next = list[i + 1] && (mode === "spots" ? list[i + 1] : list[i + 1].scan);
+  if (next) new Image().src = `/image/${next.vol}/${next.page}`;
+  $(mode === "texts" ? "text" : "h").focus({ preventScroll: true });
+}
+function turn() {
+  const p = place(), vol = p?.vol ?? (item().key[0] < "j" ? "01" : "02");
+  $("img").removeAttribute("src");
+  $("where").textContent = `Loading volume ${Number(vol)}, scan ${page}…`;
+  $("img").onload = () => { $("where").textContent = `Volume ${Number(vol)}, scan ${page}`; draw(true); };
+  $("img").onerror = () => { $("where").textContent = "The page scan didn't load. Check the connection, then press “Back to the mark”."; };
+  $("img").alt = `Scan ${page} of volume ${Number(vol)}`;
+  $("img").src = `/image/${vol}/${page}`;
+  draw(true);
+}
+function draw(center) {
+  const p = place(), box = $("scan"), w = box.clientWidth * zoom;
+  $("sheet").style.width = w + "px";
+  if (p) $("sheet").style.minHeight = (w * p.size[1]) / p.size[0] + "px"; // before the image arrives
+  $("mark").hidden = !p || p.page !== page;
+  $("mark").style.display = $("mark").hidden ? "none" : "";
+  if (!p || p.page !== page) return;
+  const k = w / p.size[0], h = p.size[1] * k;
+  const b = mode === "spots" ? [(p.column / 3) * w, p.down * h, w / 3, 0] : [p.box[0] * k - 10, p.box[1] * k - 8, (p.box[2] - p.box[0]) * k + 20, (p.box[3] - p.box[1]) * k + 16];
+  $("mark").className = mode === "spots" ? "spot" : "";
+  ["left", "top", "width", "height"].forEach((s, j) => ($("mark").style[s] = b[j] + "px"));
+  if (center) box.scrollTo(b[0] + b[2] / 2 - box.clientWidth / 2, b[1] + Math.min(b[3], 200) / 2 - box.clientHeight / 2);
+}
+async function save() {
+  const mark = { id: item().id, h: $("h").value.trim(), unreadable: $("unreadable").checked, note: $("note").value.trim() };
+  if (mode === "texts") Object.assign(mark, { text: $("text").value.trim(), pos: $("pos").value.trim(), split: $("split").checked });
+  if (!mark.unreadable && !mark.h) return fail("Type the headword first.");
+  try {
+    const r = await fetch("/mark", { method: "POST", body: JSON.stringify(mark) });
+    if (!r.ok) throw new Error(await r.text());
+  } catch (e) { return fail(`Not saved: ${e.message}`); }
+  data.marks[mark.id] = mark;
+  if (i < data.sample[mode].length - 1) { i++; show(); } else { show(); $("status").textContent = "Saved. That was the last one."; }
+}
+function fail(text) { $("status").textContent = text; $("status").className = "bad"; }
+const go = (d) => { i = Math.max(0, Math.min(data.sample[mode].length - 1, i + d)); show(); };
+function open(m) { mode = m; const k = data.sample[m].findIndex((x) => !data.marks[x.id]); i = k < 0 ? 0 : k; show(); }
+$("save").onclick = save; $("back").onclick = () => go(-1); $("skip").onclick = () => go(1);
+$("modeT").onclick = () => open("texts"); $("modeS").onclick = () => open("spots");
+$("prevPage").onclick = () => { page--; turn(); }; $("nextPage").onclick = () => { page++; turn(); };
+$("in").onclick = () => { zoom *= 1.2; draw(true); }; $("out").onclick = () => { zoom = Math.max(0.5, zoom / 1.2); draw(true); };
+$("home").onclick = () => { page = place()?.page ?? page; turn(); };
+addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); } });
+addEventListener("resize", () => draw(true));
+fetch("/data").then((r) => r.json()).then((d) => { data = d; open("texts"); });
+</script>
+</html>

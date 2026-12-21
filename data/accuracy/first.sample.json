@@ -1,0 +1,5910 @@
+{
+ "name": "first",
+ "seed": 1828,
+ "from": "14b4ae3",
+ "paragraphs": 170492,
+ "texts": [
+  {
+   "id": "t1",
+   "key": "supply",
+   "h": "SUPPLY'",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 2,
+   "text": "2. To serve instead of. Burning ships the banish'd sun supply. Waller",
+   "scan": {
+    "vol": "02",
+    "page": 705,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1548,
+     1505,
+     2220,
+     1656
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t2",
+   "key": "aspection",
+   "h": "ASPEC'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "ASP'EN or ASP, n. [D. esp; G. aspe, aspe; Sax. espe; Sw. asp; Dan. esp; Qu. from =- -- the Ar. ¢ = gashafa, to be agitated.]",
+   "scan": {
+    "vol": "01",
+    "page": 202,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     760,
+     1538,
+     1393,
+     1728
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t3",
+   "key": "integrally",
+   "h": "IN'TEGRALLY",
+   "pos": "adv.",
+   "entry": 0,
+   "para": 0,
+   "text": "Wholly; completely. Whitaker.",
+   "scan": {
+    "vol": "01",
+    "page": 992,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     55,
+     495,
+     733,
+     532
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t4",
+   "key": "observer",
+   "h": "OBSERV'ER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "2. A beholder; a looker on; a spectator. South.",
+   "scan": {
+    "vol": "02",
+    "page": 205,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     143,
+     2277,
+     776,
+     2311
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t5",
+   "key": "interrogative",
+   "h": "INTERROG'ATIVE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Denoting a question; expressed in the form of a question; as an interrogative hrase or sentence.",
+   "scan": {
+    "vol": "01",
+    "page": 998,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     785,
+     2385,
+     1426,
+     2653
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t6",
+   "key": "intellectual",
+   "h": "INTELLECTUAL",
+   "pos": "a.",
+   "entry": 0,
+   "para": 2,
+   "text": "2. Ideal; perceived by the intellect; existing in the understanding; as an intellectual scene. Pope.",
+   "scan": {
+    "vol": "01",
+    "page": 992,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     752,
+     354,
+     1435,
+     592
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t7",
+   "key": "cube",
+   "h": "CUBE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "xv6κυβεια. It seems to be allied to L. cubo, to set or throw down, and to signify that which is set or laid, a solid mass.]",
+   "scan": {
+    "vol": "01",
+    "page": 516,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     99,
+     806,
+     740,
+     1002
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t8",
+   "key": "prevail",
+   "h": "PREVA'IL",
+   "pos": "v. i.",
+   "entry": 0,
+   "para": 4,
+   "text": "David prevailed over the Philistine with a sling and with a stone. I Sam. xvii.",
+   "scan": {
+    "vol": "02",
+    "page": 352,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1534,
+     205,
+     2171,
+     518
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t9",
+   "key": "emissary",
+   "h": "EM'ISSARY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 4,
+   "text": "[This sense is now unusual.]",
+   "scan": {
+    "vol": "01",
+    "page": 665,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     193,
+     1966,
+     618,
+     2003
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t10",
+   "key": "suborn",
+   "h": "SUBORN'",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 3,
+   "text": "2. To procure privately or by collusion. Or else thou art suborn'd against his honor Shak to another;l]In iotani/, having few branches. Lee.",
+   "scan": {
+    "vol": "02",
+    "page": 691,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     823,
+     198,
+     1555,
+     1116
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t11",
+   "key": "upon",
+   "h": "UPON'",
+   "pos": "prep.",
+   "entry": 0,
+   "para": 6,
+   "text": "9. Relating to. They are now engaged upon the affairs of the bank.",
+   "scan": {
+    "vol": "02",
+    "page": 862,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     889,
+     1658,
+     1521,
+     1789
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t12",
+   "key": "duncery",
+   "h": "DUN'CERY'",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "Smith.",
+   "scan": {
+    "vol": "01",
+    "page": 637,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     2099,
+     1751,
+     2191,
+     1778
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t13",
+   "key": "fend",
+   "h": "FEND",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 3,
+   "text": "It is usually followed by off; as, to fend off blows.",
+   "scan": {
+    "vol": "01",
+    "page": 746,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1480,
+     2087,
+     1971,
+     2190
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t14",
+   "key": "outlqqk",
+   "h": "OUTLQQK'",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 0,
+   "text": "To face down; to brow-j beat. Shak.'",
+   "scan": {
+    "vol": "02",
+    "page": 231,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     156,
+     680,
+     755,
+     980
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t15",
+   "key": "ghastliness",
+   "h": "GH'ASTLINESS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Horror of countenance; a deathlike look: resemblance of a ghost; paleness.",
+   "scan": {
+    "vol": "01",
+    "page": 828,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     778,
+     1215,
+     1421,
+     1283
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t16",
+   "key": "breath",
+   "h": "BREATH",
+   "pos": "n.",
+   "entry": 0,
+   "para": 8,
+   "text": "Dryden.",
+   "scan": {
+    "vol": "01",
+    "page": 304,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     375,
+     1058,
+     476,
+     1082
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t17",
+   "key": "sweet-cistus",
+   "h": "SWEET-CIS'TUS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A shrub, the gumcistus. Mason.",
+   "scan": {
+    "vol": "02",
+    "page": 716,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     791,
+     1024,
+     1463,
+     1188
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t18",
+   "key": "tittle-tattle",
+   "h": "TIT'TLE-TATTLE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[tattle, doubled.]",
+   "scan": {
+    "vol": "02",
+    "page": 772,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1514,
+     2261,
+     1879,
+     2289
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t19",
+   "key": "fisticuffs",
+   "h": "FIST'ICUFFS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[fist and cuff]",
+   "scan": {
+    "vol": "01",
+    "page": 760,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1074,
+     1033,
+     1283,
+     1137
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t20",
+   "key": "coin",
+   "h": "COIN",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "Shak.",
+   "scan": {
+    "vol": "01",
+    "page": 415,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1421,
+     339,
+     1501,
+     365
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t21",
+   "key": "coop",
+   "h": "COOP",
+   "pos": "n.",
+   "entry": 0,
+   "para": 3,
+   "text": "3. A barrel or cask for the preservation of liquors. Johnson.",
+   "scan": {
+    "vol": "01",
+    "page": 478,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1461,
+     1936,
+     2113,
+     2004
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t22",
+   "key": "steeliness",
+   "h": "STEE'LINESS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "Great hardness.",
+   "scan": {
+    "vol": "02",
+    "page": 663,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     909,
+     2105,
+     1550,
+     2165
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t23",
+   "key": "corrugation",
+   "h": "CORRUGA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A wrinkling; contraction into wrinkles.",
+   "scan": {
+    "vol": "01",
+    "page": 487,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     290,
+     874,
+     737,
+     934
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t24",
+   "key": "truneation",
+   "h": "TRUNEA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "The act of lopping or cutting off.",
+   "scan": {
+    "vol": "02",
+    "page": 807,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     152,
+     1920,
+     792,
+     2155
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t25",
+   "key": "crime",
+   "h": "CRIME",
+   "pos": "n.",
+   "entry": 0,
+   "para": 3,
+   "text": "9. Any great wickedness; iniquity; wrong. No crime was thine, if 'tis no crime to love Pope Capital crime, a crime punishable with death.",
+   "scan": {
+    "vol": "01",
+    "page": 507,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     104,
+     488,
+     776,
+     767
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t26",
+   "key": "uneonverted",
+   "h": "UNEONVERT'ED",
+   "pos": "a.",
+   "entry": 0,
+   "para": 3,
+   "text": "3. Not renewed; not regenerated; not having the natural enmity of the heart subdued, and a principle of grace implanted.",
+   "scan": {
+    "vol": "02",
+    "page": 828,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     806,
+     1510,
+     1436,
+     1749
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t27",
+   "key": "disguise",
+   "h": "DISGUISE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 2,
+   "text": "2. 'Fo hide by a counterfeit appearance; to cloke by a false show, by false language, or an artificial manner; as, to disguise anger, sentiments or intentions.",
+   "scan": {
+    "vol": "01",
+    "page": 595,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1532,
+     846,
+     2207,
+     1047
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t28",
+   "key": "pace",
+   "h": "PACE",
+   "pos": "v. i.",
+   "entry": 1,
+   "para": 2,
+   "text": "2. To go, move or walk slowly.",
+   "scan": {
+    "vol": "02",
+    "page": 239,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     828,
+     2107,
+     1312,
+     2167
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t29",
+   "key": "nimbleness",
+   "h": "NIM'BLENESS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "The stag thought it better to trust to the nimbleness of his feet. Sidney. Ovid ranged over Parnassus with great nimbleness and agility. Addtsan.",
+   "scan": {
+    "vol": "02",
+    "page": 187,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1611,
+     2674,
+     2221,
+     2801
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t30",
+   "key": "estimate",
+   "h": "ES'TIMATE",
+   "pos": "n.",
+   "entry": 1,
+   "para": 1,
+   "text": "2. Value. Shak.",
+   "scan": {
+    "vol": "01",
+    "page": 694,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     57,
+     2554,
+     732,
+     2582
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t31",
+   "key": "ineligible",
+   "h": "INELIGIBLE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[in and eligible.]",
+   "scan": {
+    "vol": "01",
+    "page": 972,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     411,
+     1327,
+     732,
+     1498
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t32",
+   "key": "despicable",
+   "h": "DES'PICABLE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Low L. despicabilis, from despicio, to look down, to despise; de and specto, to look.]",
+   "scan": {
+    "vol": "01",
+    "page": 567,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     822,
+     1333,
+     1499,
+     1463
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t33",
+   "key": "cornist",
+   "h": "CORN'IST",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A' performer on the cornet or horn.",
+   "scan": {
+    "vol": "01",
+    "page": 484,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     51,
+     879,
+     735,
+     1105
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t34",
+   "key": "astute",
+   "h": "ASTU'TE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[L. astutus, from astus, craft, subtilty; Ir. aisde, aiste, ingenuity.]",
+   "scan": {
+    "vol": "01",
+    "page": 209,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     154,
+     758,
+     753,
+     1032
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t35",
+   "key": "sapphire",
+   "h": "SAP'PHIRE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 5,
+   "text": "Sapphire is employed in jewelry and the arts.",
+   "scan": {
+    "vol": "02",
+    "page": 518,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     198,
+     2125,
+     786,
+     2264
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t36",
+   "key": "to",
+   "h": "TO",
+   "pos": "prep.",
+   "entry": 0,
+   "para": 30,
+   "text": "The delay of our hopes teaches us to mortify our desires. Smallridge.",
+   "scan": {
+    "vol": "02",
+    "page": 775,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     871,
+     1336,
+     1513,
+     1492
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t37",
+   "key": "elevate",
+   "h": "EL'EVATE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 5,
+   "text": "5. To elate with pride. Milton. G.",
+   "scan": {
+    "vol": "01",
+    "page": 655,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     843,
+     2348,
+     1518,
+     2409
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t38",
+   "key": "dignified",
+   "h": "DIG'NIFIED",
+   "pos": "pp.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Exalted. honored; invested with dignity; as the dignified clergy.",
+   "scan": {
+    "vol": "01",
+    "page": 579,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     855,
+     54,
+     1495,
+     347
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t39",
+   "key": "bask",
+   "h": "B'ASK",
+   "pos": "v. t.",
+   "entry": 1,
+   "para": 0,
+   "text": "To warm by continued exposure to heat; to warm with genial heat.",
+   "scan": {
+    "vol": "01",
+    "page": 240,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     52,
+     1791,
+     639,
+     1886
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t40",
+   "key": "fletz",
+   "h": "FLETZ",
+   "pos": "a.",
+   "entry": 2,
+   "para": 1,
+   "text": "In geology the fletz formations, so called, consist of rocks which lie immediately over the transition rocks. These formations are so called because the rocks usually appear in beds more nearly horizontal than the transition class. These formations consist of sandstone, limestone, gypsum, calamine, chalk, coal and trap. They contain abundance of petrifactions, both of am and vegetable origin. Good.",
+   "scan": {
+    "vol": "01",
+    "page": 771,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     837,
+     553,
+     1483,
+     930
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t41",
+   "key": "repugnancy",
+   "h": "REPUG'NANCY",
+   "pos": "",
+   "entry": 0,
+   "para": 0,
+   "text": "\" ripugnanza; L. repugnantia, from repug'no, to resist; re and pugno, to fight. }",
+   "scan": {
+    "vol": "02",
+    "page": 461,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1580,
+     1049,
+     2254,
+     1288
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t42",
+   "key": "carnivorac ity",
+   "h": "CARNIVORAC ITY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Infra.]",
+   "scan": {
+    "vol": "01",
+    "page": 346,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1822,
+     413,
+     1944,
+     448
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t43",
+   "key": "regular",
+   "h": "REG'ULAR",
+   "pos": "a.",
+   "entry": 0,
+   "para": 3,
+   "text": "3. In geometry, a regular figure is one whose sides and angles are equal, as a square, a cube, or an equilateral triangle. Regular figures of more than three or four sides are usually called regular polygons.",
+   "scan": {
+    "vol": "02",
+    "page": 444,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1540,
+     482,
+     2187,
+     658
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t44",
+   "key": "bristly",
+   "h": "BRIS'TLY",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "Bacon.",
+   "scan": {
+    "vol": "01",
+    "page": 309,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1384,
+     545,
+     1485,
+     570
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t45",
+   "key": "dareful",
+   "h": "DA'REFUL",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "Full of defiance. [Not used.]",
+   "scan": {
+    "vol": "01",
+    "page": 530,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     750,
+     235,
+     1268,
+     573
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t46",
+   "key": "knot",
+   "h": "KNOT",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "2. Any figure, the lines of which frequently intersect each other; as a knot in gardening.:",
+   "scan": {
+    "vol": "02",
+    "page": 27,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1549,
+     458,
+     2192,
+     585
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t47",
+   "key": "grated",
+   "h": "GRA'TED",
+   "pos": "pp.",
+   "entry": 0,
+   "para": 0,
+   "text": "Rubbed harshly; worn off by rubbing.",
+   "scan": {
+    "vol": "01",
+    "page": 853,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     841,
+     2632,
+     1524,
+     2701
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t48",
+   "key": "afore",
+   "h": "AFO'RE",
+   "pos": "adv.",
+   "entry": 0,
+   "para": 0,
+   "text": "or prep. [a and fore.]",
+   "scan": {
+    "vol": "01",
+    "page": 131,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1499,
+     694,
+     2148,
+     826
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t49",
+   "key": "vampire",
+   "h": "VAMP'IRE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[G. vampyr.]",
+   "scan": {
+    "vol": "02",
+    "page": 869,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     152,
+     2040,
+     476,
+     2074
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t50",
+   "key": "hobble",
+   "h": "HOB'BLE",
+   "pos": "v. i.",
+   "entry": 0,
+   "para": 0,
+   "text": "[W. hobelu, to hop, to hobble. See Hop.]",
+   "scan": {
+    "vol": "01",
+    "page": 907,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1521,
+     2354,
+     2065,
+     2416
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t51",
+   "key": "under",
+   "h": "UN'DER",
+   "pos": "prep.",
+   "entry": 0,
+   "para": 30,
+   "text": "They are all under sin. Rom. in.",
+   "scan": {
+    "vol": "02",
+    "page": 830,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1607,
+     651,
+     2033,
+     779
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t52",
+   "key": "raving",
+   "h": "RA'VING",
+   "pos": "ppr.",
+   "entry": 0,
+   "para": 0,
+   "text": "or a. Furious with delirium; mad; distracted.",
+   "scan": {
+    "vol": "02",
+    "page": 419,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     193,
+     2125,
+     782,
+     2191
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t53",
+   "key": "repossess",
+   "h": "REPOSSESS'",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 2,
+   "text": "Pope.",
+   "scan": {
+    "vol": "02",
+    "page": 459,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     796,
+     2763,
+     865,
+     2792
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t54",
+   "key": "infarce",
+   "h": "INF'ARCE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 0,
+   "text": "infars. To stuff. [ot in wse.]",
+   "scan": {
+    "vol": "01",
+    "page": 974,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     48,
+     1543,
+     726,
+     1648
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t55",
+   "key": "impounder",
+   "h": "IMPOUND'ER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "One who impounds the beasts of another.",
+   "scan": {
+    "vol": "01",
+    "page": 949,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1531,
+     1622,
+     2209,
+     1684
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t56",
+   "key": "rotated",
+   "h": "RO'TATED",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[L. rotatus.]",
+   "scan": {
+    "vol": "02",
+    "page": 495,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1548,
+     1254,
+     1864,
+     1289
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t57",
+   "key": "ripen",
+   "h": "RIPEN",
+   "pos": "v. t.",
+   "entry": 1,
+   "para": 1,
+   "text": "2. To mature; to fit or prepare; as, to ripen one for heaven.",
+   "scan": {
+    "vol": "02",
+    "page": 486,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1551,
+     1353,
+     2151,
+     1456
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t58",
+   "key": "putid",
+   "h": "PU'TID",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[L. putidus, from puteo, to have an ill smell; W. pwd.]",
+   "scan": {
+    "vol": "02",
+    "page": 393,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     159,
+     608,
+     762,
+     679
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t59",
+   "key": "pinch",
+   "h": "PINCH",
+   "pos": "n.",
+   "entry": 2,
+   "para": 0,
+   "text": "A close compression with the ends of the fingers. Dryden.",
+   "scan": {
+    "vol": "02",
+    "page": 295,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     153,
+     1036,
+     828,
+     1105
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t60",
+   "key": "elongation",
+   "h": "ELONGA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "The act of stretching or lengthening; as the elongation of a fiber.",
+   "scan": {
+    "vol": "01",
+    "page": 657,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     162,
+     2529,
+     760,
+     2631
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t61",
+   "key": "flare",
+   "h": "FLARE",
+   "pos": "v. i.",
+   "entry": 0,
+   "para": 3,
+   "text": "3. To glitter with transient luster. —But speech alone Doth vanish like a flaring thing. Herbert.",
+   "scan": {
+    "vol": "01",
+    "page": 763,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1555,
+     405,
+     2190,
+     599
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t62",
+   "key": "loose",
+   "h": "LOOSE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 8,
+   "text": "4. To free from obligation.",
+   "scan": {
+    "vol": "02",
+    "page": 76,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     857,
+     522,
+     1271,
+     587
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t63",
+   "key": "lucky",
+   "h": "LUCK'Y",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "2. Fortunate; producing good by chance; favorable; as a lucky adventure; a lucky time; a lucky cast.",
+   "scan": {
+    "vol": "02",
+    "page": 86,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     831,
+     830,
+     1496,
+     1134
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t64",
+   "key": "top",
+   "h": "TOP",
+   "pos": "n.",
+   "entry": 0,
+   "para": 6,
+   "text": "The top of my ambition is to contribute to that work. Pope. If you attain the top of your desires in fame— Pope.",
+   "scan": {
+    "vol": "02",
+    "page": 779,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     877,
+     2570,
+     1511,
+     2811
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t65",
+   "key": "felly",
+   "h": "FEL'LY",
+   "pos": "n.",
+   "entry": 1,
+   "para": 1,
+   "text": "1. The exterior part or rim of a wheel, supported by the spokes.",
+   "scan": {
+    "vol": "01",
+    "page": 745,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1596,
+     469,
+     2136,
+     536
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t66",
+   "key": "headed",
+   "h": "HEADED",
+   "pos": "pp.",
+   "entry": 0,
+   "para": 0,
+   "text": "hed'ed. Led; directed; furnished with ahead; having atop. This is used in composition, as clear-headed, long-headed, thick-headed, &c.",
+   "scan": {
+    "vol": "01",
+    "page": 886,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     23,
+     701,
+     696,
+     843
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t67",
+   "key": "might",
+   "h": "MIGHT",
+   "pos": "n.",
+   "entry": 1,
+   "para": 5,
+   "text": "We have no might against this great compa: ny that cometh against us. 2 Chron. xx.",
+   "scan": {
+    "vol": "02",
+    "page": 134,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     185,
+     651,
+     774,
+     790
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t68",
+   "key": "solvent",
+   "h": "SOLV'ENT",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "2. Able to pay all just debts. The merchant is solvent.",
+   "scan": {
+    "vol": "02",
+    "page": 623,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     171,
+     670,
+     846,
+     803
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t69",
+   "key": "remember",
+   "h": "REMEMBER",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 14,
+   "text": "Clarendon.",
+   "scan": {
+    "vol": "02",
+    "page": 451,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     2087,
+     1928,
+     2246,
+     1954
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t70",
+   "key": "three-valved",
+   "h": "THREE'-VALVED",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Trivalvular; consisting of three valves; opening with three valves; as a threevalved pericarp. Lee. Martyn.",
+   "scan": {
+    "vol": "02",
+    "page": 762,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     111,
+     820,
+     794,
+     1067
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t71",
+   "key": "turks-head",
+   "h": "TURK'S-HEAD",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A plant of the genus Cactus.",
+   "scan": {
+    "vol": "02",
+    "page": 812,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     863,
+     1244,
+     1424,
+     1594
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t72",
+   "key": "law",
+   "h": "LAW",
+   "pos": "n.",
+   "entry": 0,
+   "para": 35,
+   "text": "Hence the phrase, to go to law, to prosecute; to seek redress in a legal tribunal.",
+   "scan": {
+    "vol": "02",
+    "page": 43,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     168,
+     1338,
+     812,
+     1513
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t73",
+   "key": "jester",
+   "h": "JEST'ER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 3,
+   "text": "3. A buffoon; a merry-andrew, a person formerly retained by princes to make sport for them.",
+   "scan": {
+    "vol": "02",
+    "page": 12,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     794,
+     215,
+     1475,
+     343
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t74",
+   "key": "beating",
+   "h": "BE'ATING",
+   "pos": "n.",
+   "entry": 1,
+   "para": 1,
+   "text": "The beating of flax and hemp is an operation which renders them more soft and pliable. For this purpose, they are made into rolls and laid in a trough, where they are beat, till no roughness or hardness can be felt. Encyc.",
+   "scan": {
+    "vol": "01",
+    "page": 248,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1485,
+     1032,
+     2128,
+     1240
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t75",
+   "key": "tache",
+   "h": "TACHE",
+   "pos": "",
+   "entry": 0,
+   "para": 0,
+   "text": "{ n. for taking hold or holding; a catch; a loop; a button. I[t is found in Scripture, but I believe is not now used in discourse or writing. Ex. xxvi.",
+   "scan": {
+    "vol": "02",
+    "page": 725,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     866,
+     2085,
+     1542,
+     2388
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t76",
+   "key": "cretin",
+   "h": "CRE'TIN",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A name given to certain deformed and helpless idiots in the Alps.",
+   "scan": {
+    "vol": "01",
+    "page": 506,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     49,
+     2616,
+     681,
+     2789
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t77",
+   "key": "constitutionalist",
+   "h": "CONSTITU'TIONALIST",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "9. An innovator of the old constitution, or a framer or friend of the new constitution in France. Burke.",
+   "scan": {
+    "vol": "01",
+    "page": 465,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1778,
+     399,
+     2182,
+     729
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t78",
+   "key": "contain",
+   "h": "CONTAIN",
+   "pos": "v. i.",
+   "entry": 1,
+   "para": 0,
+   "text": "To live in continence or chastity. Arbuthnot and Pope. 1 Cor. vii.",
+   "scan": {
+    "vol": "01",
+    "page": 468,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     276,
+     1505,
+     743,
+     1598
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t79",
+   "key": "give",
+   "h": "GIVE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 24,
+   "text": "Then give thy friend to shed the sacred wine.",
+   "scan": {
+    "vol": "01",
+    "page": 832,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     125,
+     2219,
+     721,
+     2385
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t80",
+   "key": "dialogist",
+   "h": "DIAL'OGIST",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. A speakerin adialogue; also, a writer of dialogues, Johnson.",
+   "scan": {
+    "vol": "01",
+    "page": 574,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1040,
+     1964,
+     1431,
+     2059
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t81",
+   "key": "starting-post",
+   "h": "ST'ARTING-POST",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[start and post.]",
+   "scan": {
+    "vol": "02",
+    "page": 659,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1232,
+     1391,
+     1497,
+     1427
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t82",
+   "key": "sort",
+   "h": "SORT",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "2. Manner: form of being or acting.",
+   "scan": {
+    "vol": "02",
+    "page": 626,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1521,
+     664,
+     2032,
+     756
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t83",
+   "key": "breastfaast",
+   "h": "BREAST'FAAST",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[breast and fast.]",
+   "scan": {
+    "vol": "01",
+    "page": 303,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1839,
+     1635,
+     2131,
+     1670
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t84",
+   "key": "keep",
+   "h": "KEEP",
+   "pos": "v. i.",
+   "entry": 1,
+   "para": 0,
+   "text": "To remain in any state; as, to keep at a distance; to keep aloft; to keep near; to keep in the house; to keep before or behind; to keep in favor; to keep out of company, or out of reach.",
+   "scan": {
+    "vol": "02",
+    "page": 21,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1529,
+     1052,
+     2214,
+     1288
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t85",
+   "key": "kernel",
+   "h": "KERNEL",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "kirmiran, coc-: Se ie Ee",
+   "scan": {
+    "vol": "02",
+    "page": 22,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1912,
+     213,
+     2084,
+     238
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t86",
+   "key": "peruse",
+   "h": "PERU'SE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. 'To read, or to read with attention.",
+   "scan": {
+    "vol": "02",
+    "page": 281,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     146,
+     2222,
+     713,
+     2351
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t87",
+   "key": "consolation",
+   "h": "CONSOLA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[L. consolatio. See Console.]",
+   "scan": {
+    "vol": "01",
+    "page": 463,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     181,
+     1908,
+     770,
+     1977
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t88",
+   "key": "percarbureted",
+   "h": "PERC'ARBURETED",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "The percarbureted hydrogen of the French chimists is said to be the only definite compound of these two elements. Ure.",
+   "scan": {
+    "vol": "02",
+    "page": 272,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     850,
+     471,
+     1503,
+     602
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t89",
+   "key": "architrave",
+   "h": "ARCHITRAVE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. In architecture, the lower division of ar entablature, or that part which rests immediately on the column. It probably 4a ~Y represents the beam which, in ancient buildings, extended from column to column, to support the roof.",
+   "scan": {
+    "vol": "01",
+    "page": 190,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     789,
+     198,
+     1431,
+     301
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t90",
+   "key": "master-sinew",
+   "h": "M'ASTER-SINEW",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "Far. Dict.",
+   "scan": {
+    "vol": "02",
+    "page": 113,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     2014,
+     707,
+     2090,
+     734
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t91",
+   "key": "blind-vessel",
+   "h": "BLIND VESSEL",
+   "pos": "",
+   "entry": 0,
+   "para": 0,
+   "text": "with chimists, a vessel with an opening on one side only. Johnson.",
+   "scan": {
+    "vol": "01",
+    "page": 279,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1736,
+     2368,
+     2043,
+     2492
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t92",
+   "key": "disparting",
+   "h": "DISP'ARTING",
+   "pos": "ppr.",
+   "entry": 0,
+   "para": 0,
+   "text": "Severing; dividing; bursting; cleaving.",
+   "scan": {
+    "vol": "01",
+    "page": 600,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     757,
+     1185,
+     1269,
+     1255
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t93",
+   "key": "ill-willer",
+   "h": "ILL-WILL'ER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "One who wishes ill tc another.",
+   "scan": {
+    "vol": "01",
+    "page": 938,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     52,
+     1749,
+     707,
+     1811
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t94",
+   "key": "longish",
+   "h": "LONG'ISH",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "Somewhat long; moderately long.",
+   "scan": {
+    "vol": "02",
+    "page": 74,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1538,
+     1695,
+     1998,
+     1763
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t95",
+   "key": "self-subdued",
+   "h": "SELF-SUBDU'ED",
+   "pos": "a.",
+   "entry": 0,
+   "para": 2,
+   "text": "Shak.",
+   "scan": {
+    "vol": "02",
+    "page": 554,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     2101,
+     1769,
+     2181,
+     1794
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t96",
+   "key": "glimmering",
+   "h": "GLIM'MERING",
+   "pos": "n.",
+   "entry": 1,
+   "para": 1,
+   "text": "2. A faint view.",
+   "scan": {
+    "vol": "01",
+    "page": 835,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1529,
+     1335,
+     1730,
+     1362
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t97",
+   "key": "overlash",
+   "h": "OVERLASH'",
+   "pos": "v. i.",
+   "entry": 0,
+   "para": 0,
+   "text": "To exaggerate. [Little used.]",
+   "scan": {
+    "vol": "02",
+    "page": 234,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1493,
+     1511,
+     2176,
+     1676
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t98",
+   "key": "leer",
+   "h": "LEER",
+   "pos": "n.",
+   "entry": 2,
+   "para": 0,
+   "text": "[Sax. hleare, hleor, the cheek.]",
+   "scan": {
+    "vol": "02",
+    "page": 49,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     172,
+     2100,
+     741,
+     2137
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t99",
+   "key": "importer",
+   "h": "IMPORTER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "He that imports; the merchant who, by himself or his agent, brings goods from another country or state.",
+   "scan": {
+    "vol": "01",
+    "page": 948,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     746,
+     2043,
+     1426,
+     2224
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t100",
+   "key": "put",
+   "h": "PUT",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 11,
+   "text": "He made a proclamation—and put it also in writing. 2 Chron. xxxvi.",
+   "scan": {
+    "vol": "02",
+    "page": 391,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1591,
+     2041,
+     2197,
+     2203
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t101",
+   "key": "bombarding",
+   "h": "BOMBARDING",
+   "pos": "ppr.",
+   "entry": 0,
+   "para": 0,
+   "text": "Attacking with shells or bombs.",
+   "scan": {
+    "vol": "01",
+    "page": 288,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     769,
+     2364,
+     1415,
+     2422
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t102",
+   "key": "fern",
+   "h": "FERN",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "Milne. Encyc.",
+   "scan": {
+    "vol": "01",
+    "page": 747,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1965,
+     877,
+     2193,
+     914
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t103",
+   "key": "squinancy",
+   "h": "SQUIN'ANCY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. The quinsy, which see. | Squinancy is not used.]",
+   "scan": {
+    "vol": "02",
+    "page": 650,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     93,
+     2207,
+     671,
+     2310
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t104",
+   "key": "rugine",
+   "h": "RU'GINE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Fr.]",
+   "scan": {
+    "vol": "02",
+    "page": 501,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1783,
+     2624,
+     1868,
+     2658
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t105",
+   "key": "thrid",
+   "h": "THRID",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 2,
+   "text": "Some thrid the mazy ringlets of her hair.",
+   "scan": {
+    "vol": "02",
+    "page": 762,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     190,
+     2592,
+     729,
+     2668
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t106",
+   "key": "grass-gre",
+   "h": "GR'ASS-GRE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "Green with grass.",
+   "scan": {
+    "vol": "01",
+    "page": 853,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1193,
+     419,
+     1466,
+     453
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t107",
+   "key": "hibernal",
+   "h": "HIBERN'AL",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "Belonging or relating to winter. Brown.",
+   "scan": {
+    "vol": "01",
+    "page": 901,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1514,
+     960,
+     2164,
+     1028
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t108",
+   "key": "chancery",
+   "h": "CH'ANCERY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Fr. chancellerie; Arm. cancellery; Sp. chancilleria; It. cancelleria; L. eancellaria, from cancelli, lattices, or from the judge, who presided in the court.]",
+   "scan": {
+    "vol": "01",
+    "page": 369,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1494,
+     1709,
+     2172,
+     1908
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t109",
+   "key": "generalize",
+   "h": "GEN'ERALIZE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 1,
+   "text": "Copernicus generalized the celestial motions, by merely referring them to the moon's motion. Newton generalized them still more, by referring this last to the motion of a stone through the air. Nicholson.",
+   "scan": {
+    "vol": "01",
+    "page": 824,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     77,
+     1323,
+     718,
+     1509
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t110",
+   "key": "saponaceous",
+   "h": "SAPONA'CEOUS",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[from L. sapo, soap.]",
+   "scan": {
+    "vol": "02",
+    "page": 517,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1559,
+     2505,
+     2236,
+     2544
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t111",
+   "key": "demain",
+   "h": "DEMA'IN",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "(Norm. demainer. This might be from L. dominium, Fr. domaine. But in old law books it is written demesne, as if derived from meisan, maison, house. In Norman, it is written also demaygne, demeigne, as well as demeine.| i. A manor-house and the land adjacent o1 near, Which a lord keeps in his own hands or immediate occupation, for the use of his family, as distinguished from his tenemental lands, distributed among his tenants, called book-land, or charter-land, and folk-land, or estates held in villenage, from which sprung copyhold estates.",
+   "scan": {
+    "vol": "01",
+    "page": 554,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     74,
+     190,
+     756,
+     730
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t112",
+   "key": "whereness",
+   "h": "WHERENESS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "[This word is not used, nor has tt any intelligible signification.]",
+   "scan": {
+    "vol": "02",
+    "page": 918,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1595,
+     1989,
+     2159,
+     2025
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t113",
+   "key": "fixture",
+   "h": "FIX'TURE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "3. Firmness; stable state.",
+   "scan": {
+    "vol": "01",
+    "page": 761,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     862,
+     2398,
+     1216,
+     2430
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t114",
+   "key": "suppose",
+   "h": "SUPPO'SE",
+   "pos": "n.",
+   "entry": 1,
+   "para": 1,
+   "text": "—Fit to be trusted on a bare suppose That he is honest. [Not in use.] Dryden.",
+   "scan": {
+    "vol": "02",
+    "page": 706,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1626,
+     585,
+     2089,
+     1015
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t115",
+   "key": "vary",
+   "h": "VA'RY",
+   "pos": "v. i.",
+   "entry": 1,
+   "para": 1,
+   "text": "2. To be changeable; to alter; as the varying hues of the clouds; the varying plumage of a dove.",
+   "scan": {
+    "vol": "02",
+    "page": 871,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1569,
+     919,
+     2147,
+     1013
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t116",
+   "key": "hamous",
+   "h": "HAM'OUS",
+   "pos": "",
+   "entry": 0,
+   "para": 6,
+   "text": "[This signification and that of the verb following indicate that this word is from hanaper, and that the latter is from the sense of interweaving twigs.]",
+   "scan": {
+    "vol": "01",
+    "page": 873,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     125,
+     1098,
+     756,
+     1305
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t117",
+   "key": "stair",
+   "h": "STAIR",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[D. steiger; Sax. steger; from Sax. stigan, D. G. steigen, Goth. steigan, to step, to go; Dan. stiger, to rise, to step up; Sw. steg, a step; Ir. staighre. See Stage.]",
+   "scan": {
+    "vol": "02",
+    "page": 653,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     156,
+     359,
+     826,
+     561
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t118",
+   "key": "thunderbolt",
+   "h": "THUN'DERBOLT",
+   "pos": "n.",
+   "entry": 0,
+   "para": 4,
+   "text": "&. Fulmination; ecclesiastical denunciation.",
+   "scan": {
+    "vol": "02",
+    "page": 765,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     182,
+     2530,
+     810,
+     2565
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t119",
+   "key": "epistolizer",
+   "h": "EPIS'TOLIZER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "EPISTOLOGRAPII IC, a. Pertaining to the writing of letters.",
+   "scan": {
+    "vol": "01",
+    "page": 684,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1449,
+     451,
+     2125,
+     521
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t120",
+   "key": "counterpoise",
+   "h": "COUN'TERPOISE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 0,
+   "text": "s as z. [Fr. contrepeser; It. contrappesare; Sp. contrapesar; contre, contra, and peser, pesar, to weigh. See Poise.]",
+   "scan": {
+    "vol": "01",
+    "page": 494,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     46,
+     1063,
+     725,
+     1201
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t121",
+   "key": "stand",
+   "h": "STAND",
+   "pos": "n.",
+   "entry": 2,
+   "para": 11,
+   "text": "8. In commerce, a weight of from two hundred and a half to three hundred of pitch. Encyc.",
+   "scan": {
+    "vol": "02",
+    "page": 656,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1577,
+     159,
+     2164,
+     263
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t122",
+   "key": "sickly",
+   "h": "SICK'LY",
+   "pos": "a.",
+   "entry": 0,
+   "para": 5,
+   "text": "Dryden.",
+   "scan": {
+    "vol": "02",
+    "page": 590,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     704,
+     2268,
+     749,
+     2290
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t123",
+   "key": "mane",
+   "h": "MANE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[D. maan, mane, and moon; G. mihne; Sw. man or mahn; Dan. man; probably from extending, like man.]",
+   "scan": {
+    "vol": "02",
+    "page": 101,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     122,
+     2484,
+     797,
+     2588
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t124",
+   "key": "distinction",
+   "h": "DISTINC'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 7,
+   "text": "4. Separation; division; as the distinction of tragedy into acts. Dryden. {In this sense, division would be preferable.]",
+   "scan": {
+    "vol": "01",
+    "page": 609,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1522,
+     2410,
+     2197,
+     2582
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t125",
+   "key": "undervalue",
+   "h": "UNDERVAL'UE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 3,
+   "text": "3. 'To despise; to hold in mean estimation. I write not this with the least intention te undervalue the other parts of poetry. Dryden",
+   "scan": {
+    "vol": "02",
+    "page": 832,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1537,
+     1704,
+     2172,
+     1807
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t126",
+   "key": "inhabitancy",
+   "h": "INHAB'ITANCY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "Residence; habitancy; permanent or legal residence in i town, city or parish; or the domiciliation which the law requires to entitle a pauper to demand support from the town, city or parish in which he lives, otherwise called a legal settlement, which subjects a town to support a person, if a pauper.",
+   "scan": {
+    "vol": "01",
+    "page": 979,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     811,
+     2492,
+     1488,
+     2784
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t127",
+   "key": "scorza",
+   "h": "SCOR'ZA",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "In mineralogy, a variety ot epidote. Ure.",
+   "scan": {
+    "vol": "02",
+    "page": 532,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     112,
+     245,
+     758,
+     344
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t128",
+   "key": "lordship",
+   "h": "LORD'SHIP",
+   "pos": "n.",
+   "entry": 0,
+   "para": 2,
+   "text": "3. Dominion; power; authority.",
+   "scan": {
+    "vol": "02",
+    "page": 81,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     835,
+     2565,
+     1339,
+     2601
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t129",
+   "key": "acclamatory",
+   "h": "ACCLAM'ATORY",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "Expressing joy or applause by shouts, or clapping of hand",
+   "scan": {
+    "vol": "01",
+    "page": 108,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     783,
+     2491,
+     1426,
+     2559
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t130",
+   "key": "matter",
+   "h": "MAT'TER",
+   "pos": "v. i.",
+   "entry": 1,
+   "para": 2,
+   "text": "It matters not how they are called, so we know who they are. Locke.",
+   "scan": {
+    "vol": "02",
+    "page": 116,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     852,
+     417,
+     1497,
+     570
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t131",
+   "key": "by",
+   "h": "BY",
+   "pos": "prep.",
+   "entry": 0,
+   "para": 18,
+   "text": "By the by signifies, as we proceed or pass, [Fr. en passant,] noting something interposed in the progress of a discourse, which is distinct from the main subject. The old phrase, \" on the by,\" on the passage, is now obsolete.]",
+   "scan": {
+    "vol": "01",
+    "page": 324,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1457,
+     2390,
+     2098,
+     2649
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t132",
+   "key": "ceol",
+   "h": "CEOL",
+   "pos": "",
+   "entry": 0,
+   "para": 2,
+   "text": "1. A medicine good for the headache. Swit.",
+   "scan": {
+    "vol": "01",
+    "page": 362,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     60,
+     2701,
+     702,
+     2766
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t133",
+   "key": "antistasis",
+   "h": "ANTIS'TASIS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "(Gr. avt:, opposite, and 6TadLs, Station. } In oratory, the defense of an action from the consideration that if it had been omitted, something worse would have happened.",
+   "scan": {
+    "vol": "01",
+    "page": 175,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1506,
+     1130,
+     2188,
+     1575
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t134",
+   "key": "figulate",
+   "h": "FIG'ULATE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[L. figulo, to fashion, from fingo, or rather figo, which appears to be the root of fingo.]",
+   "scan": {
+    "vol": "01",
+    "page": 752,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1447,
+     1245,
+     2127,
+     1340
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t135",
+   "key": "aucupation",
+   "h": "AUCUPA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[L. aucupatio, from aucupor, of avis and capio.]",
+   "scan": {
+    "vol": "01",
+    "page": 215,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     846,
+     621,
+     1521,
+     716
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t136",
+   "key": "barbarize",
+   "h": "B'ARBARIZE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 0,
+   "text": "To make barbarous.",
+   "scan": {
+    "vol": "01",
+    "page": 234,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1771,
+     1455,
+     2082,
+     1481
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t137",
+   "key": "shrink",
+   "h": "SHRINK",
+   "pos": "n.",
+   "entry": 2,
+   "para": 1,
+   "text": "Woodward.",
+   "scan": {
+    "vol": "02",
+    "page": 587,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1587,
+     2675,
+     1635,
+     2700
+    ],
+    "sure": false
+   }
+  },
+  {
+   "id": "t138",
+   "key": "corse-encumbered",
+   "h": "CORSE-ENCUM'BERED",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "Loaded with dead bodies; as the corse-encumbered plains. Barlow.",
+   "scan": {
+    "vol": "01",
+    "page": 487,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1514,
+     804,
+     2193,
+     905
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t139",
+   "key": "neptunian",
+   "h": "NEPTU'NIAN",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "[from JVepiunus, the fa bled deity of the ocean.]",
+   "scan": {
+    "vol": "02",
+    "page": 183,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     169,
+     905,
+     809,
+     1152
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t140",
+   "key": "adder",
+   "h": "AD'DER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Sax. aetter or aettor, a serpent and poison; D. adder. Qu. Sax. naedre, a serpent; Goth. nadr; G. natter; W. neider; Corn. naddyr; Ir. nathair; LL. natrix, a serpent.]",
+   "scan": {
+    "vol": "01",
+    "page": 118,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     754,
+     1595,
+     1436,
+     1764
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t141",
+   "key": "eagle",
+   "h": "E'AGLE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Fr. aigle; Sp. aguila; It aquila; L. aquila. Qu. from his beak, Ch. Heb. Spy to be crooked, [see Buzoe torf,] or Pers. Sas]",
+   "scan": {
+    "vol": "01",
+    "page": 641,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     161,
+     2426,
+     804,
+     2607
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t142",
+   "key": "rippling",
+   "h": "RIP'PLING",
+   "pos": "n.",
+   "entry": 1,
+   "para": 1,
+   "text": "2. The act or method of cleaning flax; a hatcheling.",
+   "scan": {
+    "vol": "02",
+    "page": 487,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     140,
+     286,
+     803,
+     591
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t143",
+   "key": "underlaid",
+   "h": "UNDERLA'ID",
+   "pos": "pp.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Having something lying or laid beneath as sand underlaid with clay.",
+   "scan": {
+    "vol": "02",
+    "page": 831,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     863,
+     298,
+     1380,
+     392
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t144",
+   "key": "paling",
+   "h": "PA'LING",
+   "pos": "ppr.",
+   "entry": 0,
+   "para": 0,
+   "text": "Inclosing with pales.",
+   "scan": {
+    "vol": "02",
+    "page": 243,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     833,
+     1144,
+     1407,
+     1178
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t145",
+   "key": "oxytone",
+   "h": "OX'YTONE",
+   "pos": "n.",
+   "entry": 1,
+   "para": 0,
+   "text": "An acute sound.",
+   "scan": {
+    "vol": "02",
+    "page": 238,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1504,
+     2558,
+     2075,
+     2631
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t146",
+   "key": "incloister",
+   "h": "INCLOIS'TER",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 0,
+   "text": "[in and cloister.]",
+   "scan": {
+    "vol": "01",
+    "page": 958,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     778,
+     2228,
+     1411,
+     2328
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t147",
+   "key": "repugnance",
+   "h": "REPUG'NANCE",
+   "pos": "",
+   "entry": 0,
+   "para": 0,
+   "text": "[Fr. repugnance; It.]",
+   "scan": {
+    "vol": "02",
+    "page": 461,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1577,
+     1152,
+     2253,
+     1186
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t148",
+   "key": "delight",
+   "h": "DELIGHT",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. A high degree of pleasure, or satisfaction of mind; joy.",
+   "scan": {
+    "vol": "01",
+    "page": 552,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     76,
+     2243,
+     749,
+     2336
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t149",
+   "key": "discerning",
+   "h": "DISCERN'ING",
+   "pos": "n.",
+   "entry": 1,
+   "para": 0,
+   "text": "The act of discerning; discernment. Spectator.",
+   "scan": {
+    "vol": "01",
+    "page": 587,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1607,
+     231,
+     2184,
+     462
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t150",
+   "key": "craw",
+   "h": "CRAW",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. The crop or first stomach of fowls. Ray.",
+   "scan": {
+    "vol": "01",
+    "page": 502,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1527,
+     452,
+     2134,
+     592
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t151",
+   "key": "caliber",
+   "h": "CAL'IBER",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. The diameter of a body; as the caliber of a column, or of a bullet. Encyc.",
+   "scan": {
+    "vol": "01",
+    "page": 330,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1490,
+     1653,
+     2138,
+     1722
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t152",
+   "key": "heatless",
+   "h": "HEAT'LESS",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "Beaum.",
+   "scan": {
+    "vol": "01",
+    "page": 889,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     2093,
+     2540,
+     2205,
+     2566
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t153",
+   "key": "improficiency",
+   "h": "IMPROFI'CIENCY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "Want of proficiency. Bacon",
+   "scan": {
+    "vol": "01",
+    "page": 951,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     149,
+     2433,
+     743,
+     2466
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t154",
+   "key": "fluctuant",
+   "h": "FLUC'TUANT",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "j Moving like a wave; wavering; unsteady.",
+   "scan": {
+    "vol": "01",
+    "page": 776,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     750,
+     269,
+     1414,
+     371
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t155",
+   "key": "compact",
+   "h": "COMPACT'",
+   "pos": "a.",
+   "entry": 0,
+   "para": 6,
+   "text": "4. Brief; close; pithy; not diffuse; not verbose; as a compact discourse.",
+   "scan": {
+    "vol": "01",
+    "page": 431,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1521,
+     269,
+     2141,
+     340
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t156",
+   "key": "etymologist",
+   "h": "ETYMOL'OGIST",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "One versed in etymology or the deduction of words from their originals; one who searches into the original of words.",
+   "scan": {
+    "vol": "01",
+    "page": 696,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     83,
+     629,
+     728,
+     1044
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t157",
+   "key": "grease",
+   "h": "GREASE",
+   "pos": "v. t.",
+   "entry": 1,
+   "para": 0,
+   "text": "greez. To smear, anoint or daub with grease or fat.",
+   "scan": {
+    "vol": "01",
+    "page": 855,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1538,
+     290,
+     2153,
+     385
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t158",
+   "key": "skim",
+   "h": "SKIM",
+   "pos": "v.",
+   "entry": 2,
+   "para": 2,
+   "text": "3. To hasten over superficially or with slight attention.",
+   "scan": {
+    "vol": "02",
+    "page": 602,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     780,
+     194,
+     1456,
+     397
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t159",
+   "key": "tyranny",
+   "h": "TYR'ANNY",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Fr. tyrannie; from tyran.]",
+   "scan": {
+    "vol": "02",
+    "page": 817,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1566,
+     2062,
+     2205,
+     2097
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t160",
+   "key": "lustless",
+   "h": "LUST'LESS",
+   "pos": "a.",
+   "entry": 0,
+   "para": 2,
+   "text": "2. Not vigorous. Gower.",
+   "scan": {
+    "vol": "02",
+    "page": 89,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     88,
+     1577,
+     767,
+     1676
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t161",
+   "key": "assay-balance",
+   "h": "ASSAY-BALANCE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A balance for the trial of the weight and purity of metals.",
+   "scan": {
+    "vol": "01",
+    "page": 204,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     59,
+     2260,
+     709,
+     2330
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t162",
+   "key": "caustic",
+   "h": "CAUS'TIC",
+   "pos": "",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Burning; corroding; destroying the texture of animal flesh.",
+   "scan": {
+    "vol": "01",
+    "page": 357,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     810,
+     898,
+     1320,
+     1095
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t163",
+   "key": "good-woman",
+   "h": "GOOD-WOMAN",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "The mistress of a family.",
+   "scan": {
+    "vol": "01",
+    "page": 846,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     735,
+     358,
+     1403,
+     490
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t164",
+   "key": "savable",
+   "h": "SA'VABLE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 1,
+   "text": "Capable of being saved. Chillingworth.",
+   "scan": {
+    "vol": "02",
+    "page": 521,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     219,
+     872,
+     802,
+     974
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t165",
+   "key": "bit",
+   "h": "BIT",
+   "pos": "n.",
+   "entry": 3,
+   "para": 0,
+   "text": "[Sax. bita, a bite or mouthful; bitan, to bite; D. bit; G. biss.]",
+   "scan": {
+    "vol": "01",
+    "page": 273,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     820,
+     2611,
+     1495,
+     2681
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t166",
+   "key": "revive",
+   "h": "REVIVE",
+   "pos": "v. t.",
+   "entry": 2,
+   "para": 7,
+   "text": "Wilt thou not revive us again? Ps. Ixxxv.",
+   "scan": {
+    "vol": "02",
+    "page": 478,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     170,
+     846,
+     863,
+     911
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t167",
+   "key": "trip",
+   "h": "TRIP",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 3,
+   "text": "2. To supplant; to overthrow by depriving of support. Bramhall.",
+   "scan": {
+    "vol": "02",
+    "page": 801,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     841,
+     2396,
+     1520,
+     2632
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t168",
+   "key": "miscitation",
+   "h": "MISCITA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "A wrong citation; erroneous quotation. Collier.",
+   "scan": {
+    "vol": "02",
+    "page": 141,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1520,
+     332,
+     2195,
+     563
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t169",
+   "key": "tape",
+   "h": "TAPE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. A narrow fillet or band; a narrow piece of woven work, used for strings and the like; as curtains tied with tape. Pope.",
+   "scan": {
+    "vol": "02",
+    "page": 734,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     784,
+     1573,
+     1463,
+     1770
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t170",
+   "key": "hebetating",
+   "h": "HEBETATING",
+   "pos": "pp.",
+   "entry": 0,
+   "para": 0,
+   "text": "Rendering blunt, dull or stupid.",
+   "scan": {
+    "vol": "01",
+    "page": 891,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     800,
+     2319,
+     1476,
+     2387
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t171",
+   "key": "zest",
+   "h": "ZEST",
+   "pos": "v. t.",
+   "entry": 1,
+   "para": 0,
+   "text": "To give a relish or flavor to; to highten taste or relish.",
+   "scan": {
+    "vol": "02",
+    "page": 950,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1538,
+     2041,
+     2168,
+     2137
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t172",
+   "key": "intoxicate",
+   "h": "INTOXICATE",
+   "pos": "v. t.",
+   "entry": 0,
+   "para": 0,
+   "text": "[in and L. toxicum, which, Pliny informs us, is from taxa, a s])eciesoftree, in Greek, uuiXol. Lib. xvi. 10.]",
+   "scan": {
+    "vol": "01",
+    "page": 1000,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1460,
+     2432,
+     2136,
+     2569
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t173",
+   "key": "aiddecamp",
+   "h": "AIDDECAMP",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "plur. Aiddecamps. [Fr., but naturalized, and here anglicized.]",
+   "scan": {
+    "vol": "01",
+    "page": 137,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1529,
+     1988,
+     2175,
+     2054
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t174",
+   "key": "quarrel",
+   "h": "QUAR'REL",
+   "pos": "n.",
+   "entry": 0,
+   "para": 4,
+   "text": "2. A dispute; a contest.",
+   "scan": {
+    "vol": "02",
+    "page": 398,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1483,
+     414,
+     1566,
+     536
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t175",
+   "key": "aright",
+   "h": "ARIGHT",
+   "pos": "adv.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. Rightly; in aright form; without mistake or crime.",
+   "scan": {
+    "vol": "01",
+    "page": 192,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1462,
+     1322,
+     2142,
+     1416
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t176",
+   "key": "prostration",
+   "h": "PROSTRA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 4,
+   "text": "Coxe.",
+   "scan": {
+    "vol": "02",
+    "page": 375,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     2157,
+     2514,
+     2232,
+     2540
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t177",
+   "key": "unready",
+   "h": "UNREADY",
+   "pos": "a.",
+   "entry": 0,
+   "para": 2,
+   "text": "3. Awkward; ungainly. Bacon.",
+   "scan": {
+    "vol": "02",
+    "page": 851,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     850,
+     1422,
+     1528,
+     1456
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t178",
+   "key": "swallow",
+   "h": "SWAL'LOW",
+   "pos": "v.",
+   "entry": 0,
+   "para": 14,
+   "text": "WAL'LOWING, ppr. Taking into the stomach; absorbing; ingulfing; receiving implicitly; engrossing; wasting; exhausting.",
+   "scan": {
+    "vol": "02",
+    "page": 713,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1588,
+     1173,
+     2227,
+     1378
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t179",
+   "key": "pensioned",
+   "h": "PENSIONED",
+   "pos": "",
+   "entry": 0,
+   "para": 0,
+   "text": ";;;). Having a pension.",
+   "scan": {
+    "vol": "02",
+    "page": 270,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     810,
+     920,
+     1404,
+     957
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t180",
+   "key": "incorporate",
+   "h": "INCOR'PORATE",
+   "pos": "v. t.",
+   "entry": 1,
+   "para": 0,
+   "text": "[Fr. incorporer; Sp. incorporar; It. incorporare; L. incorporo; in and corpus, a body.]",
+   "scan": {
+    "vol": "01",
+    "page": 962,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     78,
+     1876,
+     724,
+     1981
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t181",
+   "key": "herse",
+   "h": "HERSE",
+   "pos": "v. t.",
+   "entry": 1,
+   "para": 3,
+   "text": "HERSELI\"', pron. [her and self.] This denotes a female, the subject of discourse before mentioned. and is either in the nominative or objective case. In the nominative it usually follows she, and is added for the sake of emphasis, or emphatical distinction; as, she herself will bear the blame.",
+   "scan": {
+    "vol": "01",
+    "page": 900,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     803,
+     770,
+     1451,
+     1078
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t182",
+   "key": "province",
+   "h": "PROVINCE",
+   "pos": "",
+   "entry": 0,
+   "para": 5,
+   "text": "Over many a tract Of heaven they march'd, and many a province wide. Milton. They never look abroad into the provinces o} the intellectual world. Watts.",
+   "scan": {
+    "vol": "02",
+    "page": 379,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     254,
+     2254,
+     795,
+     2474
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t183",
+   "key": "use",
+   "h": "USE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 6,
+   "text": "4. Need of employment, or occasion to employ. I have no further use for this book.",
+   "scan": {
+    "vol": "02",
+    "page": 864,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     816,
+     1578,
+     1493,
+     1735
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t184",
+   "key": "inclosure",
+   "h": "INCLO'SURE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "The act of inclosing.",
+   "scan": {
+    "vol": "01",
+    "page": 958,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1495,
+     609,
+     2074,
+     670
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t185",
+   "key": "iridescence",
+   "h": "IRIDES'CENCE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "Exhibition of colors like those of the rainbow.",
+   "scan": {
+    "vol": "01",
+    "page": 1007,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     789,
+     1382,
+     1467,
+     1477
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t186",
+   "key": "dioristic",
+   "h": "DIORIS'TIC",
+   "pos": "a.",
+   "entry": 0,
+   "para": 0,
+   "text": "Distinguishing; defining. [Rarely used.]",
+   "scan": {
+    "vol": "01",
+    "page": 582,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     731,
+     2720,
+     1402,
+     2789
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t187",
+   "key": "pastorate",
+   "h": "P'ASTORATE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "President Stiles. Tooke.",
+   "scan": {
+    "vol": "02",
+    "page": 259,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1150,
+     2227,
+     1528,
+     2254
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t188",
+   "key": "consignation",
+   "h": "CONSIGNA'TION",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "Despair is a certain consignation to eterna ruin. Taylor. Park. [Little used.] Consignment.",
+   "scan": {
+    "vol": "01",
+    "page": 462,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     760,
+     1124,
+     1397,
+     1231
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t189",
+   "key": "groat",
+   "h": "GROAT",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. An English money of account, equal to four pence.",
+   "scan": {
+    "vol": "01",
+    "page": 859,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1519,
+     768,
+     2196,
+     836
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t190",
+   "key": "saloon",
+   "h": "SALOON'",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. In architecture, a lofty spacious hall, vaulted ut the top, and usually comprehending two stories, with two ranges of windows. It is a magnificent roomin the middle of a building, or at the head of a gallery, &c. [tis astate room much used in palaces in Italy for the reception of embassadors and other visitors, Encyc.",
+   "scan": {
+    "vol": "02",
+    "page": 513,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1544,
+     348,
+     2220,
+     657
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t191",
+   "key": "figure",
+   "h": "FIG'URE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 11,
+   "text": "9. In logic, the order or disposition of the middle term in a syllogism with the parts of the question. Watts.",
+   "scan": {
+    "vol": "01",
+    "page": 753,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     127,
+     1808,
+     758,
+     2081
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t192",
+   "key": "loathing",
+   "h": "LOATHING",
+   "pos": "",
+   "entry": 0,
+   "para": 0,
+   "text": ";ii;*r. Hating from disgust; abhorring.",
+   "scan": {
+    "vol": "02",
+    "page": 71,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     130,
+     764,
+     727,
+     901
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t193",
+   "key": "anathema",
+   "h": "ANATH'EMA",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Gr. ava9zua, from avarinut, to place behind, backward or ata distance, to separate.]",
+   "scan": {
+    "vol": "01",
+    "page": 162,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     111,
+     1551,
+     699,
+     1654
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t194",
+   "key": "indeed",
+   "h": "INDEE'D",
+   "pos": "adv.",
+   "entry": 0,
+   "para": 6,
+   "text": "Some sons indeed, some very few we see, Who keep themselves from this infection free.",
+   "scan": {
+    "vol": "01",
+    "page": 964,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1539,
+     2027,
+     2146,
+     2153
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t195",
+   "key": "martinmas",
+   "h": "M'ARTINMAS",
+   "pos": "n.",
+   "entry": 0,
+   "para": 1,
+   "text": "1. The feast of St. Martin, the eleventh of November. Johnson.",
+   "scan": {
+    "vol": "02",
+    "page": 109,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     157,
+     2441,
+     796,
+     2570
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t196",
+   "key": "knew",
+   "h": "KNEW",
+   "pos": "pret.",
+   "entry": 0,
+   "para": 0,
+   "text": "of know.",
+   "scan": {
+    "vol": "02",
+    "page": 26,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     1528,
+     892,
+     1871,
+     924
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t197",
+   "key": "albicore",
+   "h": "AL'BICORE",
+   "pos": "n.",
+   "entry": 0,
+   "para": 0,
+   "text": "[Port. albacor; al and bacoro, a little pig.]",
+   "scan": {
+    "vol": "01",
+    "page": 140,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     103,
+     1263,
+     749,
+     1332
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t198",
+   "key": "lazily",
+   "h": "LA'ZILY",
+   "pos": "adv.",
+   "entry": 0,
+   "para": 0,
+   "text": "[from lazy.]",
+   "scan": {
+    "vol": "02",
+    "page": 45,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     156,
+     1010,
+     637,
+     1045
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t199",
+   "key": "rich",
+   "h": "RICH",
+   "pos": "a.",
+   "entry": 0,
+   "para": 17,
+   "text": "13. Having something precious; as a grove of rich trees. Milton.",
+   "scan": {
+    "vol": "02",
+    "page": 481,
+    "size": [
+     2348,
+     3020
+    ],
+    "box": [
+     833,
+     1506,
+     1510,
+     1703
+    ],
+    "sure": true
+   }
+  },
+  {
+   "id": "t200",
+   "key": "incapable",
+   "h": "INCA'PABLE",
+   "pos": "a.",
+   "entry": 0,
+   "para": 4,
+   "text": "4. Wanting power equal to any purpose.",
+   "scan": {
+    "vol": "01",
+    "page": 955,
+    "size": [
+     2260,
+     3053
+    ],
+    "box": [
+     1533,
+     1834,
+     2162,
+     1981
+    ],
+    "sure": true
+   }
+  }
+ ],
+ "spots": [
+  {
+   "id": "s1",
+   "vol": "02",
+   "page": 388,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.493
+  },
+  {
+   "id": "s2",
+   "vol": "02",
+   "page": 67,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.154
+  },
+  {
+   "id": "s3",
+   "vol": "01",
+   "page": 161,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.904
+  },
+  {
+   "id": "s4",
+   "vol": "01",
+   "page": 654,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.297
+  },
+  {
+   "id": "s5",
+   "vol": "02",
+   "page": 779,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.088
+  },
+  {
+   "id": "s6",
+   "vol": "01",
+   "page": 134,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.629
+  },
+  {
+   "id": "s7",
+   "vol": "02",
+   "page": 248,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.282
+  },
+  {
+   "id": "s8",
+   "vol": "01",
+   "page": 102,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.678
+  },
+  {
+   "id": "s9",
+   "vol": "01",
+   "page": 243,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.771
+  },
+  {
+   "id": "s10",
+   "vol": "01",
+   "page": 224,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.2
+  },
+  {
+   "id": "s11",
+   "vol": "01",
+   "page": 640,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.771
+  },
+  {
+   "id": "s12",
+   "vol": "01",
+   "page": 402,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.502
+  },
+  {
+   "id": "s13",
+   "vol": "01",
+   "page": 502,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.751
+  },
+  {
+   "id": "s14",
+   "vol": "01",
+   "page": 720,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.726
+  },
+  {
+   "id": "s15",
+   "vol": "02",
+   "page": 815,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.857
+  },
+  {
+   "id": "s16",
+   "vol": "02",
+   "page": 324,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.824
+  },
+  {
+   "id": "s17",
+   "vol": "01",
+   "page": 922,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.509
+  },
+  {
+   "id": "s18",
+   "vol": "01",
+   "page": 195,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.816
+  },
+  {
+   "id": "s19",
+   "vol": "02",
+   "page": 147,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.707
+  },
+  {
+   "id": "s20",
+   "vol": "01",
+   "page": 303,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.361
+  },
+  {
+   "id": "s21",
+   "vol": "02",
+   "page": 293,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.149
+  },
+  {
+   "id": "s22",
+   "vol": "01",
+   "page": 787,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.431
+  },
+  {
+   "id": "s23",
+   "vol": "01",
+   "page": 301,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.382
+  },
+  {
+   "id": "s24",
+   "vol": "01",
+   "page": 743,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.095
+  },
+  {
+   "id": "s25",
+   "vol": "01",
+   "page": 155,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.426
+  },
+  {
+   "id": "s26",
+   "vol": "01",
+   "page": 360,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.131
+  },
+  {
+   "id": "s27",
+   "vol": "01",
+   "page": 886,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.315
+  },
+  {
+   "id": "s28",
+   "vol": "01",
+   "page": 836,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.541
+  },
+  {
+   "id": "s29",
+   "vol": "02",
+   "page": 721,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.827
+  },
+  {
+   "id": "s30",
+   "vol": "01",
+   "page": 895,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.508
+  },
+  {
+   "id": "s31",
+   "vol": "01",
+   "page": 665,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.572
+  },
+  {
+   "id": "s32",
+   "vol": "01",
+   "page": 674,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.565
+  },
+  {
+   "id": "s33",
+   "vol": "02",
+   "page": 680,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.182
+  },
+  {
+   "id": "s34",
+   "vol": "02",
+   "page": 98,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.19
+  },
+  {
+   "id": "s35",
+   "vol": "01",
+   "page": 732,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.382
+  },
+  {
+   "id": "s36",
+   "vol": "01",
+   "page": 652,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.365
+  },
+  {
+   "id": "s37",
+   "vol": "01",
+   "page": 535,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.259
+  },
+  {
+   "id": "s38",
+   "vol": "02",
+   "page": 715,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.486
+  },
+  {
+   "id": "s39",
+   "vol": "01",
+   "page": 324,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.088
+  },
+  {
+   "id": "s40",
+   "vol": "01",
+   "page": 579,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.917
+  },
+  {
+   "id": "s41",
+   "vol": "01",
+   "page": 731,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.487
+  },
+  {
+   "id": "s42",
+   "vol": "02",
+   "page": 587,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.591
+  },
+  {
+   "id": "s43",
+   "vol": "01",
+   "page": 793,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.555
+  },
+  {
+   "id": "s44",
+   "vol": "01",
+   "page": 839,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.849
+  },
+  {
+   "id": "s45",
+   "vol": "02",
+   "page": 48,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.785
+  },
+  {
+   "id": "s46",
+   "vol": "02",
+   "page": 876,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.572
+  },
+  {
+   "id": "s47",
+   "vol": "01",
+   "page": 170,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.11
+  },
+  {
+   "id": "s48",
+   "vol": "01",
+   "page": 163,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.259
+  },
+  {
+   "id": "s49",
+   "vol": "01",
+   "page": 113,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.751
+  },
+  {
+   "id": "s50",
+   "vol": "02",
+   "page": 32,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.132
+  },
+  {
+   "id": "s51",
+   "vol": "02",
+   "page": 838,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.766
+  },
+  {
+   "id": "s52",
+   "vol": "02",
+   "page": 67,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.447
+  },
+  {
+   "id": "s53",
+   "vol": "01",
+   "page": 503,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.55
+  },
+  {
+   "id": "s54",
+   "vol": "02",
+   "page": 600,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.566
+  },
+  {
+   "id": "s55",
+   "vol": "02",
+   "page": 100,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.424
+  },
+  {
+   "id": "s56",
+   "vol": "01",
+   "page": 819,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.105
+  },
+  {
+   "id": "s57",
+   "vol": "01",
+   "page": 176,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.097
+  },
+  {
+   "id": "s58",
+   "vol": "02",
+   "page": 457,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.727
+  },
+  {
+   "id": "s59",
+   "vol": "01",
+   "page": 806,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.768
+  },
+  {
+   "id": "s60",
+   "vol": "02",
+   "page": 393,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.83
+  },
+  {
+   "id": "s61",
+   "vol": "02",
+   "page": 844,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.095
+  },
+  {
+   "id": "s62",
+   "vol": "01",
+   "page": 643,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.382
+  },
+  {
+   "id": "s63",
+   "vol": "02",
+   "page": 833,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.295
+  },
+  {
+   "id": "s64",
+   "vol": "01",
+   "page": 648,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.697
+  },
+  {
+   "id": "s65",
+   "vol": "02",
+   "page": 145,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.435
+  },
+  {
+   "id": "s66",
+   "vol": "01",
+   "page": 827,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.639
+  },
+  {
+   "id": "s67",
+   "vol": "01",
+   "page": 947,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.669
+  },
+  {
+   "id": "s68",
+   "vol": "01",
+   "page": 659,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.494
+  },
+  {
+   "id": "s69",
+   "vol": "02",
+   "page": 655,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.868
+  },
+  {
+   "id": "s70",
+   "vol": "02",
+   "page": 57,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.254
+  },
+  {
+   "id": "s71",
+   "vol": "01",
+   "page": 777,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.367
+  },
+  {
+   "id": "s72",
+   "vol": "02",
+   "page": 131,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.109
+  },
+  {
+   "id": "s73",
+   "vol": "01",
+   "page": 787,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.892
+  },
+  {
+   "id": "s74",
+   "vol": "02",
+   "page": 419,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 0,
+   "down": 0.09
+  },
+  {
+   "id": "s75",
+   "vol": "02",
+   "page": 191,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.11
+  },
+  {
+   "id": "s76",
+   "vol": "02",
+   "page": 175,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.121
+  },
+  {
+   "id": "s77",
+   "vol": "02",
+   "page": 11,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.469
+  },
+  {
+   "id": "s78",
+   "vol": "01",
+   "page": 641,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.692
+  },
+  {
+   "id": "s79",
+   "vol": "02",
+   "page": 948,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.838
+  },
+  {
+   "id": "s80",
+   "vol": "02",
+   "page": 552,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.151
+  },
+  {
+   "id": "s81",
+   "vol": "02",
+   "page": 705,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.136
+  },
+  {
+   "id": "s82",
+   "vol": "01",
+   "page": 886,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 2,
+   "down": 0.817
+  },
+  {
+   "id": "s83",
+   "vol": "02",
+   "page": 291,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.614
+  },
+  {
+   "id": "s84",
+   "vol": "02",
+   "page": 639,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.431
+  },
+  {
+   "id": "s85",
+   "vol": "01",
+   "page": 255,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.536
+  },
+  {
+   "id": "s86",
+   "vol": "01",
+   "page": 799,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.568
+  },
+  {
+   "id": "s87",
+   "vol": "01",
+   "page": 488,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.11
+  },
+  {
+   "id": "s88",
+   "vol": "02",
+   "page": 259,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.48
+  },
+  {
+   "id": "s89",
+   "vol": "01",
+   "page": 740,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.773
+  },
+  {
+   "id": "s90",
+   "vol": "01",
+   "page": 925,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.259
+  },
+  {
+   "id": "s91",
+   "vol": "01",
+   "page": 622,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.68
+  },
+  {
+   "id": "s92",
+   "vol": "02",
+   "page": 950,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.594
+  },
+  {
+   "id": "s93",
+   "vol": "01",
+   "page": 610,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.792
+  },
+  {
+   "id": "s94",
+   "vol": "02",
+   "page": 655,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.398
+  },
+  {
+   "id": "s95",
+   "vol": "02",
+   "page": 46,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.603
+  },
+  {
+   "id": "s96",
+   "vol": "02",
+   "page": 808,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.173
+  },
+  {
+   "id": "s97",
+   "vol": "01",
+   "page": 989,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 0,
+   "down": 0.122
+  },
+  {
+   "id": "s98",
+   "vol": "01",
+   "page": 287,
+   "size": [
+    2260,
+    3053
+   ],
+   "column": 1,
+   "down": 0.905
+  },
+  {
+   "id": "s99",
+   "vol": "02",
+   "page": 851,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 1,
+   "down": 0.791
+  },
+  {
+   "id": "s100",
+   "vol": "02",
+   "page": 695,
+   "size": [
+    2348,
+    3020
+   ],
+   "column": 2,
+   "down": 0.834
+  }
+ ]
+}
