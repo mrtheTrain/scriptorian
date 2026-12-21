@@ -25,7 +25,11 @@ describe("websterParagraphs", () => {
     expect(fix(["sasz. [Fr. abuser.]"])).toEqual(["s as z. [Fr. abuser.]"]);
     expect(fix(["s asz. To feed on shoots."])).toEqual(["s as z. To feed on shoots."]);
     expect(fix(["7. sas z. [L. arrodo.] A gnawing."])).toEqual(["s as z. [L. arrodo.] A gnawing."]);
-    expect(fix(["[s as z. (Sax. bosm.]"])).toEqual(["s as z. (Sax. bosm.]"]);
+    // The etymology's bracket stays, so the reader still folds it away.
+    expect(fix(["[s as z. (Sax. bosm.]"])).toEqual(["s as z. [Sax. bosm.]"]);
+    expect(fix(["[sasz. (Fr. divers.]"])).toEqual(["s as z. [Fr. divers.]"]);
+    expect(fix(["s as z."])).toEqual(["s as z."]);
+    expect(fix(["12. sasz. ([D. kruissen.] To sail"])).toEqual(["s as z. [D. kruissen.] To sail"]);
     expect(fix(["biz/ness. Employment."])).toEqual(["biz'ness. Employment."]);
     // Only the first paragraph, and "s as z." already right stays as it is.
     expect(fix(["s as z. [L.]", "sasz. later"])).toEqual(["s as z. [L.]", "sasz. later"]);
@@ -55,6 +59,8 @@ describe("the shipped dictionary", () => {
     expect(load("bl").blaze.some((e: { p: string[] }) => e.p.some((p) => p.includes("[Not used. See Blazon.]")))).toBe(true);
     expect(load("cl").clarity[0].p[1]).toContain("[Little used.]");
     expect(load("ha").hagiography[0].p[1]).toMatch(/the Prophets,$/);
+    expect(load("di").divers[0].p[0]).toMatch(/^s as z\. \[Fr\. divers;/);
+    expect(load("re").reside[0].p[0]).toMatch(/^s as z\. \[Fr\. resider;/);
   });
   it("keeps one copy of an entry scanned twice", () => {
     expect(load("se").seedling).toHaveLength(1);

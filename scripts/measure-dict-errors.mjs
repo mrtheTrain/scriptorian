@@ -12,6 +12,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { lemmaCandidates, words } from "./lib/words.mjs";
+import { segmentsOf } from "./lib/ocr-repair.mjs";
 
 const DICT_DIR = "public/dictionary";
 const SCRIPTURE_DIR = "public/scriptures";
@@ -60,12 +61,18 @@ for (const [w, n] of scripture) {
 }
 
 // Output frequency of every lowercase word outside brackets, plus capitalized-word frequency.
-const stripBrackets = (text) => text.replace(/\[[^\]]*\]/g, " ");
+// The repairer's own bracket spans (depth-aware): an unclosed "[" mid-definition shields only its
+// word, so a lost "]" can't hide the text up to some later bracket's "]".
+const stripBrackets = (text) => segmentsOf(text).map((s) => (s.bracket ? " " : s.text)).join("");
+// The text checked for words: outside brackets, and without the respelling that opens an entry
+// ("bek'n.", "s as z. kuz'n."), which is no word either.
+const wordText = (p, i) => stripBrackets(i === 0 ? p.replace(/^(s as z\. )?[a-z]+'[a-z']*[.,](?=\s|$)/, "$1") : p);
+const bracketSpans = (text) => segmentsOf(text).filter((s) => s.bracket).map((s) => s.text);
 const outFreq = new Map();
 const capFreq = new Map();
 for (const e of entries)
-  for (const p of e.p) {
-    const text = stripBrackets(p);
+  for (const [pi, p] of e.p.entries()) {
+    const text = wordText(p, pi);
     for (const w of text.toLowerCase().match(/[a-z]+/g) ?? []) outFreq.set(w, (outFreq.get(w) ?? 0) + 1);
     for (const w of text.match(/\b[A-Z][a-z]+\b/g) ?? []) capFreq.set(w, (capFreq.get(w) ?? 0) + 1);
   }
@@ -156,7 +163,7 @@ for (const e of entries) {
 
   // English misreadings inside brackets -----------------------------------
   for (const p of e.p)
-    for (const br of p.match(/\[[^\]]*\]?/g) ?? [])
+    for (const br of bracketSpans(p))
       for (const m of br.matchAll(/(?<![A-Z][a-z]{0,4}\.\s)\b[a-z]{3,}\b/g)) {
         bracketWords++;
         const w = m[0];
@@ -174,8 +181,8 @@ for (const e of entries) {
       }
 
   // Word-level classes (outside brackets) --------------------------------
-  for (const p of e.p) {
-    const text = stripBrackets(p);
+  for (const [pi, p] of e.p.entries()) {
+    const text = wordText(p, pi);
 
     for (const m of text.matchAll(/\bthou shall\b/gi)) record("thouShall", `${e.key}: ${ctx(text, m.index, 10)}`);
     for (const m of text.matchAll(/[a-z]+-[a-z]+/g)) {

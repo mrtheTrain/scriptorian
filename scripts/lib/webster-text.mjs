@@ -54,8 +54,14 @@ export function websterParagraphs(paras, note = () => {}) {
     if (i === 0) {
       // Webster prints "s as z." after the part of speech of words whose s is spoken z (ABU'SE).
       // Junk the OCR left before it (a garbled part of speech, "7.", "[") goes with the misreading.
-      sub(/^[[('"]?\s*(?:[^\s[]{1,3}\.\s?)?s\.? ?a ?s ?z(?:[.,]+|(?=[\s[{(]|$))(?:\s*(?=[[{(]))?/, (m) => (m.trimEnd() === "s as z." ? m : "s as z. "));
-      out = out.replace(/^s as z\.  +/, "s as z. ").replace(/^s as z\. $/, "s as z.");
+      // An etymology bracket the OCR opened before the note ("[s as z. (Fr. divers;…]") moves after
+      // it, so the reader still folds the etymology away; a "(" or "{" read for its "[" goes.
+      sub(/^([[('"]?)\s*(?:[^\s[]{1,3}\.\s?)?s\.? ?a ?s ?z(?:[.,]+|(?=[\s[{(]|$))\s*([[{(]{0,2})/, (m, lead, next) => {
+        const bracket = lead === "[" || next.includes("[") || (next && /\]/.test(out));
+        const to = bracket ? "s as z. [" : next ? `s as z. ${next}` : "s as z. ";
+        return m.replace(/\s+$/, " ") === to || m === to.trimEnd() ? m : to;
+      });
+      out = out.replace(/^s as z\. {2,}/, "s as z. ").replace(/^s as z\. $/, "s as z.");
       // A respelling with its stress mark read as "/": "biz/ness.", "loos/ness." (after "s as z.").
       sub(/^((?:s as z\. )?)([a-z]{1,8})\/([a-z]{1,10})(?=[.,;]?(?:\s|$))/, (m, pre, a, b) => `${pre}${a}'${b}`);
     }

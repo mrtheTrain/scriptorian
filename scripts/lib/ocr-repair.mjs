@@ -33,6 +33,40 @@ const MULTI_CONFUSIONS = [
 const ALIKE = ["aeocsu", "iltfjr", "hbk", "nmu", "vyw", "gqy", "pq", "dl"];
 const looksAlike = (a, b) => !/[a-z]/.test(a) || ALIKE.some((g) => g.includes(a) && g.includes(b));
 
+/** Split a paragraph into bracket spans and outside text (depth-aware; a stray "]" stays outside). */
+export function segmentsOf(text) {
+  const segs = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "[") {
+      if (depth === 0) {
+        if (i > start) segs.push({ text: text.slice(start, i), bracket: false });
+        start = i;
+      }
+      depth++;
+    } else if (text[i] === "]" && depth > 0) {
+      depth--;
+      if (depth === 0) {
+        segs.push({ text: text.slice(start, i + 1), bracket: true });
+        start = i + 1;
+      }
+    }
+  }
+  if (start < text.length) {
+    const tail = text.slice(start);
+    // An unclosed "[" protects the rest only when the paragraph is an etymology (it opens
+    // with the bracket). A stray mid-definition "[" ("to the [jicrijihery, and hence the
+    // semidiameter of tlie circle") shields just its own word; the rest is still repaired.
+    if (depth > 0 && start > 0) {
+      const word = tail.match(/^\[\S*/)[0];
+      segs.push({ text: word, bracket: true });
+      if (word.length < tail.length) segs.push({ text: tail.slice(word.length), bracket: false });
+    } else segs.push({ text: tail, bracket: depth > 0 });
+  }
+  return segs;
+}
+
 /**
  * @param {object} o
  * @param {Set<string>} o.headwords   dictionary keys
@@ -680,40 +714,6 @@ export function makeRepairer({ headwords: allHeadwords, scripture, names, ocrFre
     }
     cache.set(tok, out);
     return out;
-  }
-
-  /** Split a paragraph into bracket spans and outside text (depth-aware; a stray "]" stays outside). */
-  function segmentsOf(text) {
-    const segs = [];
-    let depth = 0;
-    let start = 0;
-    for (let i = 0; i < text.length; i++) {
-      if (text[i] === "[") {
-        if (depth === 0) {
-          if (i > start) segs.push({ text: text.slice(start, i), bracket: false });
-          start = i;
-        }
-        depth++;
-      } else if (text[i] === "]" && depth > 0) {
-        depth--;
-        if (depth === 0) {
-          segs.push({ text: text.slice(start, i + 1), bracket: true });
-          start = i + 1;
-        }
-      }
-    }
-    if (start < text.length) {
-      const tail = text.slice(start);
-      // An unclosed "[" protects the rest only when the paragraph is an etymology (it opens
-      // with the bracket). A stray mid-definition "[" ("to the [jicrijihery, and hence the
-      // semidiameter of tlie circle") shields just its own word; the rest is still repaired.
-      if (depth > 0 && start > 0) {
-        const word = tail.match(/^\[\S*/)[0];
-        segs.push({ text: word, bracket: true });
-        if (word.length < tail.length) segs.push({ text: tail.slice(word.length), bracket: false });
-      } else segs.push({ text: tail, bracket: depth > 0 });
-    }
-    return segs;
   }
 
   /**
