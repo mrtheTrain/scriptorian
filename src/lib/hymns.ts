@@ -69,12 +69,19 @@ export async function loadHymn(id: string): Promise<Hymn | null> {
   return getJson<Hymn>(`/hymns/${p.book}/${p.n}.json`);
 }
 
-let versesPromise: Promise<Record<string, [number, LinkKind][]>> | undefined;
+/** verse id -> [hymn position in the index, strongest link kind][] */
+export type HymnVerseMap = Record<string, [number, LinkKind][]>;
+
+let versesPromise: Promise<HymnVerseMap> | undefined;
+export function loadHymnVerseMap(): Promise<HymnVerseMap> {
+  versesPromise ??= getJson<HymnVerseMap>("/hymns/verses.json");
+  versesPromise.catch(() => (versesPromise = undefined));
+  return versesPromise;
+}
+
 /** Hymns linked to one verse (by verse id), strongest link first. */
 export async function hymnsForVerse(verseId: number): Promise<{ row: HymnRow; kind: LinkKind; book: string }[]> {
-  versesPromise ??= getJson("/hymns/verses.json");
-  versesPromise.catch(() => (versesPromise = undefined));
-  const [map, index] = await Promise.all([versesPromise, loadHymnIndex()]);
+  const [map, index] = await Promise.all([loadHymnVerseMap(), loadHymnIndex()]);
   return (map[String(verseId)] ?? [])
     .map(([hi, kind]) => ({ row: index.hymns[hi], kind, book: index.books.find((b) => b.id === index.hymns[hi]?.[2])?.title ?? "" }))
     .filter((x) => x.row)
@@ -91,4 +98,73 @@ export function filterHymns(rows: HymnRow[], query: string, book?: string): Hymn
     const hay = `${r[1]} ${r[5]} ${r[4]} ${r[3]}`.toLowerCase().replace(/[^a-z0-9\s]/g, " ");
     return words.every((w) => (/^\d+$/.test(w) ? String(r[3]) === w : hay.includes(w)));
   });
+}
+
+/** One hymnal's words beside the scriptures' (public/hymns/words.json). Theme rates are uses per 10,000 words. */
+export type HymnWords = {
+  scripture: { words: number; themes: Record<string, number>; volumes: Record<string, { words: number; themes: Record<string, number> }> };
+  /** By hymnal id. favorites: [word, uses in the hymnal, uses in the scriptures, G²], most distinctive first. */
+  books: Record<string, { hymns: number; words: number; themes: Record<string, number>; favorites: [string, number, number, number][] }>;
+};
+let wordsPromise: Promise<HymnWords> | undefined;
+export function loadHymnWords(): Promise<HymnWords> {
+  wordsPromise ??= getJson<HymnWords>("/hymns/words.json");
+  wordsPromise.catch(() => (wordsPromise = undefined));
+  return wordsPromise;
+}
+
+export type HymnScripture = {
+  /** Hymns in each hymnal. */
+  totals: Record<string, number>;
+  /** Per book of scripture (layout index): how many hymns of each hymnal link to it, most first; `ids` are those hymns. */
+  books: { book: number; hymns: Record<string, number>; all: number; ids: number[] }[];
+  /** Verses linked to the most hymns: [verse id, hymn positions]. */
+  verses: [number, number[]][];
+  /** Hymns linked to the most verses: [hymn position, verse count]. */
+  hymns: [number, number][];
+};
+
+/**
+ * Tallies the hymn links by book of scripture, verse and hymn. `kind` is the weakest link counted
+ * (0 quotes only, 1 quotes and echoes, 2 also close in meaning); `hymnal` limits it to one book;
+ * `bookOf` maps a verse id to its book's layout index, and `scope` (a layout index) limits the verse
+ * and hymn lists to one book of scripture.
+ */
+export function tallyHymnScripture(
+  index: HymnIndex,
+  map: HymnVerseMap,
+  bookOf: (verseId: number) => number,
+  { kind, hymnal, scope }: { kind: LinkKind; hymnal?: string; scope?: number },
+): HymnScripture {
+  const totals: Record<string, number> = {};
+  for (const h of index.hymns) if (!hymnal || h[2] === hymnal) totals[h[2]] = (totals[h[2]] ?? 0) + 1;
+  const byBook = new Map<number, Map<string, Set<number>>>();
+  const verses: [number, number[]][] = [];
+  const perHymn = new Map<number, number>();
+  for (const [key, links] of Object.entries(map)) {
+    const v = Number(key);
+    const b = bookOf(v);
+    const hs = links.filter(([hi, k]) => k <= kind && index.hymns[hi] && (!hymnal || index.hymns[hi][2] === hymnal)).map(([hi]) => hi);
+    if (!hs.length) continue;
+    const books = byBook.get(b) ?? new Map<string, Set<number>>();
+    byBook.set(b, books);
+    for (const hi of hs) {
+      const id = index.hymns[hi][2];
+      const set = books.get(id) ?? new Set<number>();
+      set.add(hi);
+      books.set(id, set);
+    }
+    if (scope !== undefined && b !== scope) continue;
+    verses.push([v, hs]);
+    for (const hi of hs) perHymn.set(hi, (perHymn.get(hi) ?? 0) + 1);
+  }
+  const books = [...byBook].map(([book, m]) => {
+    const hymns = Object.fromEntries([...m].map(([id, set]) => [id, set.size]));
+    const ids = [...new Set([...m.values()].flatMap((s) => [...s]))];
+    return { book, hymns, all: ids.length, ids };
+  });
+  books.sort((a, b) => b.all - a.all || a.book - b.book);
+  verses.sort((a, b) => b[1].length - a[1].length || a[0] - b[0]);
+  const hymns = [...perHymn].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  return { totals, books, verses, hymns };
 }

@@ -139,6 +139,11 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   stanza) and meaning (the search model, whole hymn); shown as suggestions. The verse panel lists "In hymns". The
   Gospel Hymns scan lacks hymns 168-282. It prints the unrecognized-word share (~1.0%); keep it from rising, and
   keep the pinned links in `src/lib/hymns.test.ts` (Job 19:25, Isaiah 41:10, Exodus 33:22). Research: `docs/hymns-research.md`.
+  Two insights: `/insights/hymns` (`HymnScripturePage`, books and verses each hymnal draws on, tallied in the browser from
+  `verses.json` by `tallyHymnScripture`; `?hymnal=&link=quotes|meaning&book=vol/book`) and `/insights/hymn-words`
+  (`HymnWordsPage`, from `public/hymns/words.json`: each hymnal's favorite words by G² against the scriptures and its
+  theme rates beside each volume, written at the end of `hymns:build`). Hymnal colors are `--hymnal-*`; Gospel Hymns'
+  bars are striped. Gospel Hymns links to the BofM/D&C are shared wording, never borrowing: say so.
 - **Summaries** (`public/summaries/`, committed; shapes in `src/lib/summaries.ts`, shown by
   `components/Summaries.tsx`): `index.json` holds each volume's summary and the books that have
   summaries; `<vol>/<book>.json` a book summary and 1-4 sentences per chapter, each covering a verse

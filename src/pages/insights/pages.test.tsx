@@ -54,6 +54,11 @@ const PAGES: [string, RegExp][] = [
   ["/insights/theme-trail", /A theme across a book/],
   ["/insights/new-words", /Words the Bible never uses/],
   ["/insights/conversations", /Conversations/],
+  ["/insights/hymns", /Scripture in the hymns/],
+  ["/insights/hymns?hymnal=gh&link=quotes&book=ot/ps", /Scripture in the hymns/],
+  ["/insights/hymns?hymnal=nonsense&link=zzz&book=nonsense", /Scripture in the hymns/],
+  ["/insights/hymn-words", /Words of the hymns/],
+  ["/insights/hymn-words?hymnal=nonsense", /Words of the hymns/],
   ["/insights/me", /Your study map/],
 ];
 

@@ -46,6 +46,8 @@ const PhrasesPage = lazy(() => import("./pages/insights/PhrasesPage"));
 const ThemeTrailPage = lazy(() => import("./pages/insights/ThemeTrailPage"));
 const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
 const ConversationsPage = lazy(() => import("./pages/insights/ConversationsPage"));
+const HymnScripturePage = lazy(() => import("./pages/insights/HymnScripturePage"));
+const HymnWordsPage = lazy(() => import("./pages/insights/HymnWordsPage"));
 const NamePage = lazy(() => import("./pages/NamePage"));
 const HymnsPage = lazy(() => import("./pages/HymnsPage"));
 const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
@@ -149,6 +151,8 @@ export default function App() {
           <Route path="/insights/theme-trail" element={<ThemeTrailPage />} />
           <Route path="/insights/new-words" element={<NewWordsPage />} />
           <Route path="/insights/conversations" element={<ConversationsPage />} />
+          <Route path="/insights/hymns" element={<HymnScripturePage />} />
+          <Route path="/insights/hymn-words" element={<HymnWordsPage />} />
           <Route path="/:volume/:book" element={<BookPage />} />
           <Route path="/:volume/:book/:chapter" element={<ChapterPage />} />
           <Route path="*" element={<NotFound />} />

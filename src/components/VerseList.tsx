@@ -42,17 +42,19 @@ async function verseTexts(index: VerseIndex, ids: number[]) {
   return refs.map((r, i) => ({ id: ids[i], ref: r, text: books.get(`${r.volume}/${r.book}`)!.chapters[r.chapter - 1].verses[r.verse - 1] }));
 }
 
-/** A list of verses with references, text and highlighted words. `extra` adds a note per verse. */
+/** A list of verses with references, text and highlighted words. `extra` adds a note per verse, `below` anything under its text. */
 export default function VerseList({
   index,
   ids,
   highlight,
   extra,
+  below,
 }: {
   index: VerseIndex;
   ids: number[];
   highlight: (id: number, text: string) => string[];
   extra?: (id: number) => string | undefined;
+  below?: (id: number) => React.ReactNode;
 }) {
   const { data, error, loading } = useAsync(() => verseTexts(index, ids), [index, ids.join(",")]);
   if (loading) return <p className="py-4 text-stone-500">Loading verses…</p>;
@@ -70,6 +72,7 @@ export default function VerseList({
           <p className="font-scripture leading-relaxed">
             <Highlighted text={text} words={highlight(id, text)} />
           </p>
+          {below?.(id)}
         </li>
       ))}
     </ol>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterHymns, hymnsForVerse, loadHymn, loadHymnIndex, parseHymnId } from "./hymns";
+import { filterHymns, hymnsForVerse, loadHymn, loadHymnIndex, loadHymnVerseMap, loadHymnWords, parseHymnId, tallyHymnScripture } from "./hymns";
 import { formatRef, loadVerseIndex } from "./stats";
 
 /** Every verse a hymn links to, as references ("Job 19:25"). */
@@ -34,5 +34,36 @@ describe("hymns", () => {
     const list = await hymnsForVerse(index.id("ot", "job", 19, 25));
     expect(list.some((h) => h.row[0] === "gh-398")).toBe(true);
     expect(list.map((h) => h.kind)).toEqual([...list.map((h) => h.kind)].sort());
+  });
+
+  it("tallies the scripture the hymnals draw on", async () => {
+    const [index, map, verses] = await Promise.all([loadHymnIndex(), loadHymnVerseMap(), loadVerseIndex()]);
+    const bookOf = (v: number) => verses.bookIndex(verses.ref(v).volume, verses.ref(v).book);
+    const title = (b: number) => verses.layout.books[b].t;
+    const both = tallyHymnScripture(index, map, bookOf, { kind: 1 });
+    expect(both.totals).toEqual({ lds: 384, gh: 279 });
+    // Psalms is among the books most drawn on by both hymnals; the D&C by the Latter-day Saint one.
+    const top = (hymnal: string) =>
+      tallyHymnScripture(index, map, bookOf, { kind: 1, hymnal }).books.slice(0, 3).map((b) => title(b.book));
+    expect(top("lds")).toEqual(expect.arrayContaining(["Psalms", "Doctrine and Covenants"]));
+    expect(top("gh")).toContain("Psalms");
+    // Counting fewer kinds of link never finds more; limiting to a book keeps only its verses.
+    const quotes = tallyHymnScripture(index, map, bookOf, { kind: 0 });
+    expect(quotes.verses.length).toBeLessThan(both.verses.length);
+    const job = verses.bookIndex("ot", "job");
+    const inJob = tallyHymnScripture(index, map, bookOf, { kind: 0, scope: job });
+    expect(inJob.verses.every(([v]) => bookOf(v) === job)).toBe(true);
+    expect(inJob.verses.some(([v]) => formatRef(verses.ref(v)) === "Job 19:25")).toBe(true);
+    expect(inJob.books.length).toBe(quotes.books.length); // the book chart still covers every book
+  });
+
+  it("finds the words each hymnal favors over the scriptures", async () => {
+    const w = await loadHymnWords();
+    const favs = (id: string) => w.books[id].favorites.map((f) => f[0]);
+    expect(favs("lds").slice(0, 10)).toContain("saints");
+    expect(favs("gh").slice(0, 5)).toContain("jesus");
+    for (const id of ["lds", "gh"]) expect(favs(id).some((x) => /'|^(tis|oer|thro|etc)$/.test(x))).toBe(false);
+    // The Gospel Hymns speak of Christ far more often than the scriptures as a whole.
+    expect(w.books.gh.themes.christ).toBeGreaterThan(3 * w.scripture.themes.christ);
   });
 });

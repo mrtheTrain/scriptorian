@@ -6,6 +6,7 @@
 //   public/hymns/index.json        books, and every hymn [id, title, book, number, author, other title]
 //   public/hymns/<book>/<n>.json   one hymn: stanzas, and its links to verses
 //   public/hymns/verses.json       verse id -> [hymn position in index, kind][] (the verse panel's list)
+//   public/hymns/words.json        each hymnal's theme rates and favorite words beside the scriptures'
 //
 // Text: the first copy of each book is printed; other copies and printings vote on the words its OCR
 // misread (scripts/lib/hymns-vote.mjs), then Webster's OCR repair (scripts/lib/ocr-repair.mjs) mends
@@ -28,7 +29,8 @@ import { makeVoter, suggest, applySuggestions } from "./lib/hymns-vote.mjs";
 import { makeRepairer } from "./lib/ocr-repair.mjs";
 import { lemmaCandidates } from "./lib/words.mjs";
 import { loadCorpus } from "./insights/corpus.mjs";
-import { tokenize, isContentWord } from "../src/lib/textstats.ts";
+import { tokenize, isContentWord, countWords, keyness } from "../src/lib/textstats.ts";
+import { THEMES } from "../src/lib/themes.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(root, "public/hymns");
@@ -532,6 +534,43 @@ for (let hi = 0; hi < all.length; hi++) {
 }
 await writeFile(join(OUT, "index.json"), JSON.stringify(index));
 await writeFile(join(OUT, "verses.json"), JSON.stringify(Object.fromEntries([...verseMap].sort((a, b) => a[0] - b[0]))));
+
+// words.json: each hymnal's vocabulary beside the scriptures' (the "Words of the hymns" insight).
+// Theme rates use the same word families as the theme profiles (src/lib/themes.ts); favorite words are
+// content words a hymnal uses far more than the scriptures do (G²), kept only if the scriptures or
+// Webster's know the word, so an OCR slip can't top the list.
+// Verse's shortened spellings ("o'er", "'tis", "thro'") and the printer's "etc." aren't vocabulary.
+const POETIC = new Set(["tis", "twas", "oer", "thro", "tho", "etc", "eer", "neer"]);
+const per10k = (counts, total, words) => Math.round((words.reduce((s, w) => s + (counts.get(w) ?? 0), 0) / total) * 1e5) / 10;
+const themeRates = (counts, total) => Object.fromEntries(THEMES.map((t) => [t.id, per10k(counts, total, t.words)]));
+const scriptureCounts = new Map();
+const volCounts = new Map(); // vol -> { counts, total }
+for (const v of corpus.verses) {
+  const vol = corpus.books[v.book].v;
+  const vc = volCounts.get(vol) ?? { counts: new Map(), total: 0 };
+  volCounts.set(vol, vc);
+  for (const w of v.tokens) {
+    scriptureCounts.set(w, (scriptureCounts.get(w) ?? 0) + 1);
+    vc.counts.set(w, (vc.counts.get(w) ?? 0) + 1);
+    vc.total++;
+  }
+}
+const scriptureTotal = corpus.verses.reduce((s, v) => s + v.tokens.length, 0);
+const wordsOut = { scripture: { words: scriptureTotal, themes: themeRates(scriptureCounts, scriptureTotal), volumes: {} }, books: {} };
+for (const [vol, { counts, total }] of volCounts) wordsOut.scripture.volumes[vol] = { words: total, themes: themeRates(counts, total) };
+for (const { book, hymns } of books) {
+  const { counts, total } = countWords(hymns.flatMap((h) => h.st.map((s) => s.l.join(" "))));
+  const fav = [];
+  for (const [w, a] of counts) {
+    if (a < 8 || w.length < 3 || !isContentWord(w) || POETIC.has(w) || w.includes("'") || !(scripture.has(w) || headwords.has(w))) continue;
+    const b = scriptureCounts.get(w) ?? 0;
+    const g = keyness(a, total, b, scriptureTotal);
+    if (g > 10.83) fav.push([w, a, b, Math.round(g)]);
+  }
+  fav.sort((x, y) => y[3] - x[3]);
+  wordsOut.books[book.id] = { hymns: hymns.length, words: total, themes: themeRates(counts, total), favorites: fav.slice(0, 60) };
+}
+await writeFile(join(OUT, "words.json"), JSON.stringify(wordsOut));
 
 // ---------------------------------------------------------------------------------------------
 // 5. Report and spot checks.

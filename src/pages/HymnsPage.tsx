@@ -37,6 +37,14 @@ function HymnList({ index }: { index: HymnIndex }) {
         Hymns from old hymnals now in the public domain, each with the verses it quotes or draws on. Open a hymn to read it beside the
         scriptures.
       </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+        <Link to="/insights/hymns" className="text-amber-700 hover:underline dark:text-amber-400">
+          Scripture in the hymns →
+        </Link>
+        <Link to="/insights/hymn-words" className="text-amber-700 hover:underline dark:text-amber-400">
+          Words of the hymns →
+        </Link>
+      </p>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Hymnal">
         <Chip active={!book} onClick={() => setBook()}>
           All ({index.hymns.length})

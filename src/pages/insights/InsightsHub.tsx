@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ChevronRight, Map as MapIcon, Music, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { BookOpenText, ChevronRight, Map as MapIcon, Music, Music2, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { CircleHelp, Coins, Compass, Fingerprint, FlipHorizontal2, Gem, Hash, Hourglass, Leaf, MessageSquareQuote, MessagesSquare, Network, PenLine, Quote, Scale, ScrollText, Signpost, Sparkles, Sprout, TrendingUp, Users } from "lucide-react";
 import { useAuth } from "../../lib/auth";
 import { getLastRead } from "../../lib/daily";
@@ -16,6 +16,7 @@ const SECTIONS: { title: string; cards: Card[] }[] = [
       { to: "/insights/conversations", icon: MessagesSquare, title: "Conversations", text: "Who speaks most, and who speaks to whom: the Lord and Moses, Alma and Zeezrom, Jesus and his disciples." },
       { to: "/insights/narrators", icon: PenLine, title: "Narrators", text: "“I, Nephi”, “I, Mormon”, “I John”: the voices who name themselves, book by book." },
       { to: "/hymns", icon: Music, title: "Hymns", text: "Hymns from old hymnals, each beside the verses it quotes, echoes or comes close to in meaning." },
+      { to: "/insights/hymns", icon: BookOpenText, title: "Scripture in the hymns", text: "The books and verses two old hymnals draw on most, side by side: Psalms, Isaiah, the Doctrine and Covenants…" },
       { to: "/insights/quotations", icon: Quote, title: "Shared passages", text: "Where one book quotes another at length: Isaiah in Nephi, Malachi in 3 Nephi, the Gospels side by side." },
     ],
   },
@@ -31,6 +32,7 @@ const SECTIONS: { title: string; cards: Card[] }[] = [
       { to: "/insights/new-words", icon: Sprout, title: "Words the Bible never uses", text: "Plan, happiness, sacred, partake…: the vocabulary of the Restoration scriptures." },
       { to: "/insights/nature", icon: Leaf, title: "Nature in scripture", text: "Animals, trees, colors, stones, sky and water: the natural world in every volume." },
       { to: "/insights/money", icon: Coins, title: "Money in scripture", text: "Shekels, talents, pennies, mites and the Nephite senine: what the text says each is worth, and the stories to read." },
+      { to: "/insights/hymn-words", icon: Music2, title: "Words of the hymns", text: "Home, sweet, weary, celestial: the words hymns love that scripture rarely uses, and their themes beside each volume." },
       { to: "/insights/numbers", icon: Hash, title: "Numbers in scripture", text: "Seven, twelve, forty, seventy: every number written in the text, and where." },
     ],
   },
