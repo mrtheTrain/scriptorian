@@ -36,6 +36,10 @@ describe("the reader", () => {
     ["/about", /not made, sponsored or endorsed/],
     ["/privacy", /Nothing about you is sent anywhere/],
     ["/terms", /without warranty/],
+    ["/hymns", /Hymns from old hymnals/],
+    ["/hymns/lds-244", /Spirit of God like a fire/],
+    ["/hymns/nonsense", /no hymn here/i],
+    ["/hymns/lds-9999", /no hymn here/i],
   ])("%s renders", async (url, text) => {
     const errors: unknown[] = [];
     const spy = vi.spyOn(console, "error").mockImplementation((...a) => errors.push(a));
@@ -66,6 +70,21 @@ describe("the reader", () => {
     fireEvent.click(screen.getByRole("button", { name: "Related" }));
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ })).toBeTruthy());
     await waitFor(() => expect(screen.getByRole("dialog", { name: /Related to Alma 32:21/ }).textContent).toMatch(/similar/), { timeout: 15000 });
+  });
+});
+
+describe("hymns", () => {
+  it("lists the hymns linked to a verse in its panel, and a hymn links back to its verses", async () => {
+    renderAt("/hymns/gh-398");
+    await waitFor(() => expect(document.querySelector("main")?.textContent).toMatch(/Draws on|Close in meaning/), { timeout: 15000 });
+    expect(document.querySelector("main")?.textContent).toMatch(/Job 19:25/);
+    cleanup();
+    renderAt("/ot/job/19");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Verse 25" })).toBeTruthy(), { timeout: 15000 });
+    fireEvent.click(screen.getByRole("button", { name: "Verse 25" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Related" }));
+    const panel = await screen.findByRole("dialog", { name: /Related to Job 19:25/ });
+    await waitFor(() => expect(panel.textContent).toMatch(/In hymns.*I know that my Redeemer lives/), { timeout: 15000 });
   });
 });
 

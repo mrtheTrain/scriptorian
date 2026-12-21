@@ -151,6 +151,7 @@ export default function Home() {
           {[
             ["/insights/money", "Money in scripture"],
             ["/names", "People & places"],
+            ["/hymns", "Hymns and the verses they draw on"],
             ["/insights/timeline", "Book of Mormon timeline"],
           ].map(([to, label], i) => (
             <span key={to}>

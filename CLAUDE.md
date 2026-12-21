@@ -125,6 +125,18 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   OCR repair. It prints coverage (~1,100 of ~1,800 Bible names) and the unrecognized-word share
   (~3.2%). Show Easton only for names that appear in the Bible, always attributed, quoted as
   printed, never as the app's voice. Never use the Church's Bible Dictionary or Guide to the Scriptures.
+- **Hymns** (`/hymns`, `/hymns/:id` e.g. `lds-244`, `src/pages/HymnsPage.tsx`, `src/lib/hymns.ts`): hymn texts from
+  public-domain hymnals only (`scripts/lib/hymnals.mjs`: *Sacred Hymns and Spiritual Songs*, 1912, and *Gospel Hymns
+  Consolidated*, 1884, words editions). Never today's hymnbooks or churchofjesuschrist.org (texts, arrangements, scripture
+  index are copyrighted), CCEL (non-commercial terms) or Hymnary.org (no data license). `npm run hymns:fetch` →
+  `data/raw/hymns/` (Internet Archive OCR of several copies), `npm run hymns:build` (after `stats:build`, `embed:build`,
+  `dict:build`) → `public/hymns/` (`index.json`, `<book>/<n>.json`, `verses.json` verse id → hymns), committed. Parsing in
+  `scripts/lib/hymns-parse.mjs` (headings, stanzas split by meter when the scan lost their numbers, refrains, turnovers
+  in "[ word"); other copies vote on misread words (`scripts/lib/hymns-vote.mjs`), then Webster's OCR repair. Links are
+  computed by us, never copied: quotations (4-word runs, stock phrases dropped), allusions (rare-word idf cosine per
+  stanza) and meaning (the search model, whole hymn); shown as suggestions. The verse panel lists "In hymns". The
+  Gospel Hymns scan lacks hymns 168-282. It prints the unrecognized-word share (~1.4%); keep it from rising, and
+  keep the pinned links in `src/lib/hymns.test.ts` (Job 19:25, Isaiah 41:10, Exodus 33:22). Research: `docs/hymns-research.md`.
 - **Summaries** (`public/summaries/`, committed; shapes in `src/lib/summaries.ts`, shown by
   `components/Summaries.tsx`): `index.json` holds each volume's summary and the books that have
   summaries; `<vol>/<book>.json` a book summary and 1-4 sentences per chapter, each covering a verse

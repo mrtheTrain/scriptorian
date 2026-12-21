@@ -47,6 +47,7 @@ const ThemeTrailPage = lazy(() => import("./pages/insights/ThemeTrailPage"));
 const NewWordsPage = lazy(() => import("./pages/insights/NewWordsPage"));
 const ConversationsPage = lazy(() => import("./pages/insights/ConversationsPage"));
 const NamePage = lazy(() => import("./pages/NamePage"));
+const HymnsPage = lazy(() => import("./pages/HymnsPage"));
 const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
 const AboutPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.AboutPage })));
 const PrivacyPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.PrivacyPage })));
@@ -90,6 +91,9 @@ export default function App() {
             <NavLink to="/insights" className={navLink}>
               Insights
             </NavLink>
+            <NavLink to="/hymns" className={navLink}>
+              Hymns
+            </NavLink>
             <NavLink to="/dictionary" className={navLink}>
               1828 Dictionary
             </NavLink>
@@ -115,6 +119,8 @@ export default function App() {
           <Route path="/dictionary/:word" element={<DictionaryPage />} />
           <Route path="/names" element={<NamePage />} />
           <Route path="/names/:name" element={<NamePage />} />
+          <Route path="/hymns" element={<HymnsPage />} />
+          <Route path="/hymns/:id" element={<HymnsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />

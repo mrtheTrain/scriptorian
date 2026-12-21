@@ -20,6 +20,8 @@
     "dict:build": "node scripts/build-webster1828.mjs",
     "easton:fetch": "node scripts/fetch-easton.mjs",
     "easton:build": "node scripts/build-easton.mjs",
+    "hymns:fetch": "node scripts/fetch-hymns.mjs",
+    "hymns:build": "node scripts/build-hymns.mjs",
     "stats:build": "node scripts/build-stats.mjs",
     "originals:fetch": "node scripts/fetch-stepbible.mjs",
     "originals:build": "node scripts/build-originals.mjs",

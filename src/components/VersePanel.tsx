@@ -9,6 +9,7 @@ import Sheet from "./Sheet";
 import OriginalWords from "./OriginalWords";
 import { loadOriginals } from "../lib/originals";
 import { similarVerses } from "../lib/meaning";
+import { hymnsForVerse, LINK_LABEL } from "../lib/hymns";
 
 /**
  * Verses related to one verse, found by shared distinctive words and phrases (built by
@@ -51,6 +52,10 @@ export default function VersePanel({
     [by, volume, book, chapter, verse],
   );
   const shared = new Set(tokenize(text).filter(isContentWord));
+  const hymns = useAsync(
+    async () => hymnsForVerse((await loadVerseIndex()).id(volume, book, chapter, verse)).catch(() => []),
+    [volume, book, chapter, verse],
+  );
 
   const scores = new Map(data.data?.list ?? []);
 
@@ -81,6 +86,25 @@ export default function VersePanel({
         <ShareVerse verse={{ text, reference: `${title}:${verse}`, path: `/${volume}/${book}/${chapter}#v${verse}` }} />
       </div>
       {originals.data && originals.data.length > 0 && <OriginalWords words={originals.data} />}
+      {hymns.data && hymns.data.length > 0 && (
+        <section className="border-b border-stone-100 py-2.5 dark:border-stone-800" aria-label="In hymns">
+          <h3 className="text-xs font-semibold tracking-wide text-stone-500 uppercase">In hymns</h3>
+          <ul className="mt-1 space-y-0.5 text-sm">
+            {hymns.data.slice(0, 6).map(({ row, kind, book: hymnal }) => (
+              <li key={row[0]}>
+                <Link to={`/hymns/${row[0]}`} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+                  {row[1]}
+                </Link>
+                <span className="text-stone-500">
+                  {" "}
+                  · {LINK_LABEL[kind]} · <em>{hymnal}</em>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {hymns.data.length > 6 && <p className="text-xs text-stone-500">and {hymns.data.length - 6} more</p>}
+        </section>
+      )}
       <div role="tablist" aria-label="Related by" className="mt-3 inline-flex rounded-full bg-stone-100 p-0.5 text-sm dark:bg-stone-800">
         {(["words", "meaning"] as const).map((k) => (
           <button

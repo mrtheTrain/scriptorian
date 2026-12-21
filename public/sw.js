@@ -4,15 +4,15 @@
  *
  * - Pages: network first, so a new deploy shows at once; the last copy of the app when offline.
  * - /assets/ (hashed file names, never change): cache first.
- * - Data (/scriptures, /dictionary, /stats, /insights, /summaries, /easton): served from the cache
+ * - Data (/scriptures, /dictionary, /stats, /insights, /summaries, /easton, /hymns): served from the cache
  *   at once and refreshed in the background.
  * Nothing from other sites (sign-in, Firestore, the study companion) is touched.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL = `shell-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const DATA = `data-${VERSION}`;
-const DATA_PATHS = ["/scriptures/", "/dictionary/", "/stats/", "/insights/", "/summaries/", "/easton/", "/embeddings/", "/models/", "/originals/"];
+const DATA_PATHS = ["/scriptures/", "/dictionary/", "/stats/", "/insights/", "/summaries/", "/easton/", "/embeddings/", "/models/", "/originals/", "/hymns/"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
