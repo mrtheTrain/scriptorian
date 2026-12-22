@@ -1,0 +1,480 @@
+{
+ "s1": {
+  "h": "PURGE",
+  "unreadable": false,
+  "note": ""
+ },
+ "s2": {
+  "h": "LITERATI",
+  "unreadable": false,
+  "note": ""
+ },
+ "s3": {
+  "h": "ANALYSIS",
+  "unreadable": false,
+  "note": ""
+ },
+ "s4": {
+  "h": "ELEGANT",
+  "unreadable": false,
+  "note": ""
+ },
+ "s5": {
+  "h": "TOOTH",
+  "unreadable": false,
+  "note": ""
+ },
+ "s6": {
+  "h": "AGGLOMERATED",
+  "unreadable": false,
+  "note": ""
+ },
+ "s7": {
+  "h": "PARADOXICALNESS",
+  "unreadable": false,
+  "note": ""
+ },
+ "s8": {
+  "h": "ABRADED",
+  "unreadable": false,
+  "note": ""
+ },
+ "s9": {
+  "h": "BATTULATION",
+  "unreadable": false,
+  "note": ""
+ },
+ "s10": {
+  "h": "AZYME",
+  "unreadable": false,
+  "note": ""
+ },
+ "s11": {
+  "h": "EACH",
+  "unreadable": false,
+  "note": ""
+ },
+ "s12": {
+  "h": "CLIMAX",
+  "unreadable": false,
+  "note": ""
+ },
+ "s13": {
+  "h": "CRASS",
+  "unreadable": false,
+  "note": ""
+ },
+ "s14": {
+  "h": "EXTRAVAGANTNESS",
+  "unreadable": false,
+  "note": ""
+ },
+ "t1": {
+  "text": "2. To serve instead of. Burning ships the banish'd sun supply. Waller",
+  "h": "SUPPLY'",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t2": {
+  "text": "ASP'EN or ASP, n. [D. esp; G. aspe, äspe;\nSax. æspe; Sw. asp; Dan. æsp; Qu. from\nthe Ar. خَشَفَ gashafa, to be agitated.]",
+  "h": "ASP'EN",
+  "pos": "n.",
+  "split": true,
+  "unreadable": false,
+  "note": ""
+ },
+ "t3": {
+  "text": "Wholly; completely. Whitaker.",
+  "h": "IN'TEGRALLY",
+  "pos": "adv.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t4": {
+  "text": "2. A beholder; a looker on; a spectator. South.",
+  "h": "OBSERV'ER",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t5": {
+  "text": "Denoting a question; expressed in the form of a question; as an interrogative phrase or sentence.",
+  "h": "INTERROG'ATIVE",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t6": {
+  "text": "2. Ideal; perceived by the intellect; existing in the understanding; as an intellectual scene. Pope.",
+  "h": "INTELLECTUAL",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t7": {
+  "text": "xv6κυβεια. It seems to be allied to L. cubo, to set or throw down, and to signify that which is set or laid, a solid mass.]",
+  "h": "CUBE",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t8": {
+  "text": "David prevailed over the Philistine with a sling and with a stone. I Sam. xvii.",
+  "h": "PREVA'IL",
+  "pos": "v. i.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t9": {
+  "text": "[This sense is now unusual.]",
+  "h": "EM'ISSARY",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t10": {
+  "text": "2. To procure privately or by collusion. Or else thou art suborn'd against his honor Shak.",
+  "h": "SUBORN'",
+  "pos": "v. t.",
+  "split": true,
+  "unreadable": false,
+  "note": ""
+ },
+ "t11": {
+  "text": "5. Relating to. They are now engaged upon the affairs of the bank.",
+  "h": "UPON'",
+  "pos": "prep.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t12": {
+  "text": "Smith.",
+  "h": "DUN'CERY'",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t13": {
+  "text": "It is usually followed by off; as, to fend off blows.",
+  "h": "FEND",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t14": {
+  "text": "To face down; to browbeat. Shak.",
+  "h": "OUTLOOK'",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t15": {
+  "text": "Horror of countenance; a deathlike look: resemblance of a ghost; paleness.",
+  "h": "GH'ASTLINESS",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t16": {
+  "text": "Dryden.",
+  "h": "BREATH",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t17": {
+  "text": "A shrub, the gumcistus. Mason.",
+  "h": "SWEET-CIS'TUS",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t18": {
+  "text": "[tattle, doubled.]",
+  "h": "TIT'TLE-TATTLE",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t19": {
+  "text": "[fist and cuff]",
+  "h": "FIST'ICUFFS",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t20": {
+  "text": "Shak.",
+  "h": "COIN",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t21": {
+  "text": "3. A barrel or cask for the preservation of liquors. Johnson.",
+  "h": "COOP",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t22": {
+  "text": "Great hardness.",
+  "h": "STEE'LINESS",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t23": {
+  "text": "A wrinkling; contraction into wrinkles.",
+  "h": "CORRUGA'TION",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t25": {
+  "text": "2. Any great wickedness; iniquity; wrong. No crime was thine, if 'tis no crime to love. Pope Capital crime, a crime punishable with death.",
+  "h": "CRIME",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t26": {
+  "text": "3. Not renewed; not regenerated; not having the natural enmity of the heart subdued, and a principle of grace implanted.",
+  "h": "UNCONVERT'ED",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t27": {
+  "text": "2. To hide by a counterfeit appearance; to cloke by a false show, by false language, or an artificial manner; as, to disguise anger, sentiments or intentions.",
+  "h": "DISGUISE",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t28": {
+  "text": "2. To go, move or walk slowly.",
+  "h": "PACE",
+  "pos": "v. i.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t29": {
+  "text": "The stag thought it better to trust to the nimbleness of his feet. Sidney. Ovid ranged over Parnassus with great nimbleness and agility. Addison.",
+  "h": "NIM'BLENESS",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t30": {
+  "text": "2. Value. Shak.",
+  "h": "ES'TIMATE",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t32": {
+  "text": "[Low L. despicabilis, from despicio, to look down, to despise; de and specio, to look.]",
+  "h": "DES'PICABLE",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t33": {
+  "text": "A performer on the cornet or horn.",
+  "h": "CORN'IST",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t34": {
+  "text": "[L. astutus, from astus, craft, subtilty; Ir. aisde, aiste, ingenuity.]",
+  "h": "ASTU'TE",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t35": {
+  "text": "Sapphire is employed in jewelry and the arts.",
+  "h": "SAP'PHIRE",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t36": {
+  "text": "The delay of our hopes teaches us to mortify our desires. Smallridge.",
+  "h": "TO",
+  "pos": "prep.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t37": {
+  "text": "5. To elate with pride. Milton.",
+  "h": "EL'EVATE",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t38": {
+  "text": "Exalted; honored; invested with dignity; as the dignified clergy.",
+  "h": "DIG'NIFIED",
+  "pos": "pp.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t39": {
+  "text": "To warm by continued exposure to heat; to warm with genial heat.",
+  "h": "B'ASK",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t40": {
+  "text": "In geology the fletz formations, so called, consist of rocks which lie immediately over the transition rocks. These formations are so called because the rocks usually appear in beds more nearly horizontal than the transition class. These formations consist of sandstone, limestone, gypsum, calamine, chalk, coal and trap. They contain abundance of petrifactions, both of animal and vegetable origin. Good.",
+  "h": "FLETZ",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t41": {
+  "text": "ripugnanza; L. repugnantia, from repugno, to resist; re and pugno, to fight. }",
+  "h": "REPUG'NANCY",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t42": {
+  "text": "[Infra.]",
+  "h": "CARNIVORACITY",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t43": {
+  "text": "3. In geometry, a regular figure is one whose sides and angles are equal, as a square, a cube, or an equilateral triangle. Regular figures of more than three or four sides are usually called regular polygons.",
+  "h": "REG'ULAR",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t44": {
+  "text": "Bacon.",
+  "h": "BRIS'TLY",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t45": {
+  "text": "Full of defiance. [Not used.]",
+  "h": "DA'REFUL",
+  "pos": "a.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t46": {
+  "text": "2. Any figure, the lines of which frequently intersect each other; as a knot in gardening.:",
+  "h": "KNOT",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t47": {
+  "text": "Rubbed harshly; worn off by rubbing.",
+  "h": "GRA'TED",
+  "pos": "pp.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t48": {
+  "text": "or prep. [a and fore.]",
+  "h": "AFO'RE",
+  "pos": "adv.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t49": {
+  "text": "[G. vampyr.]",
+  "h": "VAMP'IRE",
+  "pos": "n.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t50": {
+  "text": "[W. hobelu, to hop, to hobble. See Hop.]",
+  "h": "HOB'BLE",
+  "pos": "v. i.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t51": {
+  "text": "They are all under sin. Rom. iii.",
+  "h": "UN'DER",
+  "pos": "prep.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t52": {
+  "text": "or a. Furious with delirium; mad; distracted.",
+  "h": "RA'VING",
+  "pos": "ppr.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ },
+ "t53": {
+  "text": "Pope.",
+  "h": "REPOSSESS'",
+  "pos": "v. t.",
+  "split": false,
+  "unreadable": false,
+  "note": ""
+ }
+}
