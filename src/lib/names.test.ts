@@ -94,6 +94,7 @@ describe("names", () => {
     expect(await tap("Alma", "bofm", "alma", 5, 11)).toEqual(["Alma the Elder", "Alma the Elder"]);
     expect(await tap("Alma", "bofm", "mosiah", 24, 20)).toEqual(["Alma the Elder", "Alma (land)"]); // "they called the valley Alma"
     expect(await tap("Nephi", "bofm", "3-ne", 1, 10)).toEqual(["Nephi (disciple)", "Nephi (son of Helaman)"]);
+    expect(await tap("Nephi", "bofm", "hel", 11, 5)).toEqual(["Nephi (son of Helaman)", "Nephi"]); // "the words of Nephi … all the people of Nephi"
     expect(await tap("David", "nt", "luke", 2, 4)).toEqual(["David (land)", "David"]); // "the city of David … the house and lineage of David"
     expect(await tap("Ishmael", "ot", "gen", 28, 9)).toEqual(["Ishmael", "Ishmael"]);
     // Without the words around it, or from a copy saved before the list was added, it still finds one of them.

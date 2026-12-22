@@ -143,6 +143,24 @@ describe("names", () => {
 
     it("leaves a verse alone when the text doesn't say which", () => {
       expect(at("Alma")).toEqual(["hel 4:21"]); // "the prophecies of Alma"
+      expect(at("Joseph")).toEqual(["2-ne 25:21"]); // promised to Lehi's son and to Joseph of Egypt (2 Nephi 3:3, 16)
+    });
+
+    it("doesn't take the people or plates of Nephi for the Nephi of that chapter", () => {
+      expect(at("Nephi")).toEqual(expect.arrayContaining(["hel 3:1", "3-ne 11:1", "3-ne 26:11", "4-ne 1:43"]));
+      expect(at("Nephi (son of Helaman)")).not.toContain("hel 3:1");
+      expect(at("Nephi (son of Nephi)")).toEqual(["4-ne 1:19", "4-ne 1:21"]);
+      expect(at("Nephi (son of Lehi)")).toEqual(expect.arrayContaining(["2-ne 5:9", "jacob 1:14"])); // his own people, in his own day
+    });
+
+    it("tells Lehi's sons Jacob and Joseph from the patriarchs", () => {
+      const old = (name: string) => nm.nodes.find((n) => n[0] === name && n[2] === "ot")![3].map(ref);
+      expect(at("Joseph (brother of Nephi)")).toEqual(expect.arrayContaining(["1-ne 18:7", "2-ne 3:1", "2-ne 3:22", "2-ne 3:25", "alma 3:6"]));
+      expect(old("Joseph")).toEqual(expect.arrayContaining(["2-ne 3:6", "2-ne 3:16", "jacob 2:25", "alma 46:24"]));
+      expect(old("Jacob")).toEqual(expect.arrayContaining(["1-ne 21:26", "2-ne 12:3", "alma 46:26", "3-ne 10:17"])); // "the Mighty One of Jacob"
+      expect(at("Jacob (brother of Nephi)")).not.toContain("1-ne 21:26");
+      expect(at("Jacob (Zoramite leader)")).toContain("alma 52:20");
+      expect(at("King Jacob")).toEqual(["3-ne 7:9", "3-ne 7:12", "3-ne 9:9"]);
     });
 
     it("links the son to his father where the verse says so", () => {

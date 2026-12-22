@@ -48,14 +48,22 @@ const SPLITS = [
   ["Ammon", "Ammon (explorer)", "mosiah 7", "mosiah 22"],
   ["Ammon", "Ammon (son of Mosiah)", "mosiah 27", "alma 63"],
   ["Benjamin", "King Benjamin", "omni 1", "moro 10"],
-  ["Jacob", "Jacob (brother of Nephi)", "1-ne 18", "enos 1"],
-  ["Joseph", "Joseph (brother of Nephi)", "2-ne 5", "jacob 1"],
+  ["Jacob", "Jacob (brother of Nephi)", "1-ne 18", "w-of-m 1"],
+  ["Jacob", "Jacob (Zoramite leader)", "alma 52", "alma 52"],
+  ["Jacob", "King Jacob", "3-ne 7", "3-ne 9"],
+  ["Joseph", "Joseph (brother of Nephi)", "1-ne 18", "jacob 1"],
 ];
+
+/** Joseph of Egypt and his father, wherever the text speaks of their descendants or their God ("the seed of Joseph", "the Mighty One of Jacob"). */
+const OF_OLD = /\b(?:(?:seed|remnant|loins|descendants?|sons|tribes|coat|God|One) of|(?:our|your) father) $/;
+/** In the books after Nephi's own, the nation and its records, not whoever is named Nephi in that chapter ("the people of Nephi"). */
+const NATION = /\b(?:people|children|descendants?|plates) of $/;
 
 /**
  * Verses whose own words name someone other than their chapter's range would: [verse, name, which one, label], where
- * "which one" counts the name within the verse (0 for each). "(land)" makes it a place. Read the verse, and any it leans
- * on, before adding one; where the text doesn't settle it ("the prophecies of Alma", Helaman 4:21), leave it out.
+ * "which one" counts the name within the verse (0 for each). "(land)" makes it a place, "(of old)" the Old Testament's
+ * Joseph or Jacob, and the bare name leaves it open. Read the verse, and any it leans on, before adding one; where the
+ * text doesn't settle it ("the prophecies of Alma", Helaman 4:21), say so by leaving it open.
  */
 const SETTLED = [
   // The father, in the chapters about his son.
@@ -86,12 +94,34 @@ const SETTLED = [
   ["hel 16:25", "Helaman", 0, "Helaman (son of Helaman)"], // "the record of Helaman and his sons"
   ["3-ne 1:2", "Helaman", 0, "Helaman (son of Helaman)"], // "Nephi, the son of Helaman"
 
+  ["mosiah 10:13", "Nephi", 0, "Nephi (son of Lehi)"], // "he took the lead of their journey in the wilderness"
+  ["alma 3:6", "Nephi", 0, "Nephi (son of Lehi)"], // "their brethren, who consisted of Nephi, Jacob, and Joseph, and Sam"
+  ["alma 3:14", "Nephi", 0, "Nephi (son of Lehi)"], // "the words which he said to Nephi: Behold, the Lamanites have I cursed"
+  ["alma 3:17", "Nephi", 0, "Nephi (son of Lehi)"], // "the promises of the Lord unto Nephi and to his seed"
+  ["alma 10:3", "Nephi", 0, "Nephi (son of Lehi)"], // "Nephi, who was the son of Lehi"
+  ["alma 27:23", "Nephi", 0, "Nephi (land)"], // "the land Jershon and the land Nephi"
+  ["alma 47:31", "Nephi", 0, "Nephi (land)"], // "he entered the city Nephi"
   ["hel 7:7", "Nephi", 0, "Nephi (son of Lehi)"], // "when my father Nephi first came out of the land of Jerusalem"
   ["3-ne 1:2", "Nephi", 1, "Nephi (son of Helaman)"], // "Nephi, the son of Helaman … his son Nephi"
   ["3-ne 1:10", "Nephi", 2, "Nephi (son of Helaman)"], // "Nephi, the son of Nephi"
   ["3-ne 2:9", "Nephi", 1, "Nephi (son of Helaman)"], // "Nephi, who was the father of Nephi"
   ["ether 12:14", "Nephi", 0, "Nephi (son of Helaman)"], // the Lamanites "baptized with fire" (Helaman 5:43-45)
   ["ether 12:14", "Lehi", 0, "Lehi (son of Helaman)"],
+
+  ["alma 3:6", "Jacob", 0, "Jacob (brother of Nephi)"],
+  ["alma 3:6", "Joseph", 0, "Joseph (brother of Nephi)"],
+  ["2-ne 3:6", "Joseph", 0, "Joseph (of old)"], // goes on from the Joseph "carried captive into Egypt" (3:4)
+  ["2-ne 3:7", "Joseph", 0, "Joseph (of old)"],
+  ["2-ne 3:14", "Joseph", 0, "Joseph (of old)"],
+  ["2-ne 3:16", "Joseph", 0, "Joseph (of old)"],
+  ["2-ne 4:3", "Joseph", 0, "Joseph (of old)"], // "the prophecies of Joseph", "who was carried into Egypt" (4:1)
+  ["2-ne 25:21", "Joseph", 0, "Joseph"], // "his seed should never perish": promised to both (2 Nephi 3:3, 16)
+  ["1-ne 20:12", "Jacob", 0, "Jacob (of old)"], // Isaiah: "O Jacob, and Israel my called"
+  ["1-ne 20:20", "Jacob", 0, "Jacob (of old)"], // "The Lord hath redeemed his servant Jacob"
+  ["1-ne 21:5", "Jacob", 0, "Jacob (of old)"], // "to bring Jacob again to him—though Israel be not gathered"
+  ["2-ne 19:8", "Jacob", 0, "Jacob (of old)"], // "his word unto Jacob and it hath lighted upon Israel"
+  ["alma 46:24", "Jacob", 0, "Jacob (of old)"], // "the words of Jacob, before his death", on Joseph's coat
+  ["alma 46:26", "Jacob", 0, "Jacob (of old)"],
 
   ["alma 16:5", "Lehi", 0, "Lehi (son of Zoram)"], // "his name was Zoram, and he had two sons, Lehi and Aha"
   ["alma 49:8", "Lehi", 0, "Lehi (father of Nephi)"], // "never had been known among the children of Lehi"
@@ -110,6 +140,7 @@ const SETTLED = [
   ["3-ne 2:5", "Mosiah", 0, "King Mosiah (son of Benjamin)"], // "an hundred years" since the last king
   ["ether 4:1", "Mosiah", 0, "King Mosiah (son of Benjamin)"], // the Jaredite record he kept (Mosiah 28:11-19)
   ["w-of-m 1:1", "Moroni", 0, "Moroni (son of Mormon)"], // Mormon: "my son Moroni"
+  ["alma 50:13", "Moroni", 0, "Moroni (land)"], // "they called the name of the city Moroni"
   ["3-ne 9:4", "Moroni", 0, "Moroni (land)"], // "that great city Moroni"
   ["hel 3:12", "Ammon", 0, "Ammon (son of Mosiah)"], // "the people of Ammon, who were Lamanites by birth" (Alma 27:26)
   ["ether 12:15", "Ammon", 0, "Ammon (son of Mosiah)"], // "Ammon and his brethren … among the Lamanites"
@@ -181,6 +212,7 @@ export function names({ books, verses }) {
   };
   const splits = SPLITS.map(([name, label, from, to]) => ({ name, label, from: at(from).first, to: at(to).last }));
 
+  const ownBooks = at("w-of-m 1").last; // where "the people of Nephi" are Lehi's son's own people
   const settled = new Map(); // "verse id|name" -> [{ nth, label, row }]
   for (const row of SETTLED) {
     const [ref, name, nth, label] = row;
@@ -215,6 +247,7 @@ export function names({ books, verses }) {
       const s = rows.find((r) => !r.nth || r.nth === nth);
       if (s) {
         applied.add(s.row);
+        if (s.label.endsWith(" (of old)")) return node(`${name}@ot`, name, "person", "ot");
         return s.label.endsWith(" (land)") ? node(`${name}@${vol}:place`, s.label, "place", vol) : node(`${s.label}@${vol}`, s.label, "person", vol);
       }
     }
@@ -227,6 +260,9 @@ export function names({ books, verses }) {
       if (surnames && name === "Joseph" && /\bdescendant of (?:Jesse, as well as of )?$/.test(v.text.slice(0, index))) return node(`${name}@ot`, name, "person", "ot");
       if ((name === "Jacob" || name === "Joseph" || name === "Israel") && vol !== "ot" && !servant && /\bIsaac\b|house of (?:Jacob|Joseph|Israel)|Joseph (?:who was carried|of old|of Egypt)|Egypt/.test(v.text))
         return node(`${name}@ot`, name, "person", "ot");
+      const before = v.text.slice(0, index);
+      if (vol === "bofm" && (name === "Jacob" || name === "Joseph") && OF_OLD.test(before)) return node(`${name}@ot`, name, "person", "ot");
+      if (vol === "bofm" && name === "Nephi" && verseId > ownBooks && NATION.test(before)) return node(`${name}@bofm`, name, "person", "bofm");
       if (vol === "bofm") for (const s of splits) if (s.name === name && verseId >= s.from && verseId <= s.to) return node(`${s.label}@bofm`, s.label, "person", "bofm");
       const who = surnames && full.meant(name, verseId, index);
       if (who) return fullNode(who);
