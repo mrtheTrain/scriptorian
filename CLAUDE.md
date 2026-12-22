@@ -240,7 +240,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 - Installable and offline: `public/manifest.webmanifest`, icons in `public/icons/` (drawn from the
   favicon), `public/sw.js` registered in production only. Bump `VERSION` in `sw.js` when its caching
   rules change; data folders it caches are listed in `DATA_PATHS`. Data is network first (the saved copy offline, or
-  after `WAIT`) and `firebase.json` lets browsers keep only `/assets/`, so a corrected data file shows at once: don't add a max-age to one.
+  after `WAIT`) and `firebase.json` lets browsers keep only `/assets/`, so a corrected data file shows at once: keep its `max-age=0`.
+  Its `s-maxage` is for Firebase's own servers, which every deploy clears; with plain `no-cache` they resend the whole file each visit.
 
 ## Look and feel
 - **Warm, inviting, compassionate, friendly**: opening the app should feel like opening the
