@@ -44,10 +44,10 @@ function subscribe(l: () => void) {
 }
 
 /** Scroll by `top` pixels without tucking the header, tab bar or verse actions away. */
-export function scrollByQuietly(top: number) {
-  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function scrollByQuietly(top: number, instant = false) {
+  const smooth = !instant && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   quietUntil = performance.now() + (smooth ? 900 : 150);
-  window.scrollBy({ top, behavior: smooth ? "smooth" : "auto" });
+  window.scrollBy({ top, behavior: smooth ? "smooth" : "instant" });
 }
 
 /** Bring the header and tab bar back (after a page change, say). */

@@ -8,7 +8,7 @@ import { loadVerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 import { downloadCsv, SITE } from "../lib/export";
 import { Answer } from "../components/AskPanel";
-import { Loading, Problem } from "../ui";
+import { Loading, PageTitle, Problem } from "../ui";
 
 const dayLabel = (d: Date | null) => (d ? d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : "Just now");
 
@@ -40,6 +40,7 @@ export default function AskHistoryPage() {
   if (!user)
     return (
       <div className="space-y-3">
+        <PageTitle>Your questions</PageTitle>
         <h1 className="font-display text-3xl font-semibold">Your questions</h1>
         <p className="text-stone-700 dark:text-stone-300">Sign in, and the questions you ask the study companion are kept here so you can come back to them.</p>
         <button onClick={signIn} className="rounded-full bg-amber-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-amber-700">
@@ -60,6 +61,7 @@ export default function AskHistoryPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
+        <PageTitle>Your questions</PageTitle>
         <h1 className="font-display text-3xl font-semibold">Your questions</h1>
         <p className="text-stone-700 dark:text-stone-300">
           What you've asked the study companion, with its answers and the verses they rest on. Only you can see these.

@@ -6,7 +6,7 @@ import { loadCorpus, loadScope, type ScopeStats } from "../lib/stats";
 import { countWords, distinctiveWords, topWords } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
 import { fontReady, layoutCloud, loadDesign, saveDesign, type CloudDesign, type CloudWord } from "../lib/cloud";
-import { Breadcrumbs, Loading, Problem, type Crumb } from "../ui";
+import { Breadcrumbs, Loading, PageTitle, Problem, type Crumb } from "../ui";
 import WordCloud from "../components/WordCloud";
 import CloudDesigner from "../components/CloudDesigner";
 
@@ -94,6 +94,7 @@ export default function ExplorePage() {
 
   return (
     <>
+      <PageTitle>{`${title}: word cloud`}</PageTitle>
       <Breadcrumbs items={crumbs} />
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>

@@ -183,8 +183,28 @@ optgroup {
   .sheet {
     animation: card-in 200ms ease-out;
   }
+  /* Side cards sit at the right (Sheet.tsx: up to 30rem wide, 1.5rem from the edge). While one is open the
+     page moves over, and narrows if it must, so the card never covers the verse it is about. */
+  .page {
+    margin-right: max(0px, (100% - 48rem) / 2);
+    margin-left: max(0px, (100% - 48rem) / 2);
+  }
+  body:has(.sheet) .page {
+    margin-right: max(33rem, (100% - 48rem) / 2);
+    margin-left: max(0px, min((100% - 48rem) / 2, 100% - 48rem - 33rem));
+  }
+}
+/* Wide enough that the page only moves and keeps its width, it glides. Narrower, the text wraps again: that
+   happens at once, with the verse held in place (useSteadyText). */
+@media (min-width: 83rem) {
+  .page {
+    transition: margin 200ms ease-out;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
   .page-in,
   .sheet,
   .sheet-backdrop,

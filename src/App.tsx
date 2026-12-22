@@ -103,7 +103,7 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 pt-5 pb-12 md:pt-6">
+      <main className="page mx-auto max-w-3xl px-4 pt-5 pb-12 md:pt-6">
         <ErrorBoundary key={pathname}>
         <div className="page-in">
         <Suspense fallback={<Loading />}>

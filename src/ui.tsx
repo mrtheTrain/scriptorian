@@ -1,7 +1,14 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { APP_NAME } from "./lib/brand";
 
 const bar = "rounded-full bg-stone-200/80 dark:bg-stone-800/80";
+
+/**
+ * The page's name in the browser tab, history and bookmarks ("Alma 32 · Scriptorian"). React moves it into
+ * <head>, ahead of index.html's own title, which stays for the home page and while a page loads. One per page.
+ */
+export const PageTitle = ({ children }: { children: string }) => <title>{`${children} · ${APP_NAME}`}</title>;
 
 /** A quiet placeholder in the shape of a page while it loads. */
 export function Loading() {

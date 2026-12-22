@@ -19,3 +19,6 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   return realFetch(input, init);
 }) as typeof fetch;
+
+// jsdom doesn't lay pages out, so it has no scrollIntoView.
+if (typeof Element !== "undefined") Element.prototype.scrollIntoView ??= () => {};

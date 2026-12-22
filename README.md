@@ -132,10 +132,11 @@ For local development against emulators: `npm run emulators` and set
 - [x] Library → book → chapter reader, verse links (`/bofm/alma/32#v21`)
 - [x] Remember last position (the verse you were reading), ← → to turn chapters
 - [x] Read aloud (the browser's own voices), highlighting each verse and word as it is spoken
-- [ ] Offline reading (service worker), installable PWA
+- [x] Offline reading (service worker), installable PWA
 
 ### 2. Search & cross-references
 - [x] Search by meaning: describe a topic in your own words; an open model (MiniLM) on the device ranks every verse, offline
+- [x] Type a reference in search ("Alma 32:21", "1 Ne 3:7", "D&C 76") to open it
 - [x] Word and phrase search across all volumes, with a volume filter (word index; "quoted phrases" checked against the text)
 - [x] Related verses for every verse, computed from shared distinctive words and phrases (finds Isaiah in 2 Nephi, the Sermon on the Mount in 3 Nephi)
 - [x] Shared passages: long word-for-word quotations between books, as an arc diagram and side-by-side texts
@@ -153,7 +154,7 @@ For local development against emulators: `npm run emulators` and set
 - [x] Book of Mormon timeline from the text's own dates
 - [x] Names for Deity by book, every question asked, words found in only one book, theme profiles
 - [x] Chiasmus candidates and a mirror map for any chapter
-- [ ] Theme trails: follow a topic through the Standard Works
+- [ ] Theme trails: follow a topic through the Standard Works (within one book: done)
 - [x] Hebrew and Greek behind every Bible verse, and the root of a tapped word (STEPBible tagged texts and lexicons, CC BY)
 
 ### 4. Notes & study journal (Firestore, per user)

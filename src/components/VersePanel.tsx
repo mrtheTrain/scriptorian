@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from "react";
 import { Link } from "react-router";
-import { loadRelated, loadVerseIndex } from "../lib/stats";
+import { loadRelated, loadSimilar, loadVerseIndex } from "../lib/stats";
 import { isContentWord, tokenize } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "./VerseList";
@@ -8,7 +8,6 @@ import ShareVerse from "./ShareVerse";
 import Sheet from "./Sheet";
 import OriginalWords from "./OriginalWords";
 import { loadOriginals } from "../lib/originals";
-import { similarVerses } from "../lib/meaning";
 import { hymnsForVerse, LINK_LABEL } from "../lib/hymns";
 
 /**
@@ -46,8 +45,8 @@ export default function VersePanel({
   const meaning = useAsync(
     async () => {
       if (by !== "meaning") return null;
-      const index = await loadVerseIndex();
-      return { hits: await similarVerses(index.id(volume, book, chapter, verse), 15), index };
+      const [similar, index] = await Promise.all([loadSimilar(volume, book), loadVerseIndex()]);
+      return { ids: similar[chapter - 1]?.[verse - 1] ?? [], index };
     },
     [by, volume, book, chapter, verse],
   );
@@ -68,7 +67,7 @@ export default function VersePanel({
       bodyClassName="px-4 py-1"
       footer={
         <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
-          <span>{by === "words" ? "Matched on shared distinctive words and phrases." : "Matched on meaning by an on-device model; suggestions to weigh."}</span>
+          <span>{by === "words" ? "Matched on shared distinctive words and phrases." : "Matched on meaning by a small open model; suggestions to weigh."}</span>
           <span className="flex shrink-0 gap-3">
             {onAsk && (
               <button onClick={onAsk} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
@@ -122,7 +121,7 @@ export default function VersePanel({
         <>
           {meaning.loading && <p className="py-3 text-stone-500">Finding verses close in meaning…</p>}
           {meaning.error && <p className="py-3 text-red-700 dark:text-red-400">Verses by meaning couldn't be loaded.</p>}
-          {meaning.data && <VerseList index={meaning.data.index} ids={meaning.data.hits.map((h) => h.id)} highlight={() => []} />}
+          {meaning.data && <VerseList index={meaning.data.index} ids={meaning.data.ids} highlight={() => []} />}
         </>
       )}
       {by === "words" && data.loading && <p className="py-3 text-stone-500">Finding related verses…</p>}

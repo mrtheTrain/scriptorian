@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import { loadBook, loadLibrary } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
-import { Breadcrumbs, Loading, Problem } from "../ui";
+import { Breadcrumbs, Loading, PageTitle, Problem } from "../ui";
 import { BookSummaryBox } from "../components/Summaries";
 
 export default function BookPage() {
@@ -16,6 +16,7 @@ export default function BookPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: vol?.title ?? volume, to: "/" }, { label: data.title }]} />
+      <PageTitle>{data.title}</PageTitle>
       <h1 className="mb-4 font-display text-3xl font-semibold">{data.title}</h1>
       <BookSummaryBox volume={volume} book={book} label={vol?.chapterLabel ?? "Chapter"} />
       <h2 className="mb-2 font-sans text-sm font-bold uppercase tracking-wide text-stone-500">{vol?.chapterLabel ?? "Chapter"}s</h2>

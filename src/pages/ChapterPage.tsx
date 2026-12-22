@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Cloud, Headphones, MessageCircleQuestion, X } from "lucide-react";
 import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { setLastRead } from "../lib/daily";
 import { useAsync } from "../lib/useAsync";
-import { Breadcrumbs, Problem, ReaderSkeleton } from "../ui";
+import { Breadcrumbs, PageTitle, Problem, ReaderSkeleton } from "../ui";
 import WordPanel from "../components/WordPanel";
 import VersePanel from "../components/VersePanel";
 import AskPanel from "../components/AskPanel";
@@ -18,13 +18,18 @@ import { isAskConfigured } from "../lib/firebase";
 import { recordChapter, useStudySettings } from "../lib/study";
 import { SIZES, SPACINGS, useReadingPrefs } from "../lib/readingPrefs";
 import { useSheetHistory } from "../lib/useSheetHistory";
+import { useSteadyText } from "../lib/useSteadyText";
 import { scrollByQuietly, showChrome, useChromeHidden } from "../lib/chrome";
 import { loadRelated } from "../lib/stats";
 import { canReadAloud, splitVerse, useReadAloud } from "../lib/readAloud";
 import ListenBar from "../components/ListenBar";
 
-/** A verse split into words (tappable) and the spaces and punctuation between them. */
-function VerseText({ text, verse, selected, spoken }: { text: string; verse: number; selected?: number; spoken?: number }) {
+/**
+ * A verse split into words (tappable) and the spaces and punctuation between them. In the verse the reader
+ * has chosen the words are buttons Tab can reach; making every word one would bury the page in tab stops,
+ * and have a screen reader say "button" after each.
+ */
+function VerseText({ text, verse, selected, spoken, buttons }: { text: string; verse: number; selected?: number; spoken?: number; buttons?: boolean }) {
   const parts = splitVerse(text);
   return (
     <>
@@ -34,6 +39,8 @@ function VerseText({ text, verse, selected, spoken }: { text: string; verse: num
             key={i}
             data-word={part}
             data-at={`${verse}:${i}`}
+            role={buttons ? "button" : undefined}
+            tabIndex={buttons ? 0 : undefined}
             className={`cursor-pointer rounded-sm hover:bg-amber-100 dark:hover:bg-amber-900/40 ${selected === i ? "bg-amber-200 dark:bg-amber-800/60" : ""} ${spoken === i ? "bg-amber-300/70 dark:bg-amber-700/60" : ""}`}
           >
             {part}
@@ -79,6 +86,8 @@ export default function ChapterPage() {
   const [panel, setPanel] = useState<Panel>(null);
   /** The verse whose actions are showing. */
   const [selected, setSelected] = useState<number | null>(null);
+  /** The verse a link or search opened, softly marked (`:target` only does this when the whole page loads). */
+  const [linked, setLinked] = useState(0);
   const [tip, setTip] = useState(() => {
     try {
       return localStorage.getItem(TIP_KEY) !== "1";
@@ -96,6 +105,8 @@ export default function ChapterPage() {
   const sheetLink = useSheetHistory(panel !== null, close);
   const noVerses = useRef<string[]>([]).current;
   const reader = useReadAloud(ch?.verses ?? noVerses);
+  const list = useRef<HTMLOListElement>(null);
+  const holdVerse = useSteadyText(list, Boolean(ch) && !loading);
 
   // Keep the verse being read in view, unless the reader has scrolled away to read ahead.
   useEffect(() => {
@@ -116,10 +127,27 @@ export default function ChapterPage() {
     }
   };
 
+  // Selecting a verse puts it in the address without the router knowing, so the router's hash catches up only when
+  // a sheet closes. That isn't a move to another verse: keep the verse selected, and the page where it is.
+  const chosen = useRef("");
+  useEffect(() => {
+    chosen.current = "";
+    setSelected(null);
+    setLinked(0);
+  }, [volume, book, chapter]);
   useEffect(() => {
     setPanel(null);
-    setSelected(null);
+    if (hash !== chosen.current) setSelected(null);
   }, [volume, book, chapter, hash]);
+
+  // After a sheet opened from the verse's actions closes, a keyboard is back at the verse.
+  const hadPanel = useRef(false);
+  useEffect(() => {
+    if (hadPanel.current && !panel && selected && document.activeElement === document.body) {
+      document.querySelector<HTMLElement>(`#v${selected} > button`)?.focus({ preventScroll: true });
+    }
+    hadPanel.current = panel !== null;
+  }, [panel, selected]);
 
   // Add this chapter to the reader's study map (signed in, map not paused).
   useEffect(() => {
@@ -158,8 +186,13 @@ export default function ChapterPage() {
   // Jump to a linked verse (#v7) once the text is on the page.
   useEffect(() => {
     if (!ch || !hash) return;
-    document.getElementById(hash.slice(1))?.scrollIntoView({ block: "center" });
-  }, [ch, hash]);
+    const verse = document.getElementById(hash.slice(1));
+    const r = verse?.getBoundingClientRect();
+    if (hash === chosen.current && r && r.bottom > 80 && r.top < window.innerHeight) return;
+    verse?.scrollIntoView({ block: "center" });
+    setLinked(Number(hash.slice(2)) || 0);
+    holdVerse(verse); // a link in a side card closes it, which can wrap the text again
+  }, [ch, hash, holdVerse]);
 
   // On a phone, keep the verse a sheet is about above the sheet.
   const panelVerse = panel?.kind === "word" ? Number(panel.at.split(":")[0]) : panel?.kind === "related" || panel?.kind === "ask" ? panel.verse : 0;
@@ -180,10 +213,20 @@ export default function ChapterPage() {
       if (tip) doneWithTip();
     }
   };
+  // Enter or Space on a word of the chosen verse. The verse stays chosen, so closing the card returns to the word.
+  const onTextKey = (e: ReactKeyboardEvent) => {
+    const el = e.target as HTMLElement;
+    if ((e.key !== "Enter" && e.key !== " ") || !el.dataset.word) return;
+    e.preventDefault();
+    setPanel({ kind: "word", word: el.dataset.word, at: el.dataset.at! });
+    if (tip) doneWithTip();
+  };
   const selectVerse = (verse: number) => {
     setPanel(null);
     setSelected((s) => (s === verse ? null : verse));
     history.replaceState(history.state, "", `#v${verse}`);
+    chosen.current = `#v${verse}`;
+    setLinked(0);
     if (tip) doneWithTip();
     // The verse's actions open in a bar at the bottom of the screen: keep the verse above it.
     if (selected !== verse) showChrome(); // the verse's actions, even after scrolling down to it
@@ -239,6 +282,7 @@ export default function ChapterPage() {
 
   return (
     <article className={panel ? "max-lg:pb-[60dvh]" : selected ? "pb-28" : undefined}>
+      <PageTitle>{heading}</PageTitle>
       <div className="max-sm:hidden">
         <Breadcrumbs
           items={[
@@ -298,9 +342,12 @@ export default function ChapterPage() {
         </p>
       )}
       <ChapterSummaryBox volume={volume} book={book} chapter={n} label={label} />
+      <p className="sr-only">Choose a verse by its number for related verses and more. Then its words are buttons: press one for its 1828 meaning.</p>
       <ol
+        ref={list}
         className={`font-scripture ${SIZES[prefs.size]} ${SPACINGS[prefs.spacing]} ${paragraphs ? "" : "space-y-3"}`}
         onClick={onTextClick}
+        onKeyDown={onTextKey}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -311,7 +358,8 @@ export default function ChapterPage() {
             <li
               key={i}
               id={`v${v}`}
-              className={`verse scroll-mt-20 transition-colors ${paragraphs ? "inline" : "-mx-2 rounded-lg px-2 py-0.5"} ${on ? "bg-amber-100/80 dark:bg-amber-900/30" : ""}`}
+              data-on={on || undefined}
+              className={`verse scroll-mt-20 transition-colors ${paragraphs ? "inline" : "-mx-2 rounded-lg px-2 py-0.5"} ${on || linked === v ? "bg-amber-100/80 dark:bg-amber-900/30" : ""}`}
             >
               <button
                 onClick={(e) => (e.stopPropagation(), selectVerse(v))}
@@ -323,7 +371,7 @@ export default function ChapterPage() {
               >
                 {v}
               </button>
-              <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} spoken={reader.verse === v ? reader.word : undefined} />
+              <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} spoken={reader.verse === v ? reader.word : undefined} buttons={selected === v} />
               {paragraphs && " "}
             </li>
           );

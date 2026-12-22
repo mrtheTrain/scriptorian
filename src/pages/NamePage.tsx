@@ -8,7 +8,7 @@ import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
 import EastonArticle from "../components/EastonArticle";
 import NameSwatch from "../components/NameSwatch";
-import { Breadcrumbs, Loading, Problem } from "../ui";
+import { Breadcrumbs, Loading, PageTitle, Problem } from "../ui";
 import { Connections, VOLUME_NAMES } from "./insights/InsightsHub";
 
 /** People, places and peoples of the scriptures: an index at /names, an entry at /names/:name. */
@@ -25,6 +25,7 @@ export default function NamePage() {
     return (
       <>
         <Breadcrumbs items={[{ label: "Names", to: "/names" }, { label: name }]} />
+        <PageTitle>{name}</PageTitle>
         <h1 className="mb-3 font-display text-3xl font-semibold">{name}</h1>
         <p className="text-stone-600 dark:text-stone-400">
           “{name}” isn't among the names found in the text. It may be too rare, or the scriptures may use it as an ordinary word.{" "}
@@ -84,6 +85,7 @@ function NameEntry({ names, index, i }: { names: NamesData; index: VerseIndex; i
   return (
     <>
       <Breadcrumbs items={[{ label: "Names", to: "/names" }, { label }]} />
+      <PageTitle>{label}</PageTitle>
       <h1 className="flex items-center gap-2.5 font-display text-3xl font-semibold">
         <NameSwatch kind={kind} /> {label}
         {sharedLabel && volume !== "all" && <span className="text-lg font-normal text-stone-500">· {VOLUME_NAMES[volume]}</span>}
@@ -211,6 +213,7 @@ function NameIndex({ names }: { names: NamesData }) {
 
   return (
     <>
+      <PageTitle>People &amp; places</PageTitle>
       <h1 className="mb-1 font-display text-3xl font-semibold">People & places</h1>
       <p className="mb-5 text-sm text-stone-500">
         {names.nodes.length.toLocaleString()} names found in the scriptures themselves, each with its verses, family and companions. Bible names add Easton's Bible Dictionary (1893).

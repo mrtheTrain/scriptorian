@@ -87,9 +87,11 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `stats:build`) writes `public/embeddings/verses.i8` (signed bytes, verse-id order) and `meta.json`. All
   committed; rebuild the embeddings whenever the verse text or the model changes, since both sides must
   match. transformers.js loads lazily on the first search; nothing leaves the device. The same vectors give
-  the verse panel's "Similar meaning" (`similarVerses`, no model needed) and extra passages for Ask
+  the verse panel's "Similar meaning" (`loadSimilar`: the 15 closest verses to each, worked out ahead of time by
+  `scripts/build-similar.mjs` into `public/embeddings/similar/`, so it never downloads the vectors) and extra passages for Ask
   (skipped after 6 s or in tests). `/search?by=words` is word and "phrase" search (`src/lib/textSearch.ts`)
-  over the word index; common words count only inside a quoted phrase.
+  over the word index; common words count only inside a quoted phrase. A reference typed in search ("Alma 32:21", "1 ne 3 7",
+  "D&C 76") opens the passage (`src/lib/reference.ts`); a book's name alone is offered above the results.
 - **Insights** (`npm run insights:build` → `scripts/build-insights.mjs`, run after `data:build`; one
   module per insight in `scripts/insights/`; output in `public/insights/`, committed; shapes in
   `src/lib/insights.ts`): names for Deity per book, every question, words of one book, theme profiles
@@ -188,7 +190,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   Cloud console. Finished answers are saved to `users/{uid}/asks` (`src/lib/askAccount.ts`'s
   `history` setting, on by default; `src/lib/askHistory.ts`) and listed at `/my-questions`
   (search, delete, CSV). Free-tier questions may be used by Google, so never send notes or highlights.
-- In the reader, tapping a word opens `WordPanel` (Webster 1828); tapping a verse number selects the
+- In the reader, tapping a word opens `WordPanel` (Webster 1828, with `WordUses` linking to the word's page; the dictionary page has it too); tapping a verse number selects the
   verse and shows `VerseActions` (Related → `VersePanel`, Ask, Share, Copy). The title opens
   `BookPicker` (volume → book → chapter); "Listen" reads the chapter aloud
   (`src/lib/readAloud.ts`, Web Speech API, no network; from the selected verse if any) with the
@@ -211,6 +213,10 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 - Every panel is a `components/Sheet.tsx` (bottom sheet on phones with handle, drag and dimmed page;
   side card from `lg`). The page that shows sheets calls `useSheetHistory(open, close)` once, so Back
   closes the sheet, and passes its click handler to the sheet so links inside replace that history entry.
+- From `lg` the page moves over while a sheet is open (`.page` in `index.css`), so the card never covers the text; where that
+  narrows the column, `useSteadyText` keeps the reader's verse in place. Keep side cards within 30rem.
+- Keyboard: only the chosen verse's words are buttons (not every word: hundreds of tab stops). Sheets give focus back when they close.
+- Every page sets its own title with `PageTitle` (`src/ui.tsx`), one per page; `InsightHeader` does it for insights.
 - `useScrollMemory` (`src/lib/nav.ts`): new pages open at the top, Back restores the old position.
   Pages fade in (`.page-in`); keep motion behind `prefers-reduced-motion`.
 - Icons are `lucide-react` (ISC), not emoji. Insight pages: `InsightHeader` folds a long intro on phones,
@@ -259,6 +265,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (`scripts/insights/insights.test.ts`) pin facts that must survive any tuning: 3 Nephi 1:1 at year
   600, Isaiah ↔ 2 Nephi first in shared passages, Alma 36's mirror, the Ten Commandments, etc. Add
   one whenever a heuristic changes or a bug is fixed.
+- GitHub Actions (`.github/workflows/test.yml`) builds and tests every push to `main` and every pull request, without `.env.local`
+  or `data/raw/`. `npm run deploy` runs the tests first; deploying is still by hand.
 - Smoke tests render every page through `<App>` in jsdom (`src/app.test.tsx`,
   `src/pages/insights/pages.test.tsx`), including malformed links (`?book=nonsense`, `?pair=999:1`):
   pages must show a message, never crash. Every insight must keep an export and a Keep exploring link.

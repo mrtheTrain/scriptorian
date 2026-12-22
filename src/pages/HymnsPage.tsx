@@ -6,7 +6,7 @@ import { filterHymns, loadHymn, loadHymnIndex, type Hymn, type HymnBook, type Hy
 import { loadVerseIndex, formatRef, refPath, type VerseIndex } from "../lib/stats";
 import { isContentWord, tokenize } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
-import { Breadcrumbs, Problem } from "../ui";
+import { Breadcrumbs, PageTitle, Problem } from "../ui";
 
 const SHOWN = 120;
 
@@ -32,6 +32,7 @@ function HymnList({ index }: { index: HymnIndex }) {
   };
   return (
     <div>
+      <PageTitle>Hymns</PageTitle>
       <h1 className="font-display text-3xl font-semibold">Hymns</h1>
       <p className="mt-2 text-stone-700 dark:text-stone-300">
         Hymns from old hymnals now in the public domain, each with the verses it quotes or draws on. Open a hymn to read it beside the
@@ -124,6 +125,7 @@ function HymnText({ hymn, book, verses }: { hymn: Hymn; book: HymnBook; verses: 
   return (
     <article>
       <Breadcrumbs items={[{ label: "Hymns", to: "/hymns" }, { label: `${book.title} ${hymn.n}` }]} />
+      <PageTitle>{hymn.t}</PageTitle>
       <h1 className="mt-2 font-display text-2xl font-semibold md:text-3xl">{hymn.t}</h1>
       <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
         {book.title} ({book.year}), no. {hymn.n}

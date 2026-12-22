@@ -3,7 +3,8 @@ import { Link, useNavigate, useParams } from "react-router";
 import { lookup, normalizeWord, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
 import DictionaryEntry from "../components/DictionaryEntry";
-import { Loading, Problem } from "../ui";
+import WordUses from "../components/WordUses";
+import { Loading, PageTitle, Problem } from "../ui";
 
 export default function DictionaryPage() {
   const { word = "" } = useParams();
@@ -19,6 +20,7 @@ export default function DictionaryPage() {
 
   return (
     <>
+      <PageTitle>{word ? `${word}: Webster 1828` : "Webster's 1828 Dictionary"}</PageTitle>
       <h1 className="mb-1 font-display text-3xl font-semibold">Webster's 1828 Dictionary</h1>
       <p className="mb-5 text-sm text-stone-500">
         {SOURCE.author}, <cite>{SOURCE.title}</cite> ({SOURCE.year}). The English of Joseph Smith's day.
@@ -38,6 +40,7 @@ export default function DictionaryPage() {
       </form>
       {loading && word && <Loading />}
       {error && <Problem>The dictionary couldn't be loaded.</Problem>}
+      {data && <WordUses word={data.word} />}
       {data && data.entries.length === 0 && (
         <p className="text-stone-600 dark:text-stone-400">
           No entry for “{data.word}”. If it's a name, try{" "}

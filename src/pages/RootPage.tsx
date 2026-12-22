@@ -4,7 +4,7 @@ import VerseList from "../components/VerseList";
 import { isHebrew, loadUses, parseStrong, STEPBIBLE, strongLabel } from "../lib/originals";
 import { loadVerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
-import { Problem } from "../ui";
+import { PageTitle, Problem } from "../ui";
 
 const SHOWN = 150;
 
@@ -29,6 +29,7 @@ export default function RootPage() {
 
   return (
     <div>
+      <PageTitle>{`${isHebrew(strong) ? "Hebrew" : "Greek"} word ${strongLabel(strong)}`}</PageTitle>
       <p className="text-sm text-stone-500">{isHebrew(strong) ? "Hebrew" : "Greek"} word · {strongLabel(strong)}</p>
       <div className="mt-2 rounded-xl border border-stone-200 p-4 dark:border-stone-700">
         <LexEntryView strong={strong} link={false} />

@@ -68,13 +68,6 @@ export function loadEmbedder(model = "Xenova/all-MiniLM-L6-v2") {
   }));
 }
 
-/** Verses closest in meaning to one verse, using its own stored vector (no model needed). */
-export async function similarVerses(id: number, k = 20): Promise<Hit[]> {
-  const { meta, vectors } = await loadVectors();
-  const q = Float32Array.from(vectors.subarray(id * meta.dims, (id + 1) * meta.dims), (x) => x * meta.scale);
-  return topMatches(q, vectors, meta, k + 1, (other) => other !== id).slice(0, k);
-}
-
 /** Verses closest in meaning to the reader's words. */
 export async function searchByMeaning(text: string, k = 30, keep?: (id: number) => boolean): Promise<Hit[]> {
   const [{ meta, vectors }, embed] = await Promise.all([loadVectors(), loadEmbedder()]);

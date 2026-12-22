@@ -11,6 +11,7 @@ import { KIND_LABEL, nameAtVerse, nameFacts, nodePath } from "../lib/names";
 import { lookupEaston } from "../lib/easton";
 import NameSwatch from "./NameSwatch";
 import Sheet from "./Sheet";
+import WordUses from "./WordUses";
 import { LexEntryView } from "./OriginalWords";
 import { loadOriginals, originalsFor, STEPBIBLE } from "../lib/originals";
 
@@ -79,6 +80,7 @@ export default function WordPanel({ word, at, onClose, onClickCapture }: { word:
             <span className="mt-0.5 block text-sm font-medium text-amber-700 dark:text-amber-400">Family, verses and more →</span>
           </Link>
         )}
+        <WordUses word={word} volume={at?.volume} book={at?.book} />
         {roots.data && roots.data.length > 0 && (
           <section aria-label="Original language" className="mb-4 space-y-3 rounded-xl border border-stone-200 px-3 py-2.5 dark:border-stone-700">
             <h3 className="font-sans text-xs font-semibold tracking-wide text-stone-500 uppercase">Translates, in this verse</h3>

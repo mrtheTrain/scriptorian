@@ -1,14 +1,16 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router";
-import { Search } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router";
+import { BookOpen, ChevronRight, Search } from "lucide-react";
 import { searchByMeaning } from "../lib/meaning";
 import { searchWords } from "../lib/textSearch";
 import { Link } from "react-router";
 import { isHebrew, searchRoots, STEPBIBLE, strongLabel, type RootMatch } from "../lib/originals";
+import { parseReference, referenceLabel, referencePath, type Reference } from "../lib/reference";
+import { loadBook } from "../lib/scriptures";
 import { loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
-import { Problem } from "../ui";
+import { PageTitle, Problem } from "../ui";
 
 const EXAMPLES = ["feeling far from God", "a mother's grief", "forgiving an enemy", "light in darkness", "waiting on the Lord"];
 
@@ -24,9 +26,32 @@ function keeper(index: VerseIndex, volume: string) {
   return (id: number) => id >= from && id < to;
 }
 
+/** The passage or book a search names ("Alma 32:21", "Job"), ready to open. */
+function ReferenceCard({ reference }: { reference: Reference }) {
+  const { book, chapter, verse, problem } = reference;
+  const text = useAsync(async () => (chapter ? (await loadBook(book.v, book.b)).chapters[chapter - 1]?.verses[(verse ?? 1) - 1] : undefined), [book, chapter, verse]);
+  return (
+    <div className="mt-6">
+      {problem && <p className="mb-2 text-stone-600 dark:text-stone-400">{problem}</p>}
+      <Link
+        to={referencePath(reference)}
+        className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 hover:border-amber-400 hover:bg-amber-100/70 dark:border-amber-900/60 dark:bg-amber-950/30 dark:hover:border-amber-700"
+      >
+        <BookOpen aria-hidden className="size-6 shrink-0 text-amber-700 dark:text-amber-400" />
+        <span className="min-w-0">
+          <span className="block font-semibold">Open {referenceLabel(reference)}</span>
+          {text.data && <span className="line-clamp-2 font-scripture text-stone-600 dark:text-stone-400">{text.data}</span>}
+        </span>
+        <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-amber-700 dark:text-amber-400" />
+      </Link>
+    </div>
+  );
+}
+
 /** Search by meaning: verses about what the reader describes, even when they share none of its words. */
 export default function SearchPage() {
   const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const q = params.get("q")?.trim() ?? "";
   const scope = params.get("in") ?? "";
   const by = params.get("by") === "words" ? "words" : params.get("by") === "roots" ? "roots" : "meaning";
@@ -34,9 +59,13 @@ export default function SearchPage() {
   const index = useAsync(loadVerseIndex, []);
   const [state, setState] = useState<{ ids?: number[]; roots?: RootMatch[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
 
+  const reference = index.data && q ? parseReference(q, index.data.layout.books) : null;
+  /** A chapter or verse was named, so there is nothing to search for. */
+  const passage = Boolean(reference?.chapter || reference?.problem);
+
   useEffect(() => setText(q), [q]);
   useEffect(() => {
-    if (!q || !index.data) return setState({});
+    if (!q || !index.data || passage) return setState({});
     let live = true;
     setState({ busy: true });
     const keep = keeper(index.data, scope);
@@ -53,10 +82,13 @@ export default function SearchPage() {
     return () => {
       live = false;
     };
-  }, [q, scope, by, index.data]);
+  }, [q, scope, by, index.data, passage]);
 
   const go = (e?: FormEvent, value = text) => {
     e?.preventDefault();
+    // "Alma 32:21" opens the verse. The search page keeps its place in history, so Back returns to it.
+    const ref = index.data ? parseReference(value, index.data.layout.books) : null;
+    if (ref?.chapter && !ref.problem) return navigate(referencePath(ref));
     const next = new URLSearchParams(params);
     if (value.trim()) next.set("q", value.trim());
     else next.delete("q");
@@ -81,6 +113,7 @@ export default function SearchPage() {
 
   return (
     <div>
+      <PageTitle>{q ? `Search: ${q}` : "Search"}</PageTitle>
       <h1 className="font-display text-3xl font-semibold">Search</h1>
       <div role="tablist" aria-label="Search by" className="mt-3 inline-flex rounded-full bg-stone-100 p-0.5 text-sm dark:bg-stone-800">
         {(["meaning", "words", "roots"] as const).map((k) => (
@@ -100,7 +133,8 @@ export default function SearchPage() {
           ? "Search by meaning: describe what you're looking for in your own words. Verses are found by what they're about, even when they share none of your words."
           : by === "words"
             ? "Verses with every word you type. Put a phrase in “quotes” to find it word for word."
-            : "Hebrew and Greek words of the Bible by their English meaning (\u201Clove\u201D, \u201Cmercy\u201D), or by Strong's number (H157, G26)."}
+            : "Hebrew and Greek words of the Bible by their English meaning (\u201Clove\u201D, \u201Cmercy\u201D), or by Strong's number (H157, G26)."}{" "}
+        Or type a reference, like Alma 32:21, to open it.
       </p>
       <form onSubmit={go} role="search" className="mt-4 flex gap-2">
         <label className="sr-only" htmlFor="meaning-q">
@@ -133,6 +167,7 @@ export default function SearchPage() {
         </select>
       </div>
 
+      {reference && <ReferenceCard reference={reference} />}
       {!q && by === "meaning" && (
         <div className="mt-6">
           <p className="text-sm text-stone-600 dark:text-stone-400">Try</p>

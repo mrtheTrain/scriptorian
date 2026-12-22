@@ -5,7 +5,7 @@ import { useAuth } from "../lib/auth";
 import { loadLibrary, type Library } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
 import { DAY_CHOICES, dayChapters, deletePlan, markDay, planId, planStatus, savePlan, scopeChapters, scopeTitle, stepLabel, streak, today, usePlans, type Plan } from "../lib/plans";
-import { Loading, Problem } from "../ui";
+import { Loading, PageTitle, Problem } from "../ui";
 
 const button = "rounded-xl bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-60 dark:bg-amber-600 dark:hover:bg-amber-500";
 const field = "rounded-lg border border-stone-300 bg-white px-2 py-1.5 dark:border-stone-700 dark:bg-stone-900";
@@ -177,6 +177,7 @@ export default function PlansPage() {
   return (
     <div className="space-y-5">
       <div>
+        <PageTitle>Study plans</PageTitle>
         <h1 className="font-display text-3xl font-semibold">Study plans</h1>
         <p className="mt-1 text-stone-600 dark:text-stone-400">Read a volume or a book a little each day. Your plans are kept with your account, just for you.</p>
       </div>

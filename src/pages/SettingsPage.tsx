@@ -2,7 +2,7 @@ import { useAuth } from "../lib/auth";
 import { DAILY_LIMIT, saveAskSettings, useAskAccount } from "../lib/askAccount";
 import { isAskConfigured } from "../lib/firebase";
 import { CompanionNotice } from "../components/AskPanel";
-import { Loading } from "../ui";
+import { Loading, PageTitle } from "../ui";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import type { User } from "firebase/auth";
@@ -22,6 +22,7 @@ export default function SettingsPage() {
   if (!user) {
     return (
       <div className="space-y-3">
+        <PageTitle>Settings</PageTitle>
         <h1 className="font-display text-3xl font-semibold">Settings</h1>
         <p className="text-stone-700 dark:text-stone-300">Sign in to see your settings.</p>
         <button onClick={signIn} className="rounded-full bg-amber-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-amber-700">
@@ -34,6 +35,7 @@ export default function SettingsPage() {
   const card = "rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900";
   return (
     <div className="space-y-6">
+      <PageTitle>Settings</PageTitle>
       <h1 className="font-display text-3xl font-semibold">Settings</h1>
 
       <nav aria-label="Your study" className="grid grid-cols-2 gap-3">

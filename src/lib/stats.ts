@@ -47,6 +47,8 @@ export const loadCorpus = () => getJson<{ total: number; counts: Record<string, 
 export const loadScope = (volume?: string, book?: string) =>
   getJson<ScopeStats>(`/stats/scope/${book ? `${volume}/${book}` : (volume ?? "all")}.json`);
 export const loadRelated = (volume: string, book: string) => getJson<RelatedBook>(`/stats/related/${volume}/${book}.json`);
+/** For each chapter, for each verse: ids of the 15 verses closest in meaning, closest first (scripts/build-similar.mjs). */
+export const loadSimilar = (volume: string, book: string) => getJson<number[][][]>(`/embeddings/similar/${volume}/${book}.json`);
 
 export async function loadWord(word: string): Promise<WordInfo | null> {
   const w = word.toLowerCase();

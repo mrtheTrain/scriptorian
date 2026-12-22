@@ -43,8 +43,16 @@ export default function Sheet({
   const start = useRef<number | null>(null);
   const onHandle = useRef(false);
 
+  // Focus moves into the sheet, and back to where it was (a word, a button) when the sheet closes.
   useEffect(() => {
+    const before = document.activeElement;
     closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (before instanceof HTMLElement && before.isConnected) before.focus({ preventScroll: true });
+    };
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

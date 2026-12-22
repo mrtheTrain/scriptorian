@@ -4,6 +4,7 @@ import { BookOpenText, ChevronRight, Map as MapIcon, Music, Music2, SlidersHoriz
 import { CircleHelp, Coins, Compass, Fingerprint, FlipHorizontal2, Gem, Hash, Hourglass, Leaf, MessageSquareQuote, MessagesSquare, Network, PenLine, Quote, Scale, ScrollText, Signpost, Sparkles, Sprout, TrendingUp, Users } from "lucide-react";
 import { useAuth } from "../../lib/auth";
 import { getLastRead } from "../../lib/daily";
+import { PageTitle } from "../../ui";
 
 type Card = { to: string; icon: LucideIcon; title: string; text: string };
 
@@ -107,6 +108,7 @@ export default function InsightsHub() {
     `shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold ${on ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900" : "bg-stone-200/70 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300"}`;
   return (
     <>
+      <PageTitle>Insights</PageTitle>
       <h1 className="font-display text-3xl font-semibold">Insights</h1>
       <p className="mb-4 mt-1 text-stone-600 dark:text-stone-400">
         Patterns found by counting the words of the scriptures themselves. Every chart leads back to the verses, so you can read and weigh them for yourself.
@@ -176,6 +178,7 @@ export function InsightHeader({ title, children }: { title: string; children: Re
         </Link>{" "}
         › {title}
       </nav>
+      <PageTitle>{title}</PageTitle>
       <h1 className="font-display text-3xl font-semibold">{title}</h1>
       <div className="mb-5 mt-1">
         <div ref={measure} className={`space-y-1 text-stone-600 dark:text-stone-400 ${open ? "" : "max-sm:line-clamp-2"}`}>

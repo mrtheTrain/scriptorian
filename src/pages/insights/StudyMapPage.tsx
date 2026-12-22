@@ -15,7 +15,12 @@ export default function StudyMapPage() {
   const index = useAsync(loadVerseIndex, []);
   const [hover, setHover] = useState<string | null>(null);
 
-  if (!available) return <p className="text-stone-600 dark:text-stone-400">Sign-in isn't set up on this copy of Scriptorian.</p>;
+  if (!available)
+    return (
+      <InsightHeader title="Your study map">
+        <p>Sign-in isn't set up on this copy of Scriptorian.</p>
+      </InsightHeader>
+    );
   if (!ready || index.loading) return <Loading />;
   if (index.error) return <Problem>The list of books couldn't be loaded. Please reload the page.</Problem>;
   if (!user)

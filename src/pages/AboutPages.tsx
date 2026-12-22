@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ISSUES_URL, SCRIPTURE_SOURCE_URL } from "../components/Footer";
 import { DAILY_LIMIT } from "../lib/askAccount";
+import { PageTitle } from "../ui";
 
 const UPDATED = "December 10, 2026";
 const REPO_URL = "https://github.com/mrtheTrain/scriptorian";
@@ -9,6 +10,7 @@ const REPO_URL = "https://github.com/mrtheTrain/scriptorian";
 function Page({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
   return (
     <article className="max-w-2xl">
+      <PageTitle>{title}</PageTitle>
       <h1 className="font-display text-3xl font-semibold">{title}</h1>
       <p className="mt-2 text-stone-600 sm:text-lg dark:text-stone-400">{intro}</p>
       <div className="mt-6 space-y-6 leading-relaxed [&_a]:font-medium [&_a]:text-amber-800 [&_a]:underline-offset-2 hover:[&_a]:underline dark:[&_a]:text-amber-300 [&_h2]:mb-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1.5">

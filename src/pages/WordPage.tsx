@@ -4,7 +4,7 @@ import { loadLibrary } from "../lib/scriptures";
 import { loadVerseIndex, loadWord, type VerseIndex } from "../lib/stats";
 import { INDEX_SKIP } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
-import { Loading, Problem } from "../ui";
+import { Loading, PageTitle, Problem } from "../ui";
 import VerseList from "../components/VerseList";
 
 const fmt = (n: number) => n.toLocaleString();
@@ -65,6 +65,7 @@ export default function WordPage() {
 
   return (
     <>
+      <PageTitle>{`“${w}” in the scriptures`}</PageTitle>
       <nav className="mb-4 text-sm text-stone-500">
         <Link to="/explore" className="hover:underline">Explore</Link> › Word
       </nav>
