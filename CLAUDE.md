@@ -124,6 +124,15 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   = PNG with title and credit via html-to-image, "Download spreadsheet" = CSV via `src/lib/export.ts`),
   and give it a `Connections` strip (`InsightsHub.tsx`) linking into at least one other insight with the
   reader's book/word/person carried in the URL (`?book=`, `?w=`, `?name=`, `?a=&b=`).
+- **In this chapter** (`components/ChapterPanel.tsx`, `src/lib/chapterInsights.ts`): the reader's panel of what the insights
+  know about the open chapter: names, questions, passages other books share, mirrored wording, and the words Webster defines by
+  citing it. Opened from the toolbar or the end of the chapter. `npm run chapters:build` (after `insights:build` **and**
+  `dict:build`; rerun it whenever either changes) → `public/chapters/<vol>/<book>.json`, one entry per chapter, committed; logic in
+  `scripts/insights/chapters.mjs`. Webster cites chapters, seldom verses, and the scan misreads some numerals, so a citation
+  is kept only when the chapter has the word, weighed by its rarity and by how many of the words he quotes share the verse
+  (`SURE`; ~3,500 of ~4,950 kept). The sense shown is the one the citation illustrates (`senseText`, `ownSense`,
+  `explains`). After changing these, read a random sample against the verses: `SHOW=nt/heb/11` prints one chapter.
+  From `lg` its verse links (`data-verse`) move the page and leave the panel open; on phones they close it.
 - **Names** (`/names`, `/names/:label?v=<volume>`, `src/pages/NamePage.tsx`, `src/lib/names.ts`): an
   entry for each person, place and people in `names.json`, built in the browser from our own data
   (first mention, family with the verse behind each link, books, names mentioned together, every

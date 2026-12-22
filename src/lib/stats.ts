@@ -99,4 +99,11 @@ export const loadVerseIndex = () => (indexPromise ??= loadLayout().then((l) => n
 
 /** "Alma 32:21", or "Enos 1:3" style for one-chapter books. */
 export const formatRef = (r: VerseRef) => `${r.title} ${r.chapter}:${r.verse}`;
+/** "Alma 32:21–23", or "Alma 32:41 – 33:2" across chapters. */
+export function formatRange(index: VerseIndex, a: number, b: number) {
+  const r1 = index.ref(a), r2 = index.ref(b);
+  if (a === b) return formatRef(r1);
+  if (r1.book === r2.book && r1.chapter === r2.chapter) return `${formatRef(r1)}–${r2.verse}`;
+  return `${formatRef(r1)} – ${r2.book === r1.book ? `${r2.chapter}:${r2.verse}` : formatRef(r2)}`;
+}
 export const refPath = (r: VerseRef) => `/${r.volume}/${r.book}/${r.chapter}#v${r.verse}`;

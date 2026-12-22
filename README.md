@@ -144,6 +144,7 @@ For local development against emulators: `npm run emulators` and set
 ### 3. Word & theme study
 - [x] Webster's 1828 dictionary: tap any word in the reader; Webster's own scripture citations link back to the text
 - [ ] Improve the 1828 text: the remaining OCR errors, and the [entries still missing](docs/dictionary-unresolved.md)
+- [x] In this chapter: the names, questions, shared passages and mirrored wording of the chapter you're reading, and the words Webster defines by citing it
 - [x] Word clouds for all the scriptures, each volume, book and chapter (most frequent or most distinctive)
 - [x] Word cloud designer: themes, heart/circle shapes, lettering; download as PNG or SVG
 - [x] Word pages: distribution by book, words found together, every verse (concordance)

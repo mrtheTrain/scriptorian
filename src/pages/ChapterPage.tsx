@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Cloud, Headphones, MessageCircleQuestion, X } from "lucide-react";
+import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Cloud, Headphones, Lightbulb, MessageCircleQuestion, X } from "lucide-react";
 import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { setLastRead } from "../lib/daily";
 import { useAsync } from "../lib/useAsync";
@@ -9,6 +9,7 @@ import WordPanel from "../components/WordPanel";
 import VersePanel from "../components/VersePanel";
 import AskPanel from "../components/AskPanel";
 import BookPicker from "../components/BookPicker";
+import ChapterPanel from "../components/ChapterPanel";
 import ReadingSettings from "../components/ReadingSettings";
 import VerseActions from "../components/VerseActions";
 import { ChapterSummaryBox } from "../components/Summaries";
@@ -21,6 +22,8 @@ import { useSheetHistory } from "../lib/useSheetHistory";
 import { useSteadyText } from "../lib/useSteadyText";
 import { scrollByQuietly, showChrome, useChromeHidden } from "../lib/chrome";
 import { loadRelated } from "../lib/stats";
+import { chapterCounts, loadChapterInsights } from "../lib/chapterInsights";
+import { tokenize } from "../lib/textstats";
 import { canReadAloud, splitVerse, useReadAloud } from "../lib/readAloud";
 import ListenBar from "../components/ListenBar";
 
@@ -72,7 +75,9 @@ function neighbors(lib: Library | undefined, volume: string, book: string, n: nu
 
 const TIP_KEY = "scriptorian.readerTip";
 
-type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number } | { kind: "picker" } | { kind: "settings" } | null;
+type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number } | { kind: "chapter" } | { kind: "picker" } | { kind: "settings" } | null;
+
+const isWide = () => Boolean(window.matchMedia?.("(min-width: 64rem)").matches);
 
 export default function ChapterPage() {
   const { volume = "", book = "", chapter = "" } = useParams();
@@ -81,6 +86,7 @@ export default function ChapterPage() {
   const n = Number(chapter);
   const lib = useAsync(loadLibrary, []);
   const { data, error, loading } = useAsync(() => loadBook(volume, book), [volume, book]);
+  const insights = useAsync(() => loadChapterInsights(volume, book), [volume, book]);
   const vol = lib.data?.volumes.find((v) => v.id === volume);
   const ch = data?.chapters.find((c) => c.n === n);
   const [panel, setPanel] = useState<Panel>(null);
@@ -197,7 +203,7 @@ export default function ChapterPage() {
   // On a phone, keep the verse a sheet is about above the sheet.
   const panelVerse = panel?.kind === "word" ? Number(panel.at.split(":")[0]) : panel?.kind === "related" || panel?.kind === "ask" ? panel.verse : 0;
   useEffect(() => {
-    if (!panelVerse || !window.matchMedia || window.matchMedia("(min-width: 64rem)").matches) return;
+    if (!panelVerse || !window.matchMedia || isWide()) return;
     const el = document.getElementById(`v${panelVerse}`);
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -220,6 +226,30 @@ export default function ChapterPage() {
     e.preventDefault();
     setPanel({ kind: "word", word: el.dataset.word, at: el.dataset.at! });
     if (tip) doneWithTip();
+  };
+  /** Bring a verse to the middle of the screen, if it isn't already showing. */
+  const bringIntoView = (verse: number) => {
+    const r = document.getElementById(`v${verse}`)?.getBoundingClientRect();
+    if (r && (r.top < 80 || r.bottom > window.innerHeight - 40)) scrollByQuietly(r.top - Math.max(100, (window.innerHeight - r.height) / 2));
+  };
+  // Beside the text, "In this chapter" stays open while its verse links move the page; over it, a link closes it.
+  const chapterLink = (e: MouseEvent) => {
+    const verse = Number((e.target as Element).closest<HTMLElement>("[data-verse]")?.dataset.verse);
+    if (!verse || !isWide() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return sheetLink(e);
+    e.preventDefault();
+    e.stopPropagation();
+    setSelected(null);
+    setLinked(verse);
+    bringIntoView(verse);
+  };
+  /** The 1828 definition of a word "In this chapter" lists, at its place in the verse. */
+  const openWord = (verse: number, word: string) => {
+    const parts = splitVerse(ch?.verses[verse - 1] ?? "");
+    const i = parts.findIndex((p, k) => k % 2 === 1 && tokenize(p).includes(word));
+    setSelected(null);
+    setLinked(0);
+    setPanel({ kind: "word", word: parts[i] ?? word, at: `${verse}:${i}` });
+    if (isWide()) bringIntoView(verse);
   };
   const selectVerse = (verse: number) => {
     setPanel(null);
@@ -292,16 +322,22 @@ export default function ChapterPage() {
           ]}
         />
       </div>
-      <div className="mb-3 flex items-center justify-between gap-2">
+      {/* The tools lose their labels where the column is narrow (a side card open), and go below a title that needs the room. */}
+      <div className="@container mb-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
         <button
           onClick={() => setPanel({ kind: "picker" })}
           aria-label={`${heading}: choose another book or ${label.toLowerCase()}`}
-          className="-ml-2 flex min-w-0 items-center gap-1 rounded-xl px-2 py-1 text-left hover:bg-stone-200/60 dark:hover:bg-stone-800"
+          className="-ml-2 flex max-w-full min-w-0 items-center gap-1 rounded-xl px-2 py-1 text-left hover:bg-stone-200/60 dark:hover:bg-stone-800"
         >
-          <h1 className="truncate font-display text-3xl font-semibold">{heading}</h1>
+          {/* A long title gives up its end, never the chapter number. */}
+          <h1 className={`flex min-w-0 font-display font-semibold ${heading.length > 9 ? "text-2xl sm:text-3xl" : "text-3xl"}`}>
+            <span className="truncate">{data.title}</span>
+            {!single && <span className="shrink-0 whitespace-pre">{` ${n}`}</span>}
+          </h1>
           <ChevronDown aria-hidden className="mt-1 size-6 shrink-0 text-amber-700 dark:text-amber-400" />
         </button>
-        <div className="flex shrink-0 items-center" role="toolbar" aria-label="Reader tools">
+        <div className="-mx-2.5 flex shrink-0 items-center" role="toolbar" aria-label="Reader tools">
           <button onClick={() => setPanel({ kind: "settings" })} className={toolButton} aria-label="Reading settings" title="Reading settings">
             <ALargeSmall aria-hidden className={toolIcon} />
           </button>
@@ -318,20 +354,25 @@ export default function ChapterPage() {
               title="Read aloud"
             >
               <Headphones aria-hidden className={toolIcon} />
-              <span className="max-sm:hidden">Listen</span>
+              <span className="@max-2xl:hidden">Listen</span>
             </button>
           )}
-          <Link to={`/explore/${volume}/${book}/${n}`} className={toolButton} aria-label={`Word cloud for this ${label.toLowerCase()}`} title={`Word cloud for this ${label.toLowerCase()}`}>
+          <button onClick={() => setPanel({ kind: "chapter" })} className={toolButton} aria-label={`In this ${label.toLowerCase()}: names, questions and more`} title={`In this ${label.toLowerCase()}`}>
+            <Lightbulb aria-hidden className={toolIcon} />
+            <span className="@max-2xl:hidden">In this {label.toLowerCase()}</span>
+          </button>
+          <Link to={`/explore/${volume}/${book}/${n}`} className={`${toolButton} @max-md:hidden`} aria-label={`Word cloud for this ${label.toLowerCase()}`} title={`Word cloud for this ${label.toLowerCase()}`}>
             <Cloud aria-hidden className={toolIcon} />
-            <span className="max-sm:hidden">Word cloud</span>
+            <span className="@max-2xl:hidden">Word cloud</span>
           </Link>
           {canAsk && (
             <button onClick={() => setPanel({ kind: "ask", verse: 0 })} className={toolButton} aria-label={`Ask about this ${label.toLowerCase()}`} title={`Ask about this ${label.toLowerCase()}`}>
               <MessageCircleQuestion aria-hidden className={toolIcon} />
-              <span className="max-sm:hidden">Ask</span>
+              <span className="@max-2xl:hidden">Ask</span>
             </button>
           )}
         </div>
+      </div>
       </div>
       {tip && (
         <p className="mb-4 flex items-start justify-between gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm text-stone-600 dark:bg-stone-900 dark:text-stone-400">
@@ -378,9 +419,20 @@ export default function ChapterPage() {
         })}
       </ol>
 
+      <button
+        onClick={() => setPanel({ kind: "chapter" })}
+        className="mt-10 flex w-full items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-left hover:border-amber-400 hover:bg-amber-100/70 dark:border-amber-900/60 dark:bg-amber-950/30 dark:hover:border-amber-700"
+      >
+        <Lightbulb aria-hidden className="size-6 shrink-0 text-amber-700 dark:text-amber-400" />
+        <span>
+          <span className="block font-semibold">In this {label.toLowerCase()}</span>
+          <span className="block text-sm text-stone-600 dark:text-stone-400">{chapterCounts(insights.data?.[n - 1]) || "Its words, patterns and themes"}</span>
+        </span>
+        <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-amber-700 dark:text-amber-400" />
+      </button>
       <Link
         to={`/explore/${volume}/${book}/${n}`}
-        className="mt-10 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 hover:border-amber-400 hover:bg-amber-100/70 dark:border-amber-900/60 dark:bg-amber-950/30 dark:hover:border-amber-700"
+        className="mt-3 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 hover:border-amber-400 hover:bg-amber-100/70 dark:border-amber-900/60 dark:bg-amber-950/30 dark:hover:border-amber-700"
       >
         <Cloud aria-hidden className="size-6 shrink-0 text-amber-700 dark:text-amber-400" />
         <span>
@@ -454,6 +506,19 @@ export default function ChapterPage() {
         />
       )}
       {panel?.kind === "ask" && <AskPanel scope={{ volume, book, chapter: n, verse: panel.verse || undefined, heading: refTitle }} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "chapter" && (
+        <ChapterPanel
+          volume={volume}
+          book={book}
+          bookTitle={data.title}
+          chapter={n}
+          heading={heading}
+          label={label.toLowerCase()}
+          onWord={openWord}
+          onClose={close}
+          onClickCapture={chapterLink}
+        />
+      )}
       {panel?.kind === "picker" && <BookPicker volume={volume} book={book} chapter={n} onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "settings" && <ReadingSettings onClose={close} onClickCapture={sheetLink} />}
     </article>

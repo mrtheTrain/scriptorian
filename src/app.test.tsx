@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /** Smoke tests for the reader: each main page renders with the real data, and the reader's panels open. */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { AuthProvider } from "./lib/auth";
 import App from "./App";
@@ -147,6 +147,56 @@ describe("from a word or a reference to its verses", () => {
     renderAt("/search?q=Job&by=words");
     await waitFor(() => expect(document.querySelector('main a[href="/ot/job"]')).not.toBeNull(), { timeout: 15000 });
     await waitFor(() => expect(document.querySelector("main")?.textContent).toMatch(/verses.*in order/), { timeout: 15000 });
+  });
+});
+
+describe("in this chapter", () => {
+  const open = async (url: string) => {
+    renderAt(url);
+    fireEvent.click(await screen.findByRole("button", { name: /^In this (chapter|section): names/ }, { timeout: 15000 }));
+    const panel = await screen.findByRole("dialog", { name: /^In this/ });
+    await waitFor(() => expect(panel.textContent).toMatch(/Look further/), { timeout: 15000 });
+    return panel;
+  };
+
+  it("gathers a chapter's names, shared passages and Webster's words, linked", async () => {
+    const panel = await open("/nt/heb/11");
+    expect(panel.textContent).toMatch(/People and places.*Abraham/);
+    expect(panel.querySelector('a[href="/names/Jacob?v=ot"]')).not.toBeNull();
+    expect(panel.textContent).toMatch(/Questions asked.*what shall I more say/);
+    expect(within(panel).getByRole("link", { name: "Mirror map of this chapter" }).getAttribute("href")).toBe("/insights/chiasmus?tab=map&ch=nt/heb/11");
+    // The rest of a long list when asked for.
+    expect(panel.textContent).not.toMatch(/saving faith/);
+    fireEvent.click(within(panel).getAllByRole("button", { name: /^Show all/ }).at(-1)!);
+    expect(panel.textContent).toMatch(/saving faith/);
+    // A word opens its definition where it stands in the verse.
+    fireEvent.click(within(panel).getByRole("button", { name: "pilgrim" }));
+    const word = await screen.findByRole("dialog", { name: "Webster 1828: pilgrims" });
+    expect(word).toBeTruthy();
+    expect(document.querySelector("#v13 [data-word=pilgrims]")!.className).toMatch(/bg-amber-200/);
+  });
+
+  it("links a shared passage to its other book, and a verse to its place", async () => {
+    const panel = await open("/ot/isa/53");
+    const mosiah = within(panel).getByRole("link", { name: "Mosiah 14:1–12" });
+    expect(mosiah.getAttribute("href")).toBe("/bofm/mosiah/14#v1");
+    fireEvent.click(within(panel).getAllByRole("link", { name: /^Verses? \d/ })[0]);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(document.querySelector("li.verse.bg-amber-100\\/80")).not.toBeNull();
+  });
+
+  it("shows mirrored wording as it runs in the verse", async () => {
+    const panel = await open("/nt/luke/9");
+    expect(within(panel).getByRole("region", { name: "Mirrored wording" }).textContent).toMatch(/24\s*save · life · lose ↔ lose · life · save/);
+  });
+
+  it("opens from the end of the chapter too, and still helps where nothing was found", async () => {
+    renderAt("/bofm/moro/2");
+    const card = await screen.findByRole("button", { name: /^In this chapter\s*Its words, patterns and themes/ }, { timeout: 15000 });
+    fireEvent.click(card);
+    const panel = await screen.findByRole("dialog", { name: "In this chapter: Moroni 2" });
+    await waitFor(() => expect(panel.textContent).toMatch(/No names, questions or shared passages were found/), { timeout: 15000 });
+    expect(panel.querySelector('a[href="/explore/bofm/moro/2"]')).not.toBeNull();
   });
 });
 

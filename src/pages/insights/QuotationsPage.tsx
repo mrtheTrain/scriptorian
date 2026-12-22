@@ -2,20 +2,13 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { loadQuotations, type Passage } from "../../lib/insights";
 import { loadBook } from "../../lib/scriptures";
-import { formatRef, loadVerseIndex, refPath, type VerseIndex } from "../../lib/stats";
+import { formatRange as rangeLabel, loadVerseIndex, refPath, type VerseIndex } from "../../lib/stats";
 import { useAsync } from "../../lib/useAsync";
 import { Loading, Problem } from "../../ui";
 import { Connections, InsightHeader, VolumeSwatch, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
 
 const W = 960, BASE = 330;
-
-function rangeLabel(index: VerseIndex, a: number, b: number) {
-  const r1 = index.ref(a), r2 = index.ref(b);
-  if (a === b) return formatRef(r1);
-  if (r1.book === r2.book && r1.chapter === r2.chapter) return `${formatRef(r1)}–${r2.verse}`;
-  return `${formatRef(r1)} – ${r2.book === r1.book ? `${r2.chapter}:${r2.verse}` : formatRef(r2)}`;
-}
 
 function PassageTexts({ index, from, to }: { index: VerseIndex; from: number; to: number }) {
   const ids = Array.from({ length: Math.min(to - from + 1, 8) }, (_, k) => from + k);
