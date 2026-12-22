@@ -6,6 +6,101 @@ and Pearl of Great Price.
 
 React 19 + TypeScript + Vite + Tailwind v4, on Firebase (Hosting, Auth, Firestore).
 
+Most of the work is in the data. The app is static files built by pipelines in this repo from public-domain
+and openly licensed sources, and the hardest of them is a dictionary.
+
+## The data problem: a dictionary that exists only as page scans
+
+Tap a word in the reader and you get its definition from Webster's 1828 dictionary, the American English
+closest to these texts' own. The dictionary is public domain, but the digital copies I found are unlicensed
+or share-alike. So this one is rebuilt from page scans: nearly 2,000 images of dense three-column pages, with small
+type, a barred C that OCR reads as an E, and rules between the columns that it reads as letters.
+
+**Result:** 73,000 entries under 63,000 headwords, covering 99.3% of the word uses in the scriptures
+(proper names aside).
+
+### How it works
+
+```mermaid
+flowchart LR
+  scan[Page scans] --> a[Archive's OCR]
+  scan --> b[Our OCR, columns cut<br>along the printed rules]
+  scan --> c[Gemini, worst pages only]
+  a --> pick[Choose or merge<br>page by page]
+  b --> pick
+  c --> pick
+  pick --> parse[Parse entries,<br>recover headwords]
+  parse --> repair[Repair words]
+  repair --> json[Static JSON]
+  json --> measure[Count errors<br>on every build]
+  scan --> test[Random sample,<br>checked by a person]
+  json --> test
+```
+
+| Problem | Approach |
+| --- | --- |
+| No single OCR reading is good enough | Two independent readings of every page. The build takes the one with fewer unrecognized words, unless the other keeps clearly more entries apart. Each also serves as a second witness for the other's headwords. |
+| A language model may write what it expects, not what is printed | Gemini reads only the worst pages (22 so far), and a vote decides which of its words to accept. It can settle a doubtful word but never add or drop one. |
+| A misread headword hides a whole entry inside the one before it | A dictionary is alphabetical, so a damaged headword can only be a word that fits between its neighbors. `€LU MAX`, between *climate* and *climb*, is CLIMAX. |
+| Automatic correction can damage good text | A word is changed only toward a far more common one that is a known misreading away. Words that recur are left alone, and so is a guess that is nearly a tie. |
+| A hand fix can go stale when its source changes | Each fix names the text it expects. If that text is gone, the build stops. |
+
+### How accurate is it?
+
+Every build counts the words it doesn't recognize (1.2% now). That is quick, but it can't see a misreading that
+makes another real word, or an entry that is missing. So there is also a
+[test against the printed page](docs/dictionary-accuracy.md): a fixed random sample that I check by hand
+beside the scans.
+
+**Provisional figures**, with 62 of 200 paragraphs and 14 of 100 spots checked, for the build the sample was drawn from:
+
+| | Rate | 95% range |
+| --- | --- | --- |
+| Words wrong, missing or extra | 4.1% (28 of 687) | 1.8% to 7.5% |
+| Paragraphs with every word right | 76% (47 of 62) | 64% to 85% |
+| Printed entries missing | 14% (2 of 14) | 4% to 40% |
+
+The ranges are wide because the sample is still small.
+
+### What the test found
+
+The first paragraphs checked showed faults the automatic count could not see: whole entries were missing. They
+weren't lost, though. Their headwords had been misread, so each entry had run into the one before it. Looking for
+that pattern across the whole dictionary, instead of fixing the sampled entries, gave this:
+
+| | Before | After |
+| --- | --- | --- |
+| Entries seen hidden inside another | about 1,080 | 207 |
+| Paragraphs stored under two words | 656 | 425 |
+| Entries with a lone "1.", which the book rarely prints | 12,473 | 124 |
+| Unrecognized words | 1.3% | 1.2% |
+
+CLIMAX, TRUTH, the noun BREAD and the main entry for the verb FALL came back this way. On the passages already checked,
+the new build has 2.0% word errors. That flatters it, since those passages led to the fixes, so a fair figure needs a new sample.
+
+**Still wrong:** [197 headwords](docs/dictionary-unresolved.md) the build can see but not name, Greek and Hebrew
+type in the etymologies, and some real headwords the new rules lost or misspelled.
+
+### Where to look
+
+| | |
+| --- | --- |
+| [`scripts/ocr/`](scripts/ocr) | Column cutting, OCR and the vote (Python, Tesseract) |
+| [`scripts/build-webster1828.mjs`](scripts/build-webster1828.mjs) | The build: parse, recover, repair, write |
+| [`scripts/lib/webster-heads.mjs`](scripts/lib/webster-heads.mjs) | Damaged headwords and the choice between two readings |
+| [`scripts/lib/ocr-repair.mjs`](scripts/lib/ocr-repair.mjs) | Word repair |
+| [`scripts/accuracy/`](scripts/accuracy) | The sample, the side-by-side checking page and the scorer |
+
+### The other pipelines
+
+- **Search by meaning:** 41,995 verses embedded ahead of time by a small open model, which also runs in the
+  browser on the reader's words. Nothing typed leaves the device.
+- **Related verses and shared passages:** computed from rare words and repeated phrases.
+- **Hebrew and Greek:** STEPBible's tagged texts (CC BY 4.0), matched to the King James verses.
+- **Hymns:** two public-domain hymnals from OCR, with several copies voting on misread words, linked to the verses they quote.
+
+Tests pin facts that must survive any tuning: that Isaiah and 2 Nephi share the most text, for example.
+
 ## Getting started
 
 ```sh
@@ -47,7 +142,7 @@ For local development against emulators: `npm run emulators` and set
 
 ### 3. Word & theme study
 - [x] Webster's 1828 dictionary: tap any word in the reader; Webster's own scripture citations link back to the text
-- [ ] Improve the 1828 text: the remaining OCR errors, and entries lost in the scan (e.g. *truth*, *woman*, *thing*)
+- [ ] Improve the 1828 text: the remaining OCR errors, and the [entries still missing](docs/dictionary-unresolved.md)
 - [x] Word clouds for all the scriptures, each volume, book and chapter (most frequent or most distinctive)
 - [x] Word cloud designer: themes, heart/circle shapes, lettering; download as PNG or SVG
 - [x] Word pages: distribution by book, words found together, every verse (concordance)
@@ -94,6 +189,6 @@ Reserve, Inc., so Scriptorian does not copy them. Cross-references and study aid
 built independently.
 
 Webster's *An American Dictionary of the English Language* (1828) is public domain. Scriptorian's
-copy is parsed from the OCR text of the
+copy is built from the
 [University of California's scan](https://archive.org/details/americandictiona01websrich) of the
 original two volumes, so some recognition errors remain.
