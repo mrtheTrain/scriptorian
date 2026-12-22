@@ -138,7 +138,12 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   (first mention, family with the verse behind each link, books, names mentioned together, every
   verse). `?v=` only when another entry shares the label (`nodePath`). In the reader, tapping a name
   opens a name card in `WordPanel`, resolved to the namesake whose verses include that verse
-  (`nameAtVerse`). Bible names add **Easton's Bible Dictionary** (1893, Library of Congress scan,
+  (`nameAtVerse`; the words beside it tell apart the five Smiths of D&C 102:3). The D&C and Pearl of Great Price name people
+  by first and last name: `scripts/insights/fullnames.mjs`, called by `names.mjs` for those two volumes only, gives each
+  person one entry under the fullest form ("Joseph Smith, Jun.", "Newel K. Whitney"; `PLACES` for "New York"). A name
+  standing alone is joined to a full name only when its own section settles who is meant; the rest keep their own entry.
+  Never settle one from history: `SETTLED` and `ON_ITS_OWN` are read from the verses, each with the words that decide it.
+  After changing it, check that no name in the other volumes changed, then rerun `chapters:build`. Bible names add **Easton's Bible Dictionary** (1893, Library of Congress scan,
   public domain): `npm run easton:fetch` → `data/raw/easton/`, `npm run easton:build` (after
   `insights:build` and `dict:build`) → `public/easton/<letter>.json` (`{ key: [{ h, m?, p[] }] }`,
   committed, shapes in `src/lib/easton.ts`). Only articles on names the Bible uses are kept (no
