@@ -7,7 +7,7 @@ import { useAuth } from "../lib/auth";
 import { recordLookup, useStudySettings } from "../lib/study";
 import { loadNames, type NameKind } from "../lib/insights";
 import { loadVerseIndex } from "../lib/stats";
-import { KIND_LABEL, nameAtVerse, nameFacts, nodePath } from "../lib/names";
+import { type Around, KIND_LABEL, nameAtVerse, nameFacts, nodePath } from "../lib/names";
 import { lookupEaston } from "../lib/easton";
 import NameSwatch from "./NameSwatch";
 import Sheet from "./Sheet";
@@ -15,14 +15,15 @@ import WordUses from "./WordUses";
 import { LexEntryView } from "./OriginalWords";
 import { loadOriginals, originalsFor, STEPBIBLE } from "../lib/originals";
 
-export type VerseAt = { volume: string; book: string; chapter: number; verse: number };
+/** Where a word stands; `around` is the rest of its verse, which tells "Joseph Smith" from "Joseph Coe". */
+export type VerseAt = { volume: string; book: string; chapter: number; verse: number; around?: Around };
 type NameCard = { label: string; kind: NameKind; verses: number; path: string; meaning?: string };
 
 /** The person, place or people a capitalized word names in this verse, if it is one. */
 async function nameIn(word: string, at: VerseAt): Promise<NameCard | null> {
   if (!/^[A-Z]/.test(word)) return null;
   const [names, index] = await Promise.all([loadNames(), loadVerseIndex()]);
-  const i = nameAtVerse(names, word, index.id(at.volume, at.book, at.chapter, at.verse));
+  const i = nameAtVerse(names, word, index.id(at.volume, at.book, at.chapter, at.verse), at.around);
   if (i === null) return null;
   const [label, kind, , verses] = names.nodes[i];
   // Easton's meaning of the name, for Bible names only (a Book of Mormon Lehi is not Judges' Lehi).
@@ -34,7 +35,7 @@ async function nameIn(word: string, at: VerseAt): Promise<NameCard | null> {
 /** Webster 1828 definition of a word tapped in the reader: a bottom sheet on phones, a side card on wide screens. */
 export default function WordPanel({ word, at, onClose, onClickCapture }: { word: string; at?: VerseAt; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
   const { data, error, loading } = useAsync(() => lookup(word), [word]);
-  const name = useAsync(() => (at ? nameIn(word, at).catch(() => null) : Promise.resolve(null)), [word, at?.volume, at?.book, at?.chapter, at?.verse]);
+  const name = useAsync(() => (at ? nameIn(word, at).catch(() => null) : Promise.resolve(null)), [word, at?.volume, at?.book, at?.chapter, at?.verse, at?.around?.before]);
   const card = name.data;
   const roots = useAsync(
     () => (at ? loadOriginals(at.volume, at.book, at.chapter, at.verse).then((w) => originalsFor(word, w)).catch(() => []) : Promise.resolve([])),

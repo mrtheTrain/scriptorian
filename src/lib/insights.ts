@@ -20,7 +20,7 @@ export type ChiasmusData = { small: SmallChiasm[]; big: BigChiasm[] };
 export type TimelineEvent = [number, "lehi" | "judges" | "christ", number, number, 0 | 1];
 export type TimelineData = { anchors: Record<string, number>; events: TimelineEvent[] };
 export type NameKind = "person" | "place" | "people";
-/** [label, kind, volume ("all" when the same everywhere), verse ids] */
+/** [label, kind, volume ("all" when the same everywhere; for a person's full name, the first volume to use it), verse ids] */
 export type NameNode = [string, NameKind, string, number[]];
 /** [child node index, parent node index, verse id] */
 export type FamilyLink = [number, number, number];

@@ -125,7 +125,77 @@ describe("names", () => {
     expect(nm.family.some(([c, p]) => c === helaman && p === alma)).toBe(true);
   });
   it("gives every node verses in order", () => {
-    for (const n of nm.nodes.slice(0, 200)) expect([...n[3]].sort((a, b) => a - b)).toEqual(n[3]);
+    for (const n of nm.nodes) expect([...n[3]].sort((a, b) => a - b), n[0]).toEqual(n[3]);
+  });
+
+  describe("with last names (Doctrine and Covenants, Pearl of Great Price)", () => {
+    /** The verses of a name in these two volumes, as "dc 23:5". */
+    const at = (label: string, volume?: string) =>
+      nm.nodes
+        .filter((n) => n[0] === label && (!volume || n[2] === volume))
+        .flatMap((n) => n[3].filter((id) => ["dc", "pgp"].includes(corpus.books[corpus.verses[id].book].v)).map(ref));
+
+    it("joins first and last names, initials and the forms of one name", () => {
+      for (const label of ["Joseph Smith, Jun.", "Sidney Rigdon", "Oliver Cowdery", "Parley P. Pratt", "Martin Harris", "Hyrum Smith", "Emma Smith", "William E. McLellin", "Heber C. Kimball"])
+        expect(find(label)?.[1], label).toBe("person");
+      for (const part of ["Smith", "Rigdon", "Cowdery", "Pratt", "Harris", "Martin", "York", "Carolina"]) expect(find(part), part).toBeUndefined();
+      expect(at("Newel K. Whitney")).toContain("dc 104:41"); // "N. K. Whitney"
+      expect(at("William W. Phelps")).toContain("dc 82:11"); // "W. W. Phelps"
+      expect(at("Charles Anthon")).toEqual(["js-h 1:64", "js-h 1:65"]); // "Professor Anthon"
+      expect(at("Martin Harris")).toEqual(expect.arrayContaining(["dc 5:1", "js-h 1:61"])); // one entry for both volumes
+      expect(find("New York")?.[1]).toBe("place");
+      expect(at("New York")).toEqual(expect.arrayContaining(["dc 84:114", "js-h 1:3"]));
+    });
+
+    it("keeps Joseph Smith, Jun. and Joseph Smith, Sen. apart", () => {
+      expect(at("Joseph Smith, Sen.")).toEqual(["dc 90:20", "dc 90:25", "dc 102:3", "dc 102:34", "dc 124:19", "js-h 1:3", "js-h 1:4"]);
+      const junior = at("Joseph Smith, Jun.");
+      expect(junior).toEqual(expect.arrayContaining(["dc 1:17", "dc 102:3", "dc 124:1", "dc 135:3"]));
+      for (const v of ["dc 90:20", "dc 124:19", "js-h 1:4"]) expect(junior, v).not.toContain(v);
+    });
+
+    it("reads a first name on its own from its section", () => {
+      expect(at("Joseph Smith, Jun.")).toEqual(expect.arrayContaining(["dc 5:9", "dc 124:79", "dc 132:1", "dc 135:4"]));
+      expect(at("George Miller")).toContain("dc 124:22"); // with George A. Smith and George W. Harris named later
+      expect(at("Sidney Rigdon")).toContain("dc 124:103"); // named in full at 124:126
+      expect(at("Joseph", "ot")).toEqual(["dc 27:10", "dc 90:10", "dc 96:7", "dc 98:32", "dc 113:4", "dc 113:6"]);
+    });
+
+    it("leaves a name its section doesn't settle as an entry of its own", () => {
+      // Section 23 speaks to a Joseph, then to Joseph Knight; sections 6 and 100 never give a last name.
+      expect(at("Joseph", "dc")).toEqual(expect.arrayContaining(["dc 6:18", "dc 23:5", "dc 100:1"]));
+      expect(at("Joseph Knight")).toEqual(["dc 23:6"]);
+      expect(at("Edward", "dc")).toEqual(["dc 36:1"]);
+      // William Law or William Marks?
+      expect(at("William", "dc")).toEqual(["dc 55:1", "dc 124:87", "dc 124:88", "dc 124:102"]);
+      expect(at("William Law")).toContain("dc 124:91");
+      // The sister Lucy, not the mother.
+      expect(at("Lucy", "pgp")).toEqual(["js-h 1:4"]);
+      expect(at("Lucy Smith")).toEqual(["js-h 1:4", "js-h 1:7"]);
+    });
+
+    it("doesn't take the people the revelations speak to for Bible figures, or forefathers for them", () => {
+      expect(at("David", "dc")).toEqual(["dc 14:11", "dc 30:1"]);
+      expect(at("Peter", "dc")).toEqual(["dc 16:1", "dc 30:5"]);
+      expect(at("Peter", "all")).toContain("dc 7:4");
+      expect(at("Isaac", "all")).not.toContain("dc 124:79"); // Isaac Galland
+      expect(at("Levi", "dc")).toContain("dc 124:39"); // "sons of Levi"
+      expect(at("Jacob", "dc")).toContain("dc 52:2"); // "a remnant of Jacob", not Jacob Scott
+      expect(at("John", "dc")).toContain("dc 135:7"); // not John Taylor
+    });
+
+    it("doesn't join words that only stand side by side", () => {
+      for (const n of nm.nodes.filter((x) => x[2] === "dc" || x[2] === "pgp")) expect(n[0], n[0]).not.toMatch(/^(?:And|Behold|Prophet|Professor|Chaldeans|Nauvoo|Squire|The|Which|When) /);
+      for (const label of ["Orson Hyde", "Samuel H. Smith"]) expect(at(label), label).toContain("dc 102:3"); // names in a list
+      expect(at("Tubal Cain")).toEqual(["moses 5:46"]);
+      expect(at("Cain")).not.toContain("moses 5:46");
+    });
+
+    it("links Lucy Smith to her father, not to King Solomon", () => {
+      const links = nm.family.map(([c, p]) => `${nm.nodes[c][0]} < ${nm.nodes[p][0]}`);
+      expect(links).toContain("Lucy Smith < Solomon Mack");
+      expect(links.filter((l) => l.startsWith("Mack"))).toEqual([]);
+    });
   });
 });
 

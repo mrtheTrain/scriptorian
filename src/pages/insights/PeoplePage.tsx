@@ -8,7 +8,7 @@ import VerseList from "../../components/VerseList";
 import { Loading, Problem } from "../../ui";
 import { Connections, Filters, InsightHeader, Segmented, VOLUME_NAMES } from "./InsightsHub";
 import Exportable from "../../components/Exportable";
-import { nodePath } from "../../lib/names";
+import { nameInText, nameWord, nodePath } from "../../lib/names";
 import { pairsCsv, peopleCsv, type PeopleRow } from "../../lib/peopleCsv";
 
 const KINDS: { id: NameKind; label: string; shape: GraphNode["shape"] }[] = [
@@ -160,7 +160,8 @@ export default function PeoplePage() {
       <InsightHeader title="People & places">
         <p>
           Names found in the text itself, joined when they appear in the same verse. Bigger shapes appear more often; thicker lines appear together more. People who
-          share a name are kept apart by volume, and the best-known Book of Mormon namesakes (the Nephis, Almas, Helamans, Moronis…) by where they appear.
+          share a name are kept apart by volume, and the best-known Book of Mormon namesakes (the Nephis, Almas, Helamans, Moronis…) by where they appear. In the
+          Doctrine and Covenants, a first name on its own is joined to a full name only where its section settles who is meant.
         </p>
       </InsightHeader>
 
@@ -291,7 +292,7 @@ export default function PeoplePage() {
           <h3 className="mb-1 text-sm font-bold uppercase tracking-wide text-stone-500">
             Verses{view.inScope[sel].length ? (book ? ` in ${volBooks.find((b) => b.b === book)?.t}` : vol ? ` in the ${VOLUME_NAMES[vol]}` : "") : ""} ({selVerses.length.toLocaleString()})
           </h3>
-          <VerseList index={index} ids={selVerses.slice(versePage * PAGE, versePage * PAGE + PAGE)} highlight={() => [names.nodes[sel][0].replace(/ \(.*$/, "")]} />
+          <VerseList index={index} ids={selVerses.slice(versePage * PAGE, versePage * PAGE + PAGE)} highlight={(_, text) => nameInText(names.nodes[sel][0], text)} />
           {selVerses.length > PAGE && (
             <nav className="mt-2 flex items-center justify-between text-sm">
               <button disabled={versePage === 0} onClick={() => setVersePage(versePage - 1)} className="rounded-full px-3 py-1 hover:bg-stone-100 disabled:opacity-40 dark:hover:bg-stone-800">
@@ -309,8 +310,8 @@ export default function PeoplePage() {
             <Link to={nodePath(names, sel)} className="mr-3 font-medium text-amber-700 hover:underline dark:text-amber-400">
               Full entry for {view.label(sel)}
             </Link>
-            <Link to={`/word/${encodeURIComponent(names.nodes[sel][0].replace(/ \(.*$/, "").toLowerCase())}`} className="hover:underline">
-              Word page for “{names.nodes[sel][0].replace(/ \(.*$/, "")}”
+            <Link to={`/word/${encodeURIComponent(nameWord(names.nodes[sel]).toLowerCase())}`} className="hover:underline">
+              Word page for “{nameWord(names.nodes[sel])}”
             </Link>
           </p>
         </section>
@@ -318,7 +319,7 @@ export default function PeoplePage() {
       <Connections
         links={[
           ...(sel !== null && names.nodes[sel][1] === "person"
-            ? [{ to: `/insights/web?w=${encodeURIComponent(baseName(names.nodes[sel][0]).toLowerCase())}`, label: `Word web for ${baseName(names.nodes[sel][0])}` }]
+            ? [{ to: `/insights/web?w=${encodeURIComponent(nameWord(names.nodes[sel]).toLowerCase())}`, label: `Word web for ${nameWord(names.nodes[sel])}` }]
             : []),
           { to: "/insights/narrators", label: "Narrators" },
           { to: `/insights/conversations${vol ? `?vol=${vol}` : ""}`, label: "Who speaks to whom" },
@@ -331,6 +332,3 @@ export default function PeoplePage() {
 }
 
 const n2 = (v: string) => (v === "all" ? "across the scriptures" : VOLUME_NAMES[v]);
-
-/** "Captain Moroni" -> "Moroni", "Nephi (son of Lehi)" -> "Nephi". */
-const baseName = (label: string) => label.replace(/ \(.*$/, "").replace(/^(?:King|Captain) /, "");

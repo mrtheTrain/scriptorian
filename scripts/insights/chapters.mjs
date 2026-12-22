@@ -249,7 +249,7 @@ export function chapters(corpus, { names, questions, passages, chiasmus, diction
   for (const [label, kind, volume, ids] of names.nodes) {
     const mentions = new Map();
     for (const id of new Set(ids)) mentions.set(at(id), (mentions.get(at(id)) ?? 0) + 1);
-    for (const [chapter, n] of mentions) (chapter.names ??= []).push(labels.get(label) > 1 ? [label, kind, n, volume] : [label, kind, n]);
+    for (const [chapter, n] of mentions) (chapter.names ??= []).push(labels.get(label) > 1 && volume !== "all" ? [label, kind, n, volume] : [label, kind, n]);
   }
   for (const [id, text] of questions) (at(id).questions ??= []).push([verses[id].verse, text]);
   for (const [id, span, words] of chiasmus.small) (at(id).mirrors ??= []).push([verses[id].verse, span, words]);

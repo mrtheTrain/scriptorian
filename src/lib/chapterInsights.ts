@@ -4,7 +4,7 @@
  */
 import type { NameKind } from "./insights";
 
-/** [label, kind, verses naming it here, volume (only when another name shares the label)] */
+/** [label, kind, verses naming it here, volume (only when another name shares the label, and never "all")] */
 export type ChapterName = [string, NameKind, number, string?];
 /** [verse, question] */
 export type ChapterQuestion = [number, string];

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { loadNames } from "./insights";
 import { loadVerseIndex } from "./stats";
-import { baseName, findName, nameAtVerse, nameFacts, namePath, namesakes } from "./names";
+import { baseName, findName, fullNamesWith, nameAtVerse, nameFacts, nameInText, namePath, namesakes, nameWord, nameWords, unsettled } from "./names";
+import { loadBook } from "./scriptures";
 import { eastonKey, lookupEaston } from "./easton";
 
 describe("names", () => {
@@ -24,6 +25,70 @@ describe("names", () => {
     // Not a name here: an ordinary word, or a name that isn't in this verse.
     expect(label("faith", "bofm", "alma", 32, 21)).toBeNull();
     expect(label("Moses", "bofm", "alma", 32, 21)).toBeNull();
+  });
+
+  it("reads full names down to their words", () => {
+    expect(baseName("Joseph Smith, Sen.")).toBe("Joseph Smith");
+    expect(nameWords("A. Sidney Gilbert")).toEqual(["Sidney", "Gilbert"]);
+    expect(nameWords("Alma the Younger")).toEqual(["Alma"]);
+    expect(nameWord(["Newel K. Whitney", "person", "dc", []])).toBe("Newel");
+    expect(nameWord(["New York", "place", "all", []])).toBe("York");
+  });
+
+  it("finds a name as the verse writes it", () => {
+    const both = "Joseph Smith, Jun., Sidney Rigdon; and Joseph Smith, Sen., John Smith, Joseph Coe";
+    expect(nameInText("Joseph Smith, Sen.", both)).toEqual(["Joseph Smith, Sen"]);
+    expect(nameInText("Joseph Smith, Jun.", both)).toEqual(["Joseph Smith, Jun"]);
+    expect(nameInText("Joseph Smith, Jun.", "my servant Joseph shall appoint")).toEqual(["Joseph"]);
+    expect(nameInText("William W. Phelps", "and W. W. Phelps and Martin Harris")).toEqual(["W. W. Phelps"]);
+    expect(nameInText("Martin Harris", "Mr. Harris was a resident")).toEqual(["Harris"]);
+    expect(nameInText("Nephi (son of Lehi)", "I, Nephi")).toEqual(["Nephi"]);
+  });
+
+  it("opens the right card for either part of a full name", async () => {
+    const [data, index] = await Promise.all([loadNames(), loadVerseIndex()]);
+    /** The name found by tapping the nth `word` of a verse. */
+    const tap = async (word: string, volume: string, book: string, chapter: number, verse: number, nth = 1) => {
+      const text = (await loadBook(volume, book)).chapters[chapter - 1].verses[verse - 1];
+      const m = [...text.matchAll(new RegExp(`\\b${word}\\b`, "g"))][nth - 1];
+      const i = nameAtVerse(data, word, index.id(volume, book, chapter, verse), { before: text.slice(0, m.index), after: text.slice(m.index + word.length) });
+      return i === null ? null : data.nodes[i][0];
+    };
+    expect(await tap("Joseph", "dc", "dc", 135, 3)).toBe("Joseph Smith, Jun.");
+    expect(await tap("Smith", "dc", "dc", 135, 3)).toBe("Joseph Smith, Jun.");
+    // Two Smiths in a verse: "the martyrdom of Joseph Smith the Prophet, and Hyrum Smith the Patriarch".
+    expect(await tap("Smith", "dc", "dc", 135, 1, 1)).toBe("Joseph Smith, Jun.");
+    expect(await tap("Smith", "dc", "dc", 135, 1, 2)).toBe("Hyrum Smith");
+    expect(await tap("Hyrum", "dc", "dc", 135, 1, 2)).toBe("Hyrum Smith"); // "Hyrum was shot first"
+    // The high council's list has five Smiths and three Johns.
+    const smiths = await Promise.all([1, 2, 3, 4, 5].map((n) => tap("Smith", "dc", "dc", 102, 3, n)));
+    expect(smiths).toEqual(["Joseph Smith, Jun.", "Joseph Smith, Sen.", "John Smith", "Samuel H. Smith", "Sylvester Smith"]);
+    expect(await Promise.all([1, 2, 3].map((n) => tap("John", "dc", "dc", 102, 3, n)))).toEqual(["John Smith", "John Johnson", "John S. Carter"]);
+    expect(await tap("Joseph", "dc", "dc", 124, 22)).toBe("Joseph Smith, Jun.");
+    expect(await tap("William", "dc", "dc", 124, 87)).toBe("William");
+    expect(await tap("Phelps", "dc", "dc", 82, 11)).toBe("William W. Phelps");
+    expect(await tap("Harris", "pgp", "js-h", 1, 61, 2)).toBe("Martin Harris"); // "Mr. Harris"
+    expect(await tap("York", "pgp", "js-h", 1, 3)).toBe("New York");
+    // Two people named Lucy, and a maiden name that isn't her father's own.
+    expect(await tap("Lucy", "pgp", "js-h", 1, 4, 1)).toBe("Lucy Smith");
+    expect(await tap("Lucy", "pgp", "js-h", 1, 4, 2)).toBe("Lucy");
+    expect(await tap("Mack", "pgp", "js-h", 1, 4, 1)).toBeNull();
+    expect(await tap("Mack", "pgp", "js-h", 1, 4, 2)).toBe("Solomon Mack");
+    expect(await tap("Smith", "pgp", "js-h", 1, 4, 1)).toBe("Joseph Smith, Sen.");
+    // Without the words around it, a name several people in the verse share can't be told.
+    expect(nameAtVerse(data, "Smith", index.id("dc", "dc", 102, 3))).toBeNull();
+  });
+
+  it("points between a full name and the verses that give only part of it", async () => {
+    const data = await loadNames();
+    const labels = (list: number[]) => list.map((k) => data.nodes[k][0]);
+    expect(data.nodes[findName(data, "Rigdon")!][0]).toBe("Sidney Rigdon");
+    expect(findName(data, "Johnson")).toBeNull();
+    expect(labels(fullNamesWith(data, "Johnson"))).toEqual(expect.arrayContaining(["John Johnson", "Luke Johnson", "Lyman Johnson", "Aaron Johnson"]));
+    expect(labels(namesakes(data, findName(data, "Joseph Smith, Sen.")!))).toEqual(["Joseph Smith, Jun."]);
+    expect(labels(namesakes(data, findName(data, "Oliver")!))).toEqual(["Oliver Cowdery", "Oliver Granger"]);
+    expect(labels(unsettled(data, findName(data, "Oliver Cowdery")!))).toEqual(["Oliver"]);
+    expect(unsettled(data, findName(data, "Alma the Younger")!)).toEqual([]);
   });
 
   it("finds a name by label or by its base name", async () => {

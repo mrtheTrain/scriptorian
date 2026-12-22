@@ -2,7 +2,9 @@
 // the middle of sentences that are rarely written in lowercase. Each name is sorted into a person,
 // a place or a people from the words around it ("land of X" vs "X said", "-ites"). Names that
 // several people share are kept apart by volume, and the best-known Book of Mormon namesakes by
-// where they appear (SPLITS). Family links come from "X the son of Y" and "Y begat X".
+// where they appear (SPLITS). Family links come from "X the son of Y" and "Y begat X". The people of the
+// Doctrine and Covenants and the Pearl of Great Price have surnames: fullnames.mjs joins theirs.
+import { FULL_NAME_VOLUMES, fullNames } from "./fullnames.mjs";
 
 /** Capitalized words that aren't names of people, places or peoples. */
 const NOT_NAMES = new Set(
@@ -62,7 +64,7 @@ export function names({ books, verses }) {
   const stats = new Map(); // name -> { cap, low, person, place, byVol: Map }
   const low = new Map();
   for (const v of verses) for (const w of v.text.matchAll(/\b[a-z][a-z]+\b/g)) low.set(w[0], (low.get(w[0]) ?? 0) + 1);
-  const mentions = []; // { name, verse, place: bool }
+  const mentions = []; // { name, verse, index, place: bool }
   for (const v of verses) {
     for (const m of v.text.matchAll(/\b([A-Z][a-z]+(?:-[A-Za-z][a-z]+)*)\b/g)) {
       const name = m[1];
@@ -80,7 +82,7 @@ export function names({ books, verses }) {
       if (/\b(?:son|sons|daughter|wife|brother|father|mother|servant|house|seed|children|descendant|king|prophet|priest) of $/i.test(b40) && !isPlaceContext(before)) s.person++;
       if (/^,? (?:the son|his son|his brother|his father|his wife|said|spake|answered|saith|begat|was|went|came|did|had|sent|took|lived|died|knew|wrote|prayed|cried)\b/.test(after)) s.person += 2;
       if (/\b(?:said|begat|king|prophet|unto|saw|called|named) $/i.test(b40)) s.person++;
-      mentions.push({ name, verse: v.id, place: isPlaceContext(before) });
+      mentions.push({ name, verse: v.id, index: m.index, place: isPlaceContext(before) });
     }
   }
 
@@ -92,6 +94,15 @@ export function names({ books, verses }) {
     const people = PEOPLE_ENDING.test(name) || ["Jews", "Gentiles", "Hebrews", "Israel", "Greeks", "Romans", "Egyptians"].includes(name);
     kindOf.set(name, people ? "people" : s.place > s.person * 1.5 ? "place" : "person");
   }
+
+  // Counted over single words above, so joining full names leaves every other volume's names as they were.
+  const full = fullNames(
+    { books, verses },
+    {
+      isGiven: (w) => !NOT_NAMES.has(w) && (kindOf.get(w) ?? "person") === "person" && (low.get(w.toLowerCase()) ?? 0) <= ((stats.get(w)?.cap ?? 0) + (stats.get(w)?.start ?? 0)) * 0.25,
+      isSurname: (w) => !NOT_NAMES.has(w),
+    },
+  );
 
   // --- 2. Resolve each mention to a node ---
   const at = (spec) => {
@@ -109,18 +120,30 @@ export function names({ books, verses }) {
     if (!n) nodes.set(key, (n = { key, label, kind, vol, verses: [] }));
     return n;
   };
-  const resolve = (name, verseId, placeCtx) => {
+  /** `index` is where the name stands in the verse. */
+  const resolve = (name, verseId, placeCtx, index) => {
+    const v = verses[verseId];
+    const vol = volOf(v.book);
+    const fullNode = (who) => node(`${who.label}@full`, who.label, who.kind, who.kind === "place" ? "all" : vol);
+    const surnames = FULL_NAME_VOLUMES.has(vol);
+    if (surnames) {
+      const who = full.named(name, verseId, index);
+      if (who) return fullNode(who);
+    }
     const kind = kindOf.get(name);
     if (!kind) return null;
-    const vol = volOf(verses[verseId].book);
-    const v = verses[verseId];
+    if (surnames && kind === "person" && full.onItsOwn(name, verseId)) return node(`${name}@${vol}`, name, kind, vol);
     // A person's name used as a place ("land of Nephi") is its own place node.
     if (placeCtx && kind === "person") return node(`${name}@${vol}:place`, `${name} (land)`, "place", vol);
     if (kind === "person") {
-      // Patriarchs named together ("the God of Abraham, Isaac, and Jacob") are the patriarchs.
-      if ((name === "Jacob" || name === "Joseph" || name === "Israel") && vol !== "ot" && /\bIsaac\b|house of (?:Jacob|Joseph|Israel)|Joseph (?:who was carried|of old|of Egypt)|Egypt/.test(v.text))
+      // Patriarchs named together ("the God of Abraham, Isaac, and Jacob") are the patriarchs, but "my servant Joseph" isn't.
+      const servant = surnames && /\bservants? $/.test(v.text.slice(0, index));
+      if (surnames && name === "Joseph" && /\bdescendant of (?:Jesse, as well as of )?$/.test(v.text.slice(0, index))) return node(`${name}@ot`, name, "person", "ot");
+      if ((name === "Jacob" || name === "Joseph" || name === "Israel") && vol !== "ot" && !servant && /\bIsaac\b|house of (?:Jacob|Joseph|Israel)|Joseph (?:who was carried|of old|of Egypt)|Egypt/.test(v.text))
         return node(`${name}@ot`, name, "person", "ot");
       if (vol === "bofm") for (const s of splits) if (s.name === name && verseId >= s.from && verseId <= s.to) return node(`${s.label}@bofm`, s.label, "person", "bofm");
+      const who = surnames && full.meant(name, verseId, index);
+      if (who) return fullNode(who);
       if (SAME_EVERYWHERE.has(name)) return node(`${name}@all`, name, "person", "all");
     }
     if (kind === "place" || kind === "people") {
@@ -130,9 +153,11 @@ export function names({ books, verses }) {
     return node(`${name}@${vol}`, name, kind, vol);
   };
   const byVerse = new Map();
+  const joined = new Set(); // names some of whose verses went to a full name: "Edward@dc"
   for (const m of mentions) {
-    const n = resolve(m.name, m.verse, m.place);
+    const n = resolve(m.name, m.verse, m.place, m.index);
     if (!n) continue;
+    if (n.key.endsWith("@full")) joined.add(`${m.name}@${volOf(verses[m.verse].book)}`);
     if (n.verses[n.verses.length - 1] !== m.verse) n.verses.push(m.verse);
     if (!byVerse.has(m.verse)) byVerse.set(m.verse, new Set());
     byVerse.get(m.verse).add(n.key);
@@ -141,8 +166,8 @@ export function names({ books, verses }) {
   // --- 3. Family links ---
   const family = []; // [child key, parent key, verse id]
   const seenLink = new Set();
-  const link = (child, parent, verseId) => {
-    const c = resolve(child, verseId, false), p = resolve(parent, verseId, false);
+  const link = (m, child, parent, verseId) => {
+    const c = resolve(m[child], verseId, false, m.indices[child][0]), p = resolve(m[parent], verseId, false, m.indices[parent][0]);
     if (!c || !p || c === p || c.kind !== "person" || p.kind !== "person") return;
     const key = `${c.key}>${p.key}`;
     if (seenLink.has(key)) return;
@@ -150,17 +175,18 @@ export function names({ books, verses }) {
     family.push([c.key, p.key, verseId]);
   };
   const NAME = "([A-Z][a-z]+(?:-[A-Za-z][a-z]+)*)";
-  const sonOf = new RegExp(`${NAME},? (?:who was )?(?:the |a )?(?:son|daughter) of ${NAME}`, "g");
-  const wasSonOf = new RegExp(`${NAME} was (?:the |a )?(?:son|daughter|descendant) of ${NAME}`, "g");
-  const begat = new RegExp(`${NAME} begat ${NAME}`, "g");
+  const sonOf = new RegExp(`${NAME},? (?:who was )?(?:the |a )?(?:son|daughter) of ${NAME}`, "gd");
+  const wasSonOf = new RegExp(`${NAME} was (?:the |a )?(?:son|daughter|descendant) of ${NAME}`, "gd");
+  const begat = new RegExp(`${NAME} begat ${NAME}`, "gd");
   for (const v of verses) {
-    for (const m of v.text.matchAll(sonOf)) link(m[1], m[2], v.id);
-    for (const m of v.text.matchAll(wasSonOf)) link(m[1], m[2], v.id);
-    for (const m of v.text.matchAll(begat)) link(m[2], m[1], v.id);
+    for (const m of v.text.matchAll(sonOf)) link(m, 1, 2, v.id);
+    for (const m of v.text.matchAll(wasSonOf)) link(m, 1, 2, v.id);
+    for (const m of v.text.matchAll(begat)) link(m, 2, 1, v.id);
   }
 
   // --- 4. Output: nodes with their verses (the browser draws networks for any scope from these) ---
-  const kept = [...nodes.values()].filter((n) => n.verses.length >= 2 || family.some(([c, p]) => c === n.key || p === n.key));
+  // One verse is enough for a full name, and for what's left of a name once its full names are joined ("my servant Edward").
+  const kept = [...nodes.values()].filter((n) => n.verses.length >= 2 || n.key.endsWith("@full") || joined.has(n.key) || family.some(([c, p]) => c === n.key || p === n.key));
   kept.sort((a, b) => b.verses.length - a.verses.length);
   const index = new Map(kept.map((n, i) => [n.key, i]));
   return {

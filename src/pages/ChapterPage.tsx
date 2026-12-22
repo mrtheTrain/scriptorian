@@ -305,6 +305,7 @@ export default function ChapterPage() {
   const refTitle = single ? `${data.title} 1` : heading;
   const paragraphs = prefs.layout === "paragraphs";
   const [pv, pi] = panel?.kind === "word" ? panel.at.split(":").map(Number) : [];
+  const pvParts = splitVerse(ch.verses[pv - 1] ?? "");
   const toolButton =
     "inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold text-stone-600 hover:bg-stone-200/70 sm:px-3 dark:text-stone-300 dark:hover:bg-stone-800";
   const toolIcon = "size-5 text-amber-700 dark:text-amber-400";
@@ -491,7 +492,7 @@ export default function ChapterPage() {
           onClose={() => setSelected(null)}
         />
       )}
-      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv }} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv, around: { before: pvParts.slice(0, pi).join(""), after: pvParts.slice(pi + 1).join("") } }} onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "related" && (
         <VersePanel
           volume={volume}
