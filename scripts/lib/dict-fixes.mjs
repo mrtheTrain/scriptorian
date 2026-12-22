@@ -33,8 +33,10 @@ export const DICT_FIXES = {
     ["is of difierent value", "is of different value"],
     [/\[[^\]\)]{0,12}used\.[\])]/, "[Not now used.]"],
     // the page reads "farthing-land" (checked against the scan)
-    [/make a farthing\S*\s*[;,] ?nine\s?\S*arthings a Cornish acre ?; and fo\S* Cornish acres/, "make a farthing-land; nine farthings a Cornish acre; and four Cornish acres"],
+    [/make a farthing\S*\s*[;,] ?nine\s?\S*arthings a Cornish acre ?; and \S+ Cornish acres/, "make a farthing-land; nine farthings a Cornish acre; and four Cornish acres"],
   ],
+  // the page's other two readings both have "lost money; lost time"
+  lost: [["as los money; dost time", "as lost money; lost time"]],
   farthingsworth: [["Arbuihnot.", "Arbuthnot."]],
   // LORD, LOVE, GRACE, WRIST: the review of Dec 20, 2026, each checked against the scan
   // (vol. 2 n77, n83, n944; vol. 1 n849).

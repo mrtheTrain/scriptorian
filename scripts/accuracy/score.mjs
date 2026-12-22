@@ -32,10 +32,11 @@ const rows = checked.flatMap((t) => {
   const m = marks[t.id], truth = tokens(m.text);
   const kind = m.text.startsWith("[") ? "etymology" : "definition";
   if (!buildArg) return [{ t, kind, words: truth.length, errors: wordErrors(truth, tokens(t.text)) }];
-  // Another build may cut paragraphs elsewhere, so look for the passage in the whole entry.
+  // Another build may cut paragraphs elsewhere, so look for the passage in the whole entry, heading included
+  // (a headword once lost inside a paragraph may since have become one).
   const entries = dict.get(keyOf(m.h)) ?? dict.get(t.key);
   if (!entries) return lost.push(t.key), [];
-  return [{ t, kind, words: truth.length, errors: Math.min(...entries.map((e) => wordErrors(truth, tokens(e.p.join(" ")), true))) }];
+  return [{ t, kind, words: truth.length, errors: Math.min(...entries.map((e) => wordErrors(truth, tokens([e.h, e.pos, ...e.p].join(" ")), true))) }];
 });
 
 console.log(`"${o.name}": ${checked.length} of ${sample.texts.length} paragraphs checked${seen.length > checked.length ? `, ${seen.length - checked.length} unreadable` : ""}. ` +

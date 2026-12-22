@@ -21,7 +21,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   letters>.json` (`{ key: [{ h, pos, p[] }] }`) and `forms.json` (scripture word → headword: "sleepeth" →
   "sleep"). The generated files are committed. **The committed build reads our own OCR of every page**
   (`data/raw/webster1828/pages/`, owner-run, not committed; see below): per page the Gemini-checked merge,
-  else the better of our Tesseract text and the Archive's, plus the Archive's entry for any real headword our
+  else the better of our Tesseract text and the Archive's (`betterReading`), plus the Archive's entry for any real headword our
   text garbled. Without `pages/` the build falls back to the Archive's text and warns: never commit that
   (`WEBSTER_SOURCE=archive|archive-pages` builds the Archive's text on purpose, for comparing).
   `scripts/build-webster1828.mjs` recovers damaged headwords (alphabetical-order check, neighbor-based
@@ -30,10 +30,16 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   misread sense numbers renumbered from their neighbors), and repairs misread words in definitions
   (`scripts/lib/ocr-repair.mjs`: a table of classic misreadings like "tlie" → "the", plus one look-alike-letter
   slips for one-off words; recurring words and recurring capitalized words such as Webster's authorities are
-  never changed). Webster-only fixed text is in `scripts/lib/webster-text.mjs` (not shared with Easton or
+  never changed). Damaged headwords are in
+  `scripts/lib/webster-heads.mjs` (tested): one missed runs its whole entry into the one before it, so a headword that
+  can't be read becomes only a word that fits alphabetically between its neighbors (`resolveHead`), and the two readings
+  of a page check each other's spelling (`improves` in the build: a real word never changes its name; loosening it once
+  turned BIPED into "bibed"). `SHOW_RESCUES=1` lists what was recovered and what wasn't (`docs/dictionary-unresolved.md`).
+  A sense "1." is added only where a later sense is numbered and the definition starts its own line: Webster leaves an
+  only sense unnumbered. Webster-only fixed text is in `scripts/lib/webster-text.mjs` (not shared with Easton or
   the hymns): garbled parts of speech ("nxn." → n.), the "s as z." note, respelling stress marks read as "/",
   "Encyc."/"Shak." misreadings and a citation's period read as a comma at a paragraph's end. It prints coverage and the share of unrecognized words in definitions (~99% of scripture
-  word uses covered, ~1.3% unrecognized); keep both from getting worse, and check `node
+  word uses covered, ~1.2% unrecognized); keep both from getting worse, and check `node
   scripts/measure-dict-errors.mjs` (error counts by class). The reader folds a first paragraph that starts
   with "[" away as the etymology, so a definition must never be left inside it. Check accuracy with
   `SHOW_FIXES=1` (random sample of repairs) after changing the repair. `SHOW_RENAMES=1` lists headword renames.

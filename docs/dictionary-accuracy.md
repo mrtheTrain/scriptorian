@@ -3,15 +3,20 @@
 Webster's 1828 dictionary in this repo was rebuilt from page scans: about 1,860 dense three-column
 pages, read by OCR and repaired by code. This test measures the result against the printed page.
 
-**Status: the sample is drawn; it has not been checked yet, so there is no accuracy figure to quote.**
+**Status: partly checked (62 of 200 paragraphs, 14 of 100 spots), so every figure is provisional.** For the text the
+sample was drawn from (`14b4ae3`): 4.1% of words wrong, missing or extra (95% range 1.8% to 7.5%), 47 of 62
+paragraphs word-perfect, and 2 of 14 printed entries missing (4% to 40%).
+
+The missing and scrambled entries it turned up led to a dictionary-wide repair of damaged headwords, so scores of
+later builds on this sample are flattering. What is still missing is listed in `docs/dictionary-unresolved.md`.
 
 ## The pipeline being tested
 
 1. **Read.** Two independent OCR readings of each page (the Internet Archive's, and our own Tesseract
-   pass with the columns cut along the printed rules). The better one is kept per page. The worst pages
+   pass with the columns cut along the printed rules). The one with fewer unrecognized words is kept per page, unless they are close and the other keeps clearly more entries apart. The worst pages
    also get a Gemini reading, which may settle a doubtful word but never add or drop one.
 2. **Parse.** Lines become headwords, parts of speech, etymologies and numbered senses. Alphabetical
-   order and neighboring entries expose damaged headwords.
+   order and neighboring entries expose damaged headwords and limit what they can have been.
 3. **Repair.** Known misreadings ("tlie") and look-alike letters are corrected; words that recur are left alone.
 4. **Measure.** `scripts/measure-dict-errors.mjs` counts unrecognized words after every build.
 

@@ -11,6 +11,7 @@ import { OUT_DIR as SCRIPTURE_DIR, RAW_DIR } from "./volumes.mjs";
 import { LOST_HEADWORDS, lemmaCandidates, words } from "./lib/words.mjs";
 import { makeRepairer } from "./lib/ocr-repair.mjs";
 import { DICT_FIXES, applyDictFixes } from "./lib/dict-fixes.mjs";
+import { barredEnding, betterReading, damagedHead, isSure, makeLexicon, makeSpelling, plainHead, resolveHead, strandedRuns } from "./lib/webster-heads.mjs";
 import { recoverPos, websterParagraphs } from "./lib/webster-text.mjs";
 
 const SRC = join(RAW_DIR, "webster1828");
@@ -26,7 +27,8 @@ const VOLUMES = [
 
 // The text comes page by page from data/raw/webster1828/pages/ (scripts/ocr/webster_ocr.py, owner-run,
 // not committed) when it is there: for each page the AI-checked merge (merged/), else the better of our
-// Tesseract reading (ours/) and the Archive's (archive/), as results.csv records. Without it, the
+// Tesseract reading (ours/) and the Archive's (archive/), by the unrecognized words results.csv records
+// and by how many entries each keeps in order (betterReading). Without it, the
 // Archive's whole-volume text file. WEBSTER_SOURCE=archive-pages takes only the Archive's pages, and
 // WEBSTER_SOURCE=archive the file (both for comparing).
 const PAGES = join(SRC, "pages");
@@ -44,15 +46,21 @@ async function volumeText(vol, source = SOURCE, count = true) {
   if (source === "best") {
     const csv = await readFile(join(dir, "results.csv"), "utf8").catch(() => "");
     for (const line of csv.split(/\r?\n/).slice(1)) {
-      const [page, , , which] = line.split(",");
-      if (page) better.set(Number(page), which);
+      const [page, archive, ours] = line.split(",");
+      if (page) better.set(Number(page), { archive: Number(archive), ours: Number(ours) });
     }
   }
   const merged = new Set(source === "best" ? await readdir(join(dir, "merged")).catch(() => []) : []);
   const pages = [];
   for (const name of names.filter((n) => /^n\d+\.txt$/.test(n)).sort()) {
     const n = Number(name.slice(1, -4));
-    const use = merged.has(name) ? "merged" : better.get(n) === "ours" ? "ours" : "archive";
+    let use = merged.has(name) ? "merged" : "archive";
+    // Ours mixes the columns where R ends and S begins (SABBATH's senses under RYE).
+    const spliced = dir.replace(/\\/g, "/").endsWith("/02") && n === 507;
+    if (use === "archive" && better.has(n) && !spliced) {
+      const read = async (source) => ({ source, bad: better.get(n)[source], text: await readFile(join(dir, source, name), "utf8") });
+      use = betterReading(await read("archive"), await read("ours")).source;
+    }
     if (count) pageUse.set(use, (pageUse.get(use) ?? 0) + 1);
     pages.push(await readFile(join(dir, use, name), "utf8"));
   }
@@ -173,7 +181,9 @@ function longestOrderedRun(values) {
   return keep;
 }
 
-async function rawEntries(source = SOURCE, count = true) {
+const rescued = { rescued: 0, reordered: 0 }; // headwords recovered by their place in the alphabet, for the report
+
+async function rawEntries(source = SOURCE, count = true, lexicon = null) {
   const entries = [];
   for (const vol of VOLUMES) {
     const lines = (await volumeText(vol, source, count)).split(/\r?\n/);
@@ -189,7 +199,15 @@ async function rawEntries(source = SOURCE, count = true) {
       .filter((l) => !isPageFurniture(l.trim()))
       .flatMap((l) => {
         const m = l.match(/^(.*?[.;\]]\s+)([A-Z][A-Z'\-]{2,},\s+(?:n|a|v|adv|71|7i|ppr|pp)\.\s+.*)$/);
-        return m ? [m[1], m[2]] : [l];
+        if (m) return [m[1], m[2]];
+        // The same with a damaged headword ("…of the tail. €CLIMAT'I€, a. Pertaining…").
+        if (lexicon) {
+          for (const at of l.matchAll(/[.;\]]\s+(?=[A-Z€'"][A-Z€'’])/g)) {
+            const i = at.index + at[0].length;
+            if (damagedHead(l.slice(i))) return [l.slice(0, i), l.slice(i)];
+          }
+        }
+        return [l];
       })
       // A headword whose first capital the scan set apart ("F  ARTHING, n.", "B  ALM, v.t."): join
       // it back on; a lone "I" there is the column rule read as a letter ("I  HEADER, n."), so it
@@ -226,6 +244,82 @@ async function rawEntries(source = SOURCE, count = true) {
         }
       }
     });
+
+    if (lexicon) {
+      const at = [...starts].sort((a, b) => a - b);
+      const flatAt = (j) => flat(found[at[j]].key);
+      const show = (what, seen, key, j, rest) => {
+        if (count) rescued[what]++;
+        if (count && process.env.SHOW_RESCUES) console.log(`  ${what} ${seen} -> ${key} (${found[at[Math.max(0, j - 1)]].key} … ${found[at[Math.min(at.length - 1, j)]].key}) ${rest.slice(0, 50)}`);
+      };
+      // Third pass: a headword out of order between neighbors that are in order was misread as another
+      // word ("TROTH" for TRUTH between TRUSTY and TRUTHFUL). Webster's order slips now and then, so a
+      // real word moves only to one that would otherwise have no entry.
+      const heads = new Set(at.map((i) => found[i].key));
+      for (let j = 2; j < at.length - 2; j++) {
+        const h = found[at[j]], key = flat(h.key);
+        const [p2, p1, n1, n2] = [flatAt(j - 2), flatAt(j - 1), flatAt(j + 1), flatAt(j + 2)];
+        if (!(p1 <= n1 && (p2 <= p1 || n1 <= n2)) || (p1 <= key && key <= n1)) continue;
+        const to = resolveHead(h.word, found[at[j - 1]].key, found[at[j + 1]].key, lexicon, h.pos, 1.4);
+        if (!to || flat(to) === key) continue;
+        // CONICALLY, PITTED and UNCLIPPED are real words too, by the words they are made from.
+        const real = isSure(h.key, lexicon) || h.key.split("-").every((w) => lexicon.uses.has(w)) || lemmaCandidates(h.key, { strict: true }).some((c) => c !== h.key && isSure(c, lexicon)) || (/^un/.test(h.key) && lexicon.uses.has(h.key.slice(2)));
+        if (real && (heads.has(to) || !isSure(to, lexicon))) continue;
+        show("reordered", h.word, to, j, h.rest);
+        found[at[j]] = { ...h, word: to.toUpperCase(), key: to };
+        heads.add(to);
+      }
+      // Fourth pass: damaged headwords, by the words that belong between their neighbors.
+      let k = 0;
+      const stranded = [];
+      let before = null; // the last one recovered since the start before it
+      body.forEach((line, i) => {
+        while (k < at.length && at[k] <= i) {
+          k++;
+          before = null;
+        }
+        if (starts.has(i) || k < 1 || k >= at.length) return;
+        const head = damagedHead(line);
+        if (!head) return;
+        const near = (j) => found[at[Math.max(0, Math.min(at.length - 1, j))]].key;
+        const span = (n) => Array.from({ length: 2 * n }, (_, j) => near(k - n + j)).sort((a, b) => (flat(a) < flat(b) ? -1 : 1));
+        let rest = head.rest;
+        for (const [re, to] of POS_FIX) rest = rest.replace(re, to);
+        rest = rest.replace(/^(?:nm|mn|ji|Ji|»|m)\.?(?=\s)/, "n.");
+        const pos = rest.match(POS)?.[1].replace(/\s+/g, " ");
+        if (pos) rest = rest.slice(rest.match(POS)[0].length).trim();
+        // A neighbor can itself be damaged: then look a little wider.
+        const wide = span(4);
+        let key = resolveHead(head.token, before ?? near(k - 1), near(k), lexicon, pos)
+          ?? resolveHead(head.token, near(k - 2), near(k + 1), lexicon, pos)
+          ?? resolveHead(head.token, wide[0], wide[7], lexicon, pos);
+        if (!key) {
+          // Columns out of order put a clean headword among the wrong neighbors ("AZ'YME" after BABOON).
+          const plain = plainHead(head.token), page = span(40);
+          if (pos && plain.length > 3 && isSure(plain, lexicon) && !heads.has(plain) && flat(page[0]) <= plain && plain <= flat(page[79])) key = plain;
+        }
+        if (!key) {
+          stranded.push({ line: i, token: head.token, pos, rest, between: `${near(k - 1)} … ${near(k)}` });
+          return;
+        }
+        const as = fixHeadword(head.token);
+        const word = (plainHead(as) === flat(key) && /^[A-Z' -]+$/.test(as) ? as : key.toUpperCase()) + (head.also ? ` or ${fixHeadword(head.also)}` : "");
+        found[i] = { word, key, pos, rest };
+        starts.add(i);
+        heads.add(key);
+        before = key;
+        show("rescued", head.token, key, k, rest);
+      });
+      const runs = strandedRuns(stranded);
+      for (const { line, token, key, pos, rest } of runs) {
+        if (heads.has(key)) continue;
+        found[line] = { word: fixHeadword(token), key, pos, rest };
+        starts.add(line);
+        heads.add(key);
+        show("rescued", token, key, 0, rest);
+      }
+      if (count && process.env.SHOW_RESCUES) for (const s of stranded) if (!starts.has(s.line)) console.log(`  unresolved ${s.token} (${s.between}) ${s.pos ?? "?"} ${s.rest.slice(0, 40)}`);
+    }
 
     let current = { word: vol.first, key: vol.first.toLowerCase(), lines: [] };
     entries.push(current);
@@ -600,7 +694,12 @@ function paragraphs(lines) {
   // is sense 1 when the entry has no "1." paragraph of its own. (Bracket splits used
   // to prepend "1." per split, duplicating the numeral when an entry had two splits
   // or an OCR "1." of its own.)
-  if (!tidied.some((p) => /^1\.\s/.test(p))) {
+  // Only where the page can have printed it: a later sense is numbered, and the definition starts a line
+  // of its own. Webster leaves an only sense unnumbered, and one that runs on from the bracket
+  // ("DIG'NIFIED, pp. [See Dignify.] Exalted;" then "2. a. Marked with dignity;").
+  const laterSense = tidied.some((p) => /^[2-9]\.\s/.test(p));
+  const ownLine = (p) => lines.some((l) => l.trim().replace(/^[^A-Za-z]+/, "").replace(/\s+/g, " ").startsWith(p.slice(0, 12)));
+  if (laterSense && !tidied.some((p) => /^1\.\s/.test(p))) {
     for (let i = 1; i < tidied.length; i++) {
       const prev = tidied[i - 1];
       const p = tidied[i];
@@ -627,6 +726,7 @@ function paragraphs(lines) {
         stripped.length >= 9 &&
         /^[A-Z]/.test(stripped) &&
         definitional &&
+        ownLine(stripped) &&
         !/^[A-Z][a-z]+\.?$/.test(stripped) &&
         !headwordLike(stripped) &&
         !p.startsWith("[") &&
@@ -922,11 +1022,30 @@ async function scriptureWords() {
   return { counts, names };
 }
 
-const raw = await rawEntries();
-// The Archive's reading of the same pages, when ours was used: a second witness for headwords.
-const archiveRaw = SOURCE === "best" && pageUse.has("ours") ? await rawEntries("archive-pages", false) : [];
-const archiveKeys = new Set(archiveRaw.map((e) => e.key));
+/** Words a damaged headword may stand for: surest the headwords both readings have and words in use. */
+async function headLexicon(scripture) {
+  const seen = new Map();
+  const doubt = (w, d) => seen.set(w, Math.min(d, seen.get(w) ?? 9));
+  const [ours, theirs] = [await rawEntries(SOURCE, false), SOURCE === "best" ? await rawEntries("archive-pages", false) : []];
+  const both = new Set(theirs.map((e) => e.key));
+  const uses = new Map();
+  for (const e of [...ours, ...theirs]) {
+    doubt(e.key, 1);
+    for (const l of e.lines) for (const w of l.toLowerCase().match(/[a-z]+/g) ?? []) uses.set(w, (uses.get(w) ?? 0) + 1);
+  }
+  for (const e of ours) if (both.has(e.key)) doubt(e.key, 0);
+  for (const [w, n] of uses) if (w.length > 2 && n >= 4) doubt(w, n >= 12 ? 0 : 0.3);
+  for (const w of scripture.keys()) doubt(w, 0);
+  for (const w of LOST_HEADWORDS) doubt(w, 0);
+  return Object.assign(makeLexicon(seen), { uses });
+}
+
 const { counts: scripture, names } = await scriptureWords();
+const lexicon = await headLexicon(scripture);
+const raw = await rawEntries(SOURCE, true, lexicon);
+// The Archive's reading of the same pages, when ours was used: a second witness for headwords.
+const archiveRaw = SOURCE === "best" && pageUse.has("ours") ? await rawEntries("archive-pages", false, lexicon) : [];
+const archiveKeys = new Set(archiveRaw.map((e) => e.key));
 
 // How often each word occurs in the OCR text: used to tell real words from misreadings.
 const freq = new Map();
@@ -974,8 +1093,21 @@ for (const e of raw) {
 // (SEA-BAT and LION'S-FOOT are made of words and stay.)
 {
   const word = (w) => (freq.get(w) ?? 0) >= 2 || scripture.has(w);
-  for (const e of raw) {
+  for (const e of [...raw, ...archiveRaw]) {
     if (!e.key.includes("-")) continue;
+    // …and one part of a compound: "bri-dle-hand", "he-art-deep" (HE'ART)
+    const parts = e.key.split("-").filter(Boolean);
+    for (let i = 0; parts.length > 2 && i + 1 < parts.length; i++) {
+      const pair = parts[i] + parts[i + 1];
+      if (word(pair) && (pair === "heart" || !word(parts[i]) || !word(parts[i + 1]))) parts.splice(i, 2, pair);
+    }
+    if (parts.join("-") !== e.key) {
+      if (process.env.SHOW_RENAMES) console.log(`  rename ${e.key} -> ${parts.join("-")} (split at the stress mark)`);
+      e.key = parts.join("-");
+      e.word = e.key.toUpperCase();
+      renamed++;
+      if (parts.length > 1) continue;
+    }
     const joined = e.key.replace(/-/g, "");
     if (!e.key.split("-").filter(Boolean).every(word) && (word(joined) || archiveKeys.has(joined))) {
       if (process.env.SHOW_RENAMES) console.log(`  rename ${e.key} -> ${joined} (split at the stress mark)`);
@@ -1078,12 +1210,85 @@ let restored = 0;
 {
   const have = new Set(raw.map((e) => e.key));
   const real = (k) => k.split("-").every((w) => w.length > 1 && ((freq.get(w) ?? 0) >= 2 || scripture.has(w)));
-  for (const e of archiveRaw)
-    if (!have.has(e.key) && real(e.key)) {
-      have.add(e.key);
+  for (const e of archiveRaw) if (!real(e.key) && real(barredEnding(e.key))) e.key = barredEnding(e.key);
+  // …or ours has it under a misread headword ("chimtecally" for CHIMICALLY). The two readings of one
+  // entry, told by their opening words, are filed under whichever headword is the better spelling.
+  const spelling = makeSpelling([...scripture.keys(), ...[...freq].filter(([, n]) => n >= 5).map(([w]) => w)]);
+  // A real word, or one built on it (MOSSED), keeps its name.
+  const sound = (k) => real(k) || (!k.includes("-") && lemmaCandidates(k, { strict: true }).some((c) => c !== k && real(c)));
+  const partly = (k) => k.includes("-") && !real(k); // "polar-ized": a hyphen that isn't Webster's
+  const built = (k) => /(?:ing|ed|ly|ness)$/.test(k) && sound(k);
+  // INCONSISTENCE and INCONSISTENCY, CONTEXTURE and CONTEXTURAL are two words, not two readings of one.
+  const ENDINGS = new Set(["", "e", "y", "al", "ed", "er", "or", "ly", "s", "es"]);
+  const kin = (a, b) => {
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return i >= 4 && ENDINGS.has(a.slice(i)) && ENDINGS.has(b.slice(i));
+  };
+  const improves = (from, to) => {
+    if (partly(to) || to.length < 3 || scripture.has(from)) return false;
+    const [was, would] = [freq.get(from) ?? 0, freq.get(to) ?? 0];
+    // Only the barred C differs, misread in the text too ("heroie", "transeript").
+    if (from !== to && from.replace(/c/g, "e") === to.replace(/c/g, "e") && real(to) && would > 2 * was) return true;
+    if (sound(from) || to.startsWith(from) || (from.replace(/-/g, "") === to.replace(/-/g, "") && !partly(from))) return false;
+    // The text uses the headword as it stands (TOMBAC, VENDUE): only a far more common word replaces it.
+    if (was && was * 5 > would) return false;
+    if (real(to) && would >= 5) return true;
+    if (real(to) || built(to) || (would && !was)) return spelling(to) >= spelling(from) || partly(from);
+    return (partly(from) && spelling(to) >= 2) || (spelling(from) < 0 && spelling(to) >= 3);
+  };
+  const start = (e) => words(e.lines.join(" ").slice(0, 160)).filter((w) => w.length > 2).slice(0, 14);
+  const byStart = new Map();
+  for (const e of raw) byStart.set(e.key.slice(0, 2), [...(byStart.get(e.key.slice(0, 2)) ?? []), e]);
+  const byEnd = new Map();
+  for (const e of raw) byEnd.set(e.key.slice(-4), [...(byEnd.get(e.key.slice(-4)) ?? []), e]);
+  const agree = (a, b) => a.length >= 2 && b.length >= 2 && a.filter((w) => b.includes(w)).length >= 0.6 * Math.max(new Set(a).size, new Set(b).size);
+  const twin = (e) => {
+    const theirs = start(e);
+    // The cut between columns took the first letters ("ickapack" for PICKAPACK).
+    const cut = (byEnd.get(e.key.slice(-4)) ?? []).find((o) => o.key.length >= 4 && [1, 2].includes(e.key.length - o.key.length) && e.key.endsWith(o.key) && agree(start(o), theirs));
+    if (cut) return cut;
+    return (byStart.get(e.key.slice(0, 2)) ?? []).find((o) => {
+      if (o.key === e.key || Math.abs(o.key.length - e.key.length) > 3) return false;
+      const apart = editDistance(o.key, e.key);
+      if (apart > 3 || kin(o.key, e.key)) return false;
+      // One look-alike letter apart and unpronounceable ("axtllary"): no need for the text to agree.
+      if (apart === 1 && spelling(o.key) < 0 && real(e.key)) return true;
+      return agree(start(o), theirs);
+    });
+  };
+  // A word the text hardly uses is restored only if ours has no entry a letter or two away.
+  const near = (k) => (byStart.get(k.slice(0, 2)) ?? []).some((o) => Math.abs(o.key.length - k.length) <= 2 && !kin(o.key, k) && editDistance(o.key, k) <= 2);
+  // A second entry for a word ours has (SEAT, n. beside SEAT, v.): added when its part of speech is
+  // missing and none of ours opens like it.
+  const ownEntries = new Map();
+  for (const e of raw) ownEntries.set(e.key, [...(ownEntries.get(e.key) ?? []), e]);
+  for (const e of archiveRaw) {
+    const own = ownEntries.get(e.key);
+    if (!own || !e.pos || !real(e.key) || start(e).length < 4) continue;
+    if (own.some((o) => !o.pos || o.pos.replace(/\W/g, "") === e.pos.replace(/\W/g, "") || start(o).filter((w) => start(e).includes(w)).length >= 3)) continue;
+    if (process.env.SHOW_RENAMES) console.log(`  restored ${e.key} ${e.pos} beside ${own.map((o) => o.pos).join(" ")}`);
+    raw.push(e);
+    restored++;
+  }
+  for (const e of archiveRaw) {
+    if (have.has(e.key)) continue;
+    const same = twin(e);
+    if (same && !improves(same.key, e.key)) {
+      if (!real(e.key) || !real(same.key)) continue;
+    }
+    if (same && improves(same.key, e.key)) {
+      if (process.env.SHOW_RENAMES) console.log(`  rename ${same.key} -> ${e.key} (the Archive's reading)`);
+      same.key = e.key;
+      same.word = e.word;
+      renamed++;
+    } else if (real(e.key) || (!e.key.includes("-") && spelling(e.key) >= 3 && (built(e.key) || freq.has(e.key)) && !near(e.key))) {
+      if (process.env.SHOW_RENAMES) console.log(`  restored ${e.key}`);
       raw.push(e);
       restored++;
-    }
+    } else continue;
+    have.add(e.key);
+  }
 }
 
 const { repair, fixes, stats, sample, probe } = makeRepairer({
@@ -1179,7 +1384,7 @@ console.log(`Text from: ${[...pageUse].map(([k, n]) => `${k} ${n.toLocaleString(
 console.log(`${raw.length.toLocaleString()} entries, ${byKey.size.toLocaleString()} headwords, ${shards.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
 const st = stats();
 if (process.env.SHOW_FIXES) console.log(`Sample of repairs:\n  ${sample().join(" | ")}`);
-console.log(`OCR words repaired: ${fixes().toLocaleString()}, damaged headwords renamed: ${renamed}`);
+console.log(`OCR words repaired: ${fixes().toLocaleString()}, damaged headwords renamed: ${renamed}, lost headwords recovered by their place: ${rescued.rescued.toLocaleString()}, misread ones corrected: ${rescued.reordered.toLocaleString()}`);
 console.log(`Parts of speech recovered: ${posRecovered.toLocaleString()}, fixed text repaired (s as z., Encyc., Shak., end periods): ${fixedTextCount.toLocaleString()}`);
 console.log(`Unrecognized words in definitions: ${pct(st.unknownBefore, st.tokens)} before repair, ${pct(st.unknownAfter, st.tokens)} after (${st.tokens.toLocaleString()} words)`);
 const common = scripture.size - names.size;

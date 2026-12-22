@@ -151,8 +151,9 @@ const senseNumbers = (e: Entry) =>
 
 describe("LOST", () => {
   const lost = lo.lost[0];
-  it("numbers senses 1..8 in order", () => {
-    expect(senseNumbers(lost)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it("numbers senses 2..8 in order, and adds no 1 where the book runs on from the bracket", () => {
+    expect(lost.p[1]).toMatch(/^Mislaid or left/);
+    expect(senseNumbers(lost)).toEqual([2, 3, 4, 5, 6, 7, 8]);
   });
   it("has no split or echoed garbles left", () => {
     const t = textOf(lo.lost);

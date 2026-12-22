@@ -58,7 +58,7 @@ describe("the shipped dictionary", () => {
     expect(load("wh")["white-darnel"][0].pos).toBe("n.");
     expect(load("bl").blaze.some((e: { p: string[] }) => e.p.some((p) => p.includes("[Not used. See Blazon.]")))).toBe(true);
     expect(load("cl").clarity[0].p[1]).toContain("[Little used.]");
-    expect(load("ha").hagiography[0].p[1]).toMatch(/the Prophets,$/);
+    expect(load("ha").hagiography[0].p[1]).toContain("the Prophets, or Nevim; and the Cetuvim");
     expect(load("di").divers[0].p[0]).toMatch(/^s as z\. \[Fr\. divers;/);
     expect(load("re").reside[0].p[0]).toMatch(/^s as z\. \[Fr\. resider;/);
   });
