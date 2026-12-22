@@ -79,6 +79,27 @@ describe("names", () => {
     expect(nameAtVerse(data, "Smith", index.id("dc", "dc", 102, 3))).toBeNull();
   });
 
+  it("tells a father from the son who shares his name, in one verse", async () => {
+    const [data, index] = await Promise.all([loadNames(), loadVerseIndex()]);
+    const tap = async (word: string, volume: string, book: string, chapter: number, verse: number) => {
+      const text = (await loadBook(volume, book)).chapters[chapter - 1].verses[verse - 1];
+      return [...text.matchAll(new RegExp(`\\b${word}\\b`, "g"))].map((m) => {
+        const i = nameAtVerse(data, word, index.id(volume, book, chapter, verse), { before: text.slice(0, m.index), after: text.slice(m.index + word.length) });
+        return i === null ? null : data.nodes[i][0];
+      });
+    };
+    expect(await tap("Alma", "bofm", "alma", 5, 3)).toEqual(["Alma the Younger", "Alma the Elder"]); // "I, Alma … my father, Alma"
+    expect(await tap("Alma", "bofm", "mosiah", 28, 20)).toEqual(["Alma the Younger", "Alma the Elder"]);
+    expect(await tap("Alma", "bofm", "mosiah", 27, 8)).toEqual(["Alma the Elder", "Alma the Younger"]);
+    expect(await tap("Alma", "bofm", "alma", 5, 11)).toEqual(["Alma the Elder", "Alma the Elder"]);
+    expect(await tap("Alma", "bofm", "mosiah", 24, 20)).toEqual(["Alma the Elder", "Alma (land)"]); // "they called the valley Alma"
+    expect(await tap("Nephi", "bofm", "3-ne", 1, 10)).toEqual(["Nephi (disciple)", "Nephi (son of Helaman)"]);
+    expect(await tap("David", "nt", "luke", 2, 4)).toEqual(["David (land)", "David"]); // "the city of David … the house and lineage of David"
+    expect(await tap("Ishmael", "ot", "gen", 28, 9)).toEqual(["Ishmael", "Ishmael"]);
+    // Without the words around it, or from a copy saved before the list was added, it still finds one of them.
+    expect(nameAtVerse({ nodes: data.nodes, family: data.family }, "Alma", index.id("bofm", "alma", 5, 3), { before: "I, ", after: "" })).not.toBeNull();
+  });
+
   it("points between a full name and the verses that give only part of it", async () => {
     const data = await loadNames();
     const labels = (list: number[]) => list.map((k) => data.nodes[k][0]);

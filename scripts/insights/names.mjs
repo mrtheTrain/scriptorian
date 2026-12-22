@@ -2,7 +2,7 @@
 // the middle of sentences that are rarely written in lowercase. Each name is sorted into a person,
 // a place or a people from the words around it ("land of X" vs "X said", "-ites"). Names that
 // several people share are kept apart by volume, and the best-known Book of Mormon namesakes by
-// where they appear (SPLITS). Family links come from "X the son of Y" and "Y begat X". The people of the
+// where they appear (SPLITS), with the verses that name someone else set apart one by one (SETTLED). Family links come from "X the son of Y" and "Y begat X". The people of the
 // Doctrine and Covenants and the Pearl of Great Price have surnames: fullnames.mjs joins theirs.
 import { FULL_NAME_VOLUMES, fullNames } from "./fullnames.mjs";
 
@@ -31,8 +31,8 @@ const SAME_EVERYWHERE = new Set(
  */
 const SPLITS = [
   ["Nephi", "Nephi (son of Lehi)", "1-ne 1", "w-of-m 1"],
-  ["Nephi", "Nephi (son of Helaman)", "hel 3", "3-ne 1"],
-  ["Nephi", "Nephi (disciple)", "3-ne 2", "3-ne 30"],
+  ["Nephi", "Nephi (son of Helaman)", "hel 3", "hel 16"],
+  ["Nephi", "Nephi (disciple)", "3-ne 1", "3-ne 30"],
   ["Nephi", "Nephi (son of Nephi)", "4-ne 1", "4-ne 1"],
   ["Alma", "Alma the Elder", "mosiah 17", "mosiah 26"],
   ["Alma", "Alma the Younger", "mosiah 27", "alma 63"],
@@ -42,14 +42,78 @@ const SPLITS = [
   ["Moroni", "Moroni (son of Mormon)", "morm 6", "moro 10"],
   ["Mosiah", "Mosiah (father of Benjamin)", "omni 1", "w-of-m 1"],
   ["Mosiah", "King Mosiah (son of Benjamin)", "mosiah 1", "alma 63"],
-  ["Lehi", "Lehi (commander)", "alma 43", "alma 53"],
+  ["Lehi", "Lehi (commander)", "alma 43", "hel 1"],
   ["Lehi", "Lehi (son of Helaman)", "hel 3", "hel 16"],
   ["Lehi", "Lehi (father of Nephi)", "1-ne 1", "moro 10"],
   ["Ammon", "Ammon (explorer)", "mosiah 7", "mosiah 22"],
   ["Ammon", "Ammon (son of Mosiah)", "mosiah 27", "alma 63"],
-  ["Benjamin", "King Benjamin", "w-of-m 1", "moro 10"],
+  ["Benjamin", "King Benjamin", "omni 1", "moro 10"],
   ["Jacob", "Jacob (brother of Nephi)", "1-ne 18", "enos 1"],
   ["Joseph", "Joseph (brother of Nephi)", "2-ne 5", "jacob 1"],
+];
+
+/**
+ * Verses whose own words name someone other than their chapter's range would: [verse, name, which one, label], where
+ * "which one" counts the name within the verse (0 for each). "(land)" makes it a place. Read the verse, and any it leans
+ * on, before adding one; where the text doesn't settle it ("the prophecies of Alma", Helaman 4:21), leave it out.
+ */
+const SETTLED = [
+  // The father, in the chapters about his son.
+  ["mosiah 27:1", "Alma", 0, "Alma the Elder"], // "complain to their leaders", before his son is named (27:8)
+  ["mosiah 27:8", "Alma", 1, "Alma the Elder"], // "one of the sons of Alma … called Alma, after his father"
+  ["mosiah 27:14", "Alma", 0, "Alma the Elder"], // "his servant, Alma, who is thy father"
+  ["mosiah 28:20", "Alma", 2, "Alma the Elder"], // "Alma, who was the son of Alma"
+  ["mosiah 29:47", "Alma", 0, "Alma the Elder"], // "Alma, who was the founder of their church"
+  ["alma 4:4", "Alma", 2, "Alma the Elder"], // "by the hand of his father Alma"
+  ["alma 5:3", "Alma", 2, "Alma the Elder"], // "I, Alma, having been consecrated by my father, Alma"
+  ["alma 5:11", "Alma", 0, "Alma the Elder"], // "did not my father Alma believe"
+  ["3-ne 5:12", "Alma", 0, "Alma the Elder"], // "the land in which Alma did establish the church" (Mosiah 18)
+  ["hel 5:41", "Alma", 0, "Alma the Younger"], // "Alma, and Amulek, and Zeezrom" (Alma 15:12, 16)
+  ["hel 6:25", "Alma", 0, "Alma the Younger"], // what "Alma commanded his son" (Alma 37:27-29)
+  ["ether 12:13", "Alma", 0, "Alma the Younger"], // "Alma and Amulek", and the prison that fell (Alma 14:27)
+  ["mosiah 24:20", "Alma", 2, "Alma (land)"], // "they called the valley Alma"
+
+  ["mosiah 1:2", "Helaman", 0, "Helaman (son of Benjamin)"], // "their names Mosiah, and Helorum, and Helaman"
+  ["alma 63:1", "Helaman", 0, "Helaman (son of Alma)"], // "delivered unto Helaman by Alma"
+  ["alma 63:11", "Helaman", 1, "Helaman (son of Alma)"], // "the son of Helaman, who was called Helaman"
+  ["alma 63:17", "Helaman", 0, "Helaman (son of Alma)"], // "the account of Alma, and Helaman his son"
+  ["hel 2:2", "Helaman", 2, "Helaman (son of Alma)"], // "Helaman, who was the son of Helaman"
+  ["hel 6:26", "Helaman", 0, "Helaman (son of Alma)"], // the records Alma's son received (6:25)
+  ["hel 4:14", "Helaman", 0, "Helaman (son of Helaman)"], // "Nephi and Lehi, who were the sons of Helaman"
+  ["hel 5:5", "Helaman", 0, "Helaman (son of Helaman)"], // "their father Helaman"
+  ["hel 5:13", "Helaman", 0, "Helaman (son of Helaman)"], // "the words which Helaman taught to his sons"
+  ["hel 7:1", "Helaman", 0, "Helaman (son of Helaman)"], // "Nephi, the son of Helaman"
+  ["hel 16:25", "Helaman", 0, "Helaman (son of Helaman)"], // "the record of Helaman and his sons"
+  ["3-ne 1:2", "Helaman", 0, "Helaman (son of Helaman)"], // "Nephi, the son of Helaman"
+
+  ["hel 7:7", "Nephi", 0, "Nephi (son of Lehi)"], // "when my father Nephi first came out of the land of Jerusalem"
+  ["3-ne 1:2", "Nephi", 1, "Nephi (son of Helaman)"], // "Nephi, the son of Helaman … his son Nephi"
+  ["3-ne 1:10", "Nephi", 2, "Nephi (son of Helaman)"], // "Nephi, the son of Nephi"
+  ["3-ne 2:9", "Nephi", 1, "Nephi (son of Helaman)"], // "Nephi, who was the father of Nephi"
+  ["ether 12:14", "Nephi", 0, "Nephi (son of Helaman)"], // the Lamanites "baptized with fire" (Helaman 5:43-45)
+  ["ether 12:14", "Lehi", 0, "Lehi (son of Helaman)"],
+
+  ["alma 16:5", "Lehi", 0, "Lehi (son of Zoram)"], // "his name was Zoram, and he had two sons, Lehi and Aha"
+  ["alma 49:8", "Lehi", 0, "Lehi (father of Nephi)"], // "never had been known among the children of Lehi"
+  ["alma 50:19", "Lehi", 0, "Lehi (father of Nephi)"], // the Lord's words "which he spake unto Lehi" (50:20)
+  ["alma 56:3", "Lehi", 0, "Lehi (father of Nephi)"], // "Laman, who was the eldest son of our father Lehi"
+  ["hel 6:10", "Lehi", 2, "Lehi (father of Nephi)"], // "the Lord did bring … Lehi into the land south"
+  ["hel 8:22", "Lehi", 0, "Lehi (father of Nephi)"], // "Our father Lehi was driven out of Jerusalem"
+  ["hel 6:10", "Lehi", 1, "Lehi (land)"], // "the land south was called Lehi"
+  ["alma 50:15", "Lehi", 0, "Lehi (land)"], // a city "which they called Lehi"
+  ["alma 50:28", "Lehi", 0, "Lehi (land)"], // "the people of Lehi", of "the land of Lehi" (50:25)
+  ["alma 50:36", "Lehi", 0, "Lehi (land)"],
+  ["alma 51:1", "Lehi", 0, "Lehi (land)"],
+
+  ["mosiah 2:32", "Mosiah", 0, "Mosiah (father of Benjamin)"], // Benjamin: "spoken of by my father Mosiah"
+  ["hel 4:22", "Mosiah", 0, "King Mosiah (son of Benjamin)"], // "the laws of Mosiah" (Mosiah 29:11; Alma 1:1)
+  ["3-ne 2:5", "Mosiah", 0, "King Mosiah (son of Benjamin)"], // "an hundred years" since the last king
+  ["ether 4:1", "Mosiah", 0, "King Mosiah (son of Benjamin)"], // the Jaredite record he kept (Mosiah 28:11-19)
+  ["w-of-m 1:1", "Moroni", 0, "Moroni (son of Mormon)"], // Mormon: "my son Moroni"
+  ["3-ne 9:4", "Moroni", 0, "Moroni (land)"], // "that great city Moroni"
+  ["hel 3:12", "Ammon", 0, "Ammon (son of Mosiah)"], // "the people of Ammon, who were Lamanites by birth" (Alma 27:26)
+  ["ether 12:15", "Ammon", 0, "Ammon (son of Mosiah)"], // "Ammon and his brethren … among the Lamanites"
+  ["hel 5:21", "Ammon", 0, "Ammon (explorer)"], // "cast by the servants of Limhi" (Mosiah 7:6-7)
 ];
 
 const PLACE_BEFORE = /\b(?:land|lands|city|cities|borders|wilderness|valley|waters|river|hill|mount|mountain|sea|plains?|plain|country|coasts?|region|wall|gate|tower|tribe|daughters?|inhabitants|kings?|province|cave|fortress|place|regions|quarters) of $/i;
@@ -57,6 +121,9 @@ const PEOPLE_ENDING = /(?:ites|ians|ines|ims)$/;
 
 /** Whether a mention at `before` (text just before the name) uses the name as a place. */
 const isPlaceContext = (before) => PLACE_BEFORE.test(before.slice(-40));
+
+/** Every capitalized word of a verse, hyphens and all ("Anti-Nephi-Lehi" is not a Nephi). The reader counts names the same way. */
+const NAMES = /\b([A-Z][a-z]+(?:-[A-Za-z][a-z]+)*)\b/g;
 
 export function names({ books, verses }) {
   const volOf = (bi) => books[bi].v;
@@ -66,7 +133,7 @@ export function names({ books, verses }) {
   for (const v of verses) for (const w of v.text.matchAll(/\b[a-z][a-z]+\b/g)) low.set(w[0], (low.get(w[0]) ?? 0) + 1);
   const mentions = []; // { name, verse, index, place: bool }
   for (const v of verses) {
-    for (const m of v.text.matchAll(/\b([A-Z][a-z]+(?:-[A-Za-z][a-z]+)*)\b/g)) {
+    for (const m of v.text.matchAll(NAMES)) {
       const name = m[1];
       if (NOT_NAMES.has(name)) continue;
       const before = v.text.slice(0, m.index);
@@ -114,6 +181,16 @@ export function names({ books, verses }) {
   };
   const splits = SPLITS.map(([name, label, from, to]) => ({ name, label, from: at(from).first, to: at(to).last }));
 
+  const settled = new Map(); // "verse id|name" -> [{ nth, label, row }]
+  for (const row of SETTLED) {
+    const [ref, name, nth, label] = row;
+    const [chapter, verse] = ref.split(":");
+    const key = `${at(chapter).first + Number(verse) - 1}|${name}`;
+    if (!settled.has(key)) settled.set(key, []);
+    settled.get(key).push({ nth, label, row });
+  }
+  const applied = new Set(); // the rows of SETTLED that found their name
+
   const nodes = new Map(); // key -> { key, label, kind, vol, verses: [] }
   const node = (key, label, kind, vol) => {
     let n = nodes.get(key);
@@ -132,6 +209,15 @@ export function names({ books, verses }) {
     }
     const kind = kindOf.get(name);
     if (!kind) return null;
+    const rows = settled.get(`${verseId}|${name}`);
+    if (rows) {
+      const nth = [...v.text.slice(0, index + name.length).matchAll(NAMES)].filter((m) => m[1] === name).length;
+      const s = rows.find((r) => !r.nth || r.nth === nth);
+      if (s) {
+        applied.add(s.row);
+        return s.label.endsWith(" (land)") ? node(`${name}@${vol}:place`, s.label, "place", vol) : node(`${s.label}@${vol}`, s.label, "person", vol);
+      }
+    }
     if (surnames && kind === "person" && full.onItsOwn(name, verseId)) return node(`${name}@${vol}`, name, kind, vol);
     // A person's name used as a place ("land of Nephi") is its own place node.
     if (placeCtx && kind === "person") return node(`${name}@${vol}:place`, `${name} (land)`, "place", vol);
@@ -154,14 +240,21 @@ export function names({ books, verses }) {
   };
   const byVerse = new Map();
   const joined = new Set(); // names some of whose verses went to a full name: "Edward@dc"
+  const inTurn = new Map(); // "verse id|name" -> who each one in the verse is, in order
   for (const m of mentions) {
     const n = resolve(m.name, m.verse, m.place, m.index);
+    const turn = `${m.verse}|${m.name}`;
+    if (!inTurn.has(turn)) inTurn.set(turn, []);
+    inTurn.get(turn).push(n?.key);
     if (!n) continue;
     if (n.key.endsWith("@full")) joined.add(`${m.name}@${volOf(verses[m.verse].book)}`);
     if (n.verses[n.verses.length - 1] !== m.verse) n.verses.push(m.verse);
     if (!byVerse.has(m.verse)) byVerse.set(m.verse, new Set());
     byVerse.get(m.verse).add(n.key);
   }
+
+  const missed = SETTLED.filter((row) => !applied.has(row));
+  if (missed.length) throw new Error(`SETTLED rows that match no name in their verse: ${missed.map((r) => r.slice(0, 3).join(" ")).join("; ")}`);
 
   // --- 3. Family links ---
   const family = []; // [child key, parent key, verse id]
@@ -185,12 +278,19 @@ export function names({ books, verses }) {
   }
 
   // --- 4. Output: nodes with their verses (the browser draws networks for any scope from these) ---
-  // One verse is enough for a full name, and for what's left of a name once its full names are joined ("my servant Edward").
-  const kept = [...nodes.values()].filter((n) => n.verses.length >= 2 || n.key.endsWith("@full") || joined.has(n.key) || family.some(([c, p]) => c === n.key || p === n.key));
+  // One verse is enough for a full name, for what's left of a name once its full names are joined ("my servant Edward"),
+  // and for a Book of Mormon namesake ("Lehi (son of Zoram)").
+  const few = new Set([...SPLITS.flatMap(([name, label]) => [name, label]), ...SETTLED.map((r) => r[3])].map((label) => `${label}@bofm`));
+  const kept = [...nodes.values()].filter((n) => n.verses.length >= 2 || n.key.endsWith("@full") || joined.has(n.key) || few.has(n.key) || family.some(([c, p]) => c === n.key || p === n.key));
   kept.sort((a, b) => b.verses.length - a.verses.length);
   const index = new Map(kept.map((n, i) => [n.key, i]));
   return {
     nodes: kept.map((n) => [n.label, n.kind, n.vol, n.verses]),
     family: family.filter(([c, p]) => index.has(c) && index.has(p)).map(([c, p, v]) => [index.get(c), index.get(p), v]),
+    // Verses where one name means more than one entry ("Alma, who was the son of Alma"), so a tap finds the right one.
+    // Full names are told apart by the words beside them instead (nameAtVerse).
+    inTurn: [...inTurn]
+      .filter(([, keys]) => new Set(keys.filter((k) => index.has(k))).size > 1 && !keys.some((k) => k?.endsWith("@full")))
+      .map(([turn, keys]) => [Number(turn.split("|")[0]), turn.split("|")[1], keys.map((k) => index.get(k) ?? null)]),
   };
 }

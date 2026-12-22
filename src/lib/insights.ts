@@ -24,7 +24,10 @@ export type NameKind = "person" | "place" | "people";
 export type NameNode = [string, NameKind, string, number[]];
 /** [child node index, parent node index, verse id] */
 export type FamilyLink = [number, number, number];
-export type NamesData = { nodes: NameNode[]; family: FamilyLink[] };
+/** [verse id, name, the node each one in the verse means (null when it has no entry)]: "Alma, who was the son of Alma" */
+export type NamesInTurn = [number, string, (number | null)[]];
+/** `inTurn` lists only the verses where one name means more than one entry (missing from copies saved offline before it was added). */
+export type NamesData = { nodes: NameNode[]; family: FamilyLink[]; inTurn?: NamesInTurn[] };
 
 const cache = new Map<string, Promise<unknown>>();
 function getJson<T>(path: string): Promise<T> {

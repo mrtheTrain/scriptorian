@@ -128,6 +128,29 @@ describe("names", () => {
     for (const n of nm.nodes) expect([...n[3]].sort((a, b) => a - b), n[0]).toEqual(n[3]);
   });
 
+  describe("for a father and son who share one", () => {
+    const at = (label: string) => nm.nodes.filter((n) => n[0] === label && n[2] === "bofm").flatMap((n) => n[3].map(ref));
+
+    it("knows the father in the chapters about his son", () => {
+      expect(at("Alma the Elder")).toEqual(expect.arrayContaining(["mosiah 27:14", "mosiah 28:20", "mosiah 29:47", "alma 4:4", "alma 5:3", "alma 5:11", "3-ne 5:12"]));
+      expect(at("Alma the Younger")).toEqual(expect.arrayContaining(["mosiah 28:20", "alma 5:3", "hel 5:41", "ether 12:13"]));
+      for (const r of ["mosiah 27:14", "alma 5:11"]) expect(at("Alma the Younger"), r).not.toContain(r);
+      expect(at("Helaman (son of Alma)")).toContain("hel 2:2");
+      expect(at("Lehi (father of Nephi)")).toContain("hel 8:22"); // "Our father Lehi was driven out of Jerusalem"
+      expect(at("Lehi (commander)")).toContain("alma 62:32");
+      expect(at("Nephi (disciple)")).toContain("3-ne 1:23");
+    });
+
+    it("leaves a verse alone when the text doesn't say which", () => {
+      expect(at("Alma")).toEqual(["hel 4:21"]); // "the prophecies of Alma"
+    });
+
+    it("links the son to his father where the verse says so", () => {
+      const links = nm.family.map(([c, p, v]) => `${nm.nodes[c][0]} < ${nm.nodes[p][0]} ${ref(v)}`);
+      expect(links).toEqual(expect.arrayContaining(["Alma the Younger < Alma the Elder mosiah 28:20", "Helaman (son of Helaman) < Helaman (son of Alma) hel 2:2", "Nephi (disciple) < Nephi (son of Helaman) 3-ne 1:10"]));
+    });
+  });
+
   describe("with last names (Doctrine and Covenants, Pearl of Great Price)", () => {
     /** The verses of a name in these two volumes, as "dc 23:5". */
     const at = (label: string, volume?: string) =>

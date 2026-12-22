@@ -86,6 +86,9 @@ export function fullNamesWith(data: NamesData, word: string): number[] {
     .sort((a, b) => data.nodes[b][3].length - data.nodes[a][3].length);
 }
 
+/** Capitalized words, as `scripts/insights/names.mjs` counts them. */
+const NAMES = /\b([A-Z][a-z]+(?:-[A-Za-z][a-z]+)*)\b/g;
+
 /** The verse on either side of a word. */
 export type Around = { before: string; after: string };
 
@@ -109,11 +112,15 @@ function partOf(label: string, w: string, { before, after }: Around): string | u
  * one, so namesakes resolve to the right person ("Nephi" in 1 Nephi 3 is the son of Lehi,
  * in 3 Nephi 11 the disciple). A possessive is read as the name ("Lehi's"). Either part of a full name finds
  * it ("Smith" in "Joseph Smith"); `around` says which one where a verse has several, as the lists of
- * Doctrine and Covenants 102 do. Null when it can't be told.
+ * Doctrine and Covenants 102 do, and which of a father and son who share a name ("Alma, who was the son of
+ * Alma"). Null when it can't be told.
  */
 export function nameAtVerse(data: NamesData, word: string, verseId: number, around?: Around): number | null {
   const w = word.replace(/['’]s$/, "");
   if (!/^[A-Z]/.test(w)) return null;
+  const turn = around && data.inTurn?.find(([id, name]) => id === verseId && name === w);
+  const mine = turn?.[2][[...around!.before.matchAll(NAMES)].filter((m) => m[1] === w).length];
+  if (typeof mine === "number") return mine;
   const lower = w.toLowerCase();
   let whole: number | null = null;
   const parts: number[] = []; // full names with this word
