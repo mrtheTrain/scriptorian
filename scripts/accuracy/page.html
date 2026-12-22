@@ -19,6 +19,7 @@
   button.main { background: #8a4b08; border-color: #8a4b08; color: #fff }
   button[aria-pressed=true] { background: #f3e3c3; font-weight: 600 }
   #fields { display: grid; grid-template-columns: 1fr 6rem; column-gap: .5rem } #fields .wide { grid-column: 1 / -1 }
+  .beside { border-left: 3px solid #d9cfbc; padding-left: .6rem; overflow-wrap: anywhere }
   :focus-visible { outline: 3px solid #d08a1d; outline-offset: 1px }
   .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem } .quiet { color: #6b5a44; font-size: .9rem }
   #status { min-height: 1.5rem } .bad { color: #a11a0b; font-weight: 600 }
@@ -34,6 +35,7 @@
   <label for="note">Note (optional)</label><input id="note">
   <div class="row"><button id="reset">Put our text back</button></div>
   <div class="row"><button id="save" class="main">Save and next (Ctrl+Enter)</button><button id="back">Back</button><button id="skip">Skip</button></div>
+  <form id="jump" class="row"><label for="number" style="margin:.45rem 0 0">Go to number</label><input id="number" type="number" min="1" style="width:6rem"><button>Go</button></form>
   <p id="status" role="status"></p>
   <div class="row"><button id="prevPage">‹ Page</button><button id="nextPage">Page ›</button><button id="out">−</button><button id="in">+</button><button id="home">Back to the mark</button></div>
   <p id="where" class="quiet"></p>
@@ -64,7 +66,10 @@ function show() {
       "Ignore stress marks, words divided at a line's end, and italics.";
     field("h", "Headword as printed", m?.h ?? it.h);
     field("pos", "Part", m?.pos ?? it.pos);
+    const beside = (label, text) => text && $("fields").append(el("p", { className: "wide quiet beside", textContent: `${label}: ${text.length > 160 ? text.slice(0, 160) + "…" : text}` }));
+    beside("We have this above, separately", it.near?.before);
     field("text", "Text as printed", m?.text ?? it.text, true);
+    beside("We have this below, separately", it.near?.after);
     $("fields").append(el("label", { className: "tick wide" }, el("input", { type: "checkbox", id: "split", checked: m?.split ?? false }), " Starts or ends in the wrong place, or belongs to another entry"));
   } else {
     $("title").textContent = "Which entry comes next?";
@@ -127,7 +132,8 @@ async function save() {
 function fail(text) { $("status").textContent = text; $("status").className = "bad"; }
 const go = (d) => { i = Math.max(0, Math.min(data.sample[mode].length - 1, i + d)); show(); };
 function open(m) { mode = m; const k = data.sample[m].findIndex((x) => !data.marks[x.id]); i = k < 0 ? 0 : k; show(); }
-$("save").onclick = save; $("reset").onclick = () => { $("text").value = item().text; $("text").focus(); };
+$("save").onclick = save; $("jump").onsubmit = (e) => { e.preventDefault(); const n = Number($("number").value); if (n) { i = 0; go(n - 1); $("number").value = ""; } };
+$("reset").onclick = () => { $("text").value = item().text; $("text").focus(); };
 $("back").onclick = () => go(-1); $("skip").onclick = () => go(1);
 $("modeT").onclick = () => open("texts"); $("modeS").onclick = () => open("spots");
 $("prevPage").onclick = () => { page--; turn(); }; $("nextPage").onclick = () => { page++; turn(); };

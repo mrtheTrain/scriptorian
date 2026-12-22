@@ -43,7 +43,7 @@ for (const [key, entries] of readDictionary(ref)) {
 }
 
 /** The paragraph's place on the scan, found with up to 40 words on either side of it. */
-function findOnScan(i) {
+function findOnScan(i, alone = false) {
   const words = (j) => {
     const p = paragraphs[j];
     return p ? [...(p.para === 0 ? tokens(p.h) : []), ...tokens(p.text)] : [];
@@ -57,12 +57,22 @@ function findOnScan(i) {
   // Volume 2 starts at J.
   const scan = scans[paragraphs[i].key[0] < "j" ? 0 : 1];
   let hit = locate(scan.index, context, before.length, before.length + own.length);
-  // A misread headword puts the paragraph among the wrong neighbors: then its own words know better.
-  if (!hit || hit.own < 0.5) {
+  // A misread headword puts the paragraph among the wrong neighbors: then its own words know better,
+  // unless they are too few to be sure of ("Dryden." is on every page).
+  if ((!hit || hit.own < 0.5) && own.length >= 6) {
     const alone = locate(scan.index, own, 0, own.length);
     if (alone && alone.own > (hit?.own ?? 0) + 0.2) hit = alone;
   }
-  if (!hit) return null;
+  if (!hit) {
+    // Nothing to go on: show the nearest paragraph that was found, which is at least the right page.
+    for (let k = 1; !alone && k <= 15; k++) {
+      for (const j of [i - k, i + k]) {
+        const beside = paragraphs[j] && findOnScan(j, true);
+        if (beside?.sure) return { ...beside, sure: false };
+      }
+    }
+    return null;
+  }
   const at = hit.positions.map((p) => scan.places[p]).filter(Boolean);
   if (!at.length) return null;
   // Where most of the words are; a paragraph may run on into the next column or page.
@@ -79,12 +89,19 @@ function findOnScan(i) {
   };
 }
 
+/** The same entry's paragraphs on either side, so the checker sees that they aren't missing. */
+function besides(i) {
+  const at = (j) => (paragraphs[j]?.key === paragraphs[i].key && paragraphs[j].entry === paragraphs[i].entry ? paragraphs[j].text : "");
+  return { before: at(i - 1), after: at(i + 1) };
+}
+
 if (old) {
   const where = new Map(paragraphs.map((p, i) => [`${p.key}/${p.entry}/${p.para}`, i]));
   for (const t of old.texts) {
     const i = where.get(`${t.key}/${t.entry}/${t.para}`);
     if (paragraphs[i]?.text !== t.text) throw new Error(`${t.id} (${t.key}) is not in ${ref}`);
     t.scan = findOnScan(i);
+    t.near = besides(i);
   }
   writeFileSync(OUT, JSON.stringify(old, null, 1) + "\n");
   console.log(`Placed again: ${old.texts.length}. Only a guess: ${old.texts.filter((t) => !t.scan?.sure).map((t) => t.key).join(", ") || "none"}`);
@@ -92,7 +109,7 @@ if (old) {
 }
 
 const random = rng(Number(o.seed));
-const texts = pick(paragraphs.length, Number(o.paragraphs), random).map((i, k) => ({ id: `t${k + 1}`, ...paragraphs[i], scan: findOnScan(i) }));
+const texts = pick(paragraphs.length, Number(o.paragraphs), random).map((i, k) => ({ id: `t${k + 1}`, ...paragraphs[i], scan: findOnScan(i), near: besides(i) }));
 
 // Random spots: the checker names the first entry that starts at or below each one.
 const pageCount = scans.reduce((a, s) => a + s.last - s.first + 1, 0);
