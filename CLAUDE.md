@@ -239,7 +239,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `Filters` folds a page's options, `Exportable` puts downloads in one Share menu and has Full screen.
 - Installable and offline: `public/manifest.webmanifest`, icons in `public/icons/` (drawn from the
   favicon), `public/sw.js` registered in production only. Bump `VERSION` in `sw.js` when its caching
-  rules change; data folders it caches are listed in `DATA_PATHS`.
+  rules change; data folders it caches are listed in `DATA_PATHS`. Data is network first (the saved copy offline, or
+  after `WAIT`) and `firebase.json` lets browsers keep only `/assets/`, so a corrected data file shows at once: don't add a max-age to one.
 
 ## Look and feel
 - **Warm, inviting, compassionate, friendly**: opening the app should feel like opening the
