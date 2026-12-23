@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { loadBook } from "../lib/scriptures";
-import { formatRef, refPath, type VerseIndex } from "../lib/stats";
+import { formatRef, refPath, type VerseIndex, type VerseRef } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -42,19 +42,21 @@ async function verseTexts(index: VerseIndex, ids: number[]) {
   return refs.map((r, i) => ({ id: ids[i], ref: r, text: books.get(`${r.volume}/${r.book}`)!.chapters[r.chapter - 1].verses[r.verse - 1] }));
 }
 
-/** A list of verses with references, text and highlighted words. `extra` adds a note per verse, `below` anything under its text. */
+/** A list of verses with references, text and highlighted words. `extra` adds a note per verse, `below` anything under its text, `action` a button beside it. */
 export default function VerseList({
   index,
   ids,
   highlight,
   extra,
   below,
+  action,
 }: {
   index: VerseIndex;
   ids: number[];
   highlight: (id: number, text: string) => string[];
   extra?: (id: number) => string | undefined;
   below?: (id: number) => React.ReactNode;
+  action?: (ref: VerseRef) => React.ReactNode;
 }) {
   const { data, error, loading } = useAsync(() => verseTexts(index, ids), [index, ids.join(",")]);
   if (loading) return <p className="py-4 text-stone-500">Loading verses…</p>;
@@ -67,7 +69,10 @@ export default function VerseList({
             <Link to={refPath(ref)} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
               {formatRef(ref)}
             </Link>
-            {extra?.(id) && <span className="shrink-0 text-xs text-stone-500">{extra(id)}</span>}
+            <span className="flex shrink-0 items-center gap-2">
+              {extra?.(id) && <span className="text-xs text-stone-500">{extra(id)}</span>}
+              {action?.(ref)}
+            </span>
           </div>
           <p className="font-scripture leading-relaxed">
             <Highlighted text={text} words={highlight(id, text)} />

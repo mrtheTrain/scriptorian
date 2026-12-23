@@ -159,7 +159,9 @@ For local development against emulators: `npm run emulators` and set
 - [x] Hebrew and Greek behind every Bible verse, and the root of a tapped word (STEPBible tagged texts and lexicons, CC BY)
 
 ### 4. Notes & study journal (Firestore, per user)
-- [ ] Highlights (colors) and notes on verses or passages, with tags
+- [x] Highlights (colors) and notes on verses or passages, with tags
+- [x] Saved connections: verses, words, Hebrew and Greek roots and names set side by side, with why they belong together
+- [x] Your notebook: everything you've written, connected and highlighted, searchable; works offline and syncs later
 - [x] Study map: chapters read and words looked up (private, can be paused or cleared)
 - [x] Study plans: a volume or book over N days, with progress and a streak (no push reminders)
 - [ ] Study journal

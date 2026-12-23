@@ -7,6 +7,8 @@ import { lookupEaston } from "../lib/easton";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
 import EastonArticle from "../components/EastonArticle";
+import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
+import { nameItem } from "../lib/notebook";
 import NameSwatch from "../components/NameSwatch";
 import { Breadcrumbs, Loading, PageTitle, Problem } from "../ui";
 import { Connections, VOLUME_NAMES } from "./insights/InsightsHub";
@@ -104,12 +106,16 @@ function NameEntry({ names, index, i }: { names: NamesData; index: VerseIndex; i
         <NameSwatch kind={kind} /> {label}
         {sharedLabel && volume !== "all" && <span className="text-lg font-normal text-stone-500">· {VOLUME_NAMES[volume]}</span>}
       </h1>
-      <p className="mt-1 mb-6 text-sm text-stone-500">
+      <p className="mt-1 text-sm text-stone-500">
         {KIND_LABEL[kind]} · {verses.length.toLocaleString()} {verses.length === 1 ? "verse" : "verses"} · {volumes.map((v) => VOLUME_NAMES[v]).join(", ")}
         {volume !== "all" && others.length > 0 && " · one of several by this name"}
       </p>
+      <div className="mt-2 mb-6 empty:hidden">
+        <ConnectButton item={nameItem(nodePath(names, i))} name={label} />
+      </div>
 
       <div className="space-y-6">
+        <YourConnections item={nameItem(nodePath(names, i))} />
         <section>
           <h2 className="mb-2 font-display text-lg font-semibold">First mentioned</h2>
           <VerseList index={index} ids={[first]} highlight={highlight} />

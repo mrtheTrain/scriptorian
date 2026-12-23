@@ -6,7 +6,7 @@
  * firestore.rules allows exactly these fields. Clearing deletes the reading and lookup docs.
  */
 import { useEffect, useState } from "react";
-import { arrayUnion, collection, doc, getDocs, onSnapshot, runTransaction, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
+import { arrayUnion, collection, doc, getDocs, increment, onSnapshot, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
 import { db } from "./firebase";
 
 export type StudySettings = { track: boolean };
@@ -43,14 +43,10 @@ export async function recordChapter(uid: string, volume: string, book: string, c
 
 /** Counts a word looked up in the dictionary. */
 export async function recordLookup(uid: string, word: string) {
-  const store = db;
   const w = word.toLowerCase();
-  if (!store || !/^[a-z][a-z'-]{0,30}$/.test(w)) return;
-  const ref = doc(store, "users", uid, "lookups", w);
-  await runTransaction(store, async (tx) => {
-    const count = ((await tx.get(ref)).data()?.count as number | undefined) ?? 0;
-    tx.set(ref, { count: count + 1, updatedAt: serverTimestamp() });
-  }).catch(() => undefined);
+  if (!db || !/^[a-z][a-z'-]{0,30}$/.test(w)) return;
+  // The server adds the one, so a word looked up offline still counts.
+  await setDoc(doc(db, "users", uid, "lookups", w), { count: increment(1), updatedAt: serverTimestamp() }, { merge: true }).catch(() => undefined);
 }
 
 export type StudyMap = { reading: Map<string, Set<number>>; lookups: [string, number][] };

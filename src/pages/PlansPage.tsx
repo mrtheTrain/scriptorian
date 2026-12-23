@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { Check, Flame, Trash2 } from "lucide-react";
 import { useAuth } from "../lib/auth";
+import { soon } from "../lib/firebase";
 import { loadLibrary, type Library } from "../lib/scriptures";
 import { useAsync } from "../lib/useAsync";
 import { DAY_CHOICES, dayChapters, deletePlan, markDay, planId, planStatus, savePlan, scopeChapters, scopeTitle, stepLabel, streak, today, usePlans, type Plan } from "../lib/plans";
@@ -60,7 +61,7 @@ function PlanCard({ plan, lib, uid }: { plan: Plan; lib: Library; uid: string })
             <Link to={`/${reading[0].volume}/${reading[0].book}/${reading[0].chapter}`} className="rounded-xl border border-amber-600 px-3 py-1.5 text-sm font-semibold text-amber-800 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-stone-800">
               Read
             </Link>
-            <button disabled={busy} onClick={() => act(() => markDay(uid, plan, s.next!, true))} className={`${button} flex items-center gap-1.5`}>
+            <button disabled={busy} onClick={() => act(() => soon(markDay(uid, plan, s.next!, true)))} className={`${button} flex items-center gap-1.5`}>
               <Check aria-hidden className="size-4" /> Mark read
             </button>
           </div>
@@ -70,7 +71,7 @@ function PlanCard({ plan, lib, uid }: { plan: Plan; lib: Library; uid: string })
         {s.finished > 0 ? (
           <button
             disabled={busy}
-            onClick={() => act(() => markDay(uid, plan, Math.max(...plan.done), false))}
+            onClick={() => act(() => soon(markDay(uid, plan, Math.max(...plan.done), false)))}
             className="text-stone-500 hover:underline"
           >
             Undo last day
@@ -81,7 +82,7 @@ function PlanCard({ plan, lib, uid }: { plan: Plan; lib: Library; uid: string })
         {confirm ? (
           <span className="flex items-center gap-2">
             <span className="text-stone-600 dark:text-stone-400">Remove this plan?</span>
-            <button onClick={() => act(() => deletePlan(uid, plan.id))} className="font-semibold text-red-700 hover:underline dark:text-red-400">
+            <button onClick={() => act(() => soon(deletePlan(uid, plan.id)))} className="font-semibold text-red-700 hover:underline dark:text-red-400">
               Remove
             </button>
             <button onClick={() => setConfirm(false)} className="text-stone-500 hover:underline">
@@ -150,7 +151,7 @@ function NewPlan({ lib, uid, taken }: { lib: Library; uid: string; taken: Set<st
           disabled={busy || exists}
           onClick={async () => {
             setBusy(true);
-            await savePlan(uid, { id: planId(scope), scope, days: n, start: today(), done: [], log: [] }).finally(() => setBusy(false));
+            await soon(savePlan(uid, { id: planId(scope), scope, days: n, start: today(), done: [], log: [] })).finally(() => setBusy(false));
           }}
           className={button}
         >

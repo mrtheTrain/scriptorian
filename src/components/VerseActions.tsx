@@ -1,14 +1,33 @@
 import { useEffect } from "react";
-import { Copy, ImageDown, Link2, MessageCircleQuestion, Share2, X } from "lucide-react";
+import { Check, Copy, ImageDown, Link2, MessageCircleQuestion, NotebookPen, Share2, Waypoints, X } from "lucide-react";
 import type { VerseShare } from "../lib/export";
+import { COLORS, type Color } from "../lib/notebook";
 import { useChromeHidden } from "../lib/chrome";
 import { useVerseShare } from "./ShareVerse";
 
 /**
- * What you can do with a selected verse, in one bar at the bottom of the screen: related verses,
- * ask about it, share it, copy it.
+ * What you can do with a selected verse, in one bar at the bottom of the screen: highlight it, write a
+ * note, connect it, see related verses, ask about it, share it, copy it.
  */
-export default function VerseActions({ verse, onRelated, onAsk, onClose }: { verse: VerseShare; onRelated: () => void; onAsk?: () => void; onClose: () => void }) {
+export default function VerseActions({
+  verse,
+  highlight,
+  onNote,
+  onConnect,
+  onRelated,
+  onAsk,
+  onClose,
+}: {
+  verse: VerseShare;
+  /** The verse's highlight and how to change it (signed in). */
+  highlight?: { color?: Color; set: (color: Color | null) => void };
+  /** Absent where there is no sign-in at all. */
+  onNote?: () => void;
+  onConnect?: () => void;
+  onRelated: () => void;
+  onAsk?: () => void;
+  onClose: () => void;
+}) {
   const hidden = useChromeHidden();
   const { canShare, busy, said, prepare, share, save, copy } = useVerseShare(verse);
 
@@ -25,12 +44,13 @@ export default function VerseActions({ verse, onRelated, onAsk, onClose }: { ver
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const action = "flex min-w-14 flex-1 flex-col items-center gap-0.5 rounded-xl px-1.5 py-1.5 text-[0.7rem] font-semibold text-stone-700 hover:bg-amber-50 disabled:opacity-50 dark:text-stone-200 dark:hover:bg-stone-800";
+  const action = "flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold text-stone-700 hover:bg-amber-50 disabled:opacity-50 dark:text-stone-200 dark:hover:bg-stone-800";
   const icon = "size-5 text-amber-700 dark:text-amber-400";
 
   return (
     <div
       role="toolbar"
+      data-bar
       aria-label={`Verse ${verse.reference}`}
       inert={hidden}
       // While the reader scrolls down through the text the bar slides out of the way (it covered
@@ -50,7 +70,38 @@ export default function VerseActions({ verse, onRelated, onAsk, onClose }: { ver
           <X aria-hidden className="size-4" />
         </button>
       </div>
-      <div className="flex gap-1">
+      {highlight && (
+        <div role="group" aria-label="Highlight" className="flex justify-between px-1.5 pb-1">
+          {COLORS.map((c) => (
+            <button
+              key={c}
+              aria-pressed={highlight.color === c}
+              aria-label={highlight.color === c ? `Remove the ${c} highlight` : `Highlight ${c}`}
+              title={highlight.color === c ? "Remove highlight" : `Highlight ${c}`}
+              onClick={() => highlight.set(highlight.color === c ? null : c)}
+              className="grid h-10 flex-1 place-items-center"
+            >
+              <span
+                className={`grid size-7 place-items-center rounded-full border-2 ${highlight.color === c ? "border-stone-700 dark:border-stone-100" : "border-stone-900/15 dark:border-stone-100/25"}`}
+                style={{ background: `var(--mark-${c})` }}
+              >
+                {highlight.color === c && <Check aria-hidden className="size-4" />}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex gap-0.5">
+        {onNote && (
+          <button onClick={onNote} className={action}>
+            <NotebookPen aria-hidden className={icon} /> Note
+          </button>
+        )}
+        {onConnect && (
+          <button onClick={onConnect} className={action}>
+            <Waypoints aria-hidden className={icon} /> Connect
+          </button>
+        )}
         <button onClick={onRelated} className={action}>
           <Link2 aria-hidden className={icon} /> Related
         </button>

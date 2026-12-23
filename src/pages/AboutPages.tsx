@@ -4,7 +4,7 @@ import { ISSUES_URL, SCRIPTURE_SOURCE_URL } from "../components/Footer";
 import { DAILY_LIMIT } from "../lib/askAccount";
 import { PageTitle } from "../ui";
 
-const UPDATED = "December 10, 2026";
+const UPDATED = "December 23, 2026";
 const REPO_URL = "https://github.com/mrtheTrain/scriptorian";
 
 function Page({ title, intro, children }: { title: string; intro: ReactNode; children: ReactNode }) {
@@ -88,7 +88,7 @@ export function PrivacyPage() {
         <ul>
           <li>Nothing about you is sent anywhere. There are no ads, analytics or third-party trackers.</li>
           <li>
-            Your reading settings, the chapter you were last reading, your word cloud design and which tips you've seen are kept in this browser only. Clearing
+            Your reading settings, the chapter you were last reading, your word cloud design, a connection you've begun to gather and which tips you've seen are kept in this browser only. Clearing
             your browser's site data removes them.
           </li>
           <li>The site is hosted on Google's Firebase Hosting, which, like any web host, handles your IP address to deliver the pages.</li>
@@ -99,6 +99,11 @@ export function PrivacyPage() {
         <p>Sign-in uses your Google account through Firebase Authentication. What's kept in your account, readable only by you:</p>
         <ul>
           <li>
+            Your notes, highlights and connections. Change or delete them in <Link to="/notebook">Your notebook</Link>. They are never sent to the study
+            companion.
+          </li>
+          <li>Your study plans and which days you've finished.</li>
+          <li>
             The chapters you open and the words you look up, for your study map. Pause or clear it in <Link to="/settings">Settings</Link>.
           </li>
           <li>Your study companion settings and how many questions you've asked today (the daily limit is {DAILY_LIMIT}).</li>
@@ -106,6 +111,10 @@ export function PrivacyPage() {
             Your questions and their answers, unless you turn that off in Settings. Delete any or all of them in <Link to="/my-questions">Your questions</Link>.
           </li>
         </ul>
+        <p className="mt-3">
+          While you're signed in, this browser keeps its own copy of these so they open without a connection. Signing out removes it, so sign out when you
+          finish on a shared computer.
+        </p>
       </section>
       <section>
         <h2>The study companion</h2>
@@ -118,8 +127,8 @@ export function PrivacyPage() {
       <section>
         <h2>Removing everything</h2>
         <p>
-          In <Link to="/settings">Settings</Link>, "Delete my account" removes your study map, your saved questions and answers, your settings and your
-          sign-in account, all at once. You can also clear your study map or delete questions on their own. Questions already sent to the study companion
+          In <Link to="/settings">Settings</Link>, "Delete my account" removes your notes, highlights and connections, your study plans and study map,
+          your saved questions and answers, your settings and your sign-in account, all at once. You can also delete any of them on their own. Questions already sent to the study companion
           can't be called back from Google.
         </p>
       </section>

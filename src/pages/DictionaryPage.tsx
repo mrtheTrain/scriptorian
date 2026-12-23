@@ -4,6 +4,8 @@ import { lookup, normalizeWord, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
 import DictionaryEntry from "../components/DictionaryEntry";
 import WordUses from "../components/WordUses";
+import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
+import { wordItem } from "../lib/notebook";
 import { Loading, PageTitle, Problem } from "../ui";
 
 export default function DictionaryPage() {
@@ -41,6 +43,12 @@ export default function DictionaryPage() {
       {loading && word && <Loading />}
       {error && <Problem>The dictionary couldn't be loaded.</Problem>}
       {data && <WordUses word={data.word} />}
+      {data && data.entries.length > 0 && (
+        <div className="mb-6 space-y-6">
+          <ConnectButton item={wordItem(data.word)} name={`“${data.word}”`} />
+          <YourConnections item={wordItem(data.word)} />
+        </div>
+      )}
       {data && data.entries.length === 0 && (
         <p className="text-stone-600 dark:text-stone-400">
           No entry for “{data.word}”. If it's a name, try{" "}

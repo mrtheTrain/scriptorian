@@ -1,6 +1,8 @@
 import { useParams } from "react-router";
 import { LexEntryView } from "../components/OriginalWords";
 import VerseList from "../components/VerseList";
+import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
+import { rootItem } from "../lib/notebook";
 import { isHebrew, loadUses, parseStrong, STEPBIBLE, strongLabel } from "../lib/originals";
 import { loadVerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
@@ -33,6 +35,10 @@ export default function RootPage() {
       <p className="text-sm text-stone-500">{isHebrew(strong) ? "Hebrew" : "Greek"} word · {strongLabel(strong)}</p>
       <div className="mt-2 rounded-xl border border-stone-200 p-4 dark:border-stone-700">
         <LexEntryView strong={strong} link={false} />
+      </div>
+      <div className="mt-3 space-y-6">
+        <ConnectButton item={rootItem(strong)} name={strongLabel(strong)} />
+        <YourConnections item={rootItem(strong)} />
       </div>
       <h2 className="mt-6 font-display text-xl font-semibold">
         In {data.ids.length.toLocaleString()} {data.ids.length === 1 ? "verse" : "verses"}

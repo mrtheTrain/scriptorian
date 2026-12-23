@@ -6,6 +6,8 @@ import { KIND_LABEL, namePath } from "../lib/names";
 import { formatRange, loadVerseIndex, refPath, type VerseIndex } from "../lib/stats";
 import { SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
+import { useAuth } from "../lib/auth";
+import { itemLabel, parseItem, parseRef, useNotebook, type Notebook } from "../lib/notebook";
 import NameSwatch from "./NameSwatch";
 import Sheet from "./Sheet";
 
@@ -59,6 +61,23 @@ function Names({ names }: { names: ChapterName[] }) {
   );
 }
 
+type Own = { id: string; verse: number; end: number; text: string; with?: string };
+/** The reader's notes on this chapter, and the connections its verses are in, in verse order. */
+function ownWork(notebook: Notebook | null, volume: string, book: string, chapter: number, index?: VerseIndex): Own[] {
+  if (!notebook) return [];
+  const here = (p: { volume: string; book: string; chapter: number }) => p.volume === volume && p.book === book && p.chapter === chapter;
+  const notes = notebook.notes.map((n) => ({ n, p: parseRef(n.ref, n.endRef) })).filter(({ p }) => here(p)).map(({ n, p }) => ({ id: n.id, verse: p.verse, end: p.end, text: n.text }));
+  const connections = notebook.connections.flatMap((c) => {
+    const at = c.items.findIndex((i) => {
+      const x = parseItem(i);
+      return x?.kind === "verse" && here(x);
+    });
+    const p = parseItem(c.items[at] ?? "");
+    return p?.kind === "verse" ? [{ id: c.id, verse: p.verse, end: p.end, text: c.text, with: c.items.filter((_, k) => k !== at).map((i) => itemLabel(i, index)).join(", ") }] : [];
+  });
+  return [...notes, ...connections].sort((a, b) => a.verse - b.verse);
+}
+
 /** Where else a passage is found: each other book's verses, linked. */
 function Elsewhere({ ranges, index }: { ranges: [number, number][]; index: VerseIndex }) {
   return (
@@ -87,6 +106,7 @@ export default function ChapterPanel({
   heading,
   label,
   onWord,
+  onNotes,
   onClose,
   onClickCapture,
 }: {
@@ -100,6 +120,8 @@ export default function ChapterPanel({
   label: string;
   /** Opens the 1828 definition of a word where it stands in a verse. */
   onWord: (verse: number, word: string) => void;
+  /** Opens the reader's own notes on a verse. */
+  onNotes: (verse: number) => void;
   onClose: () => void;
   onClickCapture?: (e: MouseEvent) => void;
 }) {
@@ -108,6 +130,8 @@ export default function ChapterPanel({
     return { here: chapters[chapter - 1] ?? {}, index };
   }, [volume, book, chapter]);
   const here = data?.here;
+  const { user } = useAuth();
+  const own = ownWork(useNotebook(user?.uid), volume, book, chapter, data?.index);
   const empty = here && Object.keys(here).length === 0;
   const mirrors = here ? [...(here.mirrored ? [here.mirrored] : []), ...(here.mirrors ?? [])] : [];
   const scope = `${volume}/${book}`;
@@ -127,6 +151,22 @@ export default function ChapterPanel({
       {data && here && (
         // Another chapter starts folded again.
         <div key={`${scope}/${chapter}`}>
+          <Section title="In your notebook" items={own} first={4}>
+            {(list) => (
+              <ul className="space-y-2">
+                {list.map((o) => (
+                  <li key={o.id} className="flex gap-2.5">
+                    <span className={`${margin} w-12`}><Verse from={o.verse} to={o.end} /></span>
+                    <button onClick={() => onNotes(o.verse)} className="min-w-0 text-left hover:underline">
+                      {o.with && <span className="block text-sm font-medium text-amber-700 dark:text-amber-400">Connected with {o.with}</span>}
+                      {o.text && <span className="line-clamp-2 break-words">{o.text}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>
+
           <Section title="People and places" items={here.names} first={10}>
             {(names) => <Names names={names} />}
           </Section>

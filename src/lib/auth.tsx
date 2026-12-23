@@ -1,6 +1,28 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
-import { auth } from "./firebase";
+import { auth, forgetSavedData } from "./firebase";
+import { closeNotebook } from "./notebook";
+import { forgetDrafts } from "./drafts";
+
+/** Whose data this device keeps a copy of (src/lib/firebase.ts), so it can be removed even if signing out was interrupted. */
+const KEPT = "scriptorian.kept";
+const kept = {
+  get: () => {
+    try {
+      return localStorage.getItem(KEPT);
+    } catch {
+      return null;
+    }
+  },
+  set: (uid: string | null) => {
+    try {
+      if (uid) localStorage.setItem(KEPT, uid);
+      else localStorage.removeItem(KEPT);
+    } catch {
+      // storage is off, and so is the copy
+    }
+  },
+};
 
 type AuthState = {
   user: User | null;
@@ -19,7 +41,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!auth) return;
-    return onAuthStateChanged(auth, (u) => {
+    return onAuthStateChanged(auth, async (u) => {
+      // Signed out (here or in another tab), or someone else signed in: nothing of the last reader's stays behind.
+      const before = kept.get();
+      if (before && before !== u?.uid) {
+        setUser(null);
+        closeNotebook();
+        forgetDrafts();
+        if (await forgetSavedData().catch(() => false)) kept.set(null);
+      }
+      if (auth?.currentUser?.uid !== u?.uid) return; // signed in or out again meanwhile
+      if (u) kept.set(u.uid);
       setUser(u);
       setReady(true);
     });

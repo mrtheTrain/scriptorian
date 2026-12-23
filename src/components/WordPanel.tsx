@@ -14,6 +14,8 @@ import Sheet from "./Sheet";
 import WordUses from "./WordUses";
 import { LexEntryView } from "./OriginalWords";
 import { loadOriginals, originalsFor, STEPBIBLE } from "../lib/originals";
+import { nameItem, verseItem, wordItem } from "../lib/notebook";
+import { ConnectButton, GatheredBar } from "./notebook/Gathering";
 
 /** Where a word stands; `around` is the rest of its verse, which tells "Joseph Smith" from "Joseph Coe". */
 export type VerseAt = { volume: string; book: string; chapter: number; verse: number; around?: Around };
@@ -33,7 +35,7 @@ async function nameIn(word: string, at: VerseAt): Promise<NameCard | null> {
 }
 
 /** Webster 1828 definition of a word tapped in the reader: a bottom sheet on phones, a side card on wide screens. */
-export default function WordPanel({ word, at, onClose, onClickCapture }: { word: string; at?: VerseAt; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
+export default function WordPanel({ word, at, onConnect, onClose, onClickCapture }: { word: string; at?: VerseAt; /** Opens the connection being gathered. */ onConnect: () => void; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
   const { data, error, loading } = useAsync(() => lookup(word), [word]);
   const name = useAsync(() => (at ? nameIn(word, at).catch(() => null) : Promise.resolve(null)), [word, at?.volume, at?.book, at?.chapter, at?.verse, at?.around?.before]);
   const card = name.data;
@@ -57,6 +59,8 @@ export default function WordPanel({ word, at, onClose, onClickCapture }: { word:
       onClickCapture={onClickCapture}
       width="lg:w-[28rem]"
       footer={
+      <>
+      <GatheredBar onFinish={onConnect} />
       <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
         <span>
           {SOURCE.author}, {SOURCE.year}. Text from a scan; may contain errors.
@@ -67,6 +71,7 @@ export default function WordPanel({ word, at, onClose, onClickCapture }: { word:
           </Link>
         )}
       </div>
+      </>
       }
     >
         {card && (
@@ -82,6 +87,12 @@ export default function WordPanel({ word, at, onClose, onClickCapture }: { word:
           </Link>
         )}
         <WordUses word={word} volume={at?.volume} book={at?.book} />
+        {/* The name when the word is one (once that is known), with the verse it stands in. */}
+        {!name.loading && (
+          <div className="mb-4 empty:hidden">
+            <ConnectButton item={card ? nameItem(card.path) : wordItem(word)} along={at && verseItem(at.volume, at.book, at.chapter, at.verse)} name={`“${card?.label ?? word}”${at ? " and this verse" : ""}`} />
+          </div>
+        )}
         {roots.data && roots.data.length > 0 && (
           <section aria-label="Original language" className="mb-4 space-y-3 rounded-xl border border-stone-200 px-3 py-2.5 dark:border-stone-700">
             <h3 className="font-sans text-xs font-semibold tracking-wide text-stone-500 uppercase">Translates, in this verse</h3>

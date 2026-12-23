@@ -79,6 +79,13 @@
   --heat-strong: var(--color-amber-700);
   --heat-none: var(--color-stone-100);
   --heat-ink: #ffffff;
+  /* The reader's highlights: text on them stays ≥10:1 here and ≥7:1 by candlelight. The colors are named to a
+     screen reader and in the notebook. */
+  --mark-yellow: #fbe58a;
+  --mark-green: #cfe8b4;
+  --mark-blue: #c4dff6;
+  --mark-pink: #fad0de;
+  --mark-purple: #dfd0f4;
 }
 .export-paper {
   color-scheme: light;
@@ -104,6 +111,11 @@
     --heat-strong: var(--color-amber-300);
     --heat-none: var(--color-stone-800);
     --heat-ink: var(--color-stone-950);
+    --mark-yellow: #5e4b0f;
+    --mark-green: #31501f;
+    --mark-blue: #1e4664;
+    --mark-pink: #642c43;
+    --mark-purple: #48376f;
   }
 }
 
@@ -136,6 +148,20 @@ body {
 /* Briefly mark the verse a link pointed to (#v7). */
 .verse:target {
   @apply rounded-lg bg-amber-100/70 dark:bg-amber-900/30;
+}
+
+/* A highlighted verse: the color runs behind its words, line by line, like a marker pen's. */
+.marked {
+  padding: 0.12em 0.2em;
+  margin: 0 -0.2em;
+  border-radius: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The reminder of a connection being gathered steps aside for the reader's bars and panels. */
+body:has(.sheet, [data-bar]) .connect-pill {
+  display: none;
 }
 
 /* Drop-down lists always get readable colors, even when their select is styled transparent. */

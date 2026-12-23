@@ -191,6 +191,17 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `users/{uid}/plans/{vol or vol-book}` (`scope, days, start, done, log, updatedAt`); the daily schedule is
   computed from the library, never stored. "Mark read" logs the date for the streak. Home shows today's
   reading. No push reminders (they would need Cloud Functions, i.e. the paid plan).
+- **Notebook** (signed-in; `src/lib/notebook.ts`, `components/notebook/`, `/notebook`): highlights (one per verse, id = verse ref),
+  notes (`ref`, optional `endRef` in the same chapter) and connections (2-12 `items`, each a string that says its kind:
+  `verse:bofm.alma.32.21-23`, `word:faith`, `root:H0157G`, `name:Joseph@ot`; `text` says why they belong together). A new kind of item needs
+  `parseItem`, `itemLabel`, `itemPath` **and** `areItems` in `firestore.rules`; never change a kind once saved. `useNotebook` is one set of
+  listeners shared by the whole app. The connection being gathered and an unsaved note are drafts on the device (`src/lib/drafts.ts`):
+  `ConnectButton` adds from any page, `ConnectPill` leads back, signed-out readers can gather but not save. Say "connection" for
+  these; `Connections` in `InsightsHub.tsx` is the insights' "Keep exploring" strip. Notes and highlights are never sent to Ask.
+- **Offline data**: Firestore keeps a copy on the device (`src/lib/firebase.ts`). A write shows at once but its promise settles only
+  when the server has it, so never await one before updating the screen (wrap it in `soon()`, or only `catch` it), and never use a
+  transaction for something a reader does offline (`increment` instead). Signing out deletes the copy and the drafts (`auth.tsx`), after a
+  warning when `hasUnsentChanges()`; that reopens `db`, so read it when used, never at module load.
 - **Your data**: Settings → "Download my data" (`exportUserData` in `src/lib/account.ts`) writes every
   collection in `USER_COLLECTIONS` as one JSON file; add new collections there (delete uses it too).
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
@@ -215,7 +226,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`, `plans`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `connections`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`, `plans`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no
@@ -278,7 +289,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 
 ## Tests
 - Vitest (`npm test`, `npm run test:coverage`). `tests/setup.ts` answers fetches for `/scriptures`,
-  `/stats`, `/insights` and `/dictionary` from `public/`, so tests run on the real data.
+  `/stats`, `/insights` and `/dictionary` from `public/`, so tests run on the real data. `vite.config.ts` blanks the Firebase settings for
+  tests, so none can reach the live project; signed-in screens are tested with stand-ins (`src/notebook.test.tsx`).
 - Unit tests sit beside the code (`src/lib/*.test.ts`). Data tests for the insight builders
   (`scripts/insights/insights.test.ts`) pin facts that must survive any tuning: 3 Nephi 1:1 at year
   600, Isaiah ↔ 2 Nephi first in shared passages, Alma 36's mirror, the Ten Commandments, etc. Add
@@ -288,7 +300,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 - Smoke tests render every page through `<App>` in jsdom (`src/app.test.tsx`,
   `src/pages/insights/pages.test.tsx`), including malformed links (`?book=nonsense`, `?pair=999:1`):
   pages must show a message, never crash. Every insight must keep an export and a Keep exploring link.
-- Firestore rules: `npm run test:rules` (needs Java; starts the emulator). Update
+- Firestore rules: `npm run test:rules` (needs Java; starts the emulator; if Java stops with "Invalid argument: connect", set
+  `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=<a short folder path>`). Update
   `tests/rules/firestore.rules.test.ts` whenever the rules or a client write change.
 - `components/ErrorBoundary.tsx` wraps the routes: a page error shows a message and keeps the header;
   a missing code chunk after a deploy reloads once.

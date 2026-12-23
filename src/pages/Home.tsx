@@ -1,9 +1,10 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, Music, type LucideIcon } from "lucide-react";
+import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, Music, NotebookPen, type LucideIcon } from "lucide-react";
 import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { useAuth } from "../lib/auth";
 import { dayChapters, planStatus, scopeChapters, scopeTitle, stepLabel, streak, usePlans } from "../lib/plans";
+import { useNotebook } from "../lib/notebook";
 import { useAsync } from "../lib/useAsync";
 import { getLastRead, lastReadPath, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
@@ -77,6 +78,20 @@ function TodaysPlan({ lib }: { lib: Library }) {
   );
 }
 
+/** The reader's notebook (signed in): what is in it, or what it is for. */
+function NotebookCard() {
+  const { user } = useAuth();
+  const notebook = useNotebook(user?.uid);
+  if (!user || !notebook) return null;
+  const count = (n: number, one: string) => (n ? [`${n} ${one}${n === 1 ? "" : "s"}`] : []);
+  const has = [...count(notebook.notes.length, "note"), ...count(notebook.connections.length, "connection"), ...count(notebook.highlights.size, "highlight")];
+  return (
+    <Card to="/notebook" title="Your notebook" icon={NotebookPen} accent>
+      {has.length ? `${has.join(", ")}.` : "Notes, highlights and connections you make as you read."}
+    </Card>
+  );
+}
+
 export default function Home() {
   const { data, error, loading } = useAsync(loadLibrary, []);
   const last = getLastRead();
@@ -108,6 +123,7 @@ export default function Home() {
           </Card>
         )}
         {data && <TodaysPlan lib={data} />}
+        <NotebookCard />
         <TodaysVerse />
       </section>
 

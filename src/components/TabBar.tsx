@@ -23,7 +23,7 @@ export default function TabBar() {
     { to: "/insights", label: "Insights", icon: Lightbulb, active: pathname.startsWith("/insights") || pathname.startsWith("/names") || pathname.startsWith("/hymns") },
     { to: "/dictionary", label: "Dictionary", icon: BookA, active: pathname.startsWith("/dictionary") },
   ];
-  if (available) tabs.push({ to: "/settings", label: "Me", icon: UserRound, active: pathname === "/settings" || pathname === "/my-questions" || pathname === "/plans" });
+  if (available) tabs.push({ to: "/settings", label: "Me", icon: UserRound, active: pathname === "/settings" || pathname.startsWith("/notebook") || pathname === "/my-questions" || pathname === "/plans" });
 
   return (
     <nav

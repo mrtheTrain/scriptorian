@@ -10,13 +10,14 @@ import ExplorePage from "./pages/ExplorePage";
 import WordPage from "./pages/WordPage";
 import SettingsPage from "./pages/SettingsPage";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Search } from "lucide-react";
 import { Loading } from "./ui";
 import TabBar from "./components/TabBar";
-import { exploreTarget, readTarget, useScrollMemory } from "./lib/nav";
+import { exploreTarget, inReader, readTarget, useScrollMemory } from "./lib/nav";
 import { getLastRead } from "./lib/daily";
 import Footer from "./components/Footer";
+import { ConnectPill } from "./components/notebook/Gathering";
 import { useChromeHidden } from "./lib/chrome";
 
 // Insights pages load on demand, so the reader stays light.
@@ -50,13 +51,16 @@ const HymnScripturePage = lazy(() => import("./pages/insights/HymnScripturePage"
 const HymnWordsPage = lazy(() => import("./pages/insights/HymnWordsPage"));
 const NamePage = lazy(() => import("./pages/NamePage"));
 const HymnsPage = lazy(() => import("./pages/HymnsPage"));
+const notebookPage = () => import("./pages/NotebookPage");
+const NotebookPage = lazy(notebookPage);
+const ConnectPage = lazy(() => notebookPage().then((m) => ({ default: m.ConnectPage })));
 const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
 const AboutPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.AboutPage })));
 const PrivacyPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.PrivacyPage })));
 const TermsPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.TermsPage })));
 
 const navLink = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3.5 ${
+  `rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-3 ${
     isActive ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100" : "text-stone-700 hover:bg-stone-200/70 dark:text-stone-300 dark:hover:bg-stone-800"
   }`;
 
@@ -64,7 +68,16 @@ export default function App() {
   const { pathname, search } = useLocation();
   const hidden = useChromeHidden();
   const read = readTarget(pathname, getLastRead());
+  const { user } = useAuth();
   useScrollMemory();
+  // A signed-in reader's notebook should open offline too: fetch its page while there is a connection.
+  useEffect(() => {
+    if (!user) return;
+    const t = setTimeout(() => void notebookPage().catch(() => {}), 4000);
+    return () => clearTimeout(t);
+  }, [user]);
+  // The chapter page shows its own, which opens beside the text.
+  const inChapter = inReader(pathname) && pathname.split("/").filter(Boolean).length > 2;
   return (
     <div className="min-h-dvh">
       <header
@@ -128,6 +141,8 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/my-questions" element={<AskHistoryPage />} />
+          <Route path="/notebook" element={<NotebookPage />} />
+          <Route path="/notebook/connect" element={<ConnectPage />} />
           <Route path="/insights" element={<InsightsHub />} />
           <Route path="/insights/web" element={<WordWebPage />} />
           <Route path="/insights/people" element={<PeoplePage />} />
@@ -162,6 +177,7 @@ export default function App() {
         </ErrorBoundary>
       </main>
       <Footer />
+      {!inChapter && pathname !== "/notebook/connect" && <ConnectPill />}
       <TabBar />
     </div>
   );
@@ -170,7 +186,7 @@ export default function App() {
 function AccountButton() {
   const { available, ready, user, signIn } = useAuth();
   if (!available || !ready) return null;
-  const button = "rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap text-stone-700 hover:bg-stone-200/70 sm:px-3.5 dark:text-stone-300 dark:hover:bg-stone-800";
+  const button = "rounded-full px-2.5 py-1.5 text-sm font-semibold whitespace-nowrap text-stone-700 hover:bg-stone-200/70 sm:px-3 dark:text-stone-300 dark:hover:bg-stone-800";
   return user ? (
     <NavLink to="/settings" className={navLink} title={user.email ?? undefined}>
       Settings

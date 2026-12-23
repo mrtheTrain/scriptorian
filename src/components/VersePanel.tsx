@@ -9,6 +9,9 @@ import Sheet from "./Sheet";
 import OriginalWords from "./OriginalWords";
 import { loadOriginals } from "../lib/originals";
 import { hymnsForVerse, LINK_LABEL } from "../lib/hymns";
+import { verseItem } from "../lib/notebook";
+import { formatRef, type VerseRef } from "../lib/stats";
+import { ConnectButton, GatheredBar } from "./notebook/Gathering";
 
 /**
  * Verses related to one verse, found by shared distinctive words and phrases (built by
@@ -23,6 +26,7 @@ export default function VersePanel({
   title,
   onClose,
   onAsk,
+  onConnect,
   onClickCapture,
 }: {
   volume: string;
@@ -34,6 +38,8 @@ export default function VersePanel({
   onClose: () => void;
   /** Opens the study companion for this verse (absent when the companion is off). */
   onAsk?: () => void;
+  /** Opens the connection being gathered. */
+  onConnect: () => void;
   onClickCapture?: (e: MouseEvent) => void;
 }) {
   const data = useAsync(async () => {
@@ -57,6 +63,8 @@ export default function VersePanel({
   );
 
   const scores = new Map(data.data?.list ?? []);
+  const here = verseItem(volume, book, chapter, verse);
+  const connect = (r: VerseRef) => <ConnectButton item={verseItem(r.volume, r.book, r.chapter, r.verse)} along={here} name={`${title}:${verse} and ${formatRef(r)}`} />;
 
   return (
     <Sheet
@@ -66,6 +74,8 @@ export default function VersePanel({
       onClickCapture={onClickCapture}
       bodyClassName="px-4 py-1"
       footer={
+        <>
+        <GatheredBar onFinish={onConnect} />
         <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
           <span>{by === "words" ? "Matched on shared distinctive words and phrases." : "Matched on meaning by a small open model; suggestions to weigh."}</span>
           <span className="flex shrink-0 gap-3">
@@ -79,6 +89,7 @@ export default function VersePanel({
             </Link>
           </span>
         </div>
+        </>
       }
     >
       <div className="border-b border-stone-100 py-2.5 dark:border-stone-800">
@@ -121,7 +132,7 @@ export default function VersePanel({
         <>
           {meaning.loading && <p className="py-3 text-stone-500">Finding verses close in meaning…</p>}
           {meaning.error && <p className="py-3 text-red-700 dark:text-red-400">Verses by meaning couldn't be loaded.</p>}
-          {meaning.data && <VerseList index={meaning.data.index} ids={meaning.data.ids} highlight={() => []} />}
+          {meaning.data && <VerseList index={meaning.data.index} ids={meaning.data.ids} highlight={() => []} action={connect} />}
         </>
       )}
       {by === "words" && data.loading && <p className="py-3 text-stone-500">Finding related verses…</p>}
@@ -133,6 +144,7 @@ export default function VersePanel({
           ids={data.data.list.map(([id]) => id)}
           highlight={(_, t) => [...new Set(tokenize(t).filter((w) => shared.has(w)))]}
           extra={(id) => `${Math.round((scores.get(id) ?? 0) * 100)}% similar`}
+          action={connect}
         />
       )}
     </Sheet>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
-import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Cloud, Headphones, Lightbulb, MessageCircleQuestion, X } from "lucide-react";
-import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
+import { ALargeSmall, ChevronDown, ChevronLeft, ChevronRight, Cloud, Headphones, Lightbulb, MessageCircleQuestion, NotebookPen, Waypoints, X } from "lucide-react";
+import { loadBook, loadLibrary, verseRef, type Library } from "../lib/scriptures";
 import { setLastRead } from "../lib/daily";
 import { useAsync } from "../lib/useAsync";
 import { Breadcrumbs, PageTitle, Problem, ReaderSkeleton } from "../ui";
@@ -26,6 +26,11 @@ import { chapterCounts, loadChapterInsights } from "../lib/chapterInsights";
 import { tokenize } from "../lib/textstats";
 import { canReadAloud, splitVerse, useReadAloud } from "../lib/readAloud";
 import ListenBar from "../components/ListenBar";
+import { connectionsWith, notesOn, setHighlight, useNotebook, verseItem, type Notebook } from "../lib/notebook";
+import { gather } from "../lib/drafts";
+import NotesPanel from "../components/notebook/NotesPanel";
+import ConnectPanel from "../components/notebook/ConnectPanel";
+import { ConnectPill } from "../components/notebook/Gathering";
 
 /**
  * A verse split into words (tappable) and the spaces and punctuation between them. In the verse the reader
@@ -56,6 +61,15 @@ function VerseText({ text, verse, selected, spoken, buttons }: { text: string; v
   );
 }
 
+/** "2 notes and 1 connection", or "" when a verse has neither. */
+function ownWork(notebook: Notebook | null, volume: string, book: string, chapter: number, verse: number) {
+  if (!notebook) return { notes: 0, connections: 0, label: "" };
+  const notes = notesOn(notebook.notes, { volume, book, chapter, verse }).length;
+  const connections = connectionsWith(notebook.connections, verseItem(volume, book, chapter, verse)).length;
+  const count = (n: number, one: string) => (n ? [`${n} ${one}${n === 1 ? "" : "s"}`] : []);
+  return { notes, connections, label: [...count(notes, "note"), ...count(connections, "connection")].join(" and ") };
+}
+
 type Step = { to: string; label: string };
 
 /** The chapter before and after this one, running on into the next or previous book. */
@@ -75,7 +89,7 @@ function neighbors(lib: Library | undefined, volume: string, book: string, n: nu
 
 const TIP_KEY = "scriptorian.readerTip";
 
-type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number } | { kind: "chapter" } | { kind: "picker" } | { kind: "settings" } | null;
+type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number } | { kind: "notes"; verse: number } | { kind: "connect" } | { kind: "chapter" } | { kind: "picker" } | { kind: "settings" } | null;
 
 const isWide = () => Boolean(window.matchMedia?.("(min-width: 64rem)").matches);
 
@@ -101,7 +115,9 @@ export default function ChapterPage() {
       return true;
     }
   });
-  const { user } = useAuth();
+  const { user, available } = useAuth();
+  const notebook = useNotebook(user?.uid);
+  const [notSaved, setNotSaved] = useState(false);
   const { settings } = useAskAccount(user?.uid);
   const canAsk = isAskConfigured && (!user || settings?.enabled === true);
   const study = useStudySettings(user?.uid);
@@ -123,6 +139,12 @@ export default function ChapterPage() {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
   }, [reader.verse]);
+
+  useEffect(() => {
+    if (!notSaved) return;
+    const t = setTimeout(() => setNotSaved(false), 6000);
+    return () => clearTimeout(t);
+  }, [notSaved]);
 
   const doneWithTip = () => {
     setTip(false);
@@ -201,7 +223,7 @@ export default function ChapterPage() {
   }, [ch, hash, holdVerse]);
 
   // On a phone, keep the verse a sheet is about above the sheet.
-  const panelVerse = panel?.kind === "word" ? Number(panel.at.split(":")[0]) : panel?.kind === "related" || panel?.kind === "ask" ? panel.verse : 0;
+  const panelVerse = panel?.kind === "word" ? Number(panel.at.split(":")[0]) : panel?.kind === "related" || panel?.kind === "ask" || panel?.kind === "notes" ? panel.verse : 0;
   useEffect(() => {
     if (!panelVerse || !window.matchMedia || isWide()) return;
     const el = document.getElementById(`v${panelVerse}`);
@@ -262,9 +284,22 @@ export default function ChapterPage() {
     if (selected !== verse) showChrome(); // the verse's actions, even after scrolling down to it
     const el = selected === verse ? null : document.getElementById(`v${verse}`);
     const r = el?.getBoundingClientRect();
-    const below = r ? Math.min(r.bottom - (window.innerHeight - 200), r.top - 100) : 0; // never past its first line
+    const below = r ? Math.min(r.bottom - (window.innerHeight - 240), r.top - 100) : 0; // never past its first line
     if (below > 0) scrollByQuietly(below);
   };
+
+  /** The connection being gathered, with the chosen verse added to it. */
+  const connect = (verse?: number) => {
+    if (verse) gather([verseItem(volume, book, n, verse)]);
+    setPanel({ kind: "connect" });
+  };
+  const highlight = (verse: number) => ({
+    color: notebook?.highlights.get(verseRef(volume, book, n, verse))?.color,
+    set: (color: Parameters<typeof setHighlight>[2]) => {
+      setNotSaved(false);
+      setHighlight(user!.uid, verseRef(volume, book, n, verse), color).catch(() => setNotSaved(true));
+    },
+  });
 
   // Swipe sideways across the text to turn the page.
   const swipe = useRef<{ x: number; y: number; t: number } | null>(null);
@@ -377,7 +412,7 @@ export default function ChapterPage() {
       </div>
       {tip && (
         <p className="mb-4 flex items-start justify-between gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm text-stone-600 dark:bg-stone-900 dark:text-stone-400">
-          <span>Tap a word for its 1828 meaning, or a verse number to share it or find related verses.</span>
+          <span>Tap a word for its 1828 meaning, or a verse number to {available ? "highlight it, write a note," : "share it"} or find related verses.</span>
           <button onClick={doneWithTip} aria-label="Hide this tip" className="-mr-1 grid size-6 shrink-0 place-items-center rounded-full hover:bg-stone-200 dark:hover:bg-stone-800">
             <X aria-hidden className="size-4" />
           </button>
@@ -395,6 +430,9 @@ export default function ChapterPage() {
       >
         {ch.verses.map((text, i) => {
           const v = i + 1;
+          const color = notebook?.highlights.get(verseRef(volume, book, n, v))?.color;
+          const own = ownWork(notebook, volume, book, n, v);
+          const words = <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} spoken={reader.verse === v ? reader.word : undefined} buttons={selected === v} />;
           const on = selected === v || panelVerse === v || reader.verse === v;
           return (
             <li
@@ -405,7 +443,7 @@ export default function ChapterPage() {
             >
               <button
                 onClick={(e) => (e.stopPropagation(), selectVerse(v))}
-                aria-label={`Verse ${v}`}
+                aria-label={`Verse ${v}${color ? `, highlighted ${color}` : ""}`}
                 aria-pressed={selected === v}
                 className={`relative mr-1 rounded px-0.5 align-super font-sans text-xs font-bold text-amber-700 after:absolute after:-inset-x-2.5 after:-inset-y-3 after:content-[''] hover:bg-amber-100 dark:text-amber-400 dark:hover:bg-amber-900/40 ${
                   selected === v ? "bg-amber-200 dark:bg-amber-800/60" : ""
@@ -413,7 +451,24 @@ export default function ChapterPage() {
               >
                 {v}
               </button>
-              <VerseText text={text} verse={v} selected={pv === v ? pi : undefined} spoken={reader.verse === v ? reader.word : undefined} buttons={selected === v} />
+              {color ? (
+                <span className="marked" style={{ background: `var(--mark-${color})` }}>
+                  {words}
+                </span>
+              ) : (
+                words
+              )}
+              {own.label && (
+                <button
+                  onClick={(e) => (e.stopPropagation(), setSelected(null), setLinked(0), setPanel({ kind: "notes", verse: v }))}
+                  aria-label={`Your ${own.label} on verse ${v}`}
+                  title={`Your ${own.label}`}
+                  className="relative ml-1.5 inline-flex gap-1 rounded align-middle text-amber-700 after:absolute after:-inset-2 after:content-[''] hover:bg-amber-100 dark:text-amber-400 dark:hover:bg-amber-900/40"
+                >
+                  {own.notes > 0 && <NotebookPen aria-hidden className="size-4" />}
+                  {own.connections > 0 && <Waypoints aria-hidden className="size-4" />}
+                </button>
+              )}
               {paragraphs && " "}
             </li>
           );
@@ -463,7 +518,7 @@ export default function ChapterPage() {
       </nav>
 
       {/* Room to read the last verses above the verse actions bar. */}
-      {(selected || reader.verse) && !panel && <div aria-hidden className="h-36" />}
+      {(selected || reader.verse) && !panel && <div aria-hidden className="h-44" />}
 
       {/* On phones, previous and next float just above the tab bar whenever it shows. */}
       {!panel && !selected && !reader.verse && !chromeHidden && (
@@ -483,16 +538,25 @@ export default function ChapterPage() {
         </div>
       )}
 
+      {notSaved && (
+        <p role="alert" className="fixed inset-x-3 top-16 z-30 mx-auto max-w-md rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-900 shadow-lg dark:border-red-900 dark:bg-red-950 dark:text-red-100">
+          That highlight couldn't be saved. Please try again.
+        </p>
+      )}
+      <ConnectPill onOpen={() => connect()} />
       {reader.verse && !panel && !selected && <ListenBar reader={reader} reference={refTitle} />}
       {selected && !panel && (
         <VerseActions
           verse={{ text: ch.verses[selected - 1], reference: `${refTitle}:${selected}`, path: `/${volume}/${book}/${n}#v${selected}` }}
+          highlight={user && notebook ? highlight(selected) : undefined}
+          onNote={available ? () => setPanel({ kind: "notes", verse: selected }) : undefined}
+          onConnect={available ? () => connect(selected) : undefined}
           onRelated={() => setPanel({ kind: "related", verse: selected })}
           onAsk={canAsk ? () => setPanel({ kind: "ask", verse: selected }) : undefined}
           onClose={() => setSelected(null)}
         />
       )}
-      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv, around: { before: pvParts.slice(0, pi).join(""), after: pvParts.slice(pi + 1).join("") } }} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv, around: { before: pvParts.slice(0, pi).join(""), after: pvParts.slice(pi + 1).join("") } }} onConnect={() => connect()} onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "related" && (
         <VersePanel
           volume={volume}
@@ -504,8 +568,24 @@ export default function ChapterPage() {
           onClose={close}
           onClickCapture={sheetLink}
           onAsk={canAsk ? () => setPanel({ kind: "ask", verse: panel.verse }) : undefined}
+          onConnect={() => connect()}
         />
       )}
+      {panel?.kind === "notes" && (
+        <NotesPanel
+          key={panel.verse}
+          volume={volume}
+          book={book}
+          chapter={n}
+          verse={panel.verse}
+          lastVerse={ch.verses.length}
+          title={refTitle}
+          onConnect={() => connect()}
+          onClose={close}
+          onClickCapture={sheetLink}
+        />
+      )}
+      {panel?.kind === "connect" && <ConnectPanel onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "ask" && <AskPanel scope={{ volume, book, chapter: n, verse: panel.verse || undefined, heading: refTitle }} onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "chapter" && (
         <ChapterPanel
@@ -516,6 +596,7 @@ export default function ChapterPage() {
           heading={heading}
           label={label.toLowerCase()}
           onWord={openWord}
+          onNotes={(verse) => setPanel({ kind: "notes", verse })}
           onClose={close}
           onClickCapture={chapterLink}
         />

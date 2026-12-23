@@ -8,13 +8,15 @@ import { Link, useNavigate } from "react-router";
 import type { User } from "firebase/auth";
 import { DeleteCancelled, deleteAccount, exportUserData } from "../lib/account";
 import { download } from "../lib/export";
-import { Map as MapIcon, MessageCircleQuestion } from "lucide-react";
+import { Map as MapIcon, MessageCircleQuestion, NotebookPen } from "lucide-react";
+import { hasUnsentChanges } from "../lib/firebase";
 import { clearStudyMap, saveStudySettings, useStudySettings } from "../lib/study";
 
 export default function SettingsPage() {
   const { available, ready, user, signIn, signOut } = useAuth();
   const { settings, remaining } = useAskAccount(user?.uid);
   const study = useStudySettings(user?.uid);
+  const [leaving, setLeaving] = useState<"no" | "checking" | "unsent">("no");
   const [clearing, setClearing] = useState<"idle" | "confirm" | "busy" | "done" | "failed">("idle");
 
   if (!available) return <p className="text-stone-600 dark:text-stone-400">Sign-in isn't set up on this copy of Scriptorian, so there's nothing to set here.</p>;
@@ -32,6 +34,14 @@ export default function SettingsPage() {
     );
   }
 
+  // Signing out removes this device's copy, so anything the account doesn't have yet would be lost with it.
+  const leave = async () => {
+    setLeaving("checking");
+    if (await hasUnsentChanges()) return setLeaving("unsent");
+    await signOut();
+    setLeaving("no");
+  };
+
   const card = "rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900";
   return (
     <div className="space-y-6">
@@ -39,6 +49,10 @@ export default function SettingsPage() {
       <h1 className="font-display text-3xl font-semibold">Settings</h1>
 
       <nav aria-label="Your study" className="grid grid-cols-2 gap-3">
+        <Link to="/notebook" className="col-span-2 flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 font-semibold hover:border-amber-400 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <NotebookPen aria-hidden className="size-5 text-amber-700 dark:text-amber-400" /> Your notebook
+          <span className="ml-auto text-sm font-normal text-stone-600 max-sm:hidden dark:text-stone-400">Notes, highlights and connections</span>
+        </Link>
         <Link to="/insights/me" className="flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 font-semibold hover:border-amber-400 dark:border-amber-900/50 dark:bg-amber-950/30">
           <MapIcon aria-hidden className="size-5 text-amber-700 dark:text-amber-400" /> Your study map
         </Link>
@@ -51,10 +65,23 @@ export default function SettingsPage() {
         <h2 className="mb-2 font-display text-xl font-semibold">Your account</h2>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-stone-700 dark:text-stone-300">Signed in as {user.displayName ?? user.email}</p>
-          <button onClick={signOut} className="rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800">
-            Sign out
+          <button onClick={leave} disabled={leaving === "checking"} className="rounded-full border border-stone-300 px-4 py-1.5 text-sm font-semibold hover:bg-stone-100 disabled:opacity-50 dark:border-stone-700 dark:hover:bg-stone-800">
+            {leaving === "checking" ? "Signing out…" : "Sign out"}
           </button>
         </div>
+        {leaving === "unsent" && (
+          <div role="alert" className="mt-3 space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-900/60 dark:bg-amber-950/30">
+            <p>Some of what you've saved is only on this device: it hasn't reached your account yet, perhaps because you're offline. Signing out now would lose it.</p>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => setLeaving("no")} className="rounded-full bg-amber-700 px-4 py-1.5 font-semibold text-white hover:bg-amber-800">
+                Stay signed in
+              </button>
+              <button onClick={() => signOut().finally(() => setLeaving("no"))} className="rounded-full px-3 py-1.5 font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/40">
+                Sign out anyway
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className={card}>
@@ -181,7 +208,7 @@ function ExportData({ user }: { user: User }) {
     <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
       <h2 className="mb-2 font-display text-xl font-semibold">Your data</h2>
       <p className="text-sm text-stone-600 dark:text-stone-400">
-        Download everything Scriptorian keeps for you (study plans, chapters read, words looked up, saved questions and settings) as one file.
+        Download everything Scriptorian keeps for you (notes, highlights, connections, study plans, chapters read, words looked up, saved questions and settings) as one file.
       </p>
       <button onClick={run} disabled={state === "busy"} className="mt-3 rounded-xl bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-60 dark:bg-amber-600">
         {state === "busy" ? "Preparing…" : "Download my data"}
@@ -213,7 +240,7 @@ function DeleteAccount({ user }: { user: User }) {
       <h2 className="mb-2 font-display text-xl font-semibold">Delete my account</h2>
       <div className="space-y-3 text-sm text-stone-700 dark:text-stone-300">
         <p>
-          This removes your study map, your saved questions and answers, your settings and your sign-in account from Scriptorian. Reading stays open to
+          This removes your notes, highlights and connections, your study plans and study map, your saved questions and answers, your settings and your sign-in account from Scriptorian. Reading stays open to
           everyone, and you can sign in again later to start fresh.
         </p>
         {state === "confirm" || state === "busy" ? (

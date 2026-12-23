@@ -22,6 +22,8 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
     setupFiles: ["tests/setup.ts"],
     environment: "node",
+    // Never the live project: a test must not reach the readers' database, whatever .env.local says.
+    env: { VITE_FIREBASE_API_KEY: "", VITE_FIREBASE_PROJECT_ID: "", VITE_RECAPTCHA_SITE_KEY: "" },
     testTimeout: 30000,
     coverage: { include: ["src/lib/**", "scripts/insights/**", "src/components/**", "src/pages/**"], reporter: ["text-summary", "text"] },
   },

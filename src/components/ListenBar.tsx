@@ -17,6 +17,7 @@ export default function ListenBar({ reader, reference }: { reader: ReadAloud; re
     <div
       role="toolbar"
       aria-label="Reading aloud"
+      data-bar
       className="rise-in fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-md items-center gap-1 rounded-2xl border border-stone-200 bg-white/95 p-1.5 shadow-xl backdrop-blur md:bottom-6 dark:border-stone-700 dark:bg-stone-800/95"
     >
       <span aria-live="polite" className="min-w-0 flex-1 truncate px-2 font-display text-sm font-semibold">
