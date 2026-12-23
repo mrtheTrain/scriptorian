@@ -54,6 +54,9 @@ export function nodePath(data: NamesData, i: number): string {
 
 export const KIND_LABEL: Record<NameKind, string> = { person: "Person", place: "Place", people: "People or nation" };
 
+/** Entries since told apart, by the label and volume of an old link or saved connection: the first of them opens, with the others listed on its page. */
+const TOLD_APART: Record<string, string> = { "Amos@bofm": "Amos (son of Nephi)" };
+
 /**
  * Index of the node with this label (in this volume, when given), or else the most mentioned node
  * with that label or base name.
@@ -62,6 +65,8 @@ export function findName(data: NamesData, label: string, volume?: string | null)
   const byLabel = data.nodes.map((n, i) => ({ n, i })).filter(({ n }) => n[0] === label);
   const inVolume = byLabel.find(({ n }) => n[2] === volume);
   if (inVolume) return inVolume.i;
+  const since = data.nodes.findIndex((n) => n[0] === TOLD_APART[`${label}@${volume}`]);
+  if (since >= 0) return since;
   if (byLabel.length) return byLabel.sort((a, b) => b.n[3].length - a.n[3].length)[0].i;
   const lower = label.toLowerCase();
   let best: number | null = null;
