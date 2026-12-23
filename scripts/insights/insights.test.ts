@@ -169,6 +169,51 @@ describe("names", () => {
     });
   });
 
+  describe("for a Book of Mormon man who shares a Bible figure's name", () => {
+    /** An entry's verses, as "alma 5:4", only those in the Book of Mormon when `bofm`. */
+    const at = (label: string, volume: string, bofm = false) =>
+      nm.nodes.filter((n) => n[0] === label && n[2] === volume).flatMap((n) => n[3].filter((id) => !bofm || corpus.books[corpus.verses[id].book].v === "bofm").map(ref));
+
+    it("tells Enos the son of Jacob from Enos the son of Seth", () => {
+      expect(at("Enos (son of Jacob)", "bofm")).toEqual(["jacob 7:27", "enos 1:1", "enos 1:5", "enos 1:6", "enos 1:11", "enos 1:17", "enos 1:19", "jarom 1:1"]);
+      expect(at("Enos", "all")).toEqual(expect.arrayContaining(["gen 4:26", "luke 3:38", "dc 107:44", "moses 6:13"]));
+      expect(at("Enos", "all", true)).toEqual([]);
+    });
+
+    it("tells King Noah and the Jaredite Noah from Noah of the flood", () => {
+      expect(at("King Noah", "bofm")).toEqual(expect.arrayContaining(["mosiah 7:9", "mosiah 11:1", "mosiah 29:18", "alma 5:4", "alma 25:4", "alma 43:13"]));
+      expect(at("Noah (son of Corihor)", "bofm")).toEqual(["ether 7:14", "ether 7:15", "ether 7:18", "ether 7:19", "ether 7:20", "ether 7:21"]);
+      expect(at("Noah", "all", true)).toEqual(["alma 10:22", "ether 6:7"]); // "by flood", "the ark of Noah"
+    });
+
+    it("tells the Aarons apart, and leaves open the one the text doesn't settle", () => {
+      expect(at("Aaron (son of Mosiah)", "bofm")).toEqual(expect.arrayContaining(["mosiah 27:34", "alma 20:2", "alma 22:1", "alma 31:32"]));
+      expect(at("Aaron (Lamanite king)", "bofm")).toEqual(["morm 2:9"]);
+      expect(at("Aaron (son of Heth)", "bofm")).toEqual(["ether 1:15", "ether 1:16", "ether 10:31"]);
+      expect(at("Aaron (land)", "bofm")).toEqual(["alma 8:13", "alma 50:14"]);
+      expect(at("Aaron", "bofm")).toEqual(["moro 9:17"]); // "the army of Aaron"
+      expect(at("Aaron", "all", true)).toEqual([]);
+    });
+
+    it("tells apart Seth, Shem, Isaiah and Jeremiah, and keeps the prophets where they are quoted", () => {
+      expect(at("Seth (son of Shiblon)", "bofm")).toEqual(["ether 1:10", "ether 1:11", "ether 11:9"]);
+      expect(at("Shem (commander)", "bofm")).toEqual(["morm 6:14"]);
+      expect(at("Shem (land)", "bofm")).toEqual(["morm 2:20", "morm 2:21"]);
+      for (const name of ["Seth", "Shem"]) expect(at(name, "all", true), name).toEqual([]);
+      for (const name of ["Isaiah", "Jeremiah"]) {
+        expect(at(`${name} (disciple)`, "bofm"), name).toEqual(["3-ne 19:4"]);
+        expect(at(name, "all", true), name).toContain("hel 8:20");
+        expect(at(name, "all", true), name).not.toContain("3-ne 19:4");
+      }
+    });
+
+    it("links each to his own family", () => {
+      const links = nm.family.map(([c, p]) => `${nm.nodes[c][0]} < ${nm.nodes[p][0]}`);
+      expect(links).toEqual(expect.arrayContaining(["Shem < Noah", "Limhi < King Noah", "Cohor < Noah (son of Corihor)", "Aaron (son of Heth) < Heth", "Eleazar < Aaron"]));
+      for (const wrong of ["Limhi < Noah", "Cohor < Noah", "Aaron < Heth", "Ahah < Seth"]) expect(links).not.toContain(wrong);
+    });
+  });
+
   describe("with last names (Doctrine and Covenants, Pearl of Great Price)", () => {
     /** The verses of a name in these two volumes, as "dc 23:5". */
     const at = (label: string, volume?: string) =>

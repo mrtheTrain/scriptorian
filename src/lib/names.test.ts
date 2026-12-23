@@ -22,6 +22,11 @@ describe("names", () => {
     expect(label("Nephi", "bofm", "3-ne", 19, 4)).toBe("Nephi (disciple)");
     expect(label("Lehi", "bofm", "1-ne", 1, 5)).toBe("Lehi (father of Nephi)");
     expect(label("Moses", "ot", "ex", 3, 4)).toBe("Moses");
+    // A Book of Mormon man and a Bible figure of the same name.
+    expect(label("Enos", "bofm", "enos", 1, 1)).toBe("Enos (son of Jacob)");
+    expect(label("Enos", "ot", "gen", 4, 26)).toBe("Enos");
+    expect(label("Noah", "bofm", "mosiah", 11, 1)).toBe("King Noah");
+    expect(label("Noah", "bofm", "alma", 10, 22)).toBe("Noah");
     // Not a name here: an ordinary word, or a name that isn't in this verse.
     expect(label("faith", "bofm", "alma", 32, 21)).toBeNull();
     expect(label("Moses", "bofm", "alma", 32, 21)).toBeNull();
