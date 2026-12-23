@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lost headwords</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 27rem; font: 16px/1.5 system-ui, sans-serif; color: #2f261c; background: #faf6ee }
+  #left { display: grid; grid-template-rows: 1fr auto; min-height: 0; min-width: 0; position: relative; background: #ddd5c6 }
+  #tools { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; padding: .5rem .75rem; background: #faf6ee; border-top: 1px solid #d9cfbc } #tools button { padding: .3rem .7rem }
+  #where { margin: 0 0 0 auto }
+  #wait { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); margin: 0; padding: .4rem 1rem; border-radius: 99px; background: #2f261c; color: #fff; font-size: .95rem; text-align: center }
+  #scan { overflow: auto; cursor: grab } #scan.held { cursor: grabbing }
+  #sheet { position: relative; margin: 0 auto }
+  #sheet img { width: 100%; display: block; user-select: none }
+  #mark { position: absolute; border: 3px solid #b45309; border-radius: 6px; pointer-events: none }
+  #mark.guess { border-style: dashed }
+  aside { padding: 1.5rem; overflow: auto; border-left: 1px solid #d9cfbc }
+  h1 { font: 600 1.35rem/1.3 Georgia, serif; margin: .25rem 0 .75rem }
+  p { margin: .5rem 0 } .quiet { color: #6b5a44; font-size: .92rem }
+  .between { display: grid; gap: .15rem; margin: 1rem 0; padding: .75rem 1rem; background: #fff; border: 1px solid #e2d8c5; border-radius: 10px; font-family: Georgia, serif }
+  .between .near { color: #6b5a44 } .between .lost { overflow-wrap: anywhere } .between b { background: #f6e3b8; border-radius: 4px; padding: 0 .3rem }
+  label { display: block; font-weight: 600 }
+  #h { width: 100%; font: 1.5rem/1.4 Georgia, serif; text-transform: uppercase; padding: .5rem .75rem; border: 1px solid #a8977c; border-radius: 8px; background: #fff; color: inherit }
+  button { font: inherit; padding: .5rem .9rem; border: 1px solid #a8977c; border-radius: 8px; background: #fff; color: inherit; cursor: pointer }
+  button.main { background: #8a4b08; border-color: #8a4b08; color: #fff; font-weight: 600 }
+  button[aria-pressed=true] { background: #f3e3c3; font-weight: 600 }
+  button:disabled { opacity: .5; cursor: default }
+  :focus-visible { outline: 3px solid #d08a1d; outline-offset: 1px }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem }
+  #status { min-height: 3rem } .ask { color: #8f1d0c; font-weight: 600 }
+  #bar { height: 8px; border-radius: 4px; background: #e8dfcd; overflow: hidden } #bar div { height: 100%; background: #b8791c }
+  #words { font-family: Georgia, serif } hr { border: 0; border-top: 1px solid #e2d8c5; margin: 1.25rem 0 }
+  [hidden] { display: none !important }
+  @media (max-width: 800px) { body { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr } aside { border-left: 0; border-top: 1px solid #d9cfbc } }
+</style>
+<div id="left">
+  <div id="scan" tabindex="0" role="region" aria-label="Page scan"><div id="sheet"><img id="img" alt="" draggable="false"><div id="mark"></div></div></div>
+  <p id="wait" role="status" hidden></p>
+  <div id="tools"><button id="out" aria-label="Smaller">−</button><button id="in" aria-label="Larger">+</button><button id="home">Back to the mark</button><button id="prevPage">‹ Page before</button><button id="nextPage">Page after ›</button><p id="where" class="quiet"></p></div>
+</div>
+<aside>
+  <div id="bar" aria-hidden="true"><div></div></div>
+  <p id="progress" class="quiet"></p>
+  <h1>What does the page say?</h1>
+  <div id="play">
+    <p id="help" class="quiet"></p>
+    <div class="between">
+      <span class="near" id="before"></span>
+      <span class="lost"><b id="token"></b> <span id="begins"></span></span>
+      <span class="near" id="after"></span>
+    </div>
+    <form id="form">
+      <label for="h">Headword as printed</label>
+      <input id="h" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint status">
+      <p id="hint" class="quiet">Add ' where you see a stress mark, if you like, as in COM'FORT. If the word is broken over two lines, type all of it. Two spellings of one entry: GRAY or GREY.</p>
+      <div class="row"><button class="main">Save and next (Enter)</button></div>
+    </form>
+    <div class="row"><button id="unclear">Can't tell</button><button id="none">Not a headword</button><button id="clear" hidden>Take my answer back</button></div>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="row"><button id="back">‹ Back</button><button id="skip">Skip ›</button><button id="next">Next unanswered</button></div>
+  <hr>
+  <p id="words" class="quiet"></p>
+</aside>
+<script>
+const $ = (id) => document.getElementById(id);
+let items, answers, i = 0, page = 0, zoom = 2.1;
+let asked = null; // the headword we have already asked about
+let saving = false; // nothing else can be pressed until the answer is saved, so it can't land on another entry
+const nextPage = new Image(); // the next page, fetched ahead; one at a time
+const item = () => items[i];
+const vol = () => item().page.slice(0, 2), home = () => Number(item().page.slice(4));
+const name = (key) => key.toUpperCase();
+
+function show(note = "") {
+  const x = item(), a = answers[x.id];
+  asked = null;
+  page = home();
+  $("before").textContent = `… ${name(x.before)}`;
+  $("after").textContent = `${name(x.after)} …`;
+  $("token").textContent = x.token;
+  $("begins").textContent = `${x.pos} ${x.begins.length > 150 ? x.begins.slice(0, 150) + "…" : x.begins}`;
+  $("help").textContent = (x.box ? "The outline on the page shows " + (x.sure ? "the entry" : "about where to look; it's only a guess") : "We couldn't mark this one: look down the page for the lines below")
+    + ". We read its headword as the letters marked below" + (x.copy ? ". The dictionary already has this word; what's lost is a second copy of its text." : ".");
+  $("h").value = a?.h ?? "";
+  $("unclear").setAttribute("aria-pressed", !!a?.unclear);
+  $("none").setAttribute("aria-pressed", !!a?.none);
+  $("clear").hidden = !a;
+  say(note);
+  progress();
+  turn();
+  const after = items[i + 1];
+  if (after) nextPage.src = `/image/${after.page.slice(0, 2)}/${Number(after.page.slice(4))}`;
+  $("back").disabled = i === 0; $("skip").disabled = i === items.length - 1;
+  $("h").focus({ preventScroll: true });
+}
+function progress() {
+  const done = items.filter((x) => answers[x.id]).length, left = items.length - done;
+  $("bar").firstChild.style.width = `${(100 * done) / items.length}%`;
+  $("progress").textContent = `${i + 1} of ${items.length} · ${left ? `${left} left` : "all answered"}. Stop whenever you like; every answer is already saved.`;
+  const read = items.filter((x) => answers[x.id]?.h).map((x) => answers[x.id].h);
+  $("words").textContent = (read.length ? `Words you've read: ${read.slice(-12).reverse().join(", ")}${read.length > 12 ? `, and ${read.length - 12} more` : ""}. ` : "") + "To put them in the dictionary, run npm run dict:build.";
+}
+function say(text, ask) { $("status").textContent = text; $("status").className = ask ? "ask" : "quiet"; }
+
+function turn() {
+  const n = page;
+  $("img").removeAttribute("src");
+  $("where").textContent = `Volume ${Number(vol())}, scan ${n}`;
+  const wait = (text) => { $("wait").textContent = text; $("wait").hidden = !text; };
+  wait("Getting the page…");
+  $("img").onload = () => { wait(""); draw(true); };
+  $("img").onerror = () => wait("The page didn't load. Check the connection, then press “Back to the mark”.");
+  $("img").alt = `Scan ${n} of volume ${Number(vol())}`;
+  $("img").src = `/image/${vol()}/${n}`;
+  draw(true);
+}
+function draw(center) {
+  const x = item(), pane = $("scan"), w = pane.clientWidth * zoom;
+  $("sheet").style.width = w + "px";
+  if (x.size) $("sheet").style.minHeight = (w * x.size[1]) / x.size[0] + "px"; // before the image arrives
+  $("mark").hidden = !x.box || page !== home();
+  if ($("mark").hidden) return void (center && pane.scrollTo((w - pane.clientWidth) / 2, 0));
+  const k = w / x.size[0], [l, t, r, b] = x.box.map((v) => v * k);
+  Object.assign($("mark").style, { left: l - 12 + "px", top: t - 10 + "px", width: r - l + 24 + "px", height: b - t + 20 + "px" });
+  $("mark").className = x.sure ? "" : "guess";
+  if (center) pane.scrollTo((l + r) / 2 - pane.clientWidth / 2, (t + b) / 2 - pane.clientHeight / 2);
+}
+
+function hold(on) {
+  saving = on;
+  document.querySelectorAll("aside button").forEach((b) => (b.disabled = on || (b.id === "back" && i === 0) || (b.id === "skip" && i === items.length - 1)));
+}
+async function answer(body) {
+  if (saving) return;
+  const x = item();
+  let result;
+  hold(true);
+  try {
+    const r = await fetch("/answer", { method: "POST", body: JSON.stringify({ id: x.id, ...body }) });
+    if (!r.ok) throw new Error(await r.text());
+    result = await r.json();
+  } catch (e) { return say(`Not saved: ${e.message}. Is npm run headwords still running?`, true); } finally { hold(false); }
+  if (result.ask) {
+    asked = result.never ? null : body.h;
+    say(result.ask, true);
+    return $("h").focus();
+  }
+  if (result.answer) answers[x.id] = result.answer;
+  else delete answers[x.id];
+  if (!result.answer) return show("Your answer is taken back.");
+  const note = result.answer.h ? `Saved: ${result.answer.h}.` : result.answer.unclear ? "Saved as “can't tell”." : "Saved as “not a headword”.";
+  if (!ahead()) show(`${note} That was the last one. Thank you.`);
+  else show(note);
+}
+/** Moves to the next unanswered one, from here on and then from the start; false when there is none. */
+function ahead() {
+  const open = (k) => !answers[items[k].id];
+  for (let n = 1; n < items.length; n++) if (open((i + n) % items.length)) return (i = (i + n) % items.length), true;
+  return false;
+}
+$("form").onsubmit = (e) => {
+  e.preventDefault();
+  const h = $("h").value.trim();
+  if (!h) return say("Type the headword, or choose “Can't tell”.", true);
+  answer({ h, sure: asked === h });
+};
+$("unclear").onclick = () => answer({ kind: "unclear" });
+$("none").onclick = () => answer({ kind: "none" });
+$("clear").onclick = () => answer({ kind: "clear" });
+const go = (d) => { i = Math.max(0, Math.min(items.length - 1, i + d)); show(); };
+$("back").onclick = () => go(-1); $("skip").onclick = () => go(1);
+$("next").onclick = () => (ahead() ? show() : say("Every one is answered."));
+$("prevPage").onclick = () => { page = Math.max(0, page - 1); turn(); }; $("nextPage").onclick = () => { page++; turn(); };
+$("in").onclick = () => { zoom = Math.min(5, zoom * 1.2); draw(true); }; $("out").onclick = () => { zoom = Math.max(0.5, zoom / 1.2); draw(true); };
+$("home").onclick = () => { page = home(); turn(); };
+// Drag the page to look around.
+$("scan").onpointerdown = (e) => {
+  if (e.pointerType !== "mouse" || e.button) return;
+  const pane = $("scan"), from = [e.clientX + pane.scrollLeft, e.clientY + pane.scrollTop];
+  pane.classList.add("held");
+  const move = (m) => pane.scrollTo(from[0] - m.clientX, from[1] - m.clientY);
+  addEventListener("pointermove", move);
+  addEventListener("pointerup", () => { removeEventListener("pointermove", move); pane.classList.remove("held"); }, { once: true });
+};
+addEventListener("resize", () => draw(true));
+fetch("/data").then((r) => r.json()).then((d) => {
+  ({ items, answers } = d);
+  const first = items.findIndex((x) => !answers[x.id]);
+  i = Math.max(0, first);
+  show(first < 0 ? "Every one is answered. Thank you." : "");
+});
+</script>
+</html>

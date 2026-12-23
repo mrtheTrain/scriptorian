@@ -13,9 +13,10 @@ import { makeRepairer } from "./lib/ocr-repair.mjs";
 import { DICT_FIXES, applyDictFixes } from "./lib/dict-fixes.mjs";
 import { barredEnding, betterReading, damagedHead, isSure, makeLexicon, makeSpelling, plainHead, resolveHead, strandedRuns } from "./lib/webster-heads.mjs";
 import { recoverPos, websterParagraphs } from "./lib/webster-text.mjs";
+import { ANSWERS, isFirstHalf, oneLine, placeAnswers, readHead, readJson, writeJson } from "./headwords/lib.mjs";
 
 const SRC = join(RAW_DIR, "webster1828");
-const OUT = "public/dictionary";
+const OUT = process.env.DICT_OUT ?? "public/dictionary"; // DICT_OUT builds elsewhere, for comparing
 
 // Where the dictionary proper begins and ends in each volume's OCR text (front matter, the
 // Additions and errata are left out).
@@ -35,12 +36,20 @@ const PAGES = join(SRC, "pages");
 const SOURCE = process.env.WEBSTER_SOURCE ?? "best";
 const pageUse = new Map(); // which text each page came from, for the report
 
-async function volumeText(vol, source = SOURCE, count = true) {
+// Headwords the owner read off the scans (npm run headwords). LIST_UNRESOLVED=<file> writes down the ones still
+// unread, answered or not, and stops there.
+const LIST_UNRESOLVED = process.env.LIST_UNRESOLVED;
+const headAnswers = LIST_UNRESOLVED || SOURCE !== "best" ? {} : readJson(process.env.HEADWORD_ANSWERS ?? ANSWERS, {});
+const unresolved = [], staleAnswers = [];
+let answered = 0;
+
+/** The volume's text as { line, page }: `page` is "01-n0101", or null in the Archive's whole-volume file. */
+async function volumeLines(vol, source = SOURCE, count = true) {
   const dir = join(PAGES, vol.pages);
   const names = source === "archive" ? [] : await readdir(join(dir, "archive")).catch(() => []);
   if (!names.length) {
     if (count) pageUse.set("archive file", (pageUse.get("archive file") ?? 0) + 1);
-    return readFile(join(SRC, vol.file), "utf8");
+    return (await readFile(join(SRC, vol.file), "utf8")).split(/\r?\n/).map((line) => ({ line, page: null }));
   }
   const better = new Map();
   if (source === "best") {
@@ -62,9 +71,11 @@ async function volumeText(vol, source = SOURCE, count = true) {
       use = betterReading(await read("archive"), await read("ours")).source;
     }
     if (count) pageUse.set(use, (pageUse.get(use) ?? 0) + 1);
-    pages.push(await readFile(join(dir, use, name), "utf8"));
+    const page = `${vol.pages}-${name.slice(0, -4)}`;
+    if (pages.length) pages.push({ line: "", page });
+    for (const line of (await readFile(join(dir, use, name), "utf8")).split(/\r?\n/)) pages.push({ line, page });
   }
-  return pages.join("\n\n");
+  return pages;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -153,6 +164,18 @@ function headless(line) {
   return { tail, pos, rest };
 }
 
+/** A damaged headword's line taken apart: what was read of it, its part of speech and the rest. */
+function readDamaged(line) {
+  const head = damagedHead(line);
+  if (!head) return null;
+  let rest = head.rest;
+  for (const [re, to] of POS_FIX) rest = rest.replace(re, to);
+  rest = rest.replace(/^(?:nm|mn|ji|Ji|»|m)\.?(?=\s)/, "n.");
+  const pos = rest.match(POS)?.[1].replace(/\s+/g, " ");
+  if (pos) rest = rest.slice(rest.match(POS)[0].length).trim();
+  return { ...head, pos, rest };
+}
+
 /** Two-letter sort value of a key ("ab" < "ac"), for the alphabetical-order check. */
 const order = (key) => {
   const k = key.replace(/-/g, "");
@@ -186,28 +209,34 @@ const rescued = { rescued: 0, reordered: 0 }; // headwords recovered by their pl
 async function rawEntries(source = SOURCE, count = true, lexicon = null) {
   const entries = [];
   for (const vol of VOLUMES) {
-    const lines = (await volumeText(vol, source, count)).split(/\r?\n/);
-    const from = lines.findIndex((l) => vol.start.test(l));
-    const to = lines.findIndex((l, i) => i > from && vol.end.test(l));
+    const lines = await volumeLines(vol, source, count);
+    const from = lines.findIndex((l) => vol.start.test(l.line));
+    const to = lines.findIndex((l, i) => i > from && vol.end.test(l.line));
     if (from < 0 || to < 0) throw new Error(`${vol.file}: couldn't find the dictionary's start or end`);
 
     // Where two columns ran together, an entry can start mid-line ("…mentioned. HAIL, 71. [Sax…"):
     // break the line there so the headword is seen.
+    const breakLine = (l) => {
+      const m = l.match(/^(.*?[.;\]]\s+)([A-Z][A-Z'\-]{2,},\s+(?:n|a|v|adv|71|7i|ppr|pp)\.\s+.*)$/);
+      if (m) return [m[1], m[2]];
+      // The same with a damaged headword ("…of the tail. €CLIMAT'I€, a. Pertaining…").
+      if (lexicon) {
+        for (const at of l.matchAll(/[.;\]]\s+(?=[A-Z€'"][A-Z€'’])/g)) {
+          const i = at.index + at[0].length;
+          if (damagedHead(l.slice(i))) return [l.slice(0, i), l.slice(i)];
+        }
+      }
+      return [l];
+    };
+    const pageOf = []; // the scan page each line of the body is on
     const body = lines
       .slice(from, to)
-      .map((l) => l.replace(/\s+$/, ""))
-      .filter((l) => !isPageFurniture(l.trim()))
-      .flatMap((l) => {
-        const m = l.match(/^(.*?[.;\]]\s+)([A-Z][A-Z'\-]{2,},\s+(?:n|a|v|adv|71|7i|ppr|pp)\.\s+.*)$/);
-        if (m) return [m[1], m[2]];
-        // The same with a damaged headword ("…of the tail. €CLIMAT'I€, a. Pertaining…").
-        if (lexicon) {
-          for (const at of l.matchAll(/[.;\]]\s+(?=[A-Z€'"][A-Z€'’])/g)) {
-            const i = at.index + at[0].length;
-            if (damagedHead(l.slice(i))) return [l.slice(0, i), l.slice(i)];
-          }
-        }
-        return [l];
+      .map((l) => ({ ...l, line: l.line.replace(/\s+$/, "") }))
+      .filter((l) => !isPageFurniture(l.line.trim()))
+      .flatMap(({ line, page }) => {
+        const parts = breakLine(line);
+        for (const _ of parts) pageOf.push(page);
+        return parts;
       })
       // A headword whose first capital the scan set apart ("F  ARTHING, n.", "B  ALM, v.t."): join
       // it back on; a lone "I" there is the column rule read as a letter ("I  HEADER, n."), so it
@@ -279,15 +308,11 @@ async function rawEntries(source = SOURCE, count = true, lexicon = null) {
           before = null;
         }
         if (starts.has(i) || k < 1 || k >= at.length) return;
-        const head = damagedHead(line);
+        const head = readDamaged(line);
         if (!head) return;
+        const { pos, rest } = head;
         const near = (j) => found[at[Math.max(0, Math.min(at.length - 1, j))]].key;
         const span = (n) => Array.from({ length: 2 * n }, (_, j) => near(k - n + j)).sort((a, b) => (flat(a) < flat(b) ? -1 : 1));
-        let rest = head.rest;
-        for (const [re, to] of POS_FIX) rest = rest.replace(re, to);
-        rest = rest.replace(/^(?:nm|mn|ji|Ji|»|m)\.?(?=\s)/, "n.");
-        const pos = rest.match(POS)?.[1].replace(/\s+/g, " ");
-        if (pos) rest = rest.slice(rest.match(POS)[0].length).trim();
         // A neighbor can itself be damaged: then look a little wider.
         const wide = span(4);
         let key = resolveHead(head.token, before ?? near(k - 1), near(k), lexicon, pos)
@@ -299,7 +324,7 @@ async function rawEntries(source = SOURCE, count = true, lexicon = null) {
           if (pos && plain.length > 3 && isSure(plain, lexicon) && !heads.has(plain) && flat(page[0]) <= plain && plain <= flat(page[79])) key = plain;
         }
         if (!key) {
-          stranded.push({ line: i, token: head.token, pos, rest, between: `${near(k - 1)} … ${near(k)}` });
+          stranded.push({ line: i, token: head.token, pos, rest, before: near(k - 1), after: near(k) });
           return;
         }
         const as = fixHeadword(head.token);
@@ -318,7 +343,30 @@ async function rawEntries(source = SOURCE, count = true, lexicon = null) {
         heads.add(key);
         show("rescued", token, key, 0, rest);
       }
-      if (count && process.env.SHOW_RESCUES) for (const s of stranded) if (!starts.has(s.line)) console.log(`  unresolved ${s.token} (${s.between}) ${s.pos ?? "?"} ${s.rest.slice(0, 40)}`);
+      const unread = count ? stranded.filter((s) => !starts.has(s.line)) : [];
+      if (process.env.SHOW_RESCUES) for (const s of unread) console.log(`  unresolved ${s.token} (${s.before} … ${s.after}) ${s.pos ?? "?"} ${s.rest.slice(0, 40)}`);
+      for (const { line: i, token, pos, rest, before, after } of unread)
+        unresolved.push({ page: pageOf[i], line: oneLine(body[i]), token: oneLine(token), pos: pos ?? "", rest: oneLine(rest), before, after, text: body.slice(Math.max(0, i - 6), i + 9), at: Math.min(6, i) });
+      // Last, the headwords a person read off the page: they change nothing but where their own line begins.
+      if (count && pageOf[0]) {
+        const mine = Object.fromEntries(Object.entries(headAnswers).filter(([, a]) => a.page.startsWith(vol.pages)));
+        const { placed, stale } = placeAnswers(mine, body.map((line, i) => ({ line, page: pageOf[i] })));
+        staleAnswers.push(...stale);
+        for (const [i, a] of placed) {
+          const { h, key } = readHead(a.h);
+          const { pos, rest } = readDamaged(body[i]) ?? headword(body[i]) ?? {};
+          if (rest === undefined) {
+            staleAnswers.push(`${a.page} ${a.h}`);
+            continue;
+          }
+          found[i] = { word: h, key, pos, rest, confirmed: true };
+          starts.add(i);
+          answered++;
+          // The first half of its name, left on the line above, isn't part of the entry before it.
+          const above = [i - 1, i - 2].find((j) => body[j]?.trim());
+          if (above !== undefined && !starts.has(above) && isFirstHalf(body[above], h)) body[above] = "";
+        }
+      }
     }
 
     let current = { word: vol.first, key: vol.first.toLowerCase(), lines: [] };
@@ -326,7 +374,7 @@ async function rawEntries(source = SOURCE, count = true, lexicon = null) {
     body.forEach((line, i) => {
       if (starts.has(i)) {
         const h = found[i];
-        current = { word: h.word, key: h.key, pos: h.pos, lines: h.rest ? [h.rest] : [] };
+        current = { word: h.word, key: h.key, pos: h.pos, lines: h.rest ? [h.rest] : [], ...(h.confirmed ? { confirmed: true } : {}) };
         entries.push(current);
       } else {
         current.lines.push(line);
@@ -1043,6 +1091,10 @@ async function headLexicon(scripture) {
 const { counts: scripture, names } = await scriptureWords();
 const lexicon = await headLexicon(scripture);
 const raw = await rawEntries(SOURCE, true, lexicon);
+if (LIST_UNRESOLVED) {
+  writeJson(LIST_UNRESOLVED, unresolved);
+  process.exit(0);
+}
 // The Archive's reading of the same pages, when ours was used: a second witness for headwords.
 const archiveRaw = SOURCE === "best" && pageUse.has("ours") ? await rawEntries("archive-pages", false, lexicon) : [];
 const archiveKeys = new Set(archiveRaw.map((e) => e.key));
@@ -1068,8 +1120,8 @@ const KEY_CONFUSIONS = [
 const rawKeys = new Set(raw.map((e) => e.key));
 let renamed = 0;
 for (const e of raw) {
-  // A damaged headword is a one-off; a word the text uses elsewhere is real.
-  if (scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
+  // A damaged headword is a one-off; a word the text uses elsewhere is real, and so is one read off the page.
+  if (e.confirmed || scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
   for (const [from, to, sure] of KEY_CONFUSIONS) {
     let hit = null;
     for (let i = e.key.indexOf(from); i >= 0 && !hit; i = e.key.indexOf(from, i + 1)) {
@@ -1094,7 +1146,7 @@ for (const e of raw) {
 {
   const word = (w) => (freq.get(w) ?? 0) >= 2 || scripture.has(w);
   for (const e of [...raw, ...archiveRaw]) {
-    if (!e.key.includes("-")) continue;
+    if (e.confirmed || !e.key.includes("-")) continue;
     // …and one part of a compound: "bri-dle-hand", "he-art-deep" (HE'ART)
     const parts = e.key.split("-").filter(Boolean);
     for (let i = 0; parts.length > 2 && i + 1 < parts.length; i++) {
@@ -1134,7 +1186,7 @@ for (const e of raw) {
     return out;
   };
   for (const e of raw) {
-    if (scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
+    if (e.confirmed || scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
     // CHEEKED and DIETED are real words built on CHEEK and DIET, not damaged "checked", "dicted"
     if (lemmaCandidates(e.key, { strict: true }).some((c) => c !== e.key && known(c))) continue;
     const hits = [...new Set(swaps(e.key))].filter((c) => c !== e.key && known(c) && order(c) === order(e.key));
@@ -1174,7 +1226,7 @@ const alikeOnly = (a, b) => a.length === b.length && [...a].every((ch, i) => ch 
   const byFirst = new Map();
   for (const w of uncovered) byFirst.set(w[0], [...(byFirst.get(w[0]) ?? []), w]);
   for (const e of raw) {
-    if (scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
+    if (e.confirmed || scripture.has(e.key) || (freq.get(e.key) ?? 0) > 0) continue;
     if (lemmaCandidates(e.key, { strict: true }).some((c) => c !== e.key && keys.has(c))) continue; // CONDITING from CONDITE
     const flat = e.key.replace(/-/g, "");
     const body = e.lines.join(" ").toLowerCase().slice(0, 4000);
@@ -1274,10 +1326,11 @@ let restored = 0;
   for (const e of archiveRaw) {
     if (have.has(e.key)) continue;
     const same = twin(e);
-    if (same && !improves(same.key, e.key)) {
+    const better = same && !same.confirmed && improves(same.key, e.key);
+    if (same && !better) {
       if (!real(e.key) || !real(same.key)) continue;
     }
-    if (same && improves(same.key, e.key)) {
+    if (better) {
       if (process.env.SHOW_RENAMES) console.log(`  rename ${same.key} -> ${e.key} (the Archive's reading)`);
       same.key = e.key;
       same.word = e.word;
@@ -1382,6 +1435,8 @@ if (pageUse.has("archive file") && SOURCE !== "archive")
     "dictionary is built from our own OCR of the pages (scripts/ocr/webster_ocr.py): don't commit this build.\n");
 console.log(`Text from: ${[...pageUse].map(([k, n]) => `${k} ${n.toLocaleString()}`).join(", ")}${pageUse.has("archive file") ? "" : " pages"}${restored ? `; ${restored.toLocaleString()} entries our OCR lost restored from the Archive's` : ""}`);
 console.log(`${raw.length.toLocaleString()} entries, ${byKey.size.toLocaleString()} headwords, ${shards.size} files, ${(bytes / 1024 / 1024).toFixed(1)} MB`);
+if (answered) console.log(`Headwords read off the scans by hand (${ANSWERS}): ${answered}`);
+if (staleAnswers.length) console.warn(`WARNING: ${staleAnswers.length} of those answers no longer find their line; answer them again with npm run headwords:find, then npm run headwords:\n  ${staleAnswers.join("\n  ")}`);
 const st = stats();
 if (process.env.SHOW_FIXES) console.log(`Sample of repairs:\n  ${sample().join(" | ")}`);
 console.log(`OCR words repaired: ${fixes().toLocaleString()}, damaged headwords renamed: ${renamed}, lost headwords recovered by their place: ${rescued.rescued.toLocaleString()}, misread ones corrected: ${rescued.reordered.toLocaleString()}`);

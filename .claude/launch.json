@@ -2,6 +2,15 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "headwords",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "headwords"
+      ],
+      "port": 4182
+    },
+    {
       "name": "accuracy",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

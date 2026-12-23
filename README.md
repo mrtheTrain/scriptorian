@@ -176,7 +176,8 @@ For local development against emulators: `npm run emulators` and set
 - [x] Memorize: a verse or passage whose words fade step by step, said back or typed by first letters, then reviewed after 1, 3, 7, 14, 30, 60 and 120 days
 - [x] Dictionary Dive: 241 old words in their verses, each with four meanings in Webster's own words
 - [ ] Have a person check every Dictionary Dive word against its verse
-- [ ] A clean-up game for the dictionary's unresolved headwords, checked against the page scans
+- [x] A clean-up game for the dictionary's unread headwords, beside the page scans (`npm run headwords`, on the owner's computer only)
+- [ ] Read the 290 unread headwords with it, then rebuild the dictionary
 
 ### 5. AI study companion
 - [x] Ask questions about a chapter or verse; answers grounded in and citing the scripture text, quotations checked against it

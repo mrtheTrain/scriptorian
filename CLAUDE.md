@@ -34,7 +34,13 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   `scripts/lib/webster-heads.mjs` (tested): one missed runs its whole entry into the one before it, so a headword that
   can't be read becomes only a word that fits alphabetically between its neighbors (`resolveHead`), and the two readings
   of a page check each other's spelling (`improves` in the build: a real word never changes its name; loosening it once
-  turned BIPED into "bibed"). `SHOW_RESCUES=1` lists what was recovered and what wasn't (`docs/dictionary-unresolved.md`).
+  turned BIPED into "bibed"). `SHOW_RESCUES=1` lists what was recovered and what wasn't.
+  **Headwords only a person can read** (290, `docs/dictionary-unresolved.md`): `npm run headwords` (`scripts/headwords/`, port 4182, this computer
+  only) shows each on its scan and saves what the owner types to `data/headwords/answers.json` (committed), which `dict:build` applies last: the
+  line gets its own entry, a first half left on the line above goes, and no later pass may rename it (`confirmed`). The build warns when an answer's line
+  is gone. `npm run headwords:find` (a minute) draws the list again after the OCR or the repair changes and keeps the answers. Never answer one
+  yourself, not even an obvious one: try the game with `node scripts/headwords/server.mjs --port 4183 --answers <scratch file>`, and the build with
+  `HEADWORD_ANSWERS=<file> DICT_OUT=<scratch folder>` (a full build takes about 5 minutes).
   A sense "1." is added only where a later sense is numbered and the definition starts its own line: Webster leaves an
   only sense unnumbered. Webster-only fixed text is in `scripts/lib/webster-text.mjs` (not shared with Easton or
   the hymns): garbled parts of speech ("nxn." → n.), the "s as z." note, respelling stress marks read as "/",

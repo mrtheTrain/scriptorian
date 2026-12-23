@@ -21,6 +21,8 @@
     "accuracy:sample": "node scripts/accuracy/sample.mjs",
     "accuracy:check": "node scripts/accuracy/server.mjs",
     "accuracy:score": "node scripts/accuracy/score.mjs",
+    "headwords": "node scripts/headwords/server.mjs",
+    "headwords:find": "node scripts/headwords/find.mjs",
     "easton:fetch": "node scripts/fetch-easton.mjs",
     "easton:build": "node scripts/build-easton.mjs",
     "hymns:fetch": "node scripts/fetch-hymns.mjs",
