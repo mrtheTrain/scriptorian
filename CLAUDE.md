@@ -102,7 +102,8 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   anchors 3 Ne 1:1 and 3 Ne 2:6-8), and people/places/peoples with family links ("son of", "begat";
   namesakes split by volume and by `SPLITS` ranges in `names.mjs`, with the verses whose own words name someone else, like
   "my father, Alma" in Alma 5:3, one by one in `SETTLED`; "the people of Nephi" after his own books is the general Nephi,
-  `NATION`, and "the seed of Joseph" the Old Testament's, `OF_OLD`). A second set in
+  `NATION`, and "the seed of Joseph" the Old Testament's, `OF_OLD`; a name in `SAME_EVERYWHERE` is one Bible figure in every
+  volume, so a Book of Mormon man who shares it, like Enos or King Noah, needs his own `SPLITS` range). A second set in
   `scripts/insights/more.mjs`: book fingerprints (verse/sentence/word length, moving-window
   vocabulary range), numbers written in words (cardinals; "one" and ordinals skipped), nature word
   families (`NATURE`; words that are usually something else, like "bear" in "bear witness", "lead",

@@ -19,7 +19,7 @@ const NOT_NAMES = new Set(
     "Latter-day Mr St States Professor Levitical Methodist Methodists Presbyterian Baptist Apocrypha Hosanna Sabaoth").split(/\s+/),
 );
 
-/** Names that refer to the same person wherever they appear. */
+/** Names that refer to the same person wherever they appear, but for the Book of Mormon namesakes in SPLITS and SETTLED. */
 const SAME_EVERYWHERE = new Set(
   "Adam Eve Seth Enos Cain Abel Enoch Methuselah Noah Shem Ham Japheth Abraham Abram Sarah Isaac Rebekah Moses Aaron Miriam Joshua Elijah Elias Isaiah Esaias Jeremiah Malachi Melchizedek Melchisedec Jesus Peter Satan Lucifer Michael Gabriel David Solomon Pharaoh Zenos Zenock Neum Ezias".split(" "),
 );
@@ -52,6 +52,18 @@ const SPLITS = [
   ["Jacob", "Jacob (Zoramite leader)", "alma 52", "alma 52"],
   ["Jacob", "King Jacob", "3-ne 7", "3-ne 9"],
   ["Joseph", "Joseph (brother of Nephi)", "1-ne 18", "jacob 1"],
+  // Men who share a Bible figure's name. Outside these ranges the name is still the Bible's (Noah and the flood, Alma 10:22).
+  ["Enos", "Enos (son of Jacob)", "jacob 7", "jarom 1"], // "I said unto my son Enos" (Jacob 7:27)
+  ["Noah", "King Noah", "mosiah 7", "alma 5"], // "Zeniff conferred the kingdom upon Noah, one of his sons" (Mosiah 11:1)
+  ["Noah", "King Noah", "alma 25", "alma 43"], // "Amulon and his brethren, who were the priests of Noah" (Alma 25:4)
+  ["Noah", "Noah (son of Corihor)", "ether 7", "ether 7"], // "among the sons of Corihor" (7:14)
+  ["Aaron", "Aaron (son of Mosiah)", "mosiah 27", "alma 31"], // "the sons of Mosiah … Ammon, and Aaron" (Mosiah 27:34)
+  ["Aaron", "Aaron (Lamanite king)", "morm 2", "morm 2"], // "the Lamanites had a king, and his name was Aaron" (2:9)
+  ["Aaron", "Aaron (son of Heth)", "ether 1", "ether 10"], // "Heth begat Aaron" (10:31)
+  ["Seth", "Seth (son of Shiblon)", "ether 1", "ether 11"], // "Seth was the son of Shiblon" (1:11)
+  ["Shem", "Shem (commander)", "morm 6", "morm 6"], // "had fallen with their ten thousand each" (6:14)
+  ["Isaiah", "Isaiah (disciple)", "3-ne 19", "3-ne 19"], // "these were the names of the disciples whom Jesus had chosen" (19:4)
+  ["Jeremiah", "Jeremiah (disciple)", "3-ne 19", "3-ne 19"],
 ];
 
 /** Joseph of Egypt and his father, wherever the text speaks of their descendants or their God ("the seed of Joseph", "the Mighty One of Jacob"). */
@@ -145,6 +157,10 @@ const SETTLED = [
   ["hel 3:12", "Ammon", 0, "Ammon (son of Mosiah)"], // "the people of Ammon, who were Lamanites by birth" (Alma 27:26)
   ["ether 12:15", "Ammon", 0, "Ammon (son of Mosiah)"], // "Ammon and his brethren … among the Lamanites"
   ["hel 5:21", "Ammon", 0, "Ammon (explorer)"], // "cast by the servants of Limhi" (Mosiah 7:6-7)
+
+  ["alma 8:13", "Aaron", 0, "Aaron (land)"], // "the city which was called Aaron"
+  ["moro 9:17", "Aaron", 0, "Aaron"], // "the army of Aaron", in Mormon's own war: the king of Mormon 2:9 or another, it doesn't say
+  ["morm 2:20", "Shem", 0, "Shem (land)"], // "the land which was called Shem"
 ];
 
 const PLACE_BEFORE = /\b(?:land|lands|city|cities|borders|wilderness|valley|waters|river|hill|mount|mountain|sea|plains?|plain|country|coasts?|region|wall|gate|tower|tribe|daughters?|inhabitants|kings?|province|cave|fortress|place|regions|quarters) of $/i;
