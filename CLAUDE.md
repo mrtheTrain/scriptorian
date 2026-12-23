@@ -103,7 +103,9 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   namesakes split by volume and by `SPLITS` ranges in `names.mjs`, with the verses whose own words name someone else, like
   "my father, Alma" in Alma 5:3, one by one in `SETTLED`; "the people of Nephi" after his own books is the general Nephi,
   `NATION`, and "the seed of Joseph" the Old Testament's, `OF_OLD`; a name in `SAME_EVERYWHERE` is one Bible figure in every
-  volume, so a Book of Mormon man who shares it, like Enos or King Noah, needs his own `SPLITS` range). A second set in
+  volume, so a Book of Mormon man who shares it, like Enos or King Noah, needs his own `SPLITS` range; so does a place or people,
+  which are otherwise one entry across all volumes: "Sidon (river)", where the label's last word, `PLACE_LABEL`, makes it a place).
+  Dropping a label readers may have saved needs a line in `TOLD_APART` (`src/lib/names.ts`). A second set in
   `scripts/insights/more.mjs`: book fingerprints (verse/sentence/word length, moving-window
   vocabulary range), numbers written in words (cardinals; "one" and ordinals skipped), nature word
   families (`NATURE`; words that are usually something else, like "bear" in "bear witness", "lead",

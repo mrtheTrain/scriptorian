@@ -27,6 +27,14 @@ describe("names", () => {
     expect(label("Enos", "ot", "gen", 4, 26)).toBe("Enos");
     expect(label("Noah", "bofm", "mosiah", 11, 1)).toBe("King Noah");
     expect(label("Noah", "bofm", "alma", 10, 22)).toBe("Noah");
+    expect(label("Noah", "bofm", "3-ne", 22, 9)).toBe("Noah"); // "the waters of Noah"
+    // Places and peoples of the Book of Mormon, and the Bible's.
+    expect(label("Sidon", "bofm", "alma", 2, 15)).toBe("Sidon (river)");
+    expect(label("Sidon", "nt", "matt", 11, 21)).toBe("Sidon");
+    expect(label("Jerusalem", "bofm", "alma", 21, 2)).toBe("Jerusalem (Lamanite city)");
+    expect(label("Jerusalem", "bofm", "1-ne", 1, 4)).toBe("Jerusalem");
+    expect(label("Amalekites", "bofm", "alma", 21, 3)).toBe("Amalekites (Nephite dissenters)");
+    expect(label("Ephraim", "bofm", "ether", 7, 9)).toBe("Ephraim (hill)");
     // Not a name here: an ordinary word, or a name that isn't in this verse.
     expect(label("faith", "bofm", "alma", 32, 21)).toBeNull();
     expect(label("Moses", "bofm", "alma", 32, 21)).toBeNull();
@@ -98,6 +106,7 @@ describe("names", () => {
     expect(await tap("Alma", "bofm", "mosiah", 27, 8)).toEqual(["Alma the Elder", "Alma the Younger"]);
     expect(await tap("Alma", "bofm", "alma", 5, 11)).toEqual(["Alma the Elder", "Alma the Elder"]);
     expect(await tap("Alma", "bofm", "mosiah", 24, 20)).toEqual(["Alma the Elder", "Alma (land)"]); // "they called the valley Alma"
+    expect(await tap("Amos", "bofm", "4-ne", 1, 21)).toEqual(["Amos (son of Nephi)", "Amos (son of Amos)"]); // "his son Amos kept the record in his stead"
     expect(await tap("Nephi", "bofm", "3-ne", 1, 10)).toEqual(["Nephi (disciple)", "Nephi (son of Helaman)"]);
     expect(await tap("Nephi", "bofm", "hel", 11, 5)).toEqual(["Nephi (son of Helaman)", "Nephi"]); // "the words of Nephi … all the people of Nephi"
     expect(await tap("David", "nt", "luke", 2, 4)).toEqual(["David (land)", "David"]); // "the city of David … the house and lineage of David"
@@ -111,6 +120,10 @@ describe("names", () => {
     const labels = (list: number[]) => list.map((k) => data.nodes[k][0]);
     expect(data.nodes[findName(data, "Rigdon")!][0]).toBe("Sidney Rigdon");
     expect(findName(data, "Johnson")).toBeNull();
+    // Links and connections saved before these were told apart still open the right people.
+    expect(data.nodes[findName(data, "Amos", "bofm")!][0]).toBe("Amos (son of Nephi)");
+    expect(data.nodes[findName(data, "Amos", "ot")!].slice(0, 3)).toEqual(["Amos", "person", "ot"]);
+    expect(data.nodes[findName(data, "Zedekiah", "bofm")!].slice(0, 3)).toEqual(["Zedekiah", "person", "ot"]); // the king
     expect(labels(fullNamesWith(data, "Johnson"))).toEqual(expect.arrayContaining(["John Johnson", "Luke Johnson", "Lyman Johnson", "Aaron Johnson"]));
     expect(labels(namesakes(data, findName(data, "Joseph Smith, Sen.")!))).toEqual(["Joseph Smith, Jun."]);
     expect(labels(namesakes(data, findName(data, "Oliver")!))).toEqual(["Oliver Cowdery", "Oliver Granger"]);

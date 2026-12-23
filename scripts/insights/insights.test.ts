@@ -183,7 +183,7 @@ describe("names", () => {
     it("tells King Noah and the Jaredite Noah from Noah of the flood", () => {
       expect(at("King Noah", "bofm")).toEqual(expect.arrayContaining(["mosiah 7:9", "mosiah 11:1", "mosiah 29:18", "alma 5:4", "alma 25:4", "alma 43:13"]));
       expect(at("Noah (son of Corihor)", "bofm")).toEqual(["ether 7:14", "ether 7:15", "ether 7:18", "ether 7:19", "ether 7:20", "ether 7:21"]);
-      expect(at("Noah", "all", true)).toEqual(["alma 10:22", "ether 6:7"]); // "by flood", "the ark of Noah"
+      expect(at("Noah", "all", true)).toEqual(["alma 10:22", "3-ne 22:9", "ether 6:7"]); // "by flood", "the waters of Noah", "the ark of Noah"
     });
 
     it("tells the Aarons apart, and leaves open the one the text doesn't settle", () => {
@@ -211,6 +211,57 @@ describe("names", () => {
       const links = nm.family.map(([c, p]) => `${nm.nodes[c][0]} < ${nm.nodes[p][0]}`);
       expect(links).toEqual(expect.arrayContaining(["Shem < Noah", "Limhi < King Noah", "Cohor < Noah (son of Corihor)", "Aaron (son of Heth) < Heth", "Eleazar < Aaron"]));
       for (const wrong of ["Limhi < Noah", "Cohor < Noah", "Aaron < Heth", "Ahah < Seth"]) expect(links).not.toContain(wrong);
+    });
+  });
+
+  describe("for places and peoples who share a name", () => {
+    const entry = (label: string, volume: string) => nm.nodes.find((n) => n[0] === label && n[2] === volume);
+    const at = (label: string, volume = "bofm") => (entry(label, volume)?.[3] ?? []).map(ref);
+    /** The verses an entry of the whole scriptures has in the Book of Mormon. */
+    const inBofm = (label: string, volume = "all") => (entry(label, volume)?.[3] ?? []).filter((id) => corpus.books[corpus.verses[id].book].v === "bofm").map(ref);
+
+    it("tells the Book of Mormon's places from the Bible's", () => {
+      expect(at("Sidon (river)")).toHaveLength(28);
+      expect(at("Sidon (river)")).toEqual(expect.arrayContaining(["alma 2:15", "alma 2:17", "alma 56:25", "morm 1:10"]));
+      expect(at("Jerusalem (Lamanite city)")).toEqual(["alma 21:1", "alma 21:2", "alma 21:4", "alma 24:1", "3-ne 9:7"]);
+      expect(inBofm("Jerusalem")).toEqual(expect.arrayContaining(["1-ne 1:4", "alma 7:10", "alma 22:9", "3-ne 10:5", "3-ne 16:1"]));
+      expect(at("Midian (land)")).toEqual(["alma 24:5"]);
+      expect(at("Jordan (city)")).toEqual(["morm 5:3"]);
+      expect(at("Ramah (hill)")).toEqual(["ether 15:11"]);
+      expect(at("Ephraim (hill)")).toEqual(["ether 7:9"]);
+      // What the Bible's own entries keep: "the slaughter of Midian at the rock of Oreb", "beyond Jordan".
+      expect([inBofm("Sidon"), inBofm("Midian"), inBofm("Jordan"), inBofm("Ramah"), inBofm("Gilgal")]).toEqual([[], ["2-ne 20:26"], ["1-ne 10:9", "1-ne 17:32", "2-ne 19:1"], [], []]);
+      for (const label of ["Sidon (river)", "Jerusalem (Lamanite city)", "Midian (land)", "Jordan (city)", "Ramah (hill)", "Ephraim (hill)"]) expect(entry(label, "bofm")?.[1], label).toBe("place");
+    });
+
+    it("tells apart a city, a commander and a valley named Gilgal", () => {
+      expect(entry("Gilgal (city)", "bofm")?.[1]).toBe("place");
+      expect(at("Gilgal (city)")).toEqual(["3-ne 9:6"]);
+      expect(entry("Gilgal (commander)", "bofm")?.[1]).toBe("person"); // "had fallen with his ten thousand"
+      expect(at("Gilgal (commander)")).toEqual(["morm 6:14"]);
+      expect(at("Gilgal (valley)")).toEqual(["ether 13:27", "ether 13:29", "ether 13:30"]);
+    });
+
+    it("tells the Amalekites who dissented from the Nephites from the Bible's", () => {
+      expect(entry("Amalekites (Nephite dissenters)", "bofm")?.[1]).toBe("people");
+      expect(at("Amalekites (Nephite dissenters)")).toHaveLength(15);
+      expect(inBofm("Amalekites")).toEqual([]);
+      expect(at("Amalekites", "all")).toContain("1-sam 15:6");
+    });
+
+    it("reads the waters of Noah as the flood, not a place", () => {
+      expect(at("Noah", "all")).toEqual(expect.arrayContaining(["isa 54:9", "3-ne 22:9"]));
+      expect(at("Noah (land)")).toEqual(["alma 16:3", "alma 49:12", "alma 49:13", "alma 49:14", "alma 49:15"]);
+    });
+
+    it("tells apart namesakes within the Book of Mormon", () => {
+      expect(at("Zedekiah (disciple)")).toEqual(["3-ne 19:4"]);
+      expect(inBofm("Zedekiah", "ot")).toEqual(["1-ne 1:4", "1-ne 5:12", "1-ne 5:13", "omni 1:15", "hel 6:10", "hel 8:21"]); // "king of Judah"
+      expect(at("Samuel")).toEqual(expect.arrayContaining(["hel 13:2", "3-ne 23:9", "morm 2:10"])); // the Lamanite
+      expect(inBofm("Samuel", "ot")).toEqual(["3-ne 20:24"]); // "all the prophets from Samuel", as in Acts 3:24
+      expect(at("Samuel")).not.toContain("3-ne 20:24");
+      expect(at("Amos (son of Nephi)")).toEqual(["4-ne 1:19", "4-ne 1:21"]);
+      expect(at("Amos (son of Amos)")).toEqual(["4-ne 1:21", "4-ne 1:47"]);
     });
   });
 
