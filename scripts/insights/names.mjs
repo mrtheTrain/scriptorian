@@ -1,8 +1,8 @@
 // People, places and peoples, found in the text itself (no copied dictionary): capitalized words in
 // the middle of sentences that are rarely written in lowercase. Each name is sorted into a person,
 // a place or a people from the words around it ("land of X" vs "X said", "-ites"). Names that
-// several people share are kept apart by volume, and the best-known Book of Mormon namesakes by
-// where they appear (SPLITS), with the verses that name someone else set apart one by one (SETTLED). Family links come from "X the son of Y" and "Y begat X". The people of the
+// several people share are kept apart by volume, and the best-known Book of Mormon namesakes, places and
+// peoples too, by where they appear (SPLITS), with the verses that name someone else set apart one by one (SETTLED). Family links come from "X the son of Y" and "Y begat X". The people of the
 // Doctrine and Covenants and the Pearl of Great Price have surnames: fullnames.mjs joins theirs.
 import { FULL_NAME_VOLUMES, fullNames } from "./fullnames.mjs";
 
@@ -64,17 +64,36 @@ const SPLITS = [
   ["Shem", "Shem (commander)", "morm 6", "morm 6"], // "had fallen with their ten thousand each" (6:14)
   ["Isaiah", "Isaiah (disciple)", "3-ne 19", "3-ne 19"], // "these were the names of the disciples whom Jesus had chosen" (19:4)
   ["Jeremiah", "Jeremiah (disciple)", "3-ne 19", "3-ne 19"],
+  ["Zedekiah", "Zedekiah (disciple)", "3-ne 19", "3-ne 19"],
+  // Places and peoples who share a name with the Bible's, or with each other.
+  ["Sidon", "Sidon (river)", "alma 2", "morm 1"], // "the river Sidon, which ran by the land of Zarahemla" (Alma 2:15)
+  ["Jerusalem", "Jerusalem (Lamanite city)", "alma 21", "alma 21"], // "a great city, which was called Jerusalem", named "after the land of their fathers' nativity" (21:1-2)
+  ["Jerusalem", "Jerusalem (Lamanite city)", "alma 24", "alma 24"], // the Lamanites "in the land of Amulon … Helam … Jerusalem" (24:1)
+  ["Jerusalem", "Jerusalem (Lamanite city)", "3-ne 9", "3-ne 9"], // drowned with the cities of "this land" (9:1, 7); the Bible's still has people in it (10:5; 16:4)
+  ["Midian", "Midian (land)", "alma 24", "alma 24"], // Ammon and his brethren "came forth to the land of Midian", and on to the land of Ishmael (24:5)
+  ["Jordan", "Jordan (city)", "morm 5", "morm 5"], // "we had fled to the city of Jordan" (5:3)
+  ["Ramah", "Ramah (hill)", "ether 15", "ether 15"], // "the hill Ramah … where my father Mormon did hide up the records" (15:11)
+  ["Ephraim", "Ephraim (hill)", "ether 7", "ether 7"], // "he came to the hill Ephraim, and he did molten out of the hill" (7:9)
+  ["Gilgal", "Gilgal (city)", "3-ne 9", "3-ne 9"], // "the city of Gilgal have I caused to be sunk" (9:6)
+  ["Gilgal", "Gilgal (commander)", "morm 6", "morm 6"], // "Gilgal had fallen with his ten thousand" (6:14)
+  ["Gilgal", "Gilgal (valley)", "ether 13", "ether 13"], // "they did meet in the valley of Gilgal" (13:27)
+  ["Amalekites", "Amalekites (Nephite dissenters)", "alma 21", "alma 43"], // "all those who had dissented from the Nephites, who were Amalekites and Zoramites" (43:13)
 ];
+
+/** Labels of places in SPLITS and SETTLED: "Sidon (river)", "Jerusalem (Lamanite city)". */
+const PLACE_LABEL = /\b(?:land|city|river|hill|valley)\)$/;
 
 /** Joseph of Egypt and his father, wherever the text speaks of their descendants or their God ("the seed of Joseph", "the Mighty One of Jacob"). */
 const OF_OLD = /\b(?:(?:seed|remnant|loins|descendants?|sons|tribes|coat|God|One) of|(?:our|your) father) $/;
 /** In the books after Nephi's own, the nation and its records, not whoever is named Nephi in that chapter ("the people of Nephi"). */
 const NATION = /\b(?:people|children|descendants?|plates) of $/;
+/** Not a place but the flood: "the waters of Noah should no more go over the earth" (Isaiah 54:9; 3 Nephi 22:9). */
+const FLOOD = /\bwaters of $/;
 
 /**
  * Verses whose own words name someone other than their chapter's range would: [verse, name, which one, label], where
  * "which one" counts the name within the verse (0 for each). "(land)" makes it a place, "(of old)" the Old Testament's
- * Joseph or Jacob, and the bare name leaves it open. Read the verse, and any it leans on, before adding one; where the
+ * Joseph, Jacob or King Zedekiah, and the bare name leaves it open. Read the verse, and any it leans on, before adding one; where the
  * text doesn't settle it ("the prophecies of Alma", Helaman 4:21), say so by leaving it open.
  */
 const SETTLED = [
@@ -161,6 +180,18 @@ const SETTLED = [
   ["alma 8:13", "Aaron", 0, "Aaron (land)"], // "the city which was called Aaron"
   ["moro 9:17", "Aaron", 0, "Aaron"], // "the army of Aaron", in Mormon's own war: the king of Mormon 2:9 or another, it doesn't say
   ["morm 2:20", "Shem", 0, "Shem (land)"], // "the land which was called Shem"
+
+  ["1-ne 1:4", "Zedekiah", 0, "Zedekiah (of old)"], // "Zedekiah, king of Judah"
+  ["1-ne 5:12", "Zedekiah", 0, "Zedekiah (of old)"], // "Zedekiah, king of Judah"
+  ["1-ne 5:13", "Zedekiah", 0, "Zedekiah (of old)"], // "the reign of Zedekiah", goes on from 5:12
+  ["omni 1:15", "Zedekiah", 0, "Zedekiah (of old)"], // "Zedekiah, king of Judah, was carried away captive into Babylon"
+  ["hel 6:10", "Zedekiah", 0, "Zedekiah (of old)"], // the father of Mulek, as in 8:21
+  ["hel 8:21", "Zedekiah", 0, "Zedekiah (of old)"], // his sons were slain when "Jerusalem was destroyed", "all except it were Mulek"
+  ["3-ne 20:24", "Samuel", 0, "Samuel (of old)"], // "all the prophets from Samuel and those that follow after", after Moses, as in Acts 3:22-24
+  ["4-ne 1:19", "Amos", 0, "Amos (son of Nephi)"], // "Nephi … died, and his son Amos kept it"
+  ["4-ne 1:21", "Amos", 1, "Amos (son of Nephi)"], // "Amos died also … and his son Amos kept the record"
+  ["4-ne 1:21", "Amos", 2, "Amos (son of Amos)"],
+  ["4-ne 1:47", "Amos", 0, "Amos (son of Amos)"], // died in the 305th year; his father had died in the 194th (1:21)
 ];
 
 const PLACE_BEFORE = /\b(?:land|lands|city|cities|borders|wilderness|valley|waters|river|hill|mount|mountain|sea|plains?|plain|country|coasts?|region|wall|gate|tower|tribe|daughters?|inhabitants|kings?|province|cave|fortress|place|regions|quarters) of $/i;
@@ -245,6 +276,11 @@ export function names({ books, verses }) {
     if (!n) nodes.set(key, (n = { key, label, kind, vol, verses: [] }));
     return n;
   };
+  /** The entry a label in SPLITS or SETTLED stands for. "(land)" is shared with "the land of X" found by context. */
+  const labelled = (name, label) => {
+    if (label.endsWith(" (land)")) return node(`${name}@bofm:place`, label, "place", "bofm");
+    return node(`${label}@bofm`, label, PLACE_LABEL.test(label) ? "place" : kindOf.get(name) === "people" ? "people" : "person", "bofm");
+  };
   /** `index` is where the name stands in the verse. */
   const resolve = (name, verseId, placeCtx, index) => {
     const v = verses[verseId];
@@ -264,12 +300,13 @@ export function names({ books, verses }) {
       if (s) {
         applied.add(s.row);
         if (s.label.endsWith(" (of old)")) return node(`${name}@ot`, name, "person", "ot");
-        return s.label.endsWith(" (land)") ? node(`${name}@${vol}:place`, s.label, "place", vol) : node(`${s.label}@${vol}`, s.label, "person", vol);
+        return labelled(name, s.label);
       }
     }
     if (surnames && kind === "person" && full.onItsOwn(name, verseId)) return node(`${name}@${vol}`, name, kind, vol);
     // A person's name used as a place ("land of Nephi") is its own place node.
-    if (placeCtx && kind === "person") return node(`${name}@${vol}:place`, `${name} (land)`, "place", vol);
+    if (placeCtx && kind === "person" && !(name === "Noah" && FLOOD.test(v.text.slice(0, index)))) return node(`${name}@${vol}:place`, `${name} (land)`, "place", vol);
+    const split = vol === "bofm" && splits.find((s) => s.name === name && verseId >= s.from && verseId <= s.to);
     if (kind === "person") {
       // Patriarchs named together ("the God of Abraham, Isaac, and Jacob") are the patriarchs, but "my servant Joseph" isn't.
       const servant = surnames && /\bservants? $/.test(v.text.slice(0, index));
@@ -279,13 +316,14 @@ export function names({ books, verses }) {
       const before = v.text.slice(0, index);
       if (vol === "bofm" && (name === "Jacob" || name === "Joseph") && OF_OLD.test(before)) return node(`${name}@ot`, name, "person", "ot");
       if (vol === "bofm" && name === "Nephi" && verseId > ownBooks && NATION.test(before)) return node(`${name}@bofm`, name, "person", "bofm");
-      if (vol === "bofm") for (const s of splits) if (s.name === name && verseId >= s.from && verseId <= s.to) return node(`${s.label}@bofm`, s.label, "person", "bofm");
+      if (split) return labelled(name, split.label);
       const who = surnames && full.meant(name, verseId, index);
       if (who) return fullNode(who);
       if (SAME_EVERYWHERE.has(name)) return node(`${name}@all`, name, "person", "all");
     }
     if (kind === "place" || kind === "people") {
-      // Places and peoples don't change by volume (Jerusalem is Jerusalem).
+      // Places and peoples don't change by volume (Jerusalem is Jerusalem), but for the Book of Mormon's own (SPLITS).
+      if (split) return labelled(name, split.label);
       return node(`${name}@all:${kind}`, name, kind, "all");
     }
     return node(`${name}@${vol}`, name, kind, vol);
@@ -332,8 +370,8 @@ export function names({ books, verses }) {
   // --- 4. Output: nodes with their verses (the browser draws networks for any scope from these) ---
   // One verse is enough for a full name, for what's left of a name once its full names are joined ("my servant Edward"),
   // and for a Book of Mormon namesake ("Lehi (son of Zoram)").
-  const few = new Set([...SPLITS.flatMap(([name, label]) => [name, label]), ...SETTLED.map((r) => r[3])].map((label) => `${label}@bofm`));
-  const kept = [...nodes.values()].filter((n) => n.verses.length >= 2 || n.key.endsWith("@full") || joined.has(n.key) || few.has(n.key) || family.some(([c, p]) => c === n.key || p === n.key));
+  const few = new Set([...SPLITS.flatMap(([name, label]) => [name, label]), ...SETTLED.map((r) => r[3])]);
+  const kept = [...nodes.values()].filter((n) => n.verses.length >= 2 || n.key.endsWith("@full") || joined.has(n.key) || (n.vol === "bofm" && few.has(n.label)) || family.some(([c, p]) => c === n.key || p === n.key));
   kept.sort((a, b) => b.verses.length - a.verses.length);
   const index = new Map(kept.map((n, i) => [n.key, i]));
   return {
