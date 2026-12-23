@@ -45,6 +45,13 @@ describe("the reader", () => {
     ["/hymns/lds-244", /Spirit of God like a fire/],
     ["/hymns/nonsense", /no hymn here/i],
     ["/hymns/lds-9999", /no hymn here/i],
+    ["/play", /Dictionary Dive/],
+    ["/play/memorize", /Which verse would you like to learn/],
+    ["/play/memorize/bofm.alma.32.21-23", /Step 1 of 5/],
+    ["/play/memorize/nonsense", /no such passage/i],
+    ["/play/memorize/bofm.alma.32.999", /no such passage/i],
+    ["/play/memorize/%25%7C", /no such passage/i],
+    ["/play/dive", /There are \d+ words here/],
   ])("%s renders", async (url, text) => {
     const errors: unknown[] = [];
     const spy = vi.spyOn(console, "error").mockImplementation((...a) => errors.push(a));
@@ -67,6 +74,8 @@ describe("the reader", () => {
     ["/names/Nephi", "Nephi · Scriptorian"],
     ["/hymns/lds-244", /Spirit of God like a fire.* · Scriptorian/],
     ["/root/G26", "Greek word G26 · Scriptorian"],
+    ["/play/memorize/nt.john.3.16-17", "Memorize John 3:16–17 · Scriptorian"],
+    ["/play/dive", "Dictionary Dive · Scriptorian"],
     ["/no/such/page/here", "Page not found · Scriptorian"],
   ])("%s has its own title in the browser tab", async (url, title) => {
     document.head.innerHTML = "<title>Scriptorian</title>"; // as in index.html

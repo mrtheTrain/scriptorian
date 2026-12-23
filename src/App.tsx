@@ -23,6 +23,10 @@ import { useChromeHidden } from "./lib/chrome";
 
 // Insights pages load on demand, so the reader stays light.
 const PlansPage = lazy(() => import("./pages/PlansPage"));
+const PlayPage = lazy(() => import("./pages/play/PlayPage"));
+const MemorizePage = lazy(() => import("./pages/play/MemorizePage"));
+const PracticePage = lazy(() => import("./pages/play/PracticePage"));
+const DivePage = lazy(() => import("./pages/play/DivePage"));
 const RootPage = lazy(() => import("./pages/RootPage"));
 const SearchPage = lazy(() => import("./pages/SearchPage"));
 const InsightsHub = lazy(() => import("./pages/insights/InsightsHub"));
@@ -132,6 +136,10 @@ export default function App() {
           <Route path="/search" element={<SearchPage />} />
           <Route path="/root/:strong" element={<RootPage />} />
           <Route path="/plans" element={<PlansPage />} />
+          <Route path="/play" element={<PlayPage />} />
+          <Route path="/play/memorize" element={<MemorizePage />} />
+          <Route path="/play/memorize/:ref" element={<PracticePage />} />
+          <Route path="/play/dive" element={<DivePage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/dictionary/:word" element={<DictionaryPage />} />
           <Route path="/names" element={<NamePage />} />

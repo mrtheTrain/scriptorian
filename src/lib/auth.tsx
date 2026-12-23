@@ -4,6 +4,7 @@ import { auth, forgetSavedData } from "./firebase";
 import { closeNotebook } from "./notebook";
 import { startOver } from "./conversation";
 import { forgetDrafts } from "./drafts";
+import { forgetPractice } from "./practice";
 
 /** Whose data this device keeps a copy of (src/lib/firebase.ts), so it can be removed even if signing out was interrupted. */
 const KEPT = "scriptorian.kept";
@@ -49,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null);
         closeNotebook();
         forgetDrafts();
+        forgetPractice();
         startOver();
         if (await forgetSavedData().catch(() => false)) kept.set(null);
       }

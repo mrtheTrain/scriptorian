@@ -1,10 +1,12 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, Music, NotebookPen, type LucideIcon } from "lucide-react";
+import { BookA, Bookmark, CalendarCheck, ChevronRight, Compass, Lightbulb, Music, NotebookPen, Puzzle, Sprout, type LucideIcon } from "lucide-react";
 import { loadBook, loadLibrary, type Library } from "../lib/scriptures";
 import { useAuth } from "../lib/auth";
 import { dayChapters, planStatus, scopeChapters, scopeTitle, stepLabel, streak, usePlans } from "../lib/plans";
 import { useNotebook } from "../lib/notebook";
+import { dueItems } from "../lib/practice";
+import { usePractice } from "../lib/usePractice";
 import { useAsync } from "../lib/useAsync";
 import { getLastRead, lastReadPath, greeting, todaysVerse } from "../lib/daily";
 import { Loading, Problem } from "../ui";
@@ -92,6 +94,20 @@ function NotebookCard() {
   );
 }
 
+/** Passages and words from /play that are ready to go over again. Shown only then, and never as something owed. */
+function PracticeCard() {
+  const { items } = usePractice();
+  if (!items) return null;
+  const count = (n: number, one: string) => (n ? [`${n} ${one}${n === 1 ? "" : "s"}`] : []);
+  const [passages, words] = [dueItems(items, "verse").length, dueItems(items, "word").length];
+  if (!passages && !words) return null;
+  return (
+    <Card to={!words ? "/play/memorize" : !passages ? "/play/dive" : "/play"} title="Ready to go over again" icon={Sprout} accent>
+      {`${[...count(passages, "passage"), ...count(words, "word")].join(" and ")} you've been learning.`}
+    </Card>
+  );
+}
+
 export default function Home() {
   const { data, error, loading } = useAsync(loadLibrary, []);
   const last = getLastRead();
@@ -123,6 +139,7 @@ export default function Home() {
           </Card>
         )}
         {data && <TodaysPlan lib={data} />}
+        <PracticeCard />
         <NotebookCard />
         <TodaysVerse />
       </section>
@@ -165,7 +182,10 @@ export default function Home() {
         <Card to="/hymns" title="Hymns" icon={Music}>
           Old hymns beside the verses they quote or draw on.
         </Card>
-        <p className="text-sm text-stone-600 sm:col-span-2 dark:text-stone-400">
+        <Card to="/play" title="Play" icon={Puzzle}>
+          Learn a verse by heart, or guess what an old word meant.
+        </Card>
+        <p className="text-sm text-stone-600 sm:self-center sm:px-2 dark:text-stone-400">
           A few places to start:{" "}
           {[
             ["/insights/money", "Money in scripture"],

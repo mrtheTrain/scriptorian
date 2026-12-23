@@ -78,12 +78,15 @@ export default function VersePanel({
         <GatheredBar onFinish={onConnect} />
         <div className="flex items-center justify-between gap-3 text-xs text-stone-500">
           <span>{by === "words" ? "Matched on shared distinctive words and phrases." : "Matched on meaning by a small open model; suggestions to weigh."}</span>
-          <span className="flex shrink-0 gap-3">
+          <span className="flex shrink-0 flex-wrap justify-end gap-x-3 gap-y-1">
             {onAsk && (
               <button onClick={onAsk} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
                 Ask about this verse
               </button>
             )}
+            <Link to={`/play/memorize/${here.slice("verse:".length)}`} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+              Learn by heart
+            </Link>
             <Link to={`/explore/${volume}/${book}/${chapter}`} className="font-medium text-amber-700 hover:underline dark:text-amber-400">
               Chapter word cloud
             </Link>

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Check, Copy, ImageDown, Link2, MessageCircleQuestion, NotebookPen, Share2, Waypoints, X } from "lucide-react";
+import { Check, Copy, ImageDown, Link2, MessageCircleQuestion, NotebookPen, Share2, Sprout, Waypoints, X } from "lucide-react";
 import type { VerseShare } from "../lib/export";
 import { COLORS, type Color } from "../lib/notebook";
 import { useChromeHidden } from "../lib/chrome";
@@ -7,7 +7,7 @@ import { useVerseShare } from "./ShareVerse";
 
 /**
  * What you can do with a selected verse, in one bar at the bottom of the screen: highlight it, write a
- * note, connect it, see related verses, ask about it, share it, copy it.
+ * note, connect it, see related verses, ask about it, learn it by heart, share it, copy it.
  */
 export default function VerseActions({
   verse,
@@ -16,6 +16,7 @@ export default function VerseActions({
   onConnect,
   onRelated,
   onAsk,
+  onLearn,
   onClose,
 }: {
   verse: VerseShare;
@@ -26,6 +27,7 @@ export default function VerseActions({
   onConnect?: () => void;
   onRelated: () => void;
   onAsk?: () => void;
+  onLearn: () => void;
   onClose: () => void;
 }) {
   const hidden = useChromeHidden();
@@ -44,7 +46,7 @@ export default function VerseActions({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const action = "flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold text-stone-700 hover:bg-amber-50 disabled:opacity-50 dark:text-stone-200 dark:hover:bg-stone-800";
+  const action = "flex min-w-0 flex-auto flex-col items-center gap-0.5 rounded-xl px-0.5 py-1.5 text-[0.7rem] font-semibold text-stone-700 hover:bg-amber-50 disabled:opacity-50 dark:text-stone-200 dark:hover:bg-stone-800";
   const icon = "size-5 text-amber-700 dark:text-amber-400";
 
   return (
@@ -110,6 +112,9 @@ export default function VerseActions({
             <MessageCircleQuestion aria-hidden className={icon} /> Ask
           </button>
         )}
+        <button onClick={onLearn} aria-label="Learn this verse by heart" className={action}>
+          <Sprout aria-hidden className={icon} /> Learn
+        </button>
         {canShare ? (
           <button onClick={share} onPointerEnter={prepare} onFocus={prepare} disabled={busy} className={action}>
             <Share2 aria-hidden className={icon} /> Share

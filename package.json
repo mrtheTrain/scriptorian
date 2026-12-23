@@ -34,6 +34,7 @@
     "deploy": "npm test && npm run build && firebase deploy --only hosting,firestore:rules,firestore:indexes",
     "insights:build": "node scripts/build-insights.mjs",
     "chapters:build": "node scripts/build-chapters.mjs",
+    "games:build": "node scripts/build-games.mjs",
     "summaries:check": "node scripts/check-summaries.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

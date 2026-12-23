@@ -14,7 +14,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 - Volume ids: `ot`, `nt`, `bofm`, `dc`, `pgp`. Book ids are the Church's URL slugs from the
   source (`1-ne`, `alma`, `gen`…); D&C is one book `dc` whose chapters are sections.
 - Routes: `/` library, `/:volume/:book` chapter list, `/:volume/:book/:chapter#v<verse>`,
-  `/dictionary/:word`.
+  `/dictionary/:word`, `/play`, `/play/memorize[/:ref]`, `/play/dive`.
 - **Webster's 1828 dictionary** is built by us from OCR of the University of California's scan of the
   original (Internet Archive `americandictiona01websrich` / `02`, public domain): `npm run dict:fetch` →
   `data/raw/webster1828/` (the Archive's OCR), `npm run dict:build` → `public/dictionary/<first two
@@ -199,6 +199,19 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   listeners shared by the whole app. The connection being gathered and an unsaved note are drafts on the device (`src/lib/drafts.ts`):
   `ConnectButton` adds from any page, `ConnectPill` leads back, signed-out readers can gather but not save. Say "connection" for
   these; `Connections` in `InsightsHub.tsx` is the insights' "Keep exploring" strip. Notes and highlights are never sent to Ask.
+- **Play** (`/play`, `src/pages/play/`, signed in or not): two ways to learn. No points, streaks, leaderboards or "behind"; every round ends with a link into
+  the chapter; an altered verse is never shown, not even as a wrong answer (words are hidden, never changed). No AI calls. What the reader is learning and
+  when it returns is `src/lib/practice.ts`: `review()` (pure; `GAPS` 1, 3, 7, 14, 30, 60, 120 days; only a review that was due moves on; a miss starts again
+  tomorrow) and `usePractice()` (`src/lib/usePractice.ts`; apart, because `auth.tsx` imports `practice.ts`), kept at `users/{uid}/practice/{item}` (`verse:…` or `word:…`, `{ step, due, last, updatedAt }`) or, signed out, in localStorage;
+  signing in moves the browser's copy to the account, and it leaves the browser only once the server has it.
+  - **Memorize** (`/play/memorize`, `/play/memorize/bofm.alma.32.21-23`, `src/lib/memorize.ts`): five steps, words fading evenly (`isHidden`, golden ratio, nested),
+    then said back or typed by first letters (`typedLetter` copes with phone keyboards, swiping and dictation). At most 20 verses of one chapter. Entered from "Learn" in
+    `VerseActions` and the Related panel. Blanks are not buttons (a passage would have a hundred tab stops): "Show the words" is the keyboard's way.
+  - **Dictionary Dive** (`/play/dive`, `src/lib/dive.ts`): a word in its verse and four meanings, all Webster's own words. The words are the list in
+    `scripts/lib/dive-words.mjs`, chosen by an AI reading each verse beside the entry (the page says so; change that only when a person has checked them) →
+    `npm run games:build` (after `data:build` or `dict:build`; it stops if a quoted sense or a word is no longer there) → `public/games/dive.json`, committed.
+    Words that share a `kind` are never set against each other: give near synonyms, and any sense a reader could defend in that verse, the same kind.
+    Leave out words whose sense turns on doctrine. `SHOW=1` prints every word beside its verse: read them after a change.
 - **Offline data**: Firestore keeps a copy on the device (`src/lib/firebase.ts`). A write shows at once but its promise settles only
   when the server has it, so never await one before updating the screen (wrap it in `soon()`, or only `catch` it), and never use a
   transaction for something a reader does offline (`increment` instead). Signing out deletes the copy and the drafts (`auth.tsx`), after a
@@ -229,7 +242,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   the pinned questions in `askSources.test.ts` and read what it gathers for a few new ones. After changing the instructions (`SYSTEM`), read real answers beside their verses: no test can tell
   whether an answer is right.
 - In the reader, tapping a word opens `WordPanel` (Webster 1828, with `WordUses` linking to the word's page; the dictionary page has it too); tapping a verse number selects the
-  verse and shows `VerseActions` (Related → `VersePanel`, Ask, Share, Copy). The title opens
+  verse and shows `VerseActions` (Related → `VersePanel`, Ask, Learn → Memorize, Share, Copy). The title opens
   `BookPicker` (volume → book → chapter); "Listen" reads the chapter aloud
   (`src/lib/readAloud.ts`, Web Speech API, no network; from the selected verse if any) with the
   verse and spoken word highlighted, controls in `ListenBar`; "Aa" opens `ReadingSettings` (`src/lib/readingPrefs.ts`, this
@@ -237,7 +250,7 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
   ("Dan. iv.", Roman-numeral chapters) are linked by `src/lib/citations.ts`.
 - **Verse refs** (`verseRef()` in `src/lib/scriptures.ts`): `"bofm.1-ne.3.7"`. They are the
   stable key for anything a user saves; never change the format or book ids once data exists.
-- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `connections`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`, `plans`).
+- **Firestore holds only per-user study data** under `users/{uid}/…` (`notes`, `highlights`, `connections`, `settings/ask|study`, `usage/{date}`, `reading`, `lookups`, `asks`, `plans`, `practice`).
   `firestore.rules` is owner-only and validates the exact fields each doc may have; update the
   rules whenever a new field or collection is written. Everything else is denied.
 - Firebase is optional at run time (`isFirebaseConfigured` in `src/lib/firebase.ts`): with no

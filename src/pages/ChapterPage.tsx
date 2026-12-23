@@ -560,6 +560,7 @@ export default function ChapterPage() {
           onConnect={available ? () => connect(selected) : undefined}
           onRelated={() => setPanel({ kind: "related", verse: selected })}
           onAsk={canAsk ? () => setPanel({ kind: "ask", verse: selected }) : undefined}
+          onLearn={() => navigate(`/play/memorize/${verseRef(volume, book, n, selected)}`)}
           onClose={() => setSelected(null)}
         />
       )}

@@ -22,20 +22,20 @@ export function SignInFirst({ children }: { children: ReactNode }) {
   );
 }
 
-/** "Delete", then "Delete this note? Delete · Keep". */
-export function DeleteButton({ what, onDelete }: { what: string; onDelete: () => void }) {
+/** "Delete", then "Delete this note? Delete · Keep". `verb` for something that isn't the reader's to delete ("Remove"). */
+export function DeleteButton({ what, verb = "Delete", onDelete }: { what: string; verb?: string; onDelete: () => void }) {
   const [sure, setSure] = useState(false);
   if (!sure)
     return (
-      <button onClick={() => setSure(true)} className="text-stone-500 hover:underline" aria-label={`Delete this ${what}`}>
-        Delete
+      <button onClick={() => setSure(true)} className="text-stone-500 hover:underline" aria-label={`${verb} this ${what}`}>
+        {verb}
       </button>
     );
   return (
     <span role="alert" className="flex flex-wrap items-center gap-x-3">
-      <span>Delete this {what}?</span>
+      <span>{`${verb} this ${what}?`}</span>
       <button onClick={onDelete} autoFocus className="font-semibold text-red-700 hover:underline dark:text-red-400">
-        Delete
+        {verb}
       </button>
       <button onClick={() => setSure(false)} className="text-stone-500 hover:underline">
         Keep

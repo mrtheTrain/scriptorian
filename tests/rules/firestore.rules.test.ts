@@ -105,6 +105,28 @@ describe("study companion", () => {
   });
 });
 
+describe("what a reader is learning", () => {
+  const progress = { step: 0, due: "2026-12-24", last: "2026-12-23", updatedAt: serverTimestamp() };
+  it("saves a passage or a word the way keep does, moves it on, and lets the owner remove it", async () => {
+    for (const item of ["verse:bofm.alma.32.21-23", "verse:nt.john.3.16", "word:conversation"]) {
+      const ref = doc(alice(), `users/alice/practice/${item}`);
+      await assertSucceeds(setDoc(ref, progress));
+      await assertSucceeds(setDoc(ref, { ...progress, step: 6, due: "2027-04-22" }));
+      await assertFails(getDoc(doc(bob(), `users/alice/practice/${item}`)));
+      await assertFails(setDoc(doc(bob(), `users/alice/practice/${item}`), progress));
+      await assertSucceeds(deleteDoc(ref));
+    }
+  });
+  it("rejects anything else", async () => {
+    const ref = doc(alice(), "users/alice/practice/word:quick");
+    for (const bad of [{ step: 7 }, { step: -1 }, { step: 1.5 }, { due: "tomorrow" }, { last: 20261223 }, { note: "x" }, { updatedAt: new Date(2000, 0, 1) }]) {
+      await assertFails(setDoc(ref, { ...progress, ...bad }));
+    }
+    await assertFails(setDoc(ref, { step: 0, updatedAt: serverTimestamp() }));
+    for (const id of ["name:Alma", "word:Quick", "verse:nt.john.3", "quick"]) await assertFails(setDoc(doc(alice(), `users/alice/practice/${id}`), progress));
+  });
+});
+
 describe("study plans", () => {
   const plan = { scope: "bofm/alma", days: 30, start: "2026-12-14", done: [0, 1], log: ["2026-12-14"], updatedAt: serverTimestamp() };
   it("saves and updates a plan the way savePlan does, and lets the owner delete it", async () => {

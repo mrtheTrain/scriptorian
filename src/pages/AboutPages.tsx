@@ -88,7 +88,7 @@ export function PrivacyPage() {
         <ul>
           <li>Nothing about you is sent anywhere. There are no ads, analytics or third-party trackers.</li>
           <li>
-            Your reading settings, the chapter you were last reading, your word cloud design, a connection you've begun to gather and which tips you've seen are kept in this browser only. Clearing
+            Your reading settings, the chapter you were last reading, your word cloud design, a connection you've begun to gather, the passages and words you're learning in Play and which tips you've seen are kept in this browser only. Clearing
             your browser's site data removes them.
           </li>
           <li>The site is hosted on Google's Firebase Hosting, which, like any web host, handles your IP address to deliver the pages.</li>
@@ -103,6 +103,9 @@ export function PrivacyPage() {
             companion.
           </li>
           <li>Your study plans and which days you've finished.</li>
+          <li>
+            The passages and words you're learning in <Link to="/play">Play</Link>, and when each comes back. What you learned in this browser before signing in moves to your account.
+          </li>
           <li>
             The chapters you open and the words you look up, for your study map. Pause or clear it in <Link to="/settings">Settings</Link>.
           </li>
@@ -128,7 +131,7 @@ export function PrivacyPage() {
       <section>
         <h2>Removing everything</h2>
         <p>
-          In <Link to="/settings">Settings</Link>, "Delete my account" removes your notes, highlights and connections, your study plans and study map,
+          In <Link to="/settings">Settings</Link>, "Delete my account" removes your notes, highlights and connections, your study plans and study map, what you're learning in Play,
           your saved questions and answers, your settings and your sign-in account, all at once. You can also delete any of them on their own. Questions already sent to the study companion
           can't be called back from Google.
         </p>

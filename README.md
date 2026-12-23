@@ -109,6 +109,7 @@ npm run data:fetch     # download the public-domain scripture text into data/raw
 npm run data:build     # write the app's static files to public/scriptures/
 npm run dict:fetch     # download the OCR text of Webster's 1828 dictionary (public domain scan)
 npm run dict:build     # parse it into public/dictionary/
+npm run games:build    # check and build the words of Dictionary Dive into public/games/
 npm run stats:build    # word clouds, word index, related verses into public/stats/
 npm run dev
 ```
@@ -170,6 +171,12 @@ For local development against emulators: `npm run emulators` and set
 ### 4b. More insights
 - [x] Conversations: who speaks most, and who speaks to whom
 - [x] Every insight exports (image and/or spreadsheet) and links to related insights
+
+### 4c. Learn by playing (`/play`, signed in or not, no scores or streaks)
+- [x] Memorize: a verse or passage whose words fade step by step, said back or typed by first letters, then reviewed after 1, 3, 7, 14, 30, 60 and 120 days
+- [x] Dictionary Dive: 241 old words in their verses, each with four meanings in Webster's own words
+- [ ] Have a person check every Dictionary Dive word against its verse
+- [ ] A clean-up game for the dictionary's unresolved headwords, checked against the page scans
 
 ### 5. AI study companion
 - [x] Ask questions about a chapter or verse; answers grounded in and citing the scripture text, quotations checked against it

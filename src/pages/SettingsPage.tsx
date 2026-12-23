@@ -208,7 +208,7 @@ function ExportData({ user }: { user: User }) {
     <section className="rounded-2xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
       <h2 className="mb-2 font-display text-xl font-semibold">Your data</h2>
       <p className="text-sm text-stone-600 dark:text-stone-400">
-        Download everything Scriptorian keeps for you (notes, highlights, connections, study plans, chapters read, words looked up, saved questions and settings) as one file.
+        Download everything Scriptorian keeps for you (notes, highlights, connections, study plans, chapters read, words looked up, what you're learning in Play, saved questions and settings) as one file.
       </p>
       <button onClick={run} disabled={state === "busy"} className="mt-3 rounded-xl bg-amber-700 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800 disabled:opacity-60 dark:bg-amber-600">
         {state === "busy" ? "Preparing…" : "Download my data"}
@@ -240,7 +240,7 @@ function DeleteAccount({ user }: { user: User }) {
       <h2 className="mb-2 font-display text-xl font-semibold">Delete my account</h2>
       <div className="space-y-3 text-sm text-stone-700 dark:text-stone-300">
         <p>
-          This removes your notes, highlights and connections, your study plans and study map, your saved questions and answers, your settings and your sign-in account from Scriptorian. Reading stays open to
+          This removes your notes, highlights and connections, your study plans and study map, what you're learning in Play, your saved questions and answers, your settings and your sign-in account from Scriptorian. Reading stays open to
           everyone, and you can sign in again later to start fresh.
         </p>
         {state === "confirm" || state === "busy" ? (

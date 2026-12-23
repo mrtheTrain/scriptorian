@@ -5,17 +5,17 @@
  * - Pages: network first, so a new deploy shows at once; the last copy of the app when offline.
  * - The logo and the manifest: the same.
  * - /assets/ (hashed file names, never change): cache first.
- * - Data (/scriptures, /dictionary, /stats, /insights, /summaries, /easton, /hymns, /chapters): network first, so a
+ * - Data (/scriptures, /dictionary, /stats, /insights, /summaries, /easton, /hymns, /chapters, /games): network first, so a
  *   correction shows at once; the saved copy when offline, or when the network takes longer than WAIT.
  * - The search model and its vectors (/models, /embeddings; large, seldom changed): the saved copy at once, refreshed
  *   in the background.
  * Nothing from other sites (sign-in, Firestore, the study companion) is touched.
  */
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL = `shell-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const DATA = `data-${VERSION}`;
-const DATA_PATHS = ["/scriptures/", "/dictionary/", "/stats/", "/insights/", "/summaries/", "/easton/", "/embeddings/", "/models/", "/originals/", "/hymns/", "/chapters/"];
+const DATA_PATHS = ["/scriptures/", "/dictionary/", "/stats/", "/insights/", "/summaries/", "/easton/", "/embeddings/", "/models/", "/originals/", "/hymns/", "/chapters/", "/games/"];
 const SHELL_FILES = ["/favicon.svg", "/manifest.webmanifest"];
 const LARGE_PATHS = ["/embeddings/", "/models/"];
 /** How long to wait for the network, in milliseconds, before showing the saved copy of a data file. */

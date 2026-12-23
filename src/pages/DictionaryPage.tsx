@@ -41,6 +41,15 @@ export default function DictionaryPage() {
           Look up
         </button>
       </form>
+      {!word && (
+        <p className="mb-8 text-stone-600 dark:text-stone-400">
+          Or meet some old words in their verses, and guess what they meant:{" "}
+          <Link to="/play/dive" className="font-medium text-amber-700 hover:underline dark:text-amber-400">
+            Dictionary Dive
+          </Link>
+          .
+        </p>
+      )}
       {loading && word && <Loading />}
       {error && <Problem>The dictionary couldn't be loaded.</Problem>}
       {data && <WordUses word={data.word} />}

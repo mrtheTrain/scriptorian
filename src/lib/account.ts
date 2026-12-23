@@ -9,7 +9,7 @@ import { collection, getDocs, writeBatch } from "firebase/firestore";
 import { db } from "./firebase";
 
 /** Every collection a reader's data lives in (firestore.rules, users/{uid}/…). */
-export const USER_COLLECTIONS = ["notes", "highlights", "connections", "settings", "reading", "lookups", "asks", "usage", "plans"] as const;
+export const USER_COLLECTIONS = ["notes", "highlights", "connections", "settings", "reading", "lookups", "asks", "usage", "plans", "practice"] as const;
 
 /** Deletes all of the reader's documents. Client SDKs can't list subcollections, hence the list. */
 export async function deleteUserData(uid: string) {
