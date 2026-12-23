@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { LexEntryView } from "../components/OriginalWords";
 import VerseList from "../components/VerseList";
+import { AskLink } from "../components/ask/AskLink";
 import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
 import { rootItem } from "../lib/notebook";
 import { isHebrew, loadUses, parseStrong, STEPBIBLE, strongLabel } from "../lib/originals";
@@ -37,7 +38,10 @@ export default function RootPage() {
         <LexEntryView strong={strong} link={false} />
       </div>
       <div className="mt-3 space-y-6">
-        <ConnectButton item={rootItem(strong)} name={strongLabel(strong)} />
+        <div className="flex flex-wrap gap-2">
+          <ConnectButton item={rootItem(strong)} name={strongLabel(strong)} />
+          <AskLink item={rootItem(strong)} name={strongLabel(strong)} />
+        </div>
         <YourConnections item={rootItem(strong)} />
       </div>
       <h2 className="mt-6 font-display text-xl font-semibold">

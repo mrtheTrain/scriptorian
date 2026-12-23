@@ -4,6 +4,7 @@ import { lookup, normalizeWord, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
 import DictionaryEntry from "../components/DictionaryEntry";
 import WordUses from "../components/WordUses";
+import { AskLink } from "../components/ask/AskLink";
 import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
 import { wordItem } from "../lib/notebook";
 import { Loading, PageTitle, Problem } from "../ui";
@@ -45,7 +46,10 @@ export default function DictionaryPage() {
       {data && <WordUses word={data.word} />}
       {data && data.entries.length > 0 && (
         <div className="mb-6 space-y-6">
-          <ConnectButton item={wordItem(data.word)} name={`“${data.word}”`} />
+          <div className="flex flex-wrap gap-2">
+            <ConnectButton item={wordItem(data.word)} name={`“${data.word}”`} />
+            <AskLink item={wordItem(data.word)} name={`“${data.word}”`} />
+          </div>
           <YourConnections item={wordItem(data.word)} />
         </div>
       )}

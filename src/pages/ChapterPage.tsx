@@ -14,8 +14,8 @@ import ReadingSettings from "../components/ReadingSettings";
 import VerseActions from "../components/VerseActions";
 import { ChapterSummaryBox } from "../components/Summaries";
 import { useAuth } from "../lib/auth";
-import { useAskAccount } from "../lib/askAccount";
-import { isAskConfigured } from "../lib/firebase";
+import { AnswerPill, useCanAsk } from "../components/ask/AskLink";
+import { getConversation } from "../lib/conversation";
 import { recordChapter, useStudySettings } from "../lib/study";
 import { SIZES, SPACINGS, useReadingPrefs } from "../lib/readingPrefs";
 import { useSheetHistory } from "../lib/useSheetHistory";
@@ -89,13 +89,13 @@ function neighbors(lib: Library | undefined, volume: string, book: string, n: nu
 
 const TIP_KEY = "scriptorian.readerTip";
 
-type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number } | { kind: "notes"; verse: number } | { kind: "connect" } | { kind: "chapter" } | { kind: "picker" } | { kind: "settings" } | null;
+type Panel = { kind: "word"; word: string; at: string } | { kind: "related"; verse: number } | { kind: "ask"; verse: number; /** Go on with the conversation, whatever it is about. */ resume?: boolean; /** A question already typed. */ draft?: string } | { kind: "notes"; verse: number } | { kind: "connect" } | { kind: "chapter" } | { kind: "picker" } | { kind: "settings" } | null;
 
 const isWide = () => Boolean(window.matchMedia?.("(min-width: 64rem)").matches);
 
 export default function ChapterPage() {
   const { volume = "", book = "", chapter = "" } = useParams();
-  const { hash } = useLocation();
+  const { hash, state: came } = useLocation();
   const navigate = useNavigate();
   const n = Number(chapter);
   const lib = useAsync(loadLibrary, []);
@@ -118,8 +118,9 @@ export default function ChapterPage() {
   const { user, available } = useAuth();
   const notebook = useNotebook(user?.uid);
   const [notSaved, setNotSaved] = useState(false);
-  const { settings } = useAskAccount(user?.uid);
-  const canAsk = isAskConfigured && (!user || settings?.enabled === true);
+  const canAsk = useCanAsk();
+  /** The reader came here from an answer's citation. */
+  const [fromAnswer, setFromAnswer] = useState(false);
   const study = useStudySettings(user?.uid);
   const prefs = useReadingPrefs();
   const chromeHidden = useChromeHidden();
@@ -164,8 +165,14 @@ export default function ChapterPage() {
     setLinked(0);
   }, [volume, book, chapter]);
   useEffect(() => {
-    setPanel(null);
+    // From a citation: beside the text the answer stays open, over it a button leads back to it.
+    const cited = came?.from === "ask" && getConversation() !== null;
+    setFromAnswer(cited);
+    setPanel(cited && isWide() ? { kind: "ask", verse: 0, resume: true } : null);
+    // Once only, not each time Back returns to this page.
+    if (cited) history.replaceState({ ...history.state, usr: null }, "");
     if (hash !== chosen.current) setSelected(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `came` belongs to the address, which is watched
   }, [volume, book, chapter, hash]);
 
   // After a sheet opened from the verse's actions closes, a keyboard is back at the verse.
@@ -543,7 +550,7 @@ export default function ChapterPage() {
           That highlight couldn't be saved. Please try again.
         </p>
       )}
-      <ConnectPill onOpen={() => connect()} />
+      {fromAnswer && !panel && canAsk ? <AnswerPill onOpen={() => setPanel({ kind: "ask", verse: 0, resume: true })} /> : <ConnectPill onOpen={() => connect()} />}
       {reader.verse && !panel && !selected && <ListenBar reader={reader} reference={refTitle} />}
       {selected && !panel && (
         <VerseActions
@@ -556,7 +563,7 @@ export default function ChapterPage() {
           onClose={() => setSelected(null)}
         />
       )}
-      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv, around: { before: pvParts.slice(0, pi).join(""), after: pvParts.slice(pi + 1).join("") } }} onConnect={() => connect()} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "word" && <WordPanel word={panel.word} at={{ volume, book, chapter: n, verse: pv, around: { before: pvParts.slice(0, pi).join(""), after: pvParts.slice(pi + 1).join("") } }} onConnect={() => connect()} onAsk={canAsk ? (draft) => setPanel({ kind: "ask", verse: pv, draft }) : undefined} onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "related" && (
         <VersePanel
           volume={volume}
@@ -586,7 +593,7 @@ export default function ChapterPage() {
         />
       )}
       {panel?.kind === "connect" && <ConnectPanel onClose={close} onClickCapture={sheetLink} />}
-      {panel?.kind === "ask" && <AskPanel scope={{ volume, book, chapter: n, verse: panel.verse || undefined, heading: refTitle }} onClose={close} onClickCapture={sheetLink} />}
+      {panel?.kind === "ask" && <AskPanel scope={{ kind: "chapter", volume, book, chapter: n, verse: panel.verse || undefined, heading: refTitle }} resume={panel.resume} draft={panel.draft} onConnect={() => connect()} onClose={close} onClickCapture={sheetLink} />}
       {panel?.kind === "chapter" && (
         <ChapterPanel
           volume={volume}

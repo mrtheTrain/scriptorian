@@ -1,7 +1,7 @@
 import { useAuth } from "../lib/auth";
 import { DAILY_LIMIT, saveAskSettings, useAskAccount } from "../lib/askAccount";
 import { isAskConfigured } from "../lib/firebase";
-import { CompanionNotice } from "../components/AskPanel";
+import { CompanionNotice } from "../components/ask/AskView";
 import { Loading, PageTitle } from "../ui";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";

@@ -7,6 +7,7 @@ import { lookupEaston } from "../lib/easton";
 import { useAsync } from "../lib/useAsync";
 import VerseList from "../components/VerseList";
 import EastonArticle from "../components/EastonArticle";
+import { AskLink } from "../components/ask/AskLink";
 import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
 import { nameItem } from "../lib/notebook";
 import NameSwatch from "../components/NameSwatch";
@@ -110,8 +111,9 @@ function NameEntry({ names, index, i }: { names: NamesData; index: VerseIndex; i
         {KIND_LABEL[kind]} · {verses.length.toLocaleString()} {verses.length === 1 ? "verse" : "verses"} · {volumes.map((v) => VOLUME_NAMES[v]).join(", ")}
         {volume !== "all" && others.length > 0 && " · one of several by this name"}
       </p>
-      <div className="mt-2 mb-6 empty:hidden">
+      <div className="mt-2 mb-6 flex flex-wrap gap-2 empty:hidden">
         <ConnectButton item={nameItem(nodePath(names, i))} name={label} />
+        <AskLink item={nameItem(nodePath(names, i))} name={label} />
       </div>
 
       <div className="space-y-6">

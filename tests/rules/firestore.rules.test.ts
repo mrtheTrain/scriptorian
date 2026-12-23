@@ -85,6 +85,10 @@ describe("study companion", () => {
     await assertFails(getDoc(doc(bob(), `users/alice/asks/${saved.id}`)));
     await assertFails(addDoc(collection(bob(), "users/alice/asks"), ask()));
     await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ ref: "Alma 32" })));
+    for (const ref of ["word:faith", "word:well-beloved", "root:G4102G", "root:H157", "name:Joseph Smith, Jun.", "name:Nephi (son of Lehi)", "all"])
+      await assertSucceeds(addDoc(collection(alice(), "users/alice/asks"), ask({ ref, thread: saved.id })));
+    for (const ref of ["word:", "root:X1", "name:", "all things", "allword:faith"]) await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ ref })));
+    for (const thread of ["", "a/b", 7, "x".repeat(41)]) await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ thread })));
     await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ question: "x".repeat(501) })));
     await assertFails(addDoc(collection(alice(), "users/alice/asks"), ask({ notes: "private" })));
     await assertFails(updateDoc(doc(alice(), `users/alice/asks/${saved.id}`), { answer: "changed" }));

@@ -132,15 +132,17 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time;
       }
 
-      // A question asked of the companion and its answer (src/lib/askHistory.ts). The ref is a
-      // chapter ("bofm.alma.32") or a verse. Never changed once saved; the owner may delete it.
+      // A question asked of the companion and its answer (src/lib/askHistory.ts). The ref is what it was about: a
+      // chapter ("bofm.alma.32") or a verse, a word, root or name, or "all" the scriptures. `thread` is the id of
+      // its conversation's first question. Never changed once saved; the owner may delete it.
       match /asks/{askId} {
         allow read, delete: if isOwner(userId);
         allow create: if isOwner(userId)
           && askId.matches('^[A-Za-z0-9]{1,40}$')
-          && request.resource.data.keys().hasOnly(['ref', 'heading', 'question', 'answer', 'paraphrased', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['ref', 'heading', 'question', 'answer', 'paraphrased', 'thread', 'createdAt'])
           && request.resource.data.ref is string
-          && request.resource.data.ref.matches('^[a-z0-9-]{1,12}\\.[a-z0-9-]{1,20}\\.[0-9]{1,3}(\\.[0-9]{1,3})?$')
+          && request.resource.data.ref.matches("^([a-z0-9-]{1,12}\\.[a-z0-9-]{1,20}\\.[0-9]{1,3}(\\.[0-9]{1,3})?|word:[a-z][a-z'-]{0,30}|root:[HG][0-9]{1,5}[A-Za-z]?|name:[^|]{1,80}|all)$")
+          && (!('thread' in request.resource.data) || (request.resource.data.thread is string && request.resource.data.thread.matches('^[A-Za-z0-9]{1,40}$')))
           && shortString(request.resource.data.heading, 200)
           && shortString(request.resource.data.question, 500)
           && shortString(request.resource.data.answer, 20000)

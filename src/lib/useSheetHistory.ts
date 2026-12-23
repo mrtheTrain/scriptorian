@@ -9,7 +9,7 @@ import { useNavigate } from "react-router";
  *
  * Returns a click handler for the sheet: a link followed from inside a sheet replaces that extra
  * entry instead of piling another page on top of it, so Back from where it leads returns to the page
- * the sheet was opened on.
+ * the sheet was opened on. A link's `data-from` goes along as `location.state.from`, as a page's own link would carry it.
  */
 export function useSheetHistory(open: boolean, onClose: () => void) {
   const navigate = useNavigate();
@@ -47,6 +47,6 @@ export function useSheetHistory(open: boolean, onClose: () => void) {
     if (!a || a.target || a.origin !== location.origin || a.hasAttribute("download")) return;
     e.preventDefault();
     pushed.current = false;
-    navigate(a.pathname + a.search + a.hash, { replace: true });
+    navigate(a.pathname + a.search + a.hash, { replace: true, state: a.dataset.from ? { from: a.dataset.from } : undefined });
   };
 }

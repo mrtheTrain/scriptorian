@@ -74,6 +74,40 @@ export function parseReference(text: string, books: LayoutBook[]): Reference | n
   return { book, chapter, verse };
 }
 
+/** Books whose names are everyday words: in lower case ("his acts 2 days ago") they are read as words, not books. */
+const EVERYDAY = new Set(["acts", "job", "judges", "kings", "mark", "numbers"]);
+/** Short names that are words first: "Is 3 a holy number?" isn't Isaiah, though "Is 53:5" is. */
+const WORDS_FIRST = new Set(["ex", "is", "number", "pro", "song", "word", "words"]);
+
+export type FoundReference = Reference & { chapter: number; end?: number; at: [from: number, to: number] };
+/**
+ * The references named in running text, in order: "How does this compare with Hebrews 11:1?". `end` is the last
+ * verse of a range, `at` where the reference stands in the text. Only chapters and verses that exist.
+ */
+export function referencesIn(text: string, books: LayoutBook[]): FoundReference[] {
+  const out: FoundReference[] = [];
+  for (const m of text.matchAll(/(?<![\d:.-])(\d{1,3})(?:\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?)?(?![\d:])/g)) {
+    // The book's name is in the words just before the number: the longest run of them that is one.
+    const before = [...text.slice(0, m.index).matchAll(/[A-Za-z0-9&.—]+/g)].slice(-4);
+    if (!before.length || /[^\s]/.test(text.slice(before[before.length - 1].index + before[before.length - 1][0].length, m.index))) continue;
+    for (let k = 0; k < before.length; k++) {
+      const name = text.slice(before[k].index, m.index).trim();
+      const lower = !/^(?:[A-Z]|\d\s*[A-Z])/.test(name);
+      const plain = name.toLowerCase();
+      if (lower && !/^(?:section|sec\.?|d&c)$/i.test(name) && (EVERYDAY.has(plain) || (!m[2] && !books.some((b) => b.t.toLowerCase() === plain)))) continue;
+      if (!m[2] && WORDS_FIRST.has(plain)) continue;
+      const ref = parseReference(`${name} ${m[1]}${m[2] ? `:${m[2]}` : ""}`, books);
+      if (!ref) continue;
+      if (ref.chapter && !ref.problem) {
+        const end = m[3] && ref.verse ? Math.min(Number(m[3]), ref.book.c[ref.chapter - 1]) : undefined;
+        out.push({ ...ref, chapter: ref.chapter, end: end && ref.verse && end > ref.verse ? end : undefined, at: [before[k].index, m.index + m[0].length] });
+      }
+      break;
+    }
+  }
+  return out;
+}
+
 /** "Alma 32:21", "Alma 32" or "Alma". */
 export const referenceLabel = (r: Reference) => `${r.book.t}${r.chapter ? ` ${r.chapter}` : ""}${r.verse ? `:${r.verse}` : ""}`;
 /** Where the reader opens it. */

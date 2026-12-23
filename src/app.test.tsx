@@ -33,6 +33,8 @@ describe("the reader", () => {
     ["/root/nonsense", /isn't a Strong's number/i],
     ["/settings", /Sign-in isn't set up|Settings/],
     ["/my-questions", /Sign-in isn't set up|Your questions/],
+    ["/ask", /study companion isn't set up/i],
+    ["/ask?about=nonsense&q=", /study companion isn't set up/i],
     ["/notebook", /Your notebook/],
     ["/notebook?show=nonsense&color=neon&order=x", /Your notebook/],
     ["/notebook/connect", /A connection/],

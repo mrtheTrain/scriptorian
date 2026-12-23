@@ -207,16 +207,26 @@ Firebase apps (Arcade Mini, Coins, CleanTheChurch in `C:\Source`). Roadmap is in
 - **Study map** (signed-in, `src/lib/study.ts`): chapters opened (`users/{uid}/reading/{vol.book}`)
   and dictionary lookups (`lookups/{word}`), shown at `/insights/me`; paused or cleared in Settings
   (`settings/study`).
-- **Study companion** ("Ask", signed-in readers): `src/lib/ask.ts` gathers passages from our data
-  (the open chapter, the verse's related verses, verses for the question's rarest words), asks
-  Gemini (model `VITE_GEMINI_MODEL`, default Flash-Lite for its larger free quota) to answer only
-  from them citing `[verse refs]`, then drops citations that don't resolve and marks quotations
-  that aren't word for word in the text. App Check and the AI SDK load lazily on first question.
-  Per-user settings and a daily courtesy limit (`DAILY_LIMIT`, mirrored in `firestore.rules`)
-  are in `src/lib/askAccount.ts`; the hard limit is the AI Logic API's per-user quota in the
-  Cloud console. Finished answers are saved to `users/{uid}/asks` (`src/lib/askAccount.ts`'s
-  `history` setting, on by default; `src/lib/askHistory.ts`) and listed at `/my-questions`
-  (search, delete, CSV). Free-tier questions may be used by Google, so never send notes or highlights.
+- **Study companion** ("Ask", signed-in readers): `src/lib/askSources.ts` (`gather`) reads the question (`intentOf`, `askedWords`,
+  `referencesIn`) and gathers on the device what it needs from our data: verses in groups, each saying why it was chosen (the open chapter,
+  passages named, closest verses, shared wording, who was speaking, the question's words, its meaning), and facts (Webster, Hebrew and Greek,
+  names, patterns, and for a chapter told twice a word-by-word comparison, `besideFact` with `src/lib/sideBySide.ts`: "same words" is said only from this).
+  Who wrote or speaks in a book comes from `src/lib/voices.ts`, each line pinned to a verse that says so: without it the model credits Alma 26 to
+  Alma. Words about asking ("the key words in this verse") must never be searched for. `src/lib/ask.ts` sends that with the last
+  4 exchanges to Gemini (`VITE_GEMINI_MODEL`, default Flash-Lite for its larger free quota), one request per question. Answers cite verses
+  `[bofm.alma.32.21-23]` and other things by their notebook item (`[word:faith]`, `[root:G4102G]`, `[name:…]`); `tidy` drops citations that
+  don't exist or weren't given, gives a Hebrew or Greek word its own number back and links verses named in plain words; `verifyQuotes` marks quotations that aren't word for word.
+  An answer that breaks off is asked for again (`brokeOff`). App Check and the AI SDK load on the first question.
+  An `AskScope` is a chapter or verse, an item, or all the scriptures. `src/lib/conversation.ts` holds the one open conversation outside the
+  panel, so a citation can be followed (`data-from="ask"`: on wide screens the panel stays beside the passage, on phones `AnswerPill` leads
+  back). `useAskView` (`components/ask/AskView.tsx`) is the same view in `AskPanel` and on `/ask?about=word:faith&q=`. "Connect these" gathers
+  what an answer cites into a connection; suggested next questions (`askNext.ts`) are worked out from the sources, not by the AI.
+  Per-user settings and a daily courtesy limit (`DAILY_LIMIT`, mirrored in `firestore.rules`; counted when an answer begins, so failures are
+  free) are in `src/lib/askAccount.ts`; the hard limit is the AI Logic API's per-user quota in the Cloud console. Finished answers are saved to
+  `users/{uid}/asks` with the `thread` they belong to (`history` setting, on by default; `src/lib/askHistory.ts`) and listed by conversation at
+  `/my-questions`. Free-tier questions may be used by Google, so never send notes, highlights or connections. After changing `gather`, keep
+  the pinned questions in `askSources.test.ts` and read what it gathers for a few new ones. After changing the instructions (`SYSTEM`), read real answers beside their verses: no test can tell
+  whether an answer is right.
 - In the reader, tapping a word opens `WordPanel` (Webster 1828, with `WordUses` linking to the word's page; the dictionary page has it too); tapping a verse number selects the
   verse and shows `VerseActions` (Related → `VersePanel`, Ask, Share, Copy). The title opens
   `BookPicker` (volume → book → chapter); "Listen" reads the chapter aloud

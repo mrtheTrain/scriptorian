@@ -68,8 +68,12 @@ export function loadEmbedder(model = "Xenova/all-MiniLM-L6-v2") {
   }));
 }
 
-/** Verses closest in meaning to the reader's words. */
-export async function searchByMeaning(text: string, k = 30, keep?: (id: number) => boolean): Promise<Hit[]> {
+/** Ranks verses by how close they are in meaning to the reader's words: all of them, or those `keep` allows. */
+export async function meaningOf(text: string): Promise<(k: number, keep?: (id: number) => boolean) => Hit[]> {
   const [{ meta, vectors }, embed] = await Promise.all([loadVectors(), loadEmbedder()]);
-  return topMatches(await embed(text), vectors, meta, k, keep);
+  const q = await embed(text);
+  return (k, keep) => topMatches(q, vectors, meta, k, keep);
 }
+
+/** Verses closest in meaning to the reader's words. */
+export const searchByMeaning = async (text: string, k = 30, keep?: (id: number) => boolean): Promise<Hit[]> => (await meaningOf(text))(k, keep);

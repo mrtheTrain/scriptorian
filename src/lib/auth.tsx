@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
 import { auth, forgetSavedData } from "./firebase";
 import { closeNotebook } from "./notebook";
+import { startOver } from "./conversation";
 import { forgetDrafts } from "./drafts";
 
 /** Whose data this device keeps a copy of (src/lib/firebase.ts), so it can be removed even if signing out was interrupted. */
@@ -48,6 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null);
         closeNotebook();
         forgetDrafts();
+        startOver();
         if (await forgetSavedData().catch(() => false)) kept.set(null);
       }
       if (auth?.currentUser?.uid !== u?.uid) return; // signed in or out again meanwhile

@@ -174,6 +174,8 @@ For local development against emulators: `npm run emulators` and set
 ### 5. AI study companion
 - [x] Ask questions about a chapter or verse; answers grounded in and citing the scripture text, quotations checked against it
 - [x] "Find related passages" by meaning, not just words (embeddings): Similar meaning in the verse panel, and Ask reads verses close to the question in meaning
+- [x] Answers draw on Webster 1828, the Hebrew and Greek, names and passages named in the question, not only verses
+- [x] Follow-up questions, asking about a word, root, name or all the scriptures (`/ask`), and gathering an answer's citations into a connection
 - [x] Gemini through Firebase AI Logic (free tier) with App Check; no API key in the client
 - [ ] Optional "use your own Gemini key" setting for heavy use
 

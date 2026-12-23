@@ -17,6 +17,7 @@ import TabBar from "./components/TabBar";
 import { exploreTarget, inReader, readTarget, useScrollMemory } from "./lib/nav";
 import { getLastRead } from "./lib/daily";
 import Footer from "./components/Footer";
+import { AnswerPill } from "./components/ask/AskLink";
 import { ConnectPill } from "./components/notebook/Gathering";
 import { useChromeHidden } from "./lib/chrome";
 
@@ -54,6 +55,7 @@ const HymnsPage = lazy(() => import("./pages/HymnsPage"));
 const notebookPage = () => import("./pages/NotebookPage");
 const NotebookPage = lazy(notebookPage);
 const ConnectPage = lazy(() => notebookPage().then((m) => ({ default: m.ConnectPage })));
+const AskPage = lazy(() => import("./pages/AskPage"));
 const AskHistoryPage = lazy(() => import("./pages/AskHistoryPage"));
 const AboutPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.AboutPage })));
 const PrivacyPage = lazy(() => import("./pages/AboutPages").then((m) => ({ default: m.PrivacyPage })));
@@ -65,7 +67,7 @@ const navLink = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 export default function App() {
-  const { pathname, search } = useLocation();
+  const { pathname, search, state } = useLocation();
   const hidden = useChromeHidden();
   const read = readTarget(pathname, getLastRead());
   const { user } = useAuth();
@@ -140,6 +142,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/ask" element={<AskPage />} />
           <Route path="/my-questions" element={<AskHistoryPage />} />
           <Route path="/notebook" element={<NotebookPage />} />
           <Route path="/notebook/connect" element={<ConnectPage />} />
@@ -177,7 +180,7 @@ export default function App() {
         </ErrorBoundary>
       </main>
       <Footer />
-      {!inChapter && pathname !== "/notebook/connect" && <ConnectPill />}
+      {!inChapter && pathname !== "/notebook/connect" && (state?.from === "ask" ? <AnswerPill /> : pathname !== "/ask" && <ConnectPill />)}
       <TabBar />
     </div>
   );

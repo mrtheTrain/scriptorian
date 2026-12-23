@@ -6,6 +6,7 @@ import { INDEX_SKIP } from "../lib/textstats";
 import { useAsync } from "../lib/useAsync";
 import { Loading, PageTitle, Problem } from "../ui";
 import VerseList from "../components/VerseList";
+import { AskLink } from "../components/ask/AskLink";
 import { ConnectButton, YourConnections } from "../components/notebook/Gathering";
 import { wordItem } from "../lib/notebook";
 
@@ -73,7 +74,8 @@ export default function WordPage() {
       </nav>
       <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
         <h1 className="font-display text-4xl font-semibold">{w}</h1>
-        <span className="flex items-center gap-3">
+        <span className="flex flex-wrap items-center gap-2">
+          <AskLink item={info.data ? wordItem(w) : null} name={`“${w}”`} />
           <ConnectButton item={wordItem(w)} name={`“${w}”`} />
           <Link to={`/dictionary/${encodeURIComponent(w)}`} className="text-sm font-medium text-amber-700 hover:underline dark:text-amber-400">
             Webster 1828 definition →

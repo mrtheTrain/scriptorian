@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { parseReference, referenceLabel, referencePath } from "./reference";
+import { parseReference, referenceLabel, referencePath, referencesIn } from "./reference";
 import { loadLayout, type LayoutBook } from "./stats";
 
 let books: LayoutBook[];
@@ -72,4 +72,17 @@ describe("parseReference", () => {
   it("labels what it found", () => {
     expect(["alma 5:14", "1 ne 3", "job"].map((s) => referenceLabel(parseReference(s, books)!))).toEqual(["Alma 5:14", "1 Nephi 3", "Job"]);
   });
+});
+
+describe("referencesIn", () => {
+  const found = (text: string) => referencesIn(text, books).map((r) => `${referencePath(r)}${r.end ? `-${r.end}` : ""}`);
+  it.each([
+    ["How does this compare with Hebrews 11:1?", ["/nt/heb/11#v1"]],
+    ["What is 3 Nephi 12 about?", ["/bofm/3-ne/12"]],
+    ["Is alma 32:21 like D&C 76:50-70?", ["/bofm/alma/32#v21", "/dc/dc/76#v50-70"]],
+    ["And Joseph Smith—History 1:11?", ["/pgp/js-h/1#v11"]],
+    ["Is Is 53:5 quoted?", ["/ot/isa/53#v5"]],
+    ["Compare 1 John 4:8 and John 3:16.", ["/nt/1-jn/4#v8", "/nt/john/3#v16"]],
+  ])("finds the passages named in %j", (text, paths) => expect(found(text)).toEqual(paths));
+  it.each(["What is the seed?", "Who are the 12 disciples?", "What did faith mean in 1828?", "What does Job say?", "Is 3 a holy number?", "Alma 99:1?"])("finds none in %j", (text) => expect(found(text)).toEqual([]));
 });

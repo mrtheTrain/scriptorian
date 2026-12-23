@@ -43,8 +43,8 @@ export function AboutPage() {
           <li>Counts, word clouds, related verses and insights are worked out by computer from the text itself. They are patterns to weigh, not conclusions.</li>
           <li>Book and chapter summaries are drafted with AI help and then read against the verses by hand. They are labeled wherever they appear.</li>
           <li>
-            The study companion ("Ask", for signed-in readers) answers only from verses Scriptorian gives it and links every verse it rests on, so you can read
-            them yourself.
+            The study companion ("Ask", for signed-in readers) answers only from the verses, definitions, Hebrew and Greek words and names Scriptorian gives it,
+            and links what it rests on, so you can read it yourself.
           </li>
           <li>
             Definitions are Noah Webster's 1828 dictionary and, for Bible names, M. G. Easton's 1893 Bible dictionary, quoted as printed from scans. Some
@@ -119,7 +119,8 @@ export function PrivacyPage() {
       <section>
         <h2>The study companion</h2>
         <p>
-          When you ask a question, it is sent with the verses it draws on to Google's Gemini through Firebase AI Logic. This runs on Google's free tier,
+          When you ask a question, it is sent to Google's Gemini through Firebase AI Logic, along with the verses, definitions and names it draws on and, for a
+          follow-up, the last few questions and answers of the same conversation. Your notes, highlights and connections are never sent. This runs on Google's free tier,
           where Google may use questions to improve its products, so please don't include personal details. Google's reCAPTCHA (App Check) loads when you first
           ask, to keep the service from being abused.
         </p>

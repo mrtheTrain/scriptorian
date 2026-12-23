@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
-import { Table } from "lucide-react";
+import { Link, useNavigate } from "react-router";
+import { MessageCircleQuestion, Table, Trash2 } from "lucide-react";
 import { useAuth } from "../lib/auth";
 import { useAskAccount } from "../lib/askAccount";
-import { clearAskHistory, deleteAsk, HISTORY_SHOWN, refPath, savedTitle, useAskHistory, type SavedAsk } from "../lib/askHistory";
+import { clearAskHistory, conversations, deleteAsk, HISTORY_SHOWN, refPath, savedTitle, scopeOf, useAskHistory, type SavedAsk } from "../lib/askHistory";
+import { takeUp } from "../lib/conversation";
 import { loadVerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
 import { downloadCsv, SITE } from "../lib/export";
-import { Answer } from "../components/AskPanel";
+import { Answer } from "../components/ask/Answer";
 import { Loading, PageTitle, Problem } from "../ui";
 
 const dayLabel = (d: Date | null) => (d ? d.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : "Just now");
@@ -17,6 +18,7 @@ export default function AskHistoryPage() {
   const { available, ready, user, signIn } = useAuth();
   const list = useAskHistory(user?.uid);
   const { settings } = useAskAccount(user?.uid);
+  const navigate = useNavigate();
   const index = useAsync(loadVerseIndex, []);
   const [filter, setFilter] = useState("");
   const [clearing, setClearing] = useState<"idle" | "confirm" | "busy" | "failed">("idle");
@@ -26,11 +28,12 @@ export default function AskHistoryPage() {
     return !list || !f ? list : list.filter((a) => `${a.question} ${a.answer} ${savedTitle(a)}`.toLowerCase().includes(f));
   }, [list, filter]);
   const days = useMemo(() => {
-    const out: { label: string; items: SavedAsk[] }[] = [];
-    for (const a of shown ?? []) {
-      const label = dayLabel(a.createdAt);
-      if (out[out.length - 1]?.label === label) out[out.length - 1].items.push(a);
-      else out.push({ label, items: [a] });
+    // By the day of the newest question in each conversation.
+    const out: { label: string; items: SavedAsk[][] }[] = [];
+    for (const talk of conversations(shown ?? [])) {
+      const label = dayLabel(talk[talk.length - 1].createdAt);
+      if (out[out.length - 1]?.label === label) out[out.length - 1].items.push(talk);
+      else out.push({ label, items: [talk] });
     }
     return out;
   }, [shown]);
@@ -56,7 +59,7 @@ export default function AskHistoryPage() {
       header: ["Date", "About", "Question", "Answer", "Link"],
       rows: list.map((a) => [a.createdAt?.toISOString().slice(0, 10) ?? "", savedTitle(a), a.question, a.answer, `https://${SITE}${refPath(a.ref)}`]),
     });
-  const button = "rounded-full border border-stone-300 px-3 py-1 text-sm font-semibold hover:border-amber-400 hover:bg-amber-50 disabled:opacity-50 dark:border-stone-700 dark:hover:bg-stone-800";
+  const button = "whitespace-nowrap rounded-full border border-stone-300 px-3 py-1 text-sm font-semibold hover:border-amber-400 hover:bg-amber-50 disabled:opacity-50 dark:border-stone-700 dark:hover:bg-stone-800";
 
   return (
     <div className="space-y-6">
@@ -80,7 +83,11 @@ export default function AskHistoryPage() {
 
       {list.length === 0 ? (
         <p className="text-stone-600 dark:text-stone-400">
-          No questions yet. Open a chapter and choose <strong>Ask</strong> to begin.
+          No questions yet. Open a chapter and choose <strong>Ask</strong>, or{" "}
+          <Link to="/ask" className="font-semibold text-amber-700 hover:underline dark:text-amber-400">
+            ask about all the scriptures
+          </Link>
+          .
         </p>
       ) : (
         <>
@@ -93,6 +100,9 @@ export default function AskHistoryPage() {
               aria-label="Search your questions"
               className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-1.5 text-sm focus:border-amber-500 focus:outline-none sm:max-w-xs dark:border-stone-700 dark:bg-stone-900"
             />
+            <Link to="/ask?about=all" className={`inline-flex items-center gap-1 ${button}`}>
+              <MessageCircleQuestion aria-hidden className="size-4 text-amber-700 dark:text-amber-400" /> Ask something new
+            </Link>
             <button onClick={saveCsv} className={button}>
               <Table aria-hidden className="size-4 text-amber-700 dark:text-amber-400" /> Download spreadsheet
             </button>
@@ -128,25 +138,39 @@ export default function AskHistoryPage() {
           {days.map((day) => (
             <section key={day.label} className="space-y-3">
               <h2 className="font-display text-lg font-semibold text-stone-600 dark:text-stone-400">{day.label}</h2>
-              {day.items.map((a) => (
-                <article key={a.id} className="space-y-2 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <Link to={refPath(a.ref)} className="text-xs font-bold tracking-wide text-amber-700 uppercase hover:underline dark:text-amber-400">
-                        {savedTitle(a)}
-                      </Link>
-                      <p className="font-semibold text-stone-800 dark:text-stone-200">{a.question}</p>
-                    </div>
+              {day.items.map((talk) => (
+                <article key={talk[0].id} className="space-y-4 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
+                  <div className="flex items-center justify-between gap-3">
+                    <Link to={refPath(talk[0].ref)} className="text-xs font-bold tracking-wide text-amber-700 uppercase hover:underline dark:text-amber-400">
+                      {savedTitle(talk[0])}
+                    </Link>
                     <button
-                      onClick={() => deleteAsk(user.uid, a.id).catch(() => undefined)}
-                      className="shrink-0 rounded-md px-2 py-1 text-sm text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800"
-                      aria-label={`Delete “${a.question}”`}
-                      title="Delete"
+                      onClick={() => {
+                        // All of the conversation, even when a search shows part of it.
+                        takeUp(scopeOf(talk[0]), list.filter((a) => a.thread === talk[0].thread).reverse());
+                        navigate("/ask");
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-300 px-2.5 py-1 text-xs font-semibold hover:border-amber-400 hover:bg-amber-50 dark:border-stone-700 dark:hover:bg-stone-800"
                     >
-                      🗑
+                      <MessageCircleQuestion aria-hidden className="size-3.5 text-amber-700 dark:text-amber-400" /> Ask more
                     </button>
                   </div>
-                  <Answer ex={{ id: 0, question: a.question, answer: a.answer, done: true, quotes: new Map(a.paraphrased.map((q) => [q, false])) }} index={index.data!} />
+                  {talk.map((a) => (
+                    <section key={a.id} className="space-y-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <p className="font-semibold text-stone-800 dark:text-stone-200">{a.question}</p>
+                        <button
+                          onClick={() => deleteAsk(user.uid, a.id).catch(() => undefined)}
+                          className="-mt-1 grid size-8 shrink-0 place-items-center rounded-md text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800"
+                          aria-label={`Delete “${a.question}”`}
+                          title="Delete"
+                        >
+                          <Trash2 aria-hidden className="size-4" />
+                        </button>
+                      </div>
+                      <Answer ex={{ question: a.question, answer: a.answer, done: true, quotes: new Map(a.paraphrased.map((q) => [q, false])) }} index={index.data!} />
+                    </section>
+                  ))}
                 </article>
               ))}
             </section>

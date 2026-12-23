@@ -1,5 +1,6 @@
 import { useEffect, type MouseEvent } from "react";
 import { Link } from "react-router";
+import { MessageCircleQuestion } from "lucide-react";
 import { lookup, SOURCE } from "../lib/dictionary";
 import { useAsync } from "../lib/useAsync";
 import DictionaryEntry from "./DictionaryEntry";
@@ -35,7 +36,7 @@ async function nameIn(word: string, at: VerseAt): Promise<NameCard | null> {
 }
 
 /** Webster 1828 definition of a word tapped in the reader: a bottom sheet on phones, a side card on wide screens. */
-export default function WordPanel({ word, at, onConnect, onClose, onClickCapture }: { word: string; at?: VerseAt; /** Opens the connection being gathered. */ onConnect: () => void; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
+export default function WordPanel({ word, at, onConnect, onAsk, onClose, onClickCapture }: { word: string; at?: VerseAt; /** Opens the connection being gathered. */ onConnect: () => void; /** Opens the companion for this verse with a question ready to send. */ onAsk?: (question: string) => void; onClose: () => void; onClickCapture?: (e: MouseEvent) => void }) {
   const { data, error, loading } = useAsync(() => lookup(word), [word]);
   const name = useAsync(() => (at ? nameIn(word, at).catch(() => null) : Promise.resolve(null)), [word, at?.volume, at?.book, at?.chapter, at?.verse, at?.around?.before]);
   const card = name.data;
@@ -89,8 +90,17 @@ export default function WordPanel({ word, at, onConnect, onClose, onClickCapture
         <WordUses word={word} volume={at?.volume} book={at?.book} />
         {/* The name when the word is one (once that is known), with the verse it stands in. */}
         {!name.loading && (
-          <div className="mb-4 empty:hidden">
+          <div className="mb-4 flex flex-wrap gap-2 empty:hidden">
             <ConnectButton item={card ? nameItem(card.path) : wordItem(word)} along={at && verseItem(at.volume, at.book, at.chapter, at.verse)} name={`“${card?.label ?? word}”${at ? " and this verse" : ""}`} />
+            {onAsk && (
+              <button
+                onClick={() => onAsk(card ? `Who ${card.kind === "people" ? "are" : "is"} ${card.label}, and why does this verse speak of ${card.kind === "people" ? "them" : "this name"}?` : `What does “${word}” mean in this verse?`)}
+                aria-label={`Ask about “${card?.label ?? word}” in this verse`}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-300 px-2.5 py-1 text-xs font-semibold hover:border-amber-400 hover:bg-amber-50 dark:border-stone-700 dark:hover:bg-stone-800"
+              >
+                <MessageCircleQuestion aria-hidden className="size-3.5 text-amber-700 dark:text-amber-400" /> Ask
+              </button>
+            )}
           </div>
         )}
         {roots.data && roots.data.length > 0 && (

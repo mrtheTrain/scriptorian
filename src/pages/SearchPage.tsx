@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { BookOpen, ChevronRight, Search } from "lucide-react";
+import { BookOpen, ChevronRight, MessageCircleQuestion, Search } from "lucide-react";
 import { searchByMeaning } from "../lib/meaning";
 import { searchWords } from "../lib/textSearch";
 import { Link } from "react-router";
@@ -9,6 +9,7 @@ import { parseReference, referenceLabel, referencePath, type Reference } from ".
 import { loadBook } from "../lib/scriptures";
 import { loadVerseIndex, type VerseIndex } from "../lib/stats";
 import { useAsync } from "../lib/useAsync";
+import { askPath, useCanAsk } from "../components/ask/AskLink";
 import VerseList from "../components/VerseList";
 import { PageTitle, Problem } from "../ui";
 
@@ -55,6 +56,7 @@ export default function SearchPage() {
   const q = params.get("q")?.trim() ?? "";
   const scope = params.get("in") ?? "";
   const by = params.get("by") === "words" ? "words" : params.get("by") === "roots" ? "roots" : "meaning";
+  const canAsk = useCanAsk();
   const [text, setText] = useState(q);
   const index = useAsync(loadVerseIndex, []);
   const [state, setState] = useState<{ ids?: number[]; roots?: RootMatch[]; total?: number; terms?: string[]; note?: string; error?: boolean; busy?: boolean }>({});
@@ -168,6 +170,13 @@ export default function SearchPage() {
       </div>
 
       {reference && <ReferenceCard reference={reference} />}
+      {q && canAsk && by !== "roots" && !passage && (
+        <p className="mt-4 text-sm">
+          <Link to={askPath({ q })} className="inline-flex items-center gap-1.5 font-medium text-amber-700 hover:underline dark:text-amber-400">
+            <MessageCircleQuestion aria-hidden className="size-4" /> Ask the study companion instead
+          </Link>
+        </p>
+      )}
       {!q && by === "meaning" && (
         <div className="mt-6">
           <p className="text-sm text-stone-600 dark:text-stone-400">Try</p>
